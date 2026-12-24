@@ -1,0 +1,72 @@
+
+== dory aime   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     371  0.00  0.01  0.09  0.26  0.46  0.62  0.78  0.89  0.97  0.99  0.94      0.53       6873   11467
+  1->4     371  0.00  0.00  0.10  0.27  0.45  0.63  0.79  0.90  0.97  0.99  1.00      0.49       6444   11467
+  4->1     371  0.00  0.01  0.09  0.26  0.51  0.72  0.82  0.91  0.98  0.99  0.95      0.50       5398    9596
+  4->4     371  0.00  0.00  0.10  0.26  0.51  0.73  0.83  0.91  0.98  0.99  1.00      0.47       5122    9596
+  trace@1: stable_tok(answer@1) - stable_tok(answer@4) = 429 [226, 676]
+  trace@4: stable_tok(answer@4) - stable_tok(answer@1) = -276 [-421, -140]
+
+== dory gpqa   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     125  0.04  0.13  0.18  0.22  0.27  0.34  0.40  0.45  0.57  0.66  0.88      0.78       9121   11404
+  1->4     125  0.02  0.17  0.21  0.22  0.30  0.27  0.36  0.41  0.44  0.55  0.90      0.82       9358   11404
+  4->1     125  0.04  0.14  0.18  0.23  0.26  0.32  0.39  0.50  0.54  0.60  0.87      0.80       7612    9650
+  4->4     125  0.02  0.16  0.20  0.26  0.27  0.29  0.38  0.42  0.47  0.55  0.88      0.84       7941    9650
+  trace@1: stable_tok(answer@1) - stable_tok(answer@4) = -237 [-753, 303]
+  trace@4: stable_tok(answer@4) - stable_tok(answer@1) = 330 [-93, 731]
+
+== dory math500   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     463  0.21  0.35  0.56  0.70  0.80  0.84  0.87  0.89  0.90  0.89  0.92      0.36       1550    3858
+  1->4     463  0.26  0.37  0.57  0.72  0.81  0.84  0.86  0.89  0.90  0.89  0.94      0.35       1471    3858
+  4->1     463  0.21  0.32  0.55  0.70  0.79  0.84  0.86  0.87  0.91  0.91  0.91      0.37       1468    3585
+  4->4     463  0.26  0.34  0.55  0.69  0.79  0.83  0.85  0.87  0.90  0.90  0.94      0.35       1372    3585
+  trace@1: stable_tok(answer@1) - stable_tok(answer@4) = 79 [-12, 183]
+  trace@4: stable_tok(answer@4) - stable_tok(answer@1) = -96 [-166, -33]
+
+== dory olympiad   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     525  0.07  0.16  0.38  0.54  0.66  0.73  0.78  0.81  0.84  0.85  0.82      0.52       4629    7801
+  1->4     525  0.07  0.17  0.41  0.56  0.67  0.74  0.79  0.83  0.85  0.87  0.88      0.47       4251    7801
+  4->1     525  0.07  0.16  0.39  0.58  0.71  0.78  0.83  0.84  0.86  0.84  0.82      0.51       4144    7157
+  4->4     525  0.07  0.17  0.41  0.58  0.71  0.79  0.83  0.85  0.87  0.87  0.88      0.46       3706    7157
+  trace@1: stable_tok(answer@1) - stable_tok(answer@4) = 378 [246, 535]
+  trace@4: stable_tok(answer@4) - stable_tok(answer@1) = -439 [-622, -276]
+
+== tml aime   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     302  0.00  0.01  0.05  0.12  0.18  0.30  0.45  0.65  0.82  0.95  1.00      0.65       4858    7642
+  1->5     302  0.00  0.01  0.05  0.12  0.20  0.34  0.49  0.68  0.84  0.96  1.00      0.63       4764    7642
+  5->1     302  0.00  0.00  0.01  0.06  0.13  0.22  0.40  0.62  0.78  0.94  1.00      0.68       2912    4567
+  5->5     302  0.00  0.00  0.00  0.06  0.14  0.24  0.43  0.64  0.81  0.96  1.00      0.67       2903    4567
+  trace@1: stable_tok(answer@1) - stable_tok(answer@5) = 94 [45, 159]
+  trace@5: stable_tok(answer@5) - stable_tok(answer@1) = -8 [-72, 81]
+
+== tml gpqa   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     115  0.35  0.45  0.45  0.56  0.64  0.66  0.74  0.77  0.85  0.94  1.00      0.43       2946    5771
+  1->5     115  0.45  0.51  0.57  0.60  0.69  0.77  0.82  0.84  0.90  0.97  1.00      0.33       2438    5771
+  5->1     115  0.35  0.41  0.47  0.53  0.62  0.64  0.72  0.78  0.85  0.94  1.00      0.42       1403    2720
+  5->5     115  0.45  0.50  0.55  0.58  0.66  0.71  0.79  0.84  0.88  0.96  1.00      0.34       1273    2720
+  trace@1: stable_tok(answer@1) - stable_tok(answer@5) = 507 [198, 874]
+  trace@5: stable_tok(answer@5) - stable_tok(answer@1) = -130 [-268, 6]
+
+== tml math500   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     467  0.30  0.33  0.34  0.38  0.44  0.57  0.69  0.80  0.91  0.96  0.99      0.49        741    1473
+  1->5     467  0.38  0.41  0.44  0.49  0.56  0.67  0.77  0.86  0.92  0.99  0.99      0.40        672    1473
+  5->1     467  0.30  0.27  0.34  0.41  0.45  0.57  0.64  0.77  0.91  0.99  1.00      0.50        465     937
+  5->5     467  0.38  0.40  0.43  0.49  0.57  0.66  0.75  0.85  0.94  0.99  1.00      0.40        411     937
+  trace@1: stable_tok(answer@1) - stable_tok(answer@5) = 69 [-3, 150]
+  trace@5: stable_tok(answer@5) - stable_tok(answer@1) = -54 [-72, -38]
+
+== tml olympiad   accuracy of forced answer at reasoning fraction f; stable = earliest f (tokens) from which it stays correct
+  T->A       n   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0  stable_f stable_tok   n_tok
+  1->1     440  0.10  0.12  0.14  0.21  0.29  0.42  0.61  0.75  0.90  0.97  0.99      0.58       1831    3106
+  1->5     440  0.12  0.15  0.20  0.27  0.34  0.51  0.68  0.83  0.93  0.99  0.99      0.53       1651    3106
+  5->1     440  0.10  0.12  0.16  0.17  0.26  0.37  0.54  0.72  0.89  0.98  0.99      0.61       1072    1972
+  5->5     440  0.12  0.14  0.18  0.25  0.33  0.45  0.62  0.78  0.94  0.98  0.99      0.56       1005    1972
+  trace@1: stable_tok(answer@1) - stable_tok(answer@5) = 180 [96, 281]
+  trace@5: stable_tok(answer@5) - stable_tok(answer@1) = -67 [-107, -31]

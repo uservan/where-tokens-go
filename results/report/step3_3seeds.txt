@@ -1,0 +1,146 @@
+model     dataset    p subset      n    q   tok@1   tok@p  saving  95% CI
+dory      gpqa       2 all       198  198   14340   13472     868  [80, 1662] *
+dory      gpqa       2 cc        122  122   11237    9856    1380  [598, 2206] *
+dory      gpqa       2 cc_eos    121  121   11123    9667    1457  [652, 2267] *
+dory      gpqa       2 wc         21   21   19365   16616    2749  [-123, 6000]  
+dory      gpqa       2 cw         13   13   20079   23301   -3222  [-7256, 748]  
+dory      gpqa       2 ww         42   42   19068   19361    -293  [-2295, 1668]  
+dory      gpqa       4 all       594  198   14632   13245    1387  [885, 1874] *
+dory      gpqa       4 cc        384  147   11721   10185    1535  [1031, 2079] *
+dory      gpqa       4 cc_eos    374  141   11227    9727    1499  [1020, 1995] *
+dory      gpqa       4 wc         72   51   22047   18442    3605  [1319, 5948] *
+dory      gpqa       4 cw         22   19   20329   20385     -57  [-2456, 2168]  
+dory      gpqa       4 ww        116   51   18586   18793    -207  [-1263, 853]  
+dory      gpqa      correct at every depth: 118/198  mean reasoning: p1=10977 p2=9311 p4=9400
+
+dory      gsm8k      2 all      1319 1319    2096    1887     209  [146, 269] *
+dory      gsm8k      2 cc       1258 1258    1922    1695     227  [175, 285] *
+dory      gsm8k      2 cc_eos   1258 1258    1922    1695     227  [175, 285] *
+dory      gsm8k      2 wc         15   15    5378    5889    -511  [-2644, 1400]  
+dory      gsm8k      2 cw          6    6    9638    8945     693  [-1650, 3122]  
+dory      gsm8k      2 ww         40   40    5216    5383    -166  [-737, 384]  
+dory      gsm8k      4 all      3957 1319    2113    1818     295  [248, 342] *
+dory      gsm8k      4 cc       3771 1275    1936    1648     289  [248, 330] *
+dory      gsm8k      4 cc_eos   3771 1275    1936    1648     289  [248, 330] *
+dory      gsm8k      4 wc         45   39    6406    5160    1247  [283, 2350] *
+dory      gsm8k      4 cw         23   17    6726    6269     458  [-1000, 1898]  
+dory      gsm8k      4 ww        118   49    5240    5128     112  [-497, 674]  
+dory      gsm8k     correct at every depth: 1256/1319  mean reasoning: p1=1917 p2=1688 p4=1637
+
+dory      math500    2 all       500  500    4305    4063     241  [39, 445] *
+dory      math500    2 cc        483  483    4084    3911     173  [10, 331] *
+dory      math500    2 cc_eos    483  483    4084    3911     173  [10, 331] *
+dory      math500    2 wc          9    9   12518    8041    4477  [-678, 11302]  
+dory      math500    2 cw          3    3    2558    2355     202  [-1140, 1542]  
+dory      math500    2 ww          5    5   11912   12631    -719  [-4563, 3141]  
+dory      math500    4 all      1500  500    4561    3953     607  [449, 763] *
+dory      math500    4 cc       1449  495    4243    3743     500  [381, 625] *
+dory      math500    4 cc_eos   1446  495    4198    3717     480  [373, 585] *
+dory      math500    4 wc         27   26   14625    7205    7421  [3311, 12320] *
+dory      math500    4 cw         10   10   12720   16420   -3700  [-12586, 2524]  
+dory      math500    4 ww         14    7   12152   10531    1620  [-1836, 5207]  
+dory      math500   correct at every depth: 480/500  mean reasoning: p1=4064 p2=3889 p4=3716
+
+sensenova gpqa       2 all       198  198   27165   10804   16361  [14224, 18289] *
+sensenova gpqa       2 cc         26   26     920    1107    -188  [-993, 340]  
+sensenova gpqa       2 cc_eos     26   26     920    1107    -188  [-993, 340]  
+sensenova gpqa       2 wc         89   89   30800    3700   27100  [25335, 28707] *
+sensenova gpqa       2 cw          2    2   12950   16480   -3531  [-7505, 443]  
+sensenova gpqa       2 ww         81   81   31946   21582   10364  [7330, 13752] *
+sensenova gpqa      correct at every depth: 26/198  mean reasoning: p1=920 p2=1107
+
+sensenova gsm8k      2 all      1319 1319    2560     203    2357  [1939, 2786] *
+sensenova gsm8k      2 cc        409  409     293     121     173  [135, 220] *
+sensenova gsm8k      2 cc_eos    409  409     293     121     173  [135, 220] *
+sensenova gsm8k      2 wc        853  853    3390     172    3218  [2639, 3842] *
+sensenova gsm8k      2 cw          7    7     583     804    -221  [-1490, 676]  
+sensenova gsm8k      2 ww         50   50    7210    1310    5900  [2867, 9382] *
+sensenova gsm8k     correct at every depth: 409/1319  mean reasoning: p1=293 p2=121
+
+sensenova math500    2 all       500  500   13353    1168   12185  [10907, 13491] *
+sensenova math500    2 cc        151  151     583     273     310  [188, 457] *
+sensenova math500    2 cc_eos    151  151     583     273     310  [188, 457] *
+sensenova math500    2 wc        333  333   18795    1291   17504  [15791, 19131] *
+sensenova math500    2 cw          3    3     465     286     179  [7, 503] *
+sensenova math500    2 ww         13   13   25265    8604   16661  [8994, 24608] *
+sensenova math500   correct at every depth: 151/500  mean reasoning: p1=583 p2=273
+
+tml       gpqa       2 all       198  198    4546    4649    -103  [-1317, 1066]  
+tml       gpqa       2 cc        110  110    5512    3184    2328  [1291, 3381] *
+tml       gpqa       2 cc_eos    110  110    5512    3184    2328  [1291, 3381] *
+tml       gpqa       2 wc         36   36    1083    8879   -7796  [-10705, -5050] *
+tml       gpqa       2 cw          9    9   11795    6871    4923  [-3949, 14414]  
+tml       gpqa       2 ww         43   43    3455    4388    -933  [-3679, 1601]  
+tml       gpqa       3 all       198  198    4546    4557     -12  [-1128, 1097]  
+tml       gpqa       3 cc        112  112    5412    2818    2595  [1578, 3683] *
+tml       gpqa       3 cc_eos    112  112    5412    2818    2595  [1578, 3683] *
+tml       gpqa       3 wc         48   48    2317    7309   -4992  [-6903, -3063] *
+tml       gpqa       3 cw          7    7   15187    6962    8224  [-718, 18784]  
+tml       gpqa       3 ww         31   31    2463    6039   -3576  [-7056, -445] *
+tml       gpqa       4 all       198  198    4546    5204    -659  [-1821, 507]  
+tml       gpqa       4 cc        109  109    5768    3120    2648  [1671, 3686] *
+tml       gpqa       4 cc_eos    109  109    5768    3120    2648  [1671, 3686] *
+tml       gpqa       4 wc         48   48    1365    9167   -7802  [-10309, -5442] *
+tml       gpqa       4 cw         10   10    8380    6710    1670  [-1157, 4866]  
+tml       gpqa       4 ww         31   31    3937    5911   -1974  [-5804, 1481]  
+tml       gpqa       5 all       594  198    4588    4756    -167  [-996, 633]  
+tml       gpqa       5 cc        344  142    5743    2829    2913  [2221, 3661] *
+tml       gpqa       5 cc_eos    344  142    5743    2829    2913  [2221, 3661] *
+tml       gpqa       5 wc        136   81    2222    8901   -6679  [-8521, -4899] *
+tml       gpqa       5 cw         17   12    8026    6284    1741  [-630, 4360]  
+tml       gpqa       5 ww         97   50    3210    5507   -2297  [-4566, -181] *
+tml       gpqa      correct at every depth: 104/198  mean reasoning: p1=5318 p2=3017 p3=2487 p4=2843 p5=2234
+
+tml       gsm8k      2 all      1319 1319     447     363      83  [44, 124] *
+tml       gsm8k      2 cc       1232 1232     376     304      72  [46, 101] *
+tml       gsm8k      2 cc_eos   1232 1232     376     304      72  [46, 101] *
+tml       gsm8k      2 wc         42   42    1370    1071     299  [-289, 1035]  
+tml       gsm8k      2 cw         10   10    1786    1412     374  [-1045, 1935]  
+tml       gsm8k      2 ww         35   35    1431    1299     133  [-876, 841]  
+tml       gsm8k      3 all      1319 1319     447     338     108  [72, 146] *
+tml       gsm8k      3 cc       1231 1231     376     272     104  [80, 130] *
+tml       gsm8k      3 cc_eos   1231 1231     376     272     104  [80, 130] *
+tml       gsm8k      3 wc         41   41    1521    1064     457  [-222, 1276]  
+tml       gsm8k      3 cw         11   11    1741    2917   -1176  [-2475, -144] *
+tml       gsm8k      3 ww         36   36    1258    1002     256  [-82, 624]  
+tml       gsm8k      4 all      1319 1319     447     322     124  [86, 166] *
+tml       gsm8k      4 cc       1233 1233     374     265     109  [81, 138] *
+tml       gsm8k      4 cc_eos   1233 1233     374     265     109  [81, 138] *
+tml       gsm8k      4 wc         36   36    1528     681     848  [136, 1712] *
+tml       gsm8k      4 cw          9    9    2252    2926    -674  [-2870, 1515]  
+tml       gsm8k      4 ww         41   41    1283    1153     130  [-318, 605]  
+tml       gsm8k      5 all      3957 1319     443     323     121  [98, 147] *
+tml       gsm8k      5 cc       3693 1269     382     274     108  [88, 130] *
+tml       gsm8k      5 cc_eos   3693 1269     382     274     108  [88, 130] *
+tml       gsm8k      5 wc        123   86    1375     793     581  [92, 1066] *
+tml       gsm8k      5 cw         40   27    1309    1393     -84  [-481, 321]  
+tml       gsm8k      5 ww        101   43    1214    1109     106  [-140, 379]  
+tml       gsm8k     correct at every depth: 1214/1319  mean reasoning: p1=364 p2=291 p3=262 p4=254 p5=255
+
+tml       math500    2 all       500  500    1702    1268     434  [188, 691] *
+tml       math500    2 cc        467  467    1506    1082     424  [242, 621] *
+tml       math500    2 cc_eos    467  467    1506    1082     424  [242, 621] *
+tml       math500    2 wc         24   24    4964    4322     642  [-2602, 4010]  
+tml       math500    2 cw          4    4     862    1152    -290  [-1770, 940]  
+tml       math500    2 ww          5    5    4979    4081     898  [-2543, 5210]  
+tml       math500    3 all       500  500    1702    1215     486  [243, 736] *
+tml       math500    3 cc        468  468    1506     995     511  [339, 696] *
+tml       math500    3 cc_eos    468  468    1506     995     511  [339, 696] *
+tml       math500    3 wc         22   22    4890    5382    -491  [-4513, 3447]  
+tml       math500    3 cw          3    3     717     600     117  [-536, 957]  
+tml       math500    3 ww          7    7    5205    3117    2088  [-373, 5162]  
+tml       math500    4 all       500  500    1702    1124     577  [318, 842] *
+tml       math500    4 cc        470  470    1500     967     532  [333, 751] *
+tml       math500    4 cc_eos    470  470    1500     967     532  [333, 751] *
+tml       math500    4 wc         24   24    5215    4200    1015  [-2548, 4556]  
+tml       math500    4 cw          1    1    1973     746    1227  [nan, nan]  
+tml       math500    4 ww          5    5    3772    1168    2603  [59, 7453] *
+tml       math500    5 all      1500  500    1816    1191     625  [428, 842] *
+tml       math500    5 cc       1394  491    1659    1001     657  [496, 833] *
+tml       math500    5 cc_eos   1393  490    1636     999     637  [473, 798] *
+tml       math500    5 wc         81   60    3254    4408   -1154  [-3627, 1245]  
+tml       math500    5 cw         11    9    8562     946    7616  [1982, 14034] *
+tml       math500    5 ww         14    6    3886    1648    2238  [23, 6532] *
+tml       math500   correct at every depth: 463/500  mean reasoning: p1=1483 p2=1080 p3=963 p4=947 p5=937
+
+wrote outputs/report/step3_3seeds.jsonl

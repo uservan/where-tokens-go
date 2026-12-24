@@ -1,0 +1,23 @@
+[project]
+name = "wtg-sensenova"
+version = "0.1.0"
+description = "SenseNova-Loop-9B remote code requires transformers 5.18.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "torch==2.11.0",
+    "transformers==5.18.0",
+    "accelerate",
+    "safetensors",
+    "datasets",
+    "numpy",
+    "flash-linear-attention>=0.6.2",
+    "kernels==0.17.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

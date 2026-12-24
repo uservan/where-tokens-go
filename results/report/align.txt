@@ -1,0 +1,124 @@
+
+== outputs/align/align_deepseek.jsonl
+gpqa     dory       n=69 tok A=7600 B=6353 same_strategy=1.00 omitted_results/pair=0.16 (pairs with >=1: 0.04)
+   A tokens by status: retained=2866, compressed=2743, merged=1387, omitted=582, replaced=21 | B: matched=5862, added=491
+   Read       A tok/pair=   900  retained=0.52 compressed=0.31 merged=0.16 omitted=0.01 replaced=0.00
+   Analyze    A tok/pair=  2518  retained=0.36 compressed=0.38 merged=0.21 omitted=0.05 replaced=0.00
+   Plan       A tok/pair=   507  retained=0.39 compressed=0.35 merged=0.23 omitted=0.03 replaced=0.00
+   Implement  A tok/pair=  1491  retained=0.38 compressed=0.33 merged=0.12 omitted=0.16 replaced=0.01
+   Explore    A tok/pair=  1367  retained=0.32 compressed=0.40 merged=0.19 omitted=0.09 replaced=0.00
+   Verify     A tok/pair=   523  retained=0.33 compressed=0.39 merged=0.18 omitted=0.10 replaced=0.00
+   Monitor    A tok/pair=   190  retained=0.35 compressed=0.30 merged=0.22 omitted=0.12 replaced=0.00
+   Answer     A tok/pair=   105  retained=0.47 compressed=0.33 merged=0.20 omitted=0.01 replaced=0.00
+gpqa     sensenova  n=26 tok A=896 B=1081 same_strategy=0.88 omitted_results/pair=0.04 (pairs with >=1: 0.04)
+   A tokens by status: retained=208, compressed=306, merged=149, omitted=192, replaced=42 | B: matched=684, added=397
+   Read       A tok/pair=    90  retained=0.34 compressed=0.35 merged=0.10 omitted=0.21 replaced=0.00
+   Analyze    A tok/pair=   304  retained=0.20 compressed=0.38 merged=0.26 omitted=0.09 replaced=0.07
+   Plan       A tok/pair=    32  retained=0.31 compressed=0.09 merged=0.14 omitted=0.46 replaced=0.00
+   Implement  A tok/pair=   287  retained=0.24 compressed=0.33 merged=0.14 omitted=0.21 replaced=0.08
+   Explore    A tok/pair=    26  retained=0.07 compressed=0.20 merged=0.08 omitted=0.65 replaced=0.00
+   Verify     A tok/pair=    86  retained=0.04 compressed=0.56 merged=0.03 omitted=0.37 replaced=0.00
+   Monitor    A tok/pair=    30  retained=0.18 compressed=0.03 merged=0.05 omitted=0.74 replaced=0.00
+   Answer     A tok/pair=    42  retained=0.59 compressed=0.15 merged=0.21 omitted=0.05 replaced=0.00
+gpqa     tml        n=109 tok A=4708 B=2483 same_strategy=0.95 omitted_results/pair=0.14 (pairs with >=1: 0.08)
+   A tokens by status: retained=592, compressed=2376, merged=467, omitted=1222, replaced=51 | B: matched=2151, added=332
+   Read       A tok/pair=   449  retained=0.30 compressed=0.49 merged=0.14 omitted=0.07 replaced=0.00
+   Analyze    A tok/pair=  1551  retained=0.09 compressed=0.60 merged=0.11 omitted=0.20 replaced=0.01
+   Plan       A tok/pair=   259  retained=0.17 compressed=0.54 merged=0.13 omitted=0.15 replaced=0.01
+   Implement  A tok/pair=  1217  retained=0.11 compressed=0.39 merged=0.09 omitted=0.39 replaced=0.02
+   Explore    A tok/pair=   764  retained=0.08 compressed=0.53 merged=0.08 omitted=0.30 replaced=0.01
+   Verify     A tok/pair=   346  retained=0.12 compressed=0.49 merged=0.05 omitted=0.33 replaced=0.01
+   Monitor    A tok/pair=    75  retained=0.20 compressed=0.38 merged=0.08 omitted=0.34 replaced=0.00
+   Answer     A tok/pair=    47  retained=0.46 compressed=0.40 merged=0.07 omitted=0.06 replaced=0.00
+math500  dory       n=454 tok A=3610 B=3376 same_strategy=0.97 omitted_results/pair=0.18 (pairs with >=1: 0.06)
+   A tokens by status: retained=1633, compressed=750, merged=677, omitted=480, replaced=69 | B: matched=2875, added=501
+   Read       A tok/pair=   391  retained=0.57 compressed=0.16 merged=0.17 omitted=0.09 replaced=0.00
+   Analyze    A tok/pair=   883  retained=0.44 compressed=0.24 merged=0.19 omitted=0.11 replaced=0.02
+   Plan       A tok/pair=   467  retained=0.40 compressed=0.21 merged=0.23 omitted=0.15 replaced=0.01
+   Implement  A tok/pair=   695  retained=0.49 compressed=0.17 merged=0.16 omitted=0.13 replaced=0.06
+   Explore    A tok/pair=   422  retained=0.37 compressed=0.24 merged=0.22 omitted=0.16 replaced=0.01
+   Verify     A tok/pair=   380  retained=0.46 compressed=0.22 merged=0.15 omitted=0.16 replaced=0.02
+   Monitor    A tok/pair=   280  retained=0.36 compressed=0.18 merged=0.24 omitted=0.22 replaced=0.00
+   Answer     A tok/pair=    92  retained=0.64 compressed=0.16 merged=0.15 omitted=0.05 replaced=0.00
+math500  sensenova  n=151 tok A=568 B=265 same_strategy=0.89 omitted_results/pair=0.10 (pairs with >=1: 0.09)
+   A tokens by status: retained=106, compressed=112, merged=91, omitted=214, replaced=44 | B: matched=218, added=48
+   Read       A tok/pair=    58  retained=0.36 compressed=0.13 merged=0.12 omitted=0.36 replaced=0.03
+   Analyze    A tok/pair=    83  retained=0.20 compressed=0.32 merged=0.19 omitted=0.24 replaced=0.05
+   Plan       A tok/pair=    19  retained=0.25 compressed=0.18 merged=0.19 omitted=0.31 replaced=0.07
+   Implement  A tok/pair=   263  retained=0.16 compressed=0.22 merged=0.17 omitted=0.34 replaced=0.10
+   Explore    A tok/pair=    15  retained=0.05 compressed=0.16 merged=0.02 omitted=0.76 replaced=0.01
+   Verify     A tok/pair=    98  retained=0.09 compressed=0.12 merged=0.14 omitted=0.55 replaced=0.09
+   Monitor    A tok/pair=    12  retained=0.11 compressed=0.01 merged=0.02 omitted=0.87 replaced=0.00
+   Answer     A tok/pair=    20  retained=0.53 compressed=0.10 merged=0.26 omitted=0.09 replaced=0.01
+math500  tml        n=465 tok A=1363 B=883 same_strategy=0.93 omitted_results/pair=0.02 (pairs with >=1: 0.02)
+   A tokens by status: retained=342, compressed=372, merged=143, omitted=427, replaced=79 | B: matched=768, added=114
+   Read       A tok/pair=   110  retained=0.46 compressed=0.30 merged=0.17 omitted=0.07 replaced=0.00
+   Analyze    A tok/pair=   292  retained=0.21 compressed=0.33 merged=0.09 omitted=0.31 replaced=0.06
+   Plan       A tok/pair=    88  retained=0.32 compressed=0.27 merged=0.17 omitted=0.20 replaced=0.04
+   Implement  A tok/pair=   546  retained=0.24 compressed=0.24 merged=0.10 omitted=0.34 replaced=0.09
+   Explore    A tok/pair=   112  retained=0.13 compressed=0.32 merged=0.09 omitted=0.43 replaced=0.02
+   Verify     A tok/pair=   162  retained=0.20 compressed=0.28 merged=0.06 omitted=0.41 replaced=0.05
+   Monitor    A tok/pair=    31  retained=0.38 compressed=0.17 merged=0.15 omitted=0.30 replaced=0.00
+   Answer     A tok/pair=    21  retained=0.61 compressed=0.22 merged=0.11 omitted=0.04 replaced=0.02
+
+== outputs/align/align_glm_merged.jsonl
+gpqa     dory       n=29 tok A=4840 B=3902 same_strategy=1.00 omitted_results/pair=0.14 (pairs with >=1: 0.07)
+   A tokens by status: retained=1752, compressed=964, merged=1528, omitted=537, replaced=59 | B: matched=3567, added=335
+   Read       A tok/pair=   686  retained=0.56 compressed=0.10 merged=0.31 omitted=0.02 replaced=0.00
+   Analyze    A tok/pair=  1331  retained=0.28 compressed=0.25 merged=0.39 omitted=0.08 replaced=0.00
+   Plan       A tok/pair=   356  retained=0.50 compressed=0.12 merged=0.33 omitted=0.05 replaced=0.00
+   Implement  A tok/pair=  1125  retained=0.29 compressed=0.23 merged=0.28 omitted=0.16 replaced=0.04
+   Explore    A tok/pair=   697  retained=0.31 compressed=0.22 merged=0.28 omitted=0.18 replaced=0.00
+   Verify     A tok/pair=   419  retained=0.34 compressed=0.21 merged=0.26 omitted=0.18 replaced=0.01
+   Monitor    A tok/pair=   142  retained=0.56 compressed=0.07 merged=0.24 omitted=0.14 replaced=0.00
+   Answer     A tok/pair=    84  retained=0.55 compressed=0.13 merged=0.32 omitted=0.00 replaced=0.00
+gpqa     sensenova  n=26 tok A=896 B=1081 same_strategy=0.96 omitted_results/pair=0.04 (pairs with >=1: 0.04)
+   A tokens by status: retained=318, compressed=177, merged=223, omitted=145, replaced=33 | B: matched=686, added=395
+   Read       A tok/pair=    90  retained=0.47 compressed=0.23 merged=0.09 omitted=0.21 replaced=0.00
+   Analyze    A tok/pair=   304  retained=0.42 compressed=0.21 merged=0.31 omitted=0.06 replaced=0.01
+   Plan       A tok/pair=    32  retained=0.41 compressed=0.15 merged=0.36 omitted=0.08 replaced=0.00
+   Implement  A tok/pair=   287  retained=0.26 compressed=0.22 merged=0.27 omitted=0.16 replaced=0.08
+   Explore    A tok/pair=    26  retained=0.24 compressed=0.04 merged=0.17 omitted=0.56 replaced=0.00
+   Verify     A tok/pair=    86  retained=0.24 compressed=0.22 merged=0.11 omitted=0.36 replaced=0.07
+   Monitor    A tok/pair=    30  retained=0.46 compressed=0.02 merged=0.06 omitted=0.46 replaced=0.00
+   Answer     A tok/pair=    42  retained=0.52 compressed=0.05 merged=0.38 omitted=0.02 replaced=0.03
+gpqa     tml        n=86 tok A=2968 B=1522 same_strategy=0.98 omitted_results/pair=0.24 (pairs with >=1: 0.19)
+   A tokens by status: retained=689, compressed=614, merged=536, omitted=1075, replaced=54 | B: matched=1271, added=252
+   Read       A tok/pair=   326  retained=0.48 compressed=0.12 merged=0.31 omitted=0.09 replaced=0.00
+   Analyze    A tok/pair=   711  retained=0.20 compressed=0.27 merged=0.20 omitted=0.32 replaced=0.01
+   Plan       A tok/pair=   183  retained=0.35 compressed=0.21 merged=0.26 omitted=0.17 replaced=0.02
+   Implement  A tok/pair=   973  retained=0.18 compressed=0.21 merged=0.16 omitted=0.42 replaced=0.04
+   Explore    A tok/pair=   465  retained=0.16 compressed=0.20 merged=0.12 omitted=0.51 replaced=0.01
+   Verify     A tok/pair=   223  retained=0.19 compressed=0.19 merged=0.08 omitted=0.53 replaced=0.00
+   Monitor    A tok/pair=    50  retained=0.34 compressed=0.03 merged=0.17 omitted=0.46 replaced=0.00
+   Answer     A tok/pair=    38  retained=0.47 compressed=0.17 merged=0.31 omitted=0.05 replaced=0.00
+math500  dory       n=392 tok A=2963 B=2682 same_strategy=0.99 omitted_results/pair=0.06 (pairs with >=1: 0.05)
+   A tokens by status: retained=1603, compressed=323, merged=759, omitted=219, replaced=58 | B: matched=2548, added=134
+   Read       A tok/pair=   346  retained=0.73 compressed=0.05 merged=0.20 omitted=0.02 replaced=0.00
+   Analyze    A tok/pair=   673  retained=0.50 compressed=0.14 merged=0.28 omitted=0.06 replaced=0.02
+   Plan       A tok/pair=   418  retained=0.59 compressed=0.07 merged=0.31 omitted=0.02 replaced=0.01
+   Implement  A tok/pair=   551  retained=0.45 compressed=0.14 merged=0.24 omitted=0.11 replaced=0.06
+   Explore    A tok/pair=   340  retained=0.54 compressed=0.11 merged=0.24 omitted=0.09 replaced=0.01
+   Verify     A tok/pair=   309  retained=0.47 compressed=0.15 merged=0.20 omitted=0.16 replaced=0.02
+   Monitor    A tok/pair=   243  retained=0.56 compressed=0.08 merged=0.29 omitted=0.07 replaced=0.00
+   Answer     A tok/pair=    83  retained=0.67 compressed=0.06 merged=0.25 omitted=0.02 replaced=0.00
+math500  sensenova  n=151 tok A=568 B=265 same_strategy=0.93 omitted_results/pair=0.13 (pairs with >=1: 0.11)
+   A tokens by status: retained=121, compressed=96, merged=114, omitted=199, replaced=39 | B: matched=212, added=53
+   Read       A tok/pair=    58  retained=0.45 compressed=0.04 merged=0.12 omitted=0.38 replaced=0.00
+   Analyze    A tok/pair=    83  retained=0.23 compressed=0.15 merged=0.37 omitted=0.22 replaced=0.03
+   Plan       A tok/pair=    19  retained=0.29 compressed=0.14 merged=0.23 omitted=0.27 replaced=0.07
+   Implement  A tok/pair=   263  retained=0.17 compressed=0.25 merged=0.19 omitted=0.28 replaced=0.10
+   Explore    A tok/pair=    15  retained=0.02 compressed=0.03 merged=0.10 omitted=0.85 replaced=0.01
+   Verify     A tok/pair=    98  retained=0.13 compressed=0.09 merged=0.13 omitted=0.57 replaced=0.08
+   Monitor    A tok/pair=    12  retained=0.10 compressed=0.01 merged=0.07 omitted=0.83 replaced=0.00
+   Answer     A tok/pair=    20  retained=0.51 compressed=0.13 merged=0.32 omitted=0.04 replaced=0.00
+math500  tml        n=460 tok A=1222 B=797 same_strategy=0.96 omitted_results/pair=0.09 (pairs with >=1: 0.07)
+   A tokens by status: retained=415, compressed=133, merged=224, omitted=386, replaced=63 | B: matched=676, added=121
+   Read       A tok/pair=   105  retained=0.56 compressed=0.08 merged=0.22 omitted=0.13 replaced=0.00
+   Analyze    A tok/pair=   248  retained=0.31 compressed=0.14 merged=0.20 omitted=0.30 replaced=0.05
+   Plan       A tok/pair=    82  retained=0.47 compressed=0.05 merged=0.28 omitted=0.17 replaced=0.03
+   Implement  A tok/pair=   494  retained=0.30 compressed=0.12 merged=0.16 omitted=0.32 replaced=0.09
+   Explore    A tok/pair=    96  retained=0.30 compressed=0.05 merged=0.14 omitted=0.49 replaced=0.02
+   Verify     A tok/pair=   148  retained=0.25 compressed=0.12 merged=0.16 omitted=0.44 replaced=0.03
+   Monitor    A tok/pair=    29  retained=0.47 compressed=0.02 merged=0.20 omitted=0.31 replaced=0.00
+   Answer     A tok/pair=    20  retained=0.61 compressed=0.08 merged=0.25 omitted=0.05 replaced=0.02
