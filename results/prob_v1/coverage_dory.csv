@@ -1,0 +1,5 @@
+model,dataset,source_passes,eligible_pairs,excluded_long,excluded_long_frac,mean_len_excluded,trace_scored_1,trace_scored_D,trace_pairs,null_lp_tokens,scored_tokens,id_mismatch,joint_tok_match_frac,ans_pairs,ans_expected,ans_incomplete,ans_key_mismatch
+dory,math500,1,483,6,0.0124,20125.0,477,477,477,0,1837416,0,n/a(v1),5247,5313,0,0
+dory,math500,4,483,4,0.0083,17514.0,479,479,479,0,1723192,0,1.0,5269,5313,0,0
+dory,gpqa,1,125,25,0.2,21927.0,100,100,100,0,877386,0,n/a(v1),1100,1375,0,0
+dory,gpqa,4,125,16,0.128,19326.0,109,109,109,0,897050,0,n/a(v1),1199,1375,0,0

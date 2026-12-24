@@ -9,6 +9,7 @@ Token ids are built locally and sent as ids, so both depths score exactly the sa
 Output: {out}/{m}_score{P}.jsonl, kinds "trace" and "ans".
 """
 import argparse
+import hashlib
 import concurrent.futures as cf
 import json
 import math
@@ -31,17 +32,24 @@ def score(a, url, served, ids, start):
     if a.backend == "sglang":
         r = requests.post(f"{url}/generate", json={
             "input_ids": ids, "sampling_params": {"max_new_tokens": 1, "temperature": 0},
-            "return_logprob": True, "logprob_start_len": start, "top_logprobs_num": TOPK}, timeout=7200).json()
+            # SGLang returns None for the first position of the requested range, so start one earlier.
+            "return_logprob": True, "logprob_start_len": start - 1, "top_logprobs_num": TOPK}, timeout=7200).json()
         mi = r["meta_info"]
-        lps = [x[0] for x in mi["input_token_logprobs"]]
-        tops = [[t[0] for t in (row or [])] for row in mi["input_top_logprobs"]]
-        lps, tops = lps[-(len(ids) - start):], tops[-(len(ids) - start):]
+        n = len(ids) - start
+        rows, toprows = mi["input_token_logprobs"][-n:], mi["input_top_logprobs"][-n:]
+        got = [x[1] for x in rows]
+        if got != ids[start:]:
+            raise RuntimeError(f"sglang token-id mismatch at {next(i for i, (x, y) in enumerate(zip(got, ids[start:])) if x != y)}")
+        lps = [x[0] for x in rows]
+        tops = [[t[0] for t in (row or [])] for row in toprows]
     else:
         r = requests.post(f"{url}/v1/completions", json={
             "model": served, "prompt": ids, "max_tokens": 1, "temperature": 0, "prompt_logprobs": TOPK},
             timeout=7200).json()
         pl = r["choices"][0]["prompt_logprobs"][start:]
         lps, tops = [], []
+        if len(pl) != len(ids) - start:
+            raise RuntimeError("vllm prompt_logprobs length mismatch")
         for tid, d in zip(ids[start:], pl):
             d = d or {}
             lps.append(d[str(tid)]["logprob"] if str(tid) in d else None)
@@ -65,6 +73,7 @@ def main():
     ap.add_argument("--datasets", default="math500,gpqa")
     ap.add_argument("--concurrency", type=int, default=32)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--reverse", action="store_true", help="process jobs in reverse order, write to *_rev.jsonl")
     a = ap.parse_args()
     m, deep, dss = a.model, DEEP[a.model], a.datasets.split(",")
     rows = {}
@@ -95,12 +104,14 @@ def main():
     enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]
     pre, closer = prefix_text(m, "\x00").split("\x00")
     os.makedirs(a.out, exist_ok=True)
-    path = f"{a.out}/{m}_score{a.score_passes}.jsonl"
+    path = f"{a.out}/{m}_score{a.score_passes}{'_rev' if a.reverse else ''}.jsonl"
     done = set()
-    if os.path.exists(path):
-        for l in open(path):
+    for pth in {path, f"{a.out}/{m}_score{a.score_passes}.jsonl", f"{a.out}/{m}_score{a.score_passes}_rev.jsonl"}:
+        if not os.path.exists(pth):
+            continue
+        for l in open(pth):
             r = json.loads(l)
-            done.add((r["kind"], r["dataset"], r["trace_passes"], r["qid"], r["frac"]))
+            done.add((r["kind"], r["dataset"], r["trace_passes"], r["qid"], r["seed"], r["frac"]))
     jobs, skipped = [], 0
     for (ds, p, q, s), text in sorted(raw.items()):
         reasoning, _, _ = split_trace(m, text)
@@ -111,13 +122,16 @@ def main():
         pid, preid = enc(prompts[q]), enc(pre)
         ans = last_boxed(text)
         aid = enc(ans + "}")
-        if ("trace", ds, p, q, -1) not in done:
-            jobs.append(("trace", ds, p, q, s, -1, pid + preid + rid, len(pid) + len(preid), rid, None))
+        joint = enc(prompts[q] + pre + reasoning) == pid + preid + rid  # False: scoring reconstructed segmentation
+        if ("trace", ds, p, q, s, -1) not in done:
+            jobs.append(("trace", ds, p, q, s, -1, pid + preid + rid, len(pid) + len(preid), rid, joint))
         for f in FRACS:
-            if ("ans", ds, p, q, f) not in done:
+            if ("ans", ds, p, q, s, f) not in done:
                 k = round(f * len(rid))
                 ids = pid + preid + rid[:k] + enc(closer) + aid
                 jobs.append(("ans", ds, p, q, s, f, ids, len(ids) - len(aid), rid, (k, ans)))
+    if a.reverse:
+        jobs.reverse()
     print(f"[tf {m} score{a.score_passes}] pairs={len(sel)} traces={len(raw)} skipped_long={skipped} todo={len(jobs)}", flush=True)
     url = f"http://127.0.0.1:{a.port}"
     served = requests.get(f"{url}/v1/models").json()["data"][0]["id"] if a.backend == "vllm" else None
@@ -133,12 +147,14 @@ def main():
                 if att == 2:
                     raise
         rec = {"kind": kind, "model": m, "dataset": ds, "qid": q, "seed": s, "trace_passes": p,
-               "score_passes": a.score_passes, "frac": f, "n_reason": len(rid)}
+               "score_passes": a.score_passes, "frac": f, "n_reason": len(rid), "start": start,
+               "input_sha1": hashlib.sha1(json.dumps(ids).encode()).hexdigest(), "n_null": sum(x is None for x in lps)}
         if kind == "trace":
-            rec.update(ids=rid, lp=lps, ent=ents)
+            rec.update(ids=rid, lp=lps, ent=ents, joint_tok_match=extra)
         else:
-            rec.update(k=extra[0], ans=extra[1], ans_lp=round(sum(x for x in lps if x is not None), 4),
-                       ans_lp_first=lps[0], ans_ent_first=ents[0])
+            full = rec["n_null"] == 0
+            rec.update(k=extra[0], ans=extra[1], ans_ids=ids[start:], ans_lps=lps, ans_ents=ents,
+                       ans_lp=round(sum(lps), 4) if full else None)  # incomplete answer scores are rejected
         with lock:
             with open(path, "a") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
