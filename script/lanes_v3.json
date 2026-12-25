@@ -11,6 +11,15 @@
   "cdory1": [
    "4472724",
    0
+  ],
+  "glm_audit": [
+   "4467619",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
   ]
  },
  "lanes": [
@@ -63,10 +72,10 @@
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 c3dory1 'c_run.py --manifest outputs/prob_v3/c3/manifest_dory.jsonl --out outputs/prob_v3/c3/raw --what sample'"
   },
   {
-   "tag": "d1val",
+   "tag": "d1val3",
    "ngpu": 1,
    "hopper": true,
-   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --validate --out outputs/phase_d/d1 > outputs/logs/v3_d1val.log 2>&1; echo \"[v3] d1val task exit=$? $(date)\" >> outputs/logs/v3.log; echo \"[v3] d1val all done $(date)\" >> outputs/logs/v3.log"
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --validate --out outputs/phase_d/d1 > outputs/logs/v3_d1val3.log 2>&1; echo \"[v3] d1val3 task exit=$? $(date)\" >> outputs/logs/v3.log; echo \"[v3] d1val3 all done $(date)\" >> outputs/logs/v3.log"
   },
   {
    "tag": "ctml5_0",

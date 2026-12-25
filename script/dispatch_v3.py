@@ -24,7 +24,7 @@ def done(tag):
 while True:
     cfg = json.load(open(LANES))  # re-read: lanes can be appended while running
     for t, (j, g) in cfg.get("busy", {}).items():
-        state.setdefault(t, {"job": j, "gpus": [g], "t": "manual"})
+        state.setdefault(t, {"job": j, "gpus": g if isinstance(g, list) else [g], "t": "manual"})
     jobs, names = {}, {}
     for l in sh("squeue -u $USER -h -t R -o '%A %j %b'").splitlines():
         p = l.split()
