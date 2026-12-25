@@ -1,12 +1,69 @@
 # Where does extra recurrent depth change a reasoning trajectory?
 
-Implementation plan for Opus · [A/B results](../results/prob_v1/report.md) at b82d5e8 · C/D pending repository results
+## Active instructions for Opus — expanded C and Phase D
 
-## Start here
+Based on [confirmation results](../results/prob_v2_confirm/report.md) at 70cac24. **Implement and run C expansion and D2 in parallel as resources allow. Proceed to D1 validation and the eligible D pilots without waiting for another review.** These instructions supersede the old stop-after-C rule and old D naming below. Retain A/B and both C reports unchanged. The earlier four-arm text intervention is now D-local, separate from D1.
 
-**Next run: [Phase C](#phase-c). Complete C1–C3 and report before launching D.** Check local jobs and partial outputs first. Reuse TML tf_v2 only. The older TML scores missed the first answer token.
+**Question.** Does greater depth shorten a solution by improving problem encoding, changing how a fixed prefix is used, or changing the decision to stop? The Explore contrast was inconclusive. Do not assume its sign, select only positive cells or tune on confirmation data.
 
-A/B reference protocol (already run) using existing local outputs from [teacher_force.py](../src/teacher_force.py). Do not restart generation, overwrite running outputs, or upload raw traces. Inspect the local run manifests and server flags before submitting jobs. Finish the CPU report even if new GPU jobs must wait. Put new outputs in a separate versioned directory under outputs/. Publish only aggregate results, scripts, and run settings.
+### 0. Inventory and freeze before generating
+
+- Inspect active jobs, existing manifests, local trace IDs, graders, prompt templates, available model revisions and cached annotations. Start from src/c_manifest.py, src/c_stats.py, script/run_c.sh, src/continue_from.py and script/run_cont.sh. Add new entry points or opt-in flags. Never overwrite existing outputs or stop unrelated servers. Track only processes launched by this run.
+- TML 1 vs 5 and Dory 1 vs 4. Preserve original template, option order, reasoning effort, per-pass KV and model revision. Generation T=0.6, top-p=0.95. Use raw model probabilities for scoring. Freeze IDs with seed 42, cache the manifest and report hashes. Check five examples per backend including reasoning delimiters, token offsets, actual depth and uninterrupted vs replayed decoding. Never reuse legacy TML answer scores.
+- **Fix the sampling frame.** Current c_manifest.py filters out questions with no Explore onset. Construct the C1/C2 and D2 pools BEFORE checking episode labels, onset availability or matched controls. Only C3 needs those filters. Report counts at every filter, overlap with old studies, and fraction with no Explore by depth. Deduplicate by dataset and qid across seeds. Freeze sampling before reading new effect sizes.
+- Report three populations separately: all sampled questions (including original failures), both originally correct and naturally ended (cc_eos), and the old C3-eligible subset. Include usable partial prefixes from truncated traces in a sensitivity analysis, never as natural ends. Separate parse failures, invalid prefixes, missing answers and truncation. Do not filter on the correctness of new continuations.
+
+### 1. Expand breadth and precision
+
+Targets below are **unique questions per model**, capped by availability. Reuse validated records only for identical conditions. Do not count repeated seeds as new questions.
+
+| Dataset | C1/C2 target | Purpose |
+| --- | ---: | --- |
+| MATH-500 | 500 | Primary precision and difficulty analysis |
+| GPQA Diamond | 198 | Replicate option margin and stopping |
+| GSM8K | 200 | Short, easier math control |
+| OlympiadBench | 200 | Longer derivations, use existing task subset and grader |
+| MMLU-Pro | 200 | Additional multiple-choice domains, stratify by subject |
+| AIME 2024/25 | 60 | Hard math, one seed first, repeated seeds as robustness |
+
+Use existing datasets first. Freeze random subsets independently of length and correctness, shared across models where possible. Adapt ABCD-only logic to actual MMLU-Pro option counts and verify gold mapping. Use the original task grader and equivalent math forms. Validate each new template on 5 examples. Report unsupported tasks instead of silently substituting prompts. Mark expansion as follow-up, not independent replication of earlier analyses on overlapping IDs.
+
+**C1/C2.** Run shallow-source fractions 0/.25/.5/.75/.9/end. Reuse the corrected closed-gold MATH scoring and option margins. Report forced accuracy, margin and change relative to f=0 separately. Start with scores, then forced generation on a frozen 50-question subset per cell. For stopping report absolute probability as well as log probability. Fractional sites often fall mid-sentence. Add natural opportunities at completed steps, matched by prefix length and punctuation, and use BOTH source depths for these sites. Compare first completed candidate answer, verification boundary and a matched nonfinal boundary where identifiable. Never use future correctness to choose a site. Measure actual transitions to final answer within 32 and 128 tokens by sampling, reusing D2 rollouts. A high stop score at an observed endpoint alone cannot explain compression.
+
+**C3.** Finish the blind second-judge audit on a stratified 10% of existing samples. Report confusion matrix, agreement, kappa and unresolved fraction. Use consistent precision across new runs. Repeat the original Explore contrast on remaining eligible MATH and GPQA questions, then OlympiadBench if labels exist. Keep 4 paired seeds, 128 tokens, original controls and action definitions. Prespecify a 5 percentage point meaningful effect. Estimate required independent qids from discovery question-level paired contrast SD using n ≈ (2.80 SD / 0.05)^2. Report attainable precision if the pool is insufficient. Report confidence intervals even if the sign flips. Do not expand merely until significant.
+
+### 2. D2 first — shared-prefix continuation
+
+**Primary test.** At the same observed prefix, does a deeper continuation reduce remaining reasoning tokens while maintaining accuracy? Recompute the prefix at the assigned depth with a fresh cache. This measures the combined effect of re-encoding and continuation.
+
+1. Start with TML MATH-500, 20 questions disjoint from both C pilots when possible. Use the same question IDs in both arms. Two trace sources (1 and D), fractions 0/.1/.25/.5/.75/.9, two continuation depths and one paired seed. Deduplicate identical f=0 prompts. Up to 440 continuations. Reuse earlier 25/50% runs only after matching inputs, sampler, caps and selection. Log source depth and actual prefix tokens.
+2. Add fixed offsets 128, 512 and 1024 where both traces reach the offset. Report coverage and results on common support. Absolute positions control token count but different source texts are not interchangeable. Do not split the end marker. Apply the same remaining budget to both arms at each site using the original 32k total cap minus consumed reasoning tokens. Check context capacity first.
+3. After the first five questions, record observed tokens/s, peak memory, truncation and projected GPU hours. If valid, extend fraction runs to 50 questions per model per dataset for MATH and GPQA, prioritizing both models before optional offsets. Add OlympiadBench as the next transfer test. Use three seeds on a fixed 20-question subset. Save partial results if allocations end.
+4. Report paired deep minus shallow remaining length, total generated length, accuracy, truncation, time to final answer and first action. Plot remaining-length differences by fraction and absolute offset with intervals. Compare 25% vs 75% within question. Show capped lengths and completion rates together. Report downstream correct/correct separately as a diagnostic only.
+
+### 3. D1 — separate prompt depth and generation depth
+
+Run a feasibility test on five short TML prompts before scaling. Implement in a controllable model forward path. Do not assume that switching server depth preserves the prefix cache.
+
+| Arm | Prompt passes | Reasoning and answer passes |
+| --- | ---: | ---: |
+| SS | 1 | 1 |
+| DS | D | 1 |
+| SD | 1 | D |
+| DD | D | D |
+
+- Define the split exactly. Put the final assistant cue token on the decode side and process it there to obtain the first generated-token distribution. Log the split ID and position. Keep template, positions, attention masks, boundary layers and convolution history consistent.
+- Inventory all depth-dependent states. For DS retain the matching shallow pass and the actual prompt boundary states. For SD missing deeper prompt states require approximation. Test last-available-state reuse and a second documented policy if valid. Record which states are synthesized. Do not present mixed-depth effects as pure causal estimates when cache policies differ.
+- Validate SS and DD against ordinary full-depth execution with identical token IDs, first-token logits and greedy short rollouts. Check that requested depths actually execute. If state mapping fails or matching baselines diverge, stop this branch, document the blocker, and continue D2 and D-local. Never substitute full prefix recomputation for the assigned prompt depth.
+- If valid, run 20 MATH questions × 4 arms × 2 paired seeds. Compare DS−SS and DD−SD for prompt effects, SD−SS and DD−DS for decode effects. Report interaction, policy sensitivity, accuracy and length. Do not generalize a cache-specific result.
+
+### 4. D-local and reporting
+
+Use the four-arm **text** test below on a small held-out sample only if C identifies a reproducible action change or a measurable change in actual stopping at comparable opportunities. Prioritize termination over Explore if supported. For stopping, sample a natural transition versus continuation under the two depths, preserve the transition, then use the same downstream reader. Include matched controls. If neither replicates, prioritize D2 and document why D-local was deferred. Defer hidden-state patching until a specific computation and counterfactual target are identified.
+
+Use one question as the statistical unit, average seeds within question and bootstrap 2,000 paired question draws. Keep datasets and models separate. Save scripts, tests, exact commands, manifests without benchmark text, aggregate CSVs, figures, costs and a short decision report in results/prob_v3/ and results/phase_d/. Keep raw generations local. Commit working code and pilot reports separately. For each finding state the supported population, alternative explanation and next discriminating test.
+
+## Archived A/B and original C protocol
 
 The central question is whether extra passes change **which reasoning step comes next**, **how well the model can answer from the same evidence**, or **when it chooses to finish**. A change in the likelihood of one recorded token cannot distinguish these mechanisms. Use the same prefix throughout each comparison.
 
@@ -95,9 +152,9 @@ Check whether Dory's negative GPQA partial-prefix gap survives option normalizat
 
 Write scripts, tests, reproduction commands and aggregate files under results/prob_v2/ with coverage.csv, readiness.csv, stopping.csv, next_action.csv and report.md. Plot paired C1/C2 curves and C3 action shares. Average replicates and sites within question first. Bootstrap question IDs 2,000 times for 95% intervals and report sample counts. Report both absolute changes in percentage points and baseline rates. Include observed GPU time and estimated cost for D.
 
-After validating the pilot, freeze targets and run the same C contrasts on remaining eligible confirmation questions, starting with up to 30 per cell. Report separately. Do not tune thresholds on confirmation results. If uncertainty is large, report it and estimate the extra sample needed. **Stop after the C report for review.** Do not launch a large D sweep.
+After validating the pilot, freeze targets and run the same C contrasts on remaining eligible confirmation questions, starting with up to 30 per cell. Report separately. Do not tune thresholds on confirmation results. If uncertainty is large, report it and estimate the extra sample needed. The C pilot and confirmation are complete. Follow the active instructions above.
 
-## D. Does one changed decision alter the rest of the solution?
+## D-local. Does one changed decision alter the rest of the solution?
 
 Proposed follow-up, replacing the original whole-prefix continuation comparison. Select the primary site type from C before opening fresh evaluation questions. If Explore is unstable but stopping replicates, test stopping separately. If neither replicates, investigate source selection, formatting and confidence before scaling.
 
