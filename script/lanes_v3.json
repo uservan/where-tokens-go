@@ -1,0 +1,144 @@
+{
+ "busy": {
+  "d2tml5": [
+   "4470634",
+   0
+  ],
+  "d2tml1": [
+   "4470646",
+   0
+  ],
+  "cdory1": [
+   "4472724",
+   0
+  ]
+ },
+ "lanes": [
+  {
+   "tag": "d2tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 d2tml5 'd2_run.py --datasets math500,gpqa --nq 50 --seeds 3 --seed-nq 20 --out outputs/phase_d/d2' 'd2_run.py --datasets olympiad --nq 50 --out outputs/phase_d/d2'"
+  },
+  {
+   "tag": "d2tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 d2tml1 'd2_run.py --datasets math500,gpqa --nq 50 --seeds 3 --seed-nq 20 --out outputs/phase_d/d2' 'd2_run.py --datasets olympiad --nq 50 --out outputs/phase_d/d2'"
+  },
+  {
+   "tag": "d2dory4",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 d2dory4 'd2_run.py --datasets math500,gpqa --nq 50 --seeds 3 --seed-nq 20 --out outputs/phase_d/d2' 'd2_run.py --datasets olympiad --nq 50 --out outputs/phase_d/d2'"
+  },
+  {
+   "tag": "d2dory1",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 d2dory1 'd2_run.py --datasets math500,gpqa --nq 50 --seeds 3 --seed-nq 20 --out outputs/phase_d/d2' 'd2_run.py --datasets olympiad --nq 50 --out outputs/phase_d/d2'"
+  },
+  {
+   "tag": "c3tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 c3tml5 'c_run.py --manifest outputs/prob_v3/c3/manifest_tml.jsonl --out outputs/prob_v3/c3/raw --what sample'"
+  },
+  {
+   "tag": "c3tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 c3tml1 'c_run.py --manifest outputs/prob_v3/c3/manifest_tml.jsonl --out outputs/prob_v3/c3/raw --what sample'"
+  },
+  {
+   "tag": "c3dory4",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 c3dory4 'c_run.py --manifest outputs/prob_v3/c3/manifest_dory.jsonl --out outputs/prob_v3/c3/raw --what sample'"
+  },
+  {
+   "tag": "c3dory1",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 c3dory1 'c_run.py --manifest outputs/prob_v3/c3/manifest_dory.jsonl --out outputs/prob_v3/c3/raw --what sample'"
+  },
+  {
+   "tag": "d1val",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --validate --out outputs/phase_d/d1 > outputs/logs/v3_d1val.log 2>&1; echo \"[v3] d1val task exit=$? $(date)\" >> outputs/logs/v3.log; echo \"[v3] d1val all done $(date)\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "ctml5_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 ctml5_0 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 0 --nshard 4'"
+  },
+  {
+   "tag": "ctml5_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 ctml5_1 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 1 --nshard 4'"
+  },
+  {
+   "tag": "ctml5_2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 ctml5_2 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 2 --nshard 4'"
+  },
+  {
+   "tag": "ctml5_3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 ctml5_3 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "ctml1_a",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 ctml1_a 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 0 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 1 --nshard 4'"
+  },
+  {
+   "tag": "ctml1_b",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 ctml1_b 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 2 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_tml.jsonl --out outputs/prob_v3/raw --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "cdory1",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 cdory1 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 0 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 1 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 2 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "cdory4_a",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 cdory4_a 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 0 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 1 --nshard 4'"
+  },
+  {
+   "tag": "cdory4_b",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 cdory4_b 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 2 --nshard 4' 'v3_score.py --frame outputs/prob_v3/frame_dory.jsonl --out outputs/prob_v3/raw --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "annot_c3",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "c3tml5",
+    "c3tml1",
+    "c3dory4",
+    "c3dory1"
+   ],
+   "cmd": "bash script/annot_lane.sh qwen {gpus} {port} annot_c3 outputs/prob_v3/c3/c3_labels_qwen.jsonl '' outputs/prob_v3/c3/raw/tml_d1_sample.jsonl outputs/prob_v3/c3/raw/tml_d5_sample.jsonl outputs/prob_v3/c3/raw/dory_d1_sample.jsonl outputs/prob_v3/c3/raw/dory_d4_sample.jsonl"
+  },
+  {
+   "tag": "glm_audit",
+   "ngpu": 4,
+   "hopper": true,
+   "cmd": "bash script/annot_lane.sh glm {gpus} {port} glm_audit outputs/prob_v3/c3/audit_labels_glm.jsonl '--subset 0.1' outputs/prob_v2/raw/tml_d1_sample.jsonl outputs/prob_v2/raw/tml_d5_sample.jsonl outputs/prob_v2/raw/dory_d1_sample.jsonl outputs/prob_v2/raw/dory_d4_sample.jsonl outputs/prob_v2c/raw/tml_d1_sample.jsonl outputs/prob_v2c/raw/tml_d5_sample.jsonl outputs/prob_v2c/raw/dory_d1_sample.jsonl outputs/prob_v2c/raw/dory_d4_sample.jsonl"
+  }
+ ]
+}

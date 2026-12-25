@@ -8,7 +8,8 @@ Sites on the shallow (1-pass) source trace, as reasoning-token offsets k (prefix
          control_matched non-onset site matched on relative position and shallow surprisal,
                          outside +-16 tokens of transitions into Explore/Verify/Monitor/Answer
          control_epstart another (non-Explore) episode start closest in relative position
-Optional --split confirm builds the confirmation manifest with the same rules.
+Optional --split confirm builds the confirmation manifest with the same rules; --split all --exclude M1 M2
+builds the C3 expansion over all remaining eligible questions (outputs/prob_v3/c3).
 
   python src/c_manifest.py --model tml --score-dir $EXP/tf_v2 --out outputs/prob_v2/manifest_tml.jsonl
 """
@@ -50,8 +51,10 @@ def main():
     ap.add_argument("--graded", nargs="+", default=["outputs/summary_32k/graded.jsonl", "outputs/summary_newds/graded.jsonl"])
     ap.add_argument("--docs", default="outputs/episodes/v2/docs.jsonl")
     ap.add_argument("--labels", nargs="+", default=[f"outputs/episodes/v2/final/labels_{n}.jsonl" for n in ("deepseek", "glm", "qwen")])
+    ap.add_argument("--exclude", nargs="*", default=[], help="manifests whose questions are skipped (C3 expansion)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    used = {(r["dataset"], r["qid"]) for f in a.exclude for r in map(json.loads, open(f))}
     m, D = a.model, DEEP[a.model]
     rows, _ = load_rows(a.score_dir, m)
     graded = {}
@@ -73,8 +76,8 @@ def main():
     out = []
     for ds in DSS:
         elig_all = sorted(q for (d, q, p), r in graded.items() if d == ds and p == 1 and ok(r) and ok(graded.get((d, q, D))))
-        elig = [q for q in elig_all if half(q) == a.split]
-        excl[(ds, "other_split")] += len(elig_all) - len(elig)
+        elig = [q for q in elig_all if (a.split == "all" or half(q) == a.split) and (ds, q) not in used]
+        excl[(ds, "other_split_or_used")] += len(elig_all) - len(elig)
         rng = random.Random(f"{a.seed}-{m}-{ds}-{a.split}")
         order = elig[:]
         rng.shuffle(order)                     # sampled before inspecting any probability difference
