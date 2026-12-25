@@ -1,4 +1,4 @@
-# D2 interim (2026-12-25) — TML complete, Dory in progress
+# D2 interim (2026-12-25) — TML and Dory complete
 
 TML (1 vs 5 passes), 50 questions each of MATH-500 / GPQA / OlympiadBench (disjoint from old C3 set),
 prefix from source trace at depth 1 or 5, continuation at depth 1 vs 5, budget 32768 − prefix.
@@ -25,4 +25,19 @@ Deep − shallow continuation (source 1 prefix):
   non-truncated continuations) before interpreting as better reasoning. Alternative explanation:
   depth changes the length policy / exit timing rather than per-step quality.
 - Stop-within-128 transitions: mostly n.s.; small positive at f90 (MATH src 5 +0.09, Olympiad +0.10).
-- Dory (1 vs 4 loops) is still running; Dory panels in the figures are partial.
+
+## Dory (1 vs 4 loops), same design
+
+| dataset | site | Δ remaining reasoning tok | Δ accuracy | Δ truncation |
+|---|---|---|---|---|
+| GPQA | f0 | −2882 [−4399, −1431] | +0.05 (n.s.) | −0.08 |
+| GPQA | f25 | −150 (n.s.) | +0.02 (n.s.) | 0 |
+| GPQA | f75 | +809 [324, 1325] (src 1); −70 n.s. (src 4) | −0.01 | +0.02 |
+| Olympiad | f0 | −1583 [−3097, −331] | +0.06 | −0.06 |
+| Olympiad | f75 | −398 (src 1) | +0.04 | −0.04 |
+| MATH | f0 | −854 [−1354, −386] | −0.01 | 0 |
+| MATH | f75 | −557 n.s. (src 1); +208 n.s. (src 4) | +0.02 | −0.02 |
+
+- Dory shows the same direction from scratch (deeper continuation ends sooner) but a much smaller effect, and it
+  mostly vanishes once ≥25% of the source trace is given; f75−f25 diff-of-diff n.s. in every cell.
+- The large TML effect (GPQA −9k tokens, +36 pp) is therefore model-specific, not a generic property of looping.

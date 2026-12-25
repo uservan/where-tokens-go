@@ -1,0 +1,7 @@
+group,n,agreement,kappa,explore_binary_agreement,unresolved_primary,unresolved_second,enters_final_answer_agreement,corrects_error_agreement
+all,576,0.5052,0.4361,0.8611,0.125,0.0035,0.9115,0.974
+dory,288,0.434,0.3628,0.8438,0.2153,0.0,0.9236,0.9861
+tml,288,0.5764,0.5024,0.8785,0.0347,0.0069,0.8993,0.9618
+explore_onset,192,0.4896,0.4194,0.8438,0.1458,0.0,0.8906,0.9896
+control_matched,192,0.5104,0.4304,0.8698,0.1354,0.0052,0.9062,0.9792
+control_epstart,192,0.5156,0.4466,0.8698,0.0938,0.0052,0.9375,0.9531

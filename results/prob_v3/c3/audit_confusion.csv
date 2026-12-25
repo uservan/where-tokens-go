@@ -1,0 +1,10 @@
+primary\second,Read,Analyze,Plan,Implement,Explore,Verify,Monitor,Answer,UNRESOLVED
+Read,15,1,1,0,1,1,2,0,0
+Analyze,12,47,3,9,5,7,1,0,0
+Plan,1,5,31,1,3,5,11,4,0
+Implement,0,7,2,72,2,5,1,0,2
+Explore,8,15,2,5,56,9,5,4,0
+Verify,3,7,6,8,3,40,12,4,0
+Monitor,0,0,5,0,2,5,17,2,0
+Answer,0,5,2,3,1,3,2,13,0
+UNRESOLVED,7,10,7,1,11,7,25,4,0
