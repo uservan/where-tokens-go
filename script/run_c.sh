@@ -12,6 +12,6 @@ esac
 until grep -qE "$READY|Traceback|RuntimeError" $LOG; do sleep 15; done
 grep -q "$READY" $LOG || { echo "[c] $M d$P server failed $(hostname)" >> $MAIN; exit 1; }
 .venv/bin/python src/c_run.py --model $M --backend $B --port $PORT --depth $P \
-  --manifest outputs/prob_v2/manifest_$M.jsonl --out outputs/prob_v2/raw >> $MAIN 2>&1
+  --manifest ${CDIR:-outputs/prob_v2}/manifest_$M.jsonl --out ${CDIR:-outputs/prob_v2}/raw >> $MAIN 2>&1
 pkill -u $USER -f "(vllm serve|sglang.launch_server).*--port $PORT( |$)"
 echo "[c] $M d$P all done $(date)" >> $MAIN

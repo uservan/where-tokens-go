@@ -1,0 +1,5 @@
+model,dataset,questions_scored,questions_sampled,stop_pairs,samples,labeled_primary
+dory,math500,30,30,180,720,720
+dory,gpqa,30,30,180,720,720
+tml,math500,30,30,180,720,720
+tml,gpqa,30,30,180,720,720

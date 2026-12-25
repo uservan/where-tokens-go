@@ -1,5 +1,7 @@
 # Phase C pilot: what extra recurrent depth changes at a fixed prefix
 
+> **Confirmation half:** see `results/prob_v2_confirm/report.md`. It reports which pilot findings replicated on 30 fresh questions per cell.
+
 Protocol: [docs/probability-analysis.md §C](../../docs/probability-analysis.md) at d7adff1. This is the **discovery-half pilot**. The confirmation run and Phase D have not started; both wait for review.
 
 All C1–C3 pilot cells are complete. The TML MATH-500 closed-gold rescoring ran on an aiscii H200 on 2026-12-25. Double labeling is still pending (see Limitations).
