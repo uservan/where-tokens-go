@@ -132,7 +132,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     tok = load_tokenizer("tml")
-    model = load("tml", D)
+    model = load("tml", D, attn="eager")  # Inkling2Loop supports neither flash-attn nor SDPA in HF
     cnt = PassCounter(model)
     from data import load_questions
     if a.validate:

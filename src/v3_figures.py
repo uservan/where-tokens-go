@@ -131,7 +131,7 @@ def main():
                                           and r["site"] == s and r["population"] == "all" and r["metric"] == metric and r["stat"] == stat), None)
                                 pts.append((r["value"], r["lo"], r["hi"]) if r else None)
                             if any(pts):
-                                series(ax, [s.split("_")[1] for s in sites], pts, col, f"source {src}", dx)
+                                series(ax, [s.split("_")[1] for s in sites], pts, col, ("shallow-source prefix" if src == 1 else "deep-source prefix"), dx)
                         else:
                             for st, ls, ddx in (("shallow", "--", -0.04), ("deep", "-", 0.04)):
                                 pts = []
@@ -140,7 +140,7 @@ def main():
                                               and r["site"] == s and r["population"] == "all" and r["metric"] == metric and r["stat"] == st), None)
                                     pts.append((r["value"], r["lo"], r["hi"]) if r else None)
                                 if any(pts):
-                                    series(ax, [s.split("_")[1] for s in sites], pts, col, f"source {src}, {st} cont.", dx + ddx)
+                                    series(ax, [s.split("_")[1] for s in sites], pts, col, f"{'shallow' if src == 1 else 'deep'}-source prefix, {st} cont.", dx + ddx)
                                     ax.lines[-1].set_linestyle(ls)
                     style(ax, f"{MODEL[m]} · {DSL[ds]} · {'fraction (%)' if j == 0 else 'offset (tokens)'}")
                     if not stat:
