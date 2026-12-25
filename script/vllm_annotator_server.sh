@@ -6,7 +6,7 @@ NAME=$1; GPUS=$2; PORT=$3
 NG=$(echo $GPUS | tr ',' '\n' | wc -l)
 module load singularity/4.3.4
 export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface
-export SINGULARITYENV_CUDA_VISIBLE_DEVICES=$GPUS SINGULARITYENV_HF_HOME=$HF_HOME
+export SINGULARITYENV_NOCOMPAT=$NOCOMPAT SINGULARITYENV_CUDA_VISIBLE_DEVICES=$GPUS SINGULARITYENV_HF_HOME=$HF_HOME
 export SINGULARITYENV_VLLM_ENGINE_READY_TIMEOUT_S=3600 SINGULARITYENV_VLLM_USE_RUST_FRONTEND=1
 COMMON="--host 127.0.0.1 --port $PORT --tensor-parallel-size $NG --max-model-len 65536 --seed 0 --language-model-only --enable-prefix-caching ${EXTRA}"
 case $NAME in
@@ -16,4 +16,4 @@ case $NAME in
     --kv-cache-dtype fp8 --max-num-seqs 128 --engram-config {\"cpu_offload\":true} --gpu-memory-utilization 0.9";;
 esac
 exec singularity exec --nv -B /scratch /scratch/pioneer/jobs/wxy320/containers/vllm_v0350.sif \
-  bash -c 'export LD_LIBRARY_PATH=/usr/local/cuda/compat:$LD_LIBRARY_PATH; exec vllm serve "$@"' _ $ARGS $COMMON
+  bash -c '[ -z "$NOCOMPAT" ] && export LD_LIBRARY_PATH=/usr/local/cuda/compat:$LD_LIBRARY_PATH; exec vllm serve "$@"' _ $ARGS $COMMON
