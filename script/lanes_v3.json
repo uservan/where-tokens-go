@@ -72,10 +72,10 @@
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 c3dory1 'c_run.py --manifest outputs/prob_v3/c3/manifest_dory.jsonl --out outputs/prob_v3/c3/raw --what sample'"
   },
   {
-   "tag": "d1val3",
+   "tag": "d1val4",
    "ngpu": 1,
    "hopper": true,
-   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --validate --out outputs/phase_d/d1 > outputs/logs/v3_d1val3.log 2>&1; echo \"[v3] d1val3 task exit=$? $(date)\" >> outputs/logs/v3.log; echo \"[v3] d1val3 all done $(date)\" >> outputs/logs/v3.log"
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --validate --out outputs/phase_d/d1 > outputs/logs/v3_d1val4.log 2>&1; echo \"[v3] d1val4 task exit=$? $(date)\" >> outputs/logs/v3.log; echo \"[v3] d1val4 all done $(date)\" >> outputs/logs/v3.log"
   },
   {
    "tag": "ctml5_0",
@@ -148,6 +148,36 @@
    "ngpu": 4,
    "hopper": true,
    "cmd": "bash script/annot_lane.sh glm {gpus} {port} glm_audit outputs/prob_v3/c3/audit_labels_glm.jsonl '--subset 0.1' outputs/prob_v2/raw/tml_d1_sample.jsonl outputs/prob_v2/raw/tml_d5_sample.jsonl outputs/prob_v2/raw/dory_d1_sample.jsonl outputs/prob_v2/raw/dory_d4_sample.jsonl outputs/prob_v2c/raw/tml_d1_sample.jsonl outputs/prob_v2c/raw/tml_d5_sample.jsonl outputs/prob_v2c/raw/dory_d1_sample.jsonl outputs/prob_v2c/raw/dory_d4_sample.jsonl"
+  },
+  {
+   "tag": "d1_last_SS",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy last --arms SS --out outputs/phase_d/d1 > outputs/logs/v3_d1_last_SS.log 2>&1; echo \"[v3] d1_last_SS all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "d1_last_DS",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy last --arms DS --out outputs/phase_d/d1 > outputs/logs/v3_d1_last_DS.log 2>&1; echo \"[v3] d1_last_DS all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "d1_last_SD",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy last --arms SD --out outputs/phase_d/d1 > outputs/logs/v3_d1_last_SD.log 2>&1; echo \"[v3] d1_last_SD all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "d1_last_DD",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy last --arms DD --out outputs/phase_d/d1 > outputs/logs/v3_d1_last_DD.log 2>&1; echo \"[v3] d1_last_DD all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "d1_novalue_SD",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy novalue --arms SD --out outputs/phase_d/d1 > outputs/logs/v3_d1_novalue_SD.log 2>&1; echo \"[v3] d1_novalue_SD all done\" >> outputs/logs/v3.log"
   }
  ]
 }

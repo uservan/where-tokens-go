@@ -119,6 +119,7 @@ def strip_pad(ids, tok):
     return out
 
 
+@torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate", action="store_true")
@@ -128,6 +129,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--max-new", type=int, default=16384)
     ap.add_argument("--batch", type=int, default=20)
+    ap.add_argument("--arms", default="SS,DS,SD,DD", help="subset of arms; non-default writes d1_{policy}_{arms}.jsonl")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -182,11 +184,12 @@ def main():
     qs = sorted((q for q in qs if q["dataset"] == "math500" and not q["c3_old"]), key=lambda q: q["rank"])
     qs = qs[50:50 + a.nq]  # disjoint from the D2 MATH questions (first 50 in frame order)
     text = {q["qid"]: q for q in load_questions("math500", 10 ** 6)}
-    path = f"{a.out}/d1_{a.policy}.jsonl"
+    tag = "" if a.arms == "SS,DS,SD,DD" else "_" + a.arms.replace(",", "")
+    path = f"{a.out}/d1_{a.policy}{tag}.jsonl"
     done = {(r["qid"], r["arm"], r["replicate"]) for r in map(json.loads, open(path))} if os.path.exists(path) else set()
     arms = {"SS": (1, 1), "DS": (D, 1), "SD": (1, D), "DD": (D, D)}
     for arm, (pp, pd) in arms.items():
-        if a.policy == "novalue" and arm != "SD":
+        if (a.policy == "novalue" and arm != "SD") or arm not in a.arms.split(","):
             continue
         for rep in range(a.seeds):
             todo = [q for q in qs if (q["qid"], arm, rep) not in done]
