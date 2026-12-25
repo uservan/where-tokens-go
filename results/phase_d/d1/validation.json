@@ -1,0 +1,51 @@
+{
+ "prompts": 5,
+ "split_token": "<|content_thinking|>",
+ "checks": [
+  {
+   "arm": "SS",
+   "depth": 1,
+   "max_abs_first_logit_diff": 1.9434804916381836,
+   "argmax_equal": true,
+   "greedy32_identical": "4/5"
+  },
+  {
+   "arm": "DD",
+   "depth": 5,
+   "max_abs_first_logit_diff": 2.34255313873291,
+   "argmax_equal": true,
+   "greedy32_identical": "4/5"
+  },
+  {
+   "arm": "SS",
+   "prefill_core_calls": 1,
+   "decode_core_calls_per_step": 1,
+   "cache_layers": 24
+  },
+  {
+   "arm": "DS",
+   "prefill_core_calls": 5,
+   "decode_core_calls_per_step": 1,
+   "cache_layers": 72
+  },
+  {
+   "arm": "SD",
+   "prefill_core_calls": 1,
+   "decode_core_calls_per_step": 5,
+   "cache_layers": 72
+  },
+  {
+   "arm": "DD",
+   "prefill_core_calls": 5,
+   "decode_core_calls_per_step": 5,
+   "cache_layers": 72
+  }
+ ],
+ "first_token_kl": {
+  "DS||SS": 0.003697456791996956,
+  "DS||DD": 0.028952835127711296,
+  "SD_last||SS": 0.01163677778095007,
+  "SD_last||DD": 0.01003631018102169,
+  "SD_novalue||SD_last": 1.6651662588119507
+ }
+}
