@@ -41,7 +41,7 @@ def level_group(lv):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="outputs/prob_v3/raw")
-    ap.add_argument("--frames", nargs="+", default=sorted(glob.glob("outputs/prob_v3/frame_*[a-z].jsonl")))
+    ap.add_argument("--frames", nargs="+", default=[f"outputs/prob_v3/frame_{m}.jsonl" for m in ("tml", "dory") if os.path.exists(f"outputs/prob_v3/frame_{m}.jsonl")])
     ap.add_argument("--out", default="results/prob_v3")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
