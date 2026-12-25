@@ -2,7 +2,7 @@
 
 Protocol: [docs/probability-analysis.md §C](../../docs/probability-analysis.md) at d7adff1. This is the **discovery-half pilot**. The confirmation run and Phase D have not started; both wait for review.
 
-**Interim status.** The TML MATH-500 closed-gold readiness metric is pending. It needs a Hopper GPU; queued job 4470988 (H100), or any aiscii H200. Until it runs, the TML MATH panel of `c1_readiness.png` shows the open-gold variant, and the TML MATH `gold_seq_lp` rows are absent from `readiness.csv`. Everything else is final for the pilot.
+All C1–C3 pilot cells are complete. The TML MATH-500 closed-gold rescoring ran on an aiscii H200 on 2026-12-25. Double labeling is still pending (see Limitations).
 
 ## Design (C0)
 
@@ -56,8 +56,9 @@ However, the *change from f = 0* (gap minus the 0% gap) crosses 0 at every site:
 
 **TML MATH.**
 - Forced accuracy: +13 pp at 0% [3, 27], about 0 later. Both depths reach 100% by 75%.
-- The open-gold log-probability gap is positive early (+0.60 at 0%, +0.51 at 25%) and fades by 75%. This matches the baseline-offset pattern seen in Phase B.
-- The closed-gold version is pending (see the interim note).
+- The closed-gold log-probability gap is positive early: +0.59 at 0% [−0.05, 1.22], +0.54 at 25% [0.21, 0.89], +0.35 at 50%. It fades to about 0 by 75%.
+- Relative to f = 0 the gap only shrinks (−0.89 at 90% [−1.80, −0.10]). So the TML MATH advantage is a baseline offset present before any reasoning that the trace then erodes, not readiness accumulated during the trace. This matches Phase B.
+- The open-gold variant gives the same picture: +0.60 at 0%, +0.51 at 25%.
 
 **Dory.**
 - MATH: closed-gold gap +0.36 at 0% [0.08, 0.61], about 0 afterwards. Forced accuracy gaps are 0–10 pp, with intervals touching 0.
@@ -118,7 +119,7 @@ Baseline rates (1-loop → deep) for Explore at onsets:
 
 | step | hardware | wall time |
 |---|---|---|
-| TML score + sample, 2 depths | 1×H100 | ≈ 15 min incl. 2 server loads (+3 min fill) |
+| TML score + sample, 2 depths | 1×H100 | ≈ 15 min incl. 2 server loads (+≈ 10 min closed-gold fill on H200) |
 | Dory score + sample, 2 depths | 1×H100 | ≈ 16 min (+7 min closed-gold fill on L40S) |
 | C3 annotation, 2880 items | 1×L40S, Qwen FP8 | ≈ 3.3 h |
 
