@@ -1,0 +1,9 @@
+model,dataset,contrast,discovery_n,sd,n_required,expansion_pool,attainable_halfwidth_pp,mde_80pct_pp
+dory,gpqa,onset_change,30,0.3437,371,40,10.65,15.21
+dory,gpqa,onset_minus_matched,30,0.3679,425,40,11.4,16.29
+dory,math500,onset_change,30,0.1537,75,395,1.52,2.17
+dory,math500,onset_minus_matched,30,0.1654,86,395,1.63,2.33
+tml,gpqa,onset_change,30,0.2583,210,39,8.11,11.58
+tml,gpqa,onset_minus_matched,30,0.347,378,39,10.89,15.56
+tml,math500,onset_change,30,0.2399,181,254,2.95,4.21
+tml,math500,onset_minus_matched,30,0.3479,380,254,4.28,6.11
