@@ -654,6 +654,72 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/f1_audit_lane.sh {gpus} {port}"
+  },
+  {
+   "tag": "g1pilot_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g1pilot_tml 'g1_gen.py --pilot'"
+  },
+  {
+   "tag": "g1pilot_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1pilot_dory 'g1_gen.py --pilot'"
+  },
+  {
+   "tag": "g1tml5_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g1tml5_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g1tml3_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 3 g1tml3_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g1tml1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g1tml1_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g1dory4_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 g1dory4_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g1dory2_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 2 g1dory2_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g1dory1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1dory1_0 'g1_gen.py --shard 0 --nshard 2'"
   }
  ]
 }

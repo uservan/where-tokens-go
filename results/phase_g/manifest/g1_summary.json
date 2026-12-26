@@ -1,0 +1,64 @@
+{
+ "arc": {
+  "pool": 1172,
+  "overlap_excluded": 2,
+  "eligible": 1170,
+  "target": 400,
+  "selected": 400,
+  "deficit": 0,
+  "heldout": 210,
+  "revision": "a4361c3f3e560fcd"
+ },
+ "obqa": {
+  "pool": 500,
+  "overlap_excluded": 2,
+  "eligible": 498,
+  "target": 400,
+  "selected": 400,
+  "deficit": 0,
+  "heldout": 196,
+  "revision": "6ab147ba0552ca72"
+ },
+ "logiqa": {
+  "pool": 651,
+  "overlap_excluded": 1,
+  "eligible": 650,
+  "target": 400,
+  "selected": 400,
+  "deficit": 0,
+  "heldout": 200,
+  "revision": "09bcc88fb6c578aa"
+ },
+ "reclor": {
+  "pool": 500,
+  "overlap_excluded": 0,
+  "eligible": 500,
+  "target": 400,
+  "selected": 400,
+  "deficit": 0,
+  "heldout": 212,
+  "revision": "8f90c5968ce84853"
+ },
+ "svamp": {
+  "pool": 1000,
+  "overlap_excluded": 0,
+  "eligible": 1000,
+  "target": 400,
+  "selected": 400,
+  "deficit": 0,
+  "heldout": 201,
+  "revision": "a96e227d1d89a194"
+ },
+ "minerva": {
+  "pool": 272,
+  "overlap_excluded": 0,
+  "eligible": 272,
+  "target": 200,
+  "selected": 200,
+  "deficit": 0,
+  "heldout": 88,
+  "revision": "06426953f3f9a1c0"
+ },
+ "_manifest_sha": "aa1a85092569de84",
+ "_n": 2200
+}
