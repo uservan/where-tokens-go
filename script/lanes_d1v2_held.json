@@ -1,0 +1,83 @@
+[
+ {
+  "tag": "v2d1_SSDS_0",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_SSDS_0 {gpu} 'src/d1v2.py --arms SS,DS --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1_SSDS_1",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_SSDS_1 {gpu} 'src/d1v2.py --arms SS,DS --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1_SD_0",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_SD_0 {gpu} 'src/d1v2.py --arms SD --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1_SD_1",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_SD_1 {gpu} 'src/d1v2.py --arms SD --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1_DD_0",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_DD_0 {gpu} 'src/d1v2.py --arms DD --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1_DD_1",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1_DD_1 {gpu} 'src/d1v2.py --arms DD --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1cap_SSDS",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1cap_SSDS {gpu} 'src/d1v2.py --arms SS,DS --select cap32k --cap 32768 --batch 20 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1cap_SD",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1cap_SD {gpu} 'src/d1v2.py --arms SD --select cap32k --cap 32768 --batch 20 --out outputs/phase_d_v2/d1'"
+ },
+ {
+  "tag": "v2d1cap_DD",
+  "ngpu": 1,
+  "hopper": true,
+  "after": [
+   "v2d1val"
+  ],
+  "cmd": "bash script/py_lane.sh v2d1cap_DD {gpu} 'src/d1v2.py --arms DD --select cap32k --cap 32768 --batch 20 --out outputs/phase_d_v2/d1'"
+ }
+]

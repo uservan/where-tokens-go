@@ -63,7 +63,7 @@ while True:
         used |= {(j, g) for g in gs}
         print(time.strftime("%m-%d %H:%M"), f"launch {t} on job {j} gpus {gs} port {port}", flush=True)
         json.dump(state, open(STATE, "w"), indent=1)
-    if all(done(L["tag"]) for L in cfg["lanes"]):
+    if all(done(L["tag"]) for L in cfg["lanes"]) and not os.path.exists("outputs/logs/dispatch_keepalive"):
         print("all lanes done", flush=True)
         break
     time.sleep(60)

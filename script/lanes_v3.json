@@ -178,6 +178,144 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "cd /home/wxy320/ondemand/program/where-tokens-go; export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CUDA_VISIBLE_DEVICES={gpu}; .venv/bin/python src/d1_hf.py --pilot --policy novalue --arms SD --out outputs/phase_d/d1 > outputs/logs/v3_d1_novalue_SD.log 2>&1; echo \"[v3] d1_novalue_SD all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "v2d2tml5_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 v2d2tml5_0 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 0 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2tml5_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 v2d2tml5_1 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 1 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2tml1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 v2d2tml1_0 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 0 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2tml1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 v2d2tml1_1 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 1 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2dory4_0",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 v2d2dory4_0 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 0 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2dory4_1",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 v2d2dory4_1 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 1 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2dory1_0",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2dory1_0 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 0 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2dory1_1",
+   "ngpu": 1,
+   "hopper": false,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2dory1_1 'd2v2_run.py --datasets aime,gsm8k,mmlupro --select smoke --shard 1 --nshard 2 --out outputs/phase_d_v2/d2_smoke' 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1 --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d1val",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/py_lane.sh v2d1val {gpu} 'src/d1v2.py --validate2 --out outputs/phase_d_v2/d1'"
+  },
+  {
+   "tag": "v2d1val3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/py_lane.sh v2d1val3 {gpu} 'src/d1v2.py --validate3 --out outputs/phase_d_v2/d1'"
+  },
+  {
+   "tag": "e1text",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 e1d5 'e1_text.py --out outputs/phase_d_v2/e1'; bash script/run_v3.sh {gpu} {port} tml 1 e1d1 'e1_text.py --out outputs/phase_d_v2/e1'; echo \"[v3] e1text all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "v2d2fulltml5_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "v2d2tml5_0"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 v2d2fulltml5_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulltml5_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "v2d2tml5_1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 v2d2fulltml5_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulltml1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "v2d2tml1_0"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 v2d2fulltml1_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulltml1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "v2d2tml1_1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 v2d2fulltml1_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulldory4_0",
+   "ngpu": 1,
+   "hopper": false,
+   "after": [
+    "v2d2dory4_0"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 v2d2fulldory4_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulldory4_1",
+   "ngpu": 1,
+   "hopper": false,
+   "after": [
+    "v2d2dory4_1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 v2d2fulldory4_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulldory1_0",
+   "ngpu": 1,
+   "hopper": false,
+   "after": [
+    "v2d2dory1_0"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2fulldory1_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 0 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "v2d2fulldory1_1",
+   "ngpu": 1,
+   "hopper": false,
+   "after": [
+    "v2d2dory1_1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2fulldory1_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
   }
  ]
 }
