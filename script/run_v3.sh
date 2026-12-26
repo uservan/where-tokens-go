@@ -19,5 +19,5 @@ for T in "$@"; do
   .venv/bin/python src/$S --model $M --backend $B --port $PORT --depth $P "$@" >> outputs/logs/v3_$TAG.log 2>&1
   echo "[v3] $TAG task '$S $*' exit=$? $(date)" >> $MAIN
 done
-pkill -u $USER -f "(vllm serve|sglang.launch_server).*--port $PORT( |$)"
 echo "[v3] $TAG all done $(date)" >> $MAIN
+pkill -u $USER -f "(vllm serve|sglang.launch_server).*--port $PORT( |$)"
