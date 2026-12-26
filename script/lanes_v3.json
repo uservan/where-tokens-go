@@ -346,6 +346,30 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 e1w2d5 'e1_text.py --select w2 --out outputs/phase_d_v2/e1_w2'; bash script/run_v3.sh {gpu} {port} tml 1 e1w2d1 'e1_text.py --select w2 --out outputs/phase_d_v2/e1_w2'; echo \"[v3] e1w2 all done\" >> outputs/logs/v3.log"
+  },
+  {
+   "tag": "v2d2seedstml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 v2d2seedstml5 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1seeds --out outputs/phase_d_v2/d2_seeds'"
+  },
+  {
+   "tag": "v2d2seedstml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 v2d2seedstml1 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1seeds --out outputs/phase_d_v2/d2_seeds'"
+  },
+  {
+   "tag": "v2d2seedsdory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 v2d2seedsdory4 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1seeds --out outputs/phase_d_v2/d2_seeds'"
+  },
+  {
+   "tag": "v2d2seedsdory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2seedsdory1 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1seeds --out outputs/phase_d_v2/d2_seeds'"
   }
  ]
 }

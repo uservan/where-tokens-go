@@ -51,6 +51,8 @@ def select(frame, datasets, mode):
         rows = sorted((r for r in frame if r["dataset"] == ds), key=lambda r: r["d2_prio"])
         if mode == "w1":
             rows = [r for r in rows if r["d2_w1"]]
+        elif mode == "w1seeds":  # extra replicates 1-2 at core sites on wave-1 NEW items (after full coverage)
+            rows = [r for r in rows if r["d2_w1"] and not r["d2_pilot"]]
         elif mode == "smoke":
             rows = rows[:5]
         out += rows
@@ -85,7 +87,7 @@ def main():
     ap.add_argument("--port", type=int, required=True)
     ap.add_argument("--depth", type=int, required=True)
     ap.add_argument("--datasets", default="gpqa,olympiad,math500")
-    ap.add_argument("--select", default="w1", choices=["w1", "full", "smoke"])
+    ap.add_argument("--select", default="w1", choices=["w1", "full", "smoke", "w1seeds"])
     ap.add_argument("--frame", default="outputs/phase_d_v2/frame/frame_questions.jsonl")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshard", type=int, default=1)
@@ -136,8 +138,9 @@ def main():
             for s in (1, D):
                 assert sha(ids[s]) == v3[(ds, q)][f"ids_hash_{s}"], (q, s)
         sites, nrep = sites_for(qr, len(ids[1]), len(ids[D]), D)
+        reps = range(1, 3) if a.select == "w1seeds" else range(nrep)
         for s, site, k in sites:
-            for rep in range(nrep):
+            for rep in reps:
                 prefix = prompts[(ds, q)] + pre_ids + ids[s][:k]
                 seed = int(sha([m, ds, q, s, site, k, rep])[:7], 16)  # identical to the pilot seed rule
                 ph = sha(prefix)
