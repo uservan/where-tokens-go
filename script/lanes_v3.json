@@ -382,6 +382,102 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 e2dory1 'e2_run.py --out outputs/phase_d_v2/e2'"
+  },
+  {
+   "tag": "fe2tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 fe2tml5 'e2_run.py --save_ids --out outputs/phase_f/e2_expand'"
+  },
+  {
+   "tag": "fe2tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 fe2tml1 'e2_run.py --save_ids --out outputs/phase_f/e2_expand'"
+  },
+  {
+   "tag": "fe2dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 fe2dory4 'e2_run.py --save_ids --out outputs/phase_f/e2_expand'"
+  },
+  {
+   "tag": "fe2dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 fe2dory1 'e2_run.py --save_ids --out outputs/phase_f/e2_expand'"
+  },
+  {
+   "tag": "fd2tml5_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 fd2tml5_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 0 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory4_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 fd2dory4_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 0 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2tml1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 fd2tml1_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 0 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory1_0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 fd2dory1_0 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 0 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2tml5_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 fd2tml5_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 1 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory4_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 fd2dory4_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 1 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2tml1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 fd2tml1_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 1 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 fd2dory1_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 1 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2tml5_2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 fd2tml5_2 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 2 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory4_2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 fd2dory4_2 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 2 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2tml1_2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 fd2tml1_2 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 2 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "fd2dory1_2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 fd2dory1_2 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 2 --nshard 3 --out outputs/phase_f/d2_3seeds'"
   }
  ]
 }

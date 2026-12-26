@@ -99,6 +99,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--concurrency", type=int, default=96)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--save_ids", action="store_true", help="store raw generated token ids (Phase F runs)")
     a = ap.parse_args()
     m = a.model
     if a.select:
@@ -154,12 +155,14 @@ def main():
                         "temperature": 0.6, "top_p": 0.95, "max_new_tokens": meta["budget"], "skip_special_tokens": False,
                         "sampling_seed": meta["seed"]}}, timeout=14400).json()
                     fr, out, n = (r["meta_info"].get("finish_reason") or {}).get("type"), r["text"], r["meta_info"]["completion_tokens"]
+                    oids = r.get("output_ids")
                 else:
                     r = requests.post(f"{url}/v1/completions", json={
                         "model": served, "prompt": prefix, "temperature": 0.6, "top_p": 0.95, "max_tokens": meta["budget"],
-                        "seed": meta["seed"], "skip_special_tokens": False, "spaces_between_special_tokens": False},
+                        "seed": meta["seed"], "skip_special_tokens": False, "spaces_between_special_tokens": False, "return_token_ids": True},
                         timeout=14400).json()
                     fr, out, n = r["choices"][0]["finish_reason"], r["choices"][0]["text"], r["usage"]["completion_tokens"]
+                    oids = r["choices"][0].get("token_ids")
                 if fr == "abort":
                     raise RuntimeError("abort")
                 break
@@ -168,7 +171,7 @@ def main():
                     raise
                 time.sleep(5)
         with lock, open(path, "a") as fh:
-            fh.write(json.dumps(dict(meta, n_cont=n, finish=fr, out=out, wall_sec=round(time.time() - t, 1)),
+            fh.write(json.dumps(dict(meta, n_cont=n, finish=fr, out=out, out_ids=oids if a.save_ids else None, wall_sec=round(time.time() - t, 1)),
                                 ensure_ascii=False) + "\n")
 
     k = fail = 0

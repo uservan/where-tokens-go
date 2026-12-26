@@ -1,0 +1,64 @@
+{
+ "model": "tml",
+ "pool_rows": {
+  "primary_cases": 604,
+  "secondary_cases": 1240,
+  "controls": 8098
+ },
+ "legacy_pairs": 40,
+ "legacy_qids": 52,
+ "cohorts": {
+  "primary": {
+   "eligible_case_rows": 604,
+   "eligible_case_qids": 237,
+   "quota": {
+    "aime": 9,
+    "gpqa": 22,
+    "gsm8k": 1,
+    "math500": 13,
+    "mmlupro": 14,
+    "olympiad": 21
+   },
+   "selected": {
+    "aime": 9,
+    "gpqa": 22,
+    "gsm8k": 1,
+    "math500": 13,
+    "mmlupro": 14,
+    "olympiad": 21
+   },
+   "shortfall": 0
+  },
+  "secondary": {
+   "eligible_case_rows": 1240,
+   "eligible_case_qids": 154,
+   "quota": {
+    "aime": 3,
+    "gpqa": 9,
+    "gsm8k": 1,
+    "math500": 5,
+    "mmlupro": 6,
+    "olympiad": 16
+   },
+   "selected": {
+    "aime": 3,
+    "gpqa": 9,
+    "gsm8k": 1,
+    "math500": 5,
+    "mmlupro": 6,
+    "olympiad": 16
+   },
+   "shortfall": 0
+  }
+ },
+ "roles": {
+  "primary/trunc": 80,
+  "primary/control": 80,
+  "primary/control_sens": 80,
+  "secondary/trunc": 40,
+  "secondary/control": 40
+ },
+ "distinct_qids": 320,
+ "rows": 320,
+ "selection_sha": "99cfb32f2235c98f"
+}

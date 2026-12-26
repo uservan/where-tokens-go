@@ -15,6 +15,7 @@ open, T=0.6 top-p 0.95, budget 32768 - k, seed shared by both continuation depth
 """
 import argparse
 import concurrent.futures as cf
+import glob
 import hashlib
 import json
 import os
@@ -53,15 +54,17 @@ def select(frame, datasets, mode):
             rows = [r for r in rows if r["d2_w1"]]
         elif mode == "w1seeds":  # extra replicates 1-2 at core sites on wave-1 NEW items (after full coverage)
             rows = [r for r in rows if r["d2_w1"] and not r["d2_pilot"]]
+        elif mode == "full3":  # Phase F: every frame item, core sites, replicates 0-2 (rep 0 normally reused)
+            pass
         elif mode == "smoke":
             rows = rows[:5]
         out += rows
     return out
 
 
-def sites_for(r, n1, nD, D):
-    dense = r["d2_prio"] < 50 and r["d2_w1"]
-    nrep = 3 if (r["d2_prio"] < 20 and r["d2_w1"]) else 1
+def sites_for(r, n1, nD, D, core_only=False):
+    dense = r["d2_prio"] < 50 and r["d2_w1"] and not core_only
+    nrep = 3 if (r["d2_prio"] < 20 and r["d2_w1"]) or core_only else 1
     out = []
     for s, n in ((1, n1), (D, nD)):
         for f in CORE + (DENSE if dense else []):
@@ -87,13 +90,15 @@ def main():
     ap.add_argument("--port", type=int, required=True)
     ap.add_argument("--depth", type=int, required=True)
     ap.add_argument("--datasets", default="gpqa,olympiad,math500")
-    ap.add_argument("--select", default="w1", choices=["w1", "full", "smoke", "w1seeds"])
+    ap.add_argument("--select", default="w1", choices=["w1", "full", "smoke", "w1seeds", "full3"])
     ap.add_argument("--frame", default="outputs/phase_d_v2/frame/frame_questions.jsonl")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--concurrency", type=int, default=128)
+    ap.add_argument("--done_dirs", default="", help="comma list of earlier v2 output dirs whose exact keys are skipped")
     ap.add_argument("--dry", action="store_true", help="count jobs and reuse only")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--save_ids", action="store_true", help="store raw generated token ids (Phase F runs)")
     a = ap.parse_args()
     m, D, P = a.model, DEEP[a.model], a.depth
     tok = AutoTokenizer.from_pretrained(MODELS[m]["repo"], trust_remote_code=True)
@@ -128,6 +133,11 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     path = f"{a.out}/{m}_cont{P}.s{a.shard}of{a.nshard}.jsonl"
     done = {json.loads(l)["key2"] for l in open(path)} if os.path.exists(path) else set()
+    prior = set()  # exact keys already generated in earlier v2 runs (not copied: the analysis reads those dirs directly)
+    for d in a.done_dirs.split(",") if a.done_dirs else []:
+        for f in sorted(glob.glob(f"{d}/{m}_cont{P}.*jsonl")):
+            prior |= {json.loads(l)["key2"] for l in open(f)}
+    done |= prior
     jobs, missing = {}, 0
     for (ds, q), qr in sel.items():
         if ((ds, q), 1) not in trace or ((ds, q), D) not in trace:
@@ -137,7 +147,7 @@ def main():
         if (ds, q) in v3:
             for s in (1, D):
                 assert sha(ids[s]) == v3[(ds, q)][f"ids_hash_{s}"], (q, s)
-        sites, nrep = sites_for(qr, len(ids[1]), len(ids[D]), D)
+        sites, nrep = sites_for(qr, len(ids[1]), len(ids[D]), D, core_only=a.select == "full3")
         reps = range(1, 3) if a.select == "w1seeds" else range(nrep)
         for s, site, k in sites:
             for rep in reps:
@@ -168,9 +178,12 @@ def main():
                                              reused_from=old), ensure_ascii=False) + "\n")
                     reused += 1
     jobs = list(jobs.values())
-    jobs.sort(key=lambda j: (not j[0]["d2_w1"], -j[0]["budget"]))
+    if a.select == "full3":  # balanced: all of replicate 1 before replicate 2, datasets interleaved by key hash
+        jobs.sort(key=lambda j: (j[0]["replicate"], j[0]["key2"]))
+    else:
+        jobs.sort(key=lambda j: (not j[0]["d2_w1"], -j[0]["budget"]))
     print(f"[d2v2 {m} p{P} s{a.shard}/{a.nshard}] select={a.select} questions={len(sel)} missing_trace={missing} "
-          f"reused={reused} done_before={len(done)} todo={len(jobs)}", flush=True)
+          f"reused={reused} done_before={len(done)} prior_runs={len(prior)} todo={len(jobs)}", flush=True)
     if a.dry or not jobs:
         print(f"[d2v2 {m} p{P}] done 0/0 failed=0", flush=True)
         return
@@ -191,12 +204,14 @@ def main():
                         "sampling_seed": meta["sampling_seed"]}}, timeout=14400).json()
                     fr = (r["meta_info"].get("finish_reason") or {}).get("type")
                     out, n = r["text"], r["meta_info"]["completion_tokens"]
+                    oids = r.get("output_ids")
                 else:
                     r = requests.post(f"{url}/v1/completions", json={
                         "model": served, "prompt": prefix, "temperature": 0.6, "top_p": 0.95, "max_tokens": meta["budget"],
                         "seed": meta["sampling_seed"], "skip_special_tokens": False,
-                        "spaces_between_special_tokens": False}, timeout=14400).json()
+                        "spaces_between_special_tokens": False, "return_token_ids": True}, timeout=14400).json()
                     fr, out, n = r["choices"][0]["finish_reason"], r["choices"][0]["text"], r["usage"]["completion_tokens"]
+                    oids = r["choices"][0].get("token_ids")
                 if fr == "abort":
                     raise RuntimeError("aborted")
                 break
@@ -204,7 +219,7 @@ def main():
                 if attempt == 4:
                     raise
                 time.sleep(5)
-        rec = dict(meta, n_cont=n, finish=fr, out=out, wall_sec=round(time.time() - ts, 1))
+        rec = dict(meta, n_cont=n, finish=fr, out=out, out_ids=oids if a.save_ids else None, wall_sec=round(time.time() - ts, 1))
         with lock:
             stats["tok"] += n
             with open(path, "a") as fh:
