@@ -1,6 +1,8 @@
 # Where does extra recurrent depth change a reasoning trajectory?
 
-## Active instructions for Opus — expanded C and Phase D
+**Next run: [Phase D expansion](phase-d-expansion.md).** This replaces the pilot quotas and execution order below.
+
+## Archived instructions for Opus — expanded C and Phase D
 
 Based on [confirmation results](../results/prob_v2_confirm/report.md) at 70cac24. **Implement and run C expansion and D2 in parallel as resources allow. Proceed to D1 validation and the eligible D pilots without waiting for another review.** These instructions supersede the old stop-after-C rule and old D naming below. Retain A/B and both C reports unchanged. The earlier four-arm text intervention is now D-local, separate from D1.
 
