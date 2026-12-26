@@ -1,0 +1,13 @@
+model,dataset,src,depth,n,correct,wrong,no_answer,parse_error,cap
+tml,gpqa,1,shallow,939,405,166,0,1,367
+tml,gpqa,1,deep,939,655,139,0,0,145
+tml,gpqa,5,shallow,796,440,147,0,1,208
+tml,gpqa,5,deep,796,614,135,0,0,47
+tml,math500,1,shallow,824,789,24,1,0,10
+tml,math500,1,deep,824,814,8,0,0,2
+tml,math500,5,shallow,678,656,11,0,0,11
+tml,math500,5,deep,678,670,3,0,0,5
+tml,olympiad,1,shallow,911,546,78,0,0,287
+tml,olympiad,1,deep,911,662,52,0,0,197
+tml,olympiad,5,shallow,768,489,51,0,0,228
+tml,olympiad,5,deep,768,570,51,0,0,147
