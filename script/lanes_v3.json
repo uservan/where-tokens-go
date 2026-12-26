@@ -24,6 +24,12 @@
  },
  "lanes": [
   {
+   "tag": "v2d1valfp32",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/py_lane.sh v2d1valfp32 {gpu} 'src/d1v2.py --validate-fp32 --out outputs/phase_d_v2/d1'"
+  },
+  {
    "tag": "d2tml5",
    "ngpu": 1,
    "hopper": true,

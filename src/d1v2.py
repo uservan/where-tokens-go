@@ -219,10 +219,40 @@ def validate3(model, tok, frame, out):
     print(json.dumps({k: v for k, v in rep.items() if k != "criterion"}, indent=1))
 
 
+def validate_fp32(model, tok, frame, out):
+    """fp32 split path (model upcast to fp32 for every forward), after validate3 failed in bf16.
+
+    Pre-registered criterion (fixed before running): on the same 8 long prompts at depths 1 and 5, fp32 split vs fp32
+    unsplit forward: argmax equal on 16/16 and max KL(full || split) <= 1e-5; greedy 32-token continuations reported.
+    """
+    prompts = long_prompts(tok, frame)
+    model.float()
+    rows, ok = [], True
+    for dep in (1, D):
+        set_depth(model, dep)
+        for p in prompts:
+            ids = torch.tensor([p["ids"]], device="cuda")
+            f_full = model(input_ids=ids, logits_to_keep=1).logits[:, -1].float()
+            f_split, g_split = split_run(model, tok, [p["ids"]], dep, dep, "last", 32, 0, greedy=True)
+            _, g_full = full_run(model, tok, [p["ids"]], dep, 32)
+            la, lb = torch.log_softmax(f_full, -1), torch.log_softmax(f_split, -1)
+            kl = float((la.exp() * (la - lb)).sum(-1).max())
+            am = bool((f_full.argmax(-1) == f_split.argmax(-1)).all())
+            ok &= am and kl <= 1e-5
+            rows.append(dict(depth=dep, dataset=p["dataset"], qid=p["qid"], L=p["L"], kl=kl, argmax_equal=am,
+                             max_abs=float((f_full - f_split).abs().max()),
+                             greedy32_identical=strip_pad(g_split[0], tok) == strip_pad(g_full[0], tok)))
+            torch.cuda.empty_cache()
+    rep = dict(criterion=validate_fp32.__doc__, rows=rows, max_kl=max(r["kl"] for r in rows), pass_=bool(ok))
+    json.dump(rep, open(f"{out}/validation_fp32.json", "w"), indent=1)
+    print(json.dumps({k: v for k, v in rep.items() if k != "criterion"}, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate2", action="store_true")
     ap.add_argument("--validate3", action="store_true")
+    ap.add_argument("--validate-fp32", action="store_true")
     ap.add_argument("--arms", default="SS,DS,SD,DD")
     ap.add_argument("--select", default="w1", choices=["w1", "full", "cap32k"])
     ap.add_argument("--datasets", default="gpqa,olympiad,math500")
@@ -243,6 +273,8 @@ def main():
             return validate2(model, tok, frame, a.out)
         if a.validate3:
             return validate3(model, tok, frame, a.out)
+        if a.validate_fp32:
+            return validate_fp32(model, tok, frame, a.out)
         run(model, tok, frame, a)
 
 
