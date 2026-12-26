@@ -28,6 +28,7 @@ import argparse
 import collections
 import csv
 import glob
+import hashlib
 import json
 import os
 import random
@@ -55,13 +56,17 @@ def q(x, p):
     return x[min(len(x) - 1, int(p * len(x)))] if x else float("nan")
 
 
-def features(raw_dirs, cache):
-    """-> list of row features (one per unique continuation)."""
+def features(raw_dirs, cache, shard=None, nshard=1):
+    """-> list of row features (one per unique continuation). Cache = {cache} plus shard files {cache}.s*; with --shard
+    only rows with sha1(uid) % nshard == shard are scored (into {cache}.s{shard}) and nothing else is returned."""
     have = {}
-    if os.path.exists(cache):
-        for l in open(cache):
-            r = json.loads(l)
-            have[r["uid"]] = r
+    for cf_ in [cache] + sorted(glob.glob(cache + ".s*")):
+        if os.path.exists(cf_):
+            for l in open(cf_):
+                r = json.loads(l)
+                have[r["uid"]] = r
+    if shard is not None:
+        cache = f"{cache}.s{shard}"
     toks, new, rows, seen = {}, 0, [], set()
     with open(cache, "a") as fh:
         for d in raw_dirs:
@@ -72,6 +77,8 @@ def features(raw_dirs, cache):
                     if uid in seen:
                         continue
                     seen.add(uid)
+                    if shard is not None and int(hashlib.sha1(uid.encode()).hexdigest(), 16) % nshard != shard:
+                        continue
                     if uid not in have:
                         m = r["model"]
                         t = toks.setdefault(m, AutoTokenizer.from_pretrained(MODELS[m]["repo"], trust_remote_code=True))
@@ -84,6 +91,7 @@ def features(raw_dirs, cache):
                                          correct=o["correct"], rep8=round(rep8("", r["out"].split(END[m], 1)[0]), 4),
                                          src_file=fn)
                         fh.write(json.dumps(have[uid]) + "\n")
+                        fh.flush()
                         new += 1
                     rows.append(have[uid])
     print(f"[f1] rows={len(rows)} newly scored={new}", flush=True)
@@ -95,10 +103,14 @@ def main():
     ap.add_argument("--raw", nargs="+", required=True)
     ap.add_argument("--out", default="results/phase_f/decomposition")
     ap.add_argument("--cache", default="outputs/phase_f/decomposition/features.jsonl")
+    ap.add_argument("--shard", type=int, default=None)
+    ap.add_argument("--nshard", type=int, default=1)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(os.path.dirname(a.cache), exist_ok=True)
-    rows = features(a.raw, a.cache)
+    rows = features(a.raw, a.cache, a.shard, a.nshard)
+    if a.shard is not None:
+        return
     pairs = collections.defaultdict(dict)
     for r in rows:
         pairs[(r["model"], r["dataset"], r["src"], r["site"], r["qid"], r["rep"], r["ph"])].setdefault(r["P"], r)
