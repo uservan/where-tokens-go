@@ -56,8 +56,15 @@ def outcome(m, ds, gold, out, n_cont, finish, count):
                 cat=cat)
 
 
-def load(raw_dirs, count_for):
+SUBSETS = {"all": lambda r: True,
+           "w1": lambda r: r.get("d2_w1", True),                        # pilot + wave-1 (cumulative)
+           "w1_new": lambda r: r.get("d2_w1", False) and not r.get("d2_pilot", True),  # wave-1 new questions only
+           "full_new": lambda r: not r.get("d2_pilot", True)}           # every non-pilot question
+
+
+def load(raw_dirs, count_for, subset="all", models=None):
     """-> dict pair_key -> {cont_passes: row+outcome}; dedups identical rows (same key2/key)."""
+    keep = SUBSETS[subset]
     seen, pairs, excl = set(), collections.defaultdict(dict), collections.Counter()
     for d in raw_dirs:
         for f in sorted(glob.glob(f"{d}/*_cont*.jsonl")):
@@ -69,6 +76,8 @@ def load(raw_dirs, count_for):
                     continue
                 seen.add(uid)
                 m = r["model"]
+                if not keep(r) or (models and m not in models):
+                    continue
                 o = outcome(m, r["dataset"], r["gold"], r["out"], r["n_cont"], r["finish"], count_for(m))
                 pk = (m, r["dataset"], r["src_passes"], r["site"], r["qid"], r["replicate"], r["prefix_hash"])
                 if r["cont_passes"] in pairs[pk]:
@@ -171,6 +180,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", nargs="+", default=["outputs/phase_d/d2"])
     ap.add_argument("--out", default="results/phase_d_v2/reanalysis")
+    ap.add_argument("--subset", default="all", choices=sorted(SUBSETS))
+    ap.add_argument("--models", default="")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     from transformers import AutoTokenizer
@@ -183,7 +194,7 @@ def main():
         t = toks[m]
         return lambda s: len(t(s, add_special_tokens=False)["input_ids"])
 
-    pairs, excl = load(a.raw, count_for)
+    pairs, excl = load(a.raw, count_for, a.subset, set(a.models.split(",")) if a.models else None)
     P = paired(pairs, excl)
     cells = sorted({(r["model"], r["dataset"], r["src"]) for r in P})
     pops = {"all": lambda r: True, "src_complete": lambda r: not r["src_trunc"], "src_incomplete": lambda r: r["src_trunc"],
