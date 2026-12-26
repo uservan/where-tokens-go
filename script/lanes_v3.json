@@ -370,6 +370,18 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2seedsdory1 'd2v2_run.py --datasets gpqa,olympiad,math500 --select w1seeds --out outputs/phase_d_v2/d2_seeds'"
+  },
+  {
+   "tag": "e2dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 e2dory4 'e2_run.py --out outputs/phase_d_v2/e2'"
+  },
+  {
+   "tag": "e2dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 e2dory1 'e2_run.py --out outputs/phase_d_v2/e2'"
   }
  ]
 }
