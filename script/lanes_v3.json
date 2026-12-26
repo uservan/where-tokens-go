@@ -720,6 +720,108 @@
     "g1pilot_dory"
    ],
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1dory1_0 'g1_gen.py --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g2s_tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g2s_tml1 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_tml2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 2 g2s_tml2 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_tml3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 3 g2s_tml3 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_tml4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 4 g2s_tml4 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g2s_tml5 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g2s_dory1 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_dory2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 2 g2s_dory2 'g2_score.py'"
+  },
+  {
+   "tag": "g2s_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g2s_dory4 'g2_score.py'"
+  },
+  {
+   "tag": "g1tml5_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g1tml5_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g1tml3_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 3 g1tml3_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g1tml1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g1tml1_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g1dory4_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 g1dory4_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g1dory2_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 2 g1dory2_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g1dory1_1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g1pilot_dory"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1dory1_1 'g1_gen.py --shard 1 --nshard 2'"
   }
  ]
 }

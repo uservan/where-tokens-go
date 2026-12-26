@@ -1,0 +1,33 @@
+{
+ "n": 4000,
+ "rejected": {
+  "shortcut_or_degenerate": 1101,
+  "no_change": 2144
+ },
+ "sha": "b9ce99682e984db0",
+ "by_cell": {
+  "modaff_2": 250,
+  "modaff_4": 250,
+  "modaff_6": 250,
+  "modaff_8": 250,
+  "swap_2": 250,
+  "swap_4": 250,
+  "swap_6": 250,
+  "swap_8": 250,
+  "pointer_2": 250,
+  "pointer_4": 250,
+  "pointer_6": 250,
+  "pointer_8": 250,
+  "bool_2": 250,
+  "bool_4": 250,
+  "bool_6": 250,
+  "bool_8": 250
+ },
+ "heldout": 2014,
+ "gold_pos": {
+  "A": 1008,
+  "B": 1008,
+  "C": 992,
+  "D": 992
+ }
+}
