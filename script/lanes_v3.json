@@ -234,10 +234,10 @@
    "cmd": "bash script/py_lane.sh v2d1val {gpu} 'src/d1v2.py --validate2 --out outputs/phase_d_v2/d1'"
   },
   {
-   "tag": "v2d1val3b",
+   "tag": "v2d1val3c",
    "ngpu": 1,
    "hopper": true,
-   "cmd": "bash script/py_lane.sh v2d1val3b {gpu} 'src/d1v2.py --validate3 --out outputs/phase_d_v2/d1'"
+   "cmd": "bash script/py_lane.sh v2d1val3c {gpu} 'src/d1v2.py --validate3 --out outputs/phase_d_v2/d1'"
   },
   {
    "tag": "e1text",

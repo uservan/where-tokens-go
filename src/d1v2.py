@@ -111,11 +111,11 @@ def validate2(model, tok, frame, out):
         for p in prompts:
             ids = torch.tensor([p["ids"]], device="cuda")
             set_depth(model, dep)
-            f_single = model(input_ids=ids).logits[:, -1].float()
+            f_single = model(input_ids=ids, logits_to_keep=1).logits[:, -1].float()
             # same-depth numerical reference: the same forward with 64 left-pad tokens and an attention mask
             ids_p = torch.tensor([[pad] * 64 + p["ids"]], device="cuda")
             mask = torch.tensor([[0] * 64 + [1] * len(p["ids"])], device="cuda")
-            f_padded = model(input_ids=ids_p, attention_mask=mask).logits[:, -1].float()
+            f_padded = model(input_ids=ids_p, attention_mask=mask, logits_to_keep=1).logits[:, -1].float()
             f_split, g_split = split_run(model, tok, [p["ids"]], dep, dep, "last", 32, 0, greedy=True)
             _, g_full = full_run(model, tok, [p["ids"]], dep, 32)
             ref, err = cmp(f_single, f_padded), cmp(f_single, f_split)

@@ -77,7 +77,7 @@ def split_run(model, tok, prompts, p_prompt, p_dec, policy, max_new, seed, greed
     ids = torch.tensor([[pad] * (L - len(p)) + p for p in prompts], device="cuda")
     mask = torch.tensor([[0] * (L - len(p)) + [1] * len(p) for p in prompts], device="cuda")
     set_depth(model, p_prompt)
-    out = model(input_ids=ids[:, :-1], attention_mask=mask[:, :-1], use_cache=True)
+    out = model(input_ids=ids[:, :-1], attention_mask=mask[:, :-1], use_cache=True, logits_to_keep=1)
     cache = out.past_key_values if hasattr(out, "past_key_values") else out.cache
     if p_dec > p_prompt:
         extend_cache(cache, p_dec, policy)
@@ -97,7 +97,7 @@ def full_run(model, tok, prompts, depth, max_new):
     ids = torch.tensor([[pad] * (L - len(p)) + p for p in prompts], device="cuda")
     mask = torch.tensor([[0] * (L - len(p)) + [1] * len(p) for p in prompts], device="cuda")
     set_depth(model, depth)
-    first = model(input_ids=ids, attention_mask=mask).logits[:, -1].float()
+    first = model(input_ids=ids, attention_mask=mask, logits_to_keep=1).logits[:, -1].float()
     gen = model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max_new, do_sample=False, pad_token_id=pad,
                          temperature=None, top_p=None, top_k=None)
     return first, [g[L:].tolist() for g in gen]
