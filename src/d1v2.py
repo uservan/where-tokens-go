@@ -181,14 +181,15 @@ def validate3(model, tok, frame, out):
         set_depth(model, dep)
         for i, p in enumerate(prompts):
             ids = torch.tensor([p["ids"]], device="cuda")
-            res[(dep, i, "full")] = model(input_ids=ids).logits[:, -1].float().cpu()
+            res[(dep, i, "full")] = model(input_ids=ids, logits_to_keep=1).logits[:, -1].float().cpu()
             res[(dep, i, "split")] = split_run(model, tok, [p["ids"]], dep, dep, "last", 1, 0, greedy=True)[0].cpu()
             torch.cuda.empty_cache()
+    torch.cuda.empty_cache()
     model.float()
     for dep in (1, D):
         set_depth(model, dep)
         for i, p in enumerate(prompts):
-            res[(dep, i, "fp32")] = model(input_ids=torch.tensor([p["ids"]], device="cuda")).logits[:, -1].float().cpu()
+            res[(dep, i, "fp32")] = model(input_ids=torch.tensor([p["ids"]], device="cuda"), logits_to_keep=1).logits[:, -1].float().cpu()
             torch.cuda.empty_cache()
 
     def kl(a, b):
