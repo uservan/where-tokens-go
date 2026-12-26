@@ -49,3 +49,23 @@ this path.
 
 Next discriminating test (not run): locate the first layer and pass where split and unsplit hidden states diverge at
 depth 5 in fp32, by comparing per-pass core outputs for the cue token.
+
+## Where the depth-5 discrepancy arises (fp32, `divergence_fp32_d5_summary.json`)
+
+Max relative difference of the cue-token hidden state, one-shot forward vs cached step, on 2 GPQA questions × 2 prompt
+lengths:
+
+| | prelude | pass 1 | pass 2 | pass 3 | pass 4 | pass 5 | coda |
+|---|---|---|---|---|---|---|---|
+| range | ~1e-6 | 1e-6 – 1e-4 | 1e-5 – 3e-3 | 2e-3 – 1e-2 | 2e-3 – 1e-2 | 8e-3 – 6e-2 | 3e-3 – 4e-2 |
+
+The prelude and pass 1 agree to about fp32 precision. The gap then grows roughly ten-fold per additional pass. Two
+explanations fit:
+
+1. Iterating the shared core amplifies fp32-level differences between the chunked and one-shot computations. The
+   looped map is sensitive to small perturbations.
+2. There is a small implementation difference in how passes ≥ 2 use cached states, for example the message gate.
+
+Separating these would need an fp64 run or a code-level check of the cached message path. Either way, cached D-pass
+decoding is not reproducible to the tolerance the protocol requires, so D1 remains isolated. This affects only the HF
+path.
