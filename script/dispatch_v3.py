@@ -6,6 +6,7 @@ A lane is done when outputs/logs/v3.log has '[v3] TAG all done'; if its job vani
 Lanes listed in "busy" (tag -> [job, gpu]) are treated as already running.
   nohup python script/dispatch_v3.py > outputs/logs/dispatch_v3.out 2>&1 &
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -56,7 +57,7 @@ while True:
         if not pick:
             continue
         j, gs = pick
-        port = 32000 + 20 * i + gs[0]
+        port = 33000 + (int(hashlib.sha1(t.encode()).hexdigest(), 16) % 1500) * 4 + gs[0]  # stable per lane tag
         cmd = L["cmd"].format(gpu=gs[0], gpus=",".join(map(str, gs)), port=port)
         subprocess.Popen(f"nohup srun --jobid={j} --overlap --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
         state[t] = {"job": j, "gpus": gs, "t": time.strftime("%m-%d %H:%M")}
