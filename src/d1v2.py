@@ -248,11 +248,50 @@ def validate_fp32(model, tok, frame, out):
     print(json.dumps({k: v for k, v in rep.items() if k != "criterion"}, indent=1))
 
 
+def locate_divergence(model, tok, frame, out):
+    """fp32, depth 5: per decoder-layer call, last-position output of a one-shot forward vs the cached cue step."""
+    prompts = long_prompts(tok, frame)
+    model.float()
+    set_depth(model, D)
+    layers = [m for m in model.modules() if type(m).__name__.endswith("DecoderLayer")]
+    rec = []
+
+    def hook(mod, inp, outp):
+        h = outp[0] if isinstance(outp, tuple) else outp
+        rec.append((type(mod).__name__, h[:, -1].detach().float().cpu()))
+
+    hs = [m.register_forward_hook(hook) for m in layers]
+    res = []
+    for p in prompts[:4]:
+        ids = torch.tensor([p["ids"]], device="cuda")
+        rec.clear()
+        model(input_ids=ids, logits_to_keep=1)
+        full = list(rec)
+        c = model(input_ids=ids[:, :-1], use_cache=True, logits_to_keep=1)
+        c = c.past_key_values if hasattr(c, "past_key_values") else c.cache
+        rec.clear()
+        model(input_ids=ids[:, -1:], cache=c, use_cache=True)
+        step = list(rec)
+        diffs = [dict(call=i, cls=a[0], max_abs=float((a[1] - b[1]).abs().max()),
+                      rel=float((a[1] - b[1]).norm() / (a[1].norm() + 1e-9))) for i, (a, b) in enumerate(zip(full, step))]
+        first = next((d for d in diffs if d["rel"] > 1e-4), None)
+        res.append(dict(dataset=p["dataset"], L=p["L"], n_calls_full=len(full), n_calls_step=len(step), first_divergent=first,
+                        diffs=diffs))
+        del c
+        torch.cuda.empty_cache()
+    for h in hs:
+        h.remove()
+    json.dump(res, open(f"{out}/divergence_fp32_d{D}.json", "w"), indent=1)
+    for r in res:
+        print(r["dataset"], r["L"], r["n_calls_full"], r["n_calls_step"], r["first_divergent"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--validate2", action="store_true")
     ap.add_argument("--validate3", action="store_true")
     ap.add_argument("--validate-fp32", action="store_true")
+    ap.add_argument("--locate", action="store_true")
     ap.add_argument("--arms", default="SS,DS,SD,DD")
     ap.add_argument("--select", default="w1", choices=["w1", "full", "cap32k"])
     ap.add_argument("--datasets", default="gpqa,olympiad,math500")
@@ -273,6 +312,8 @@ def main():
             return validate2(model, tok, frame, a.out)
         if a.validate3:
             return validate3(model, tok, frame, a.out)
+        if a.locate:
+            return locate_divergence(model, tok, frame, a.out)
         if a.validate_fp32:
             return validate_fp32(model, tok, frame, a.out)
         run(model, tok, frame, a)

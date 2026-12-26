@@ -24,6 +24,12 @@
  },
  "lanes": [
   {
+   "tag": "v2d1locate",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/py_lane.sh v2d1locate {gpu} 'src/d1v2.py --locate --out outputs/phase_d_v2/d1'"
+  },
+  {
    "tag": "v2d1valfp32",
    "ngpu": 1,
    "hopper": true,
