@@ -23,4 +23,4 @@ depth on unselected traces. Tables: `e2_summary.csv`, `e2_paired.csv`; code `src
 - So depth can partly rescue a trace that is already looping, and the D2 advantage on hard sets is concentrated in
   avoiding or escaping runaway traces (`reanalysis_*/truncation.csv`). Whether depth also improves reasoning on traces
   that never loop is only weakly supported (control effect, neither-truncated D2 pairs).
-- Dory E2 follows once Dory wave-1 D2 completes.
+- Dory: see `e2_summary.csv` and `../REPORT.md` (no rescue at depth 4).
