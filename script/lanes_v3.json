@@ -956,6 +956,78 @@
     "g1pilot_dory"
    ],
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1dory1_1 'g1_gen.py --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g5s1_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g5s1_tml 'g5_run.py --stage s1'"
+  },
+  {
+   "tag": "g5dd_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g5s1_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g5dd_tml 'g5_run.py --stage dd'"
+  },
+  {
+   "tag": "g5s2_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g5dd_tml"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g5s2_tml 'g5_run.py --stage s2'"
+  },
+  {
+   "tag": "g5s1_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g5s1_dory 'g5_run.py --stage s1'"
+  },
+  {
+   "tag": "g5dd_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g5s1_dory"
+   ],
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g5dd_dory 'g5_run.py --stage dd'"
+  },
+  {
+   "tag": "g5s2_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g5dd_dory"
+   ],
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g5s2_dory 'g5_run.py --stage s2'"
+  },
+  {
+   "tag": "g3c1_tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g3c1_tml1 'g3_c1.py'"
+  },
+  {
+   "tag": "g3c1_tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g3c1_tml5 'g3_c1.py'"
+  },
+  {
+   "tag": "g3c1_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g3c1_dory1 'g3_c1.py'"
+  },
+  {
+   "tag": "g3c1_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g3c1_dory4 'g3_c1.py'"
   }
  ]
 }

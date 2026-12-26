@@ -58,6 +58,60 @@ def test_g1_manifest():
     assert all(len(v) == 1 for v in groups.values())  # related variants share a split
 
 
+
+def test_g4_boundaries():
+    import os
+    from g4_run import variants
+    fn = "outputs/phase_g/g3/pairs_g0.jsonl"
+    if not os.path.exists(fn):
+        return
+    for r in map(json.loads, open(fn)):
+        if not r["g4"]:
+            continue
+        v = variants(r)
+        g = r["g4"]
+        assert v["D_restored"].startswith(v["D_intact"]) and v["D_neutral"].startswith(v["D_intact"])
+        assert v["D_corrupt"].startswith(v["D_intact"]) and v["S_intact"].startswith(v["S_deleted"])
+        assert v["D_restored"][len(v["D_intact"]):].strip() == g["step_text"].strip()
+        assert g["value"] in g["step_text"] and g["corrupted_text"] != g["step_text"]
+        assert len(v["D_restored"]) - len(v["D_corrupt"]) in (-1, 0, 1)
+
+
+def test_bootstrap_clustering():
+    import numpy as np
+    from g2_stats import strat_boot
+    v = [1.0] * 50 + [0.0] * 50
+    pt, lo, hi, p = strat_boot(v, [("a",)] * 50 + [("b",)] * 50, b=500)
+    assert abs(pt - 0.5) < 1e-9 and lo == hi == 0.5  # within-stratum constant -> no resampling variance
+    pt, lo, hi, p = strat_boot(list(np.random.default_rng(0).normal(0, 1, 200)), [("a",)] * 200, b=500)
+    assert lo < pt < hi
+
+
+def test_decompose_sums_to_gap():
+    from g_baseline import decompose
+    rows = []
+    import random
+    rng = random.Random(0)
+    for q in range(30):
+        for s in range(3):
+            for P in (1, 5):
+                rows.append(dict(model="tml", dataset="x", qid=f"q{q}", seed=s, P=P, correct=rng.random() < .6,
+                                 natural=rng.random() < .9, capped=rng.random() < .1, n_gen=rng.randint(100, 9000),
+                                 n_reason=rng.randint(50, 8000), n_final=rng.randint(0, 99)))
+    from g_baseline import pair_rows
+    summ, strat = decompose(pair_rows(rows, 1, 5), dict(model="tml", dataset="x"))
+    for meas in ("n_gen", "n_reason", "n_final"):
+        s = [r for r in strat if r["measure"] == meas]
+        assert abs(sum(r["contribution"] for r in s) - s[0]["gap"]) < 1.0  # rounded terms
+
+
+def test_g2_cap_and_resume_keys():
+    from c_run import sha
+    assert sha(["tml", 5, "q", 1701, 32768]) == sha(["tml", 5, "q", 1701, 32768])
+    from g5_run import WINDOWS, CAP, PREFIX
+    assert all(PREFIX + W < CAP for W in WINDOWS)
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

@@ -231,14 +231,20 @@ def g4_candidate(m, q_text, s_reason, d_reason, d_final, S, D, steps, gold, tok_
             continue
         v = Fraction(eq["value"])
         sign = 1 if int(sha(["g4c", text])[:4], 16) % 2 else -1
-        raw = eq["raw"]
+        raw = eq["raw"].rstrip(",")
         if "." in raw:  # perturb the last decimal digit
             ip, fp = raw.split(".")
             cand = [Fraction(raw) + sign * Fraction(1, 10 ** len(fp)), Fraction(raw) - sign * Fraction(1, 10 ** len(fp))]
             fmt = lambda c: f"{float(c):.{len(fp)}f}"
         else:
-            cand = [v + sign, v - sign] if v.denominator == 1 else [Fraction(v.numerator + sign, v.denominator), Fraction(v.numerator - sign, v.denominator)]
-            fmt = lambda c: str(c.numerator) if c.denominator == 1 else f"{c.numerator}/{c.denominator}"
+            if "/" in raw:  # keep the written (unreduced) denominator
+                num, den = (int(x) for x in raw.replace(",", "").split("/"))
+                cand = [(num + sign, den), (num - sign, den)]
+                cand = [Fraction(*x) for x in cand if x[0] != 0]
+                fmt = lambda c, den=den: f"{c * den}/{den}"
+            else:
+                cand = [v + sign, v - sign]
+                fmt = lambda c, comma="," in raw: f"{int(c):,}" if comma else str(int(c))
         cv = next(c for c in cand if c not in {Fraction(x) for x in st["vals"]} and c not in goldv)
         i = text.find(raw, text.find(eq["lhs"][-20:]) if eq["lhs"] else 0)
         if i < 0:
