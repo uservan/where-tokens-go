@@ -56,7 +56,7 @@ def q(x, p):
     return x[min(len(x) - 1, int(p * len(x)))] if x else float("nan")
 
 
-def features(raw_dirs, cache, shard=None, nshard=1):
+def features(raw_dirs, cache, shard=None, nshard=1, cache_only=False):
     """-> list of row features (one per unique continuation). Cache = {cache} plus shard files {cache}.s*; with --shard
     only rows with sha1(uid) % nshard == shard are scored (into {cache}.s{shard}) and nothing else is returned."""
     have = {}
@@ -78,6 +78,8 @@ def features(raw_dirs, cache, shard=None, nshard=1):
                         continue
                     seen.add(uid)
                     if shard is not None and int(hashlib.sha1(uid.encode()).hexdigest(), 16) % nshard != shard:
+                        continue
+                    if uid not in have and cache_only:
                         continue
                     if uid not in have:
                         m = r["model"]
@@ -105,10 +107,11 @@ def main():
     ap.add_argument("--cache", default="outputs/phase_f/decomposition/features.jsonl")
     ap.add_argument("--shard", type=int, default=None)
     ap.add_argument("--nshard", type=int, default=1)
+    ap.add_argument("--cache_only", action="store_true", help="aggregate cached rows only (interim)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(os.path.dirname(a.cache), exist_ok=True)
-    rows = features(a.raw, a.cache, a.shard, a.nshard)
+    rows = features(a.raw, a.cache, a.shard, a.nshard, a.cache_only)
     if a.shard is not None:
         return
     pairs = collections.defaultdict(dict)
