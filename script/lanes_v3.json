@@ -752,6 +752,116 @@
    "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g2s_tml5 'g2_score.py'"
   },
   {
+   "tag": "gprobe",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} gprobe 'g_probe.py tml dory'"
+  },
+  {
+   "tag": "gprobe2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} gprobe2 'g_probe.py tml dory'"
+  },
+  {
+   "tag": "gprobe3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} gprobe3 'g_probe.py tml dory'"
+  },
+  {
+   "tag": "g2s2_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g2s2_dory4 'g2_score.py'"
+  },
+  {
+   "tag": "g2s2_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g2s2_dory1 'g2_score.py'"
+  },
+  {
+   "tag": "g2s2_dory2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 2 g2s2_dory2 'g2_score.py'"
+  },
+  {
+   "tag": "g6val_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g6ref_tml",
+    "g2s_tml5"
+   ],
+   "cmd": "bash script/run_local.sh {gpu} g6val_tml 'g6_patch.py --model tml --validate' 'g6_patch.py --model tml'"
+  },
+  {
+   "tag": "g6val_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g6ref_dory",
+    "g2s2_dory4"
+   ],
+   "cmd": "bash script/run_local.sh {gpu} g6val_dory 'g6_patch.py --model dory --validate' 'g6_patch.py --model dory'"
+  },
+  {
+   "tag": "g3s_tml_a0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_a0 'g3_score.py --model tml --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g3s_tml_a1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_a1 'g3_score.py --model tml --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g3s_dory_a0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_dory_a0 'g3_score.py --model dory --shard 0 --nshard 1'"
+  },
+  {
+   "tag": "g4a_tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g4a_tml1 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4a_tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g4a_tml5 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4a_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g4a_dory1 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4a_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g4a_dory4 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g6ref_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g6ref_tml 'g6_ref.py'"
+  },
+  {
+   "tag": "g6ref_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 g6ref_dory 'g6_ref.py'"
+  },
+  {
    "tag": "g2s_dory1",
    "ngpu": 1,
    "hopper": true,
@@ -768,6 +878,30 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g2s_dory4 'g2_score.py'"
+  },
+  {
+   "tag": "g2cot_tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g2cot_tml1 'g2_cot.py'"
+  },
+  {
+   "tag": "g2cot_tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g2cot_tml5 'g2_cot.py'"
+  },
+  {
+   "tag": "g2cot_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g2cot_dory1 'g2_cot.py'"
+  },
+  {
+   "tag": "g2cot_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 g2cot_dory4 'g2_cot.py'"
   },
   {
    "tag": "g1tml5_1",
@@ -822,30 +956,6 @@
     "g1pilot_dory"
    ],
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g1dory1_1 'g1_gen.py --shard 1 --nshard 2'"
-  },
-  {
-   "tag": "g2cot_tml1",
-   "ngpu": 1,
-   "hopper": true,
-   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g2cot_tml1 'g2_cot.py'"
-  },
-  {
-   "tag": "g2cot_tml5",
-   "ngpu": 1,
-   "hopper": true,
-   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g2cot_tml5 'g2_cot.py'"
-  },
-  {
-   "tag": "g2cot_dory1",
-   "ngpu": 1,
-   "hopper": true,
-   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 g2cot_dory1 'g2_cot.py'"
-  },
-  {
-   "tag": "g2cot_dory4",
-   "ngpu": 1,
-   "hopper": true,
-   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 g2cot_dory4 'g2_cot.py'"
   }
  ]
 }

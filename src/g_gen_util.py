@@ -74,6 +74,25 @@ class Client:
                     raise
                 time.sleep(3)
 
+    def seq_lp(self, ids, start):
+        """Raw (T = 1) log-probs of ids[start:] given the preceding ids."""
+        for att in range(5):
+            try:
+                if self.backend == "sglang":
+                    r = requests.post(f"{self.url}/generate", json={"input_ids": ids, "sampling_params": {"temperature": 1.0, "max_new_tokens": 1},
+                                                                  "return_logprob": True, "logprob_start_len": start - 1}, timeout=1200).json()
+                    rows = r["meta_info"]["input_token_logprobs"][-(len(ids) - start):]
+                    assert [x[1] for x in rows] == ids[start:]
+                    return [x[0] for x in rows]
+                r = requests.post(f"{self.url}/v1/completions", json={"model": self.served, "prompt": ids, "max_tokens": 1, "temperature": 1.0,
+                                                                    "prompt_logprobs": 1}, timeout=1200).json()
+                pl = r["choices"][0]["prompt_logprobs"][start:]
+                return [d[str(t)]["logprob"] for t, d in zip(ids[start:], pl)]
+            except Exception:
+                if att == 4:
+                    raise
+                time.sleep(3)
+
 
 def run_pool(jobs, fn, path, conc, tag, every=200):
     """Run fn(job) -> record dict in a thread pool, appending JSON lines to path."""

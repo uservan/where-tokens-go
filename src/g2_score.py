@@ -5,8 +5,10 @@ contains only the hint sentence (empty for "none"), is closed, and the answer op
 answer boundary for every condition. Next-token RAW log-probabilities (temperature 1) of the four labels:
   TML / SGLang: exact gather (token_ids_logprob);  Dory / vLLM: top-4096 list (server --max-logprobs 4096); a label
   outside the list is recorded as missing (never zero).
-Token-boundary check at start-up: encode(prefix + label) == encode(prefix) + [label id] for all four labels on 50
-instances per family; the run aborts otherwise.
+Token-boundary check at start-up: the canonical encodings of prefix + label for the four labels share all ids but one
+final token (TML: the label; Dory: the label merged with the opener's brace, e.g. '{A'), identical across 50 instances
+per family and all conditions; the run aborts otherwise. Scores are thus full-sequence log-likelihoods of the
+canonical label encodings.
   bash script/run_v3.sh G PORT tml 3 g2s_tml3 'g2_score.py'   -> outputs/phase_g/g2/scores_{m}_p{P}.jsonl
 """
 import argparse
@@ -43,21 +45,30 @@ def main():
     a = ap.parse_args()
     m, P = a.model, a.depth
     tok = AutoTokenizer.from_pretrained(MODELS[m]["repo"], trust_remote_code=True)
-    lab_ids = [tok(x, add_special_tokens=False)["input_ids"] for x in LAB]
-    assert all(len(x) == 1 for x in lab_ids), lab_ids
-    lab_ids = [x[0] for x in lab_ids]
     inst = [json.loads(l) for l in open(f"{OUT}/instances.jsonl")]
-    per = {}
-    for r in inst:  # token-boundary validation: first 50 instances per family, all conditions, world A and B
+
+    def canon(prompt, hint):
+        """Canonical encodings of prefix+label for the four labels -> (shared ids, [label token id] x 4).
+        Labels must differ in exactly one final token after the shared ids (TML: 'A'; Dory: '{A' merges the opener's
+        brace); otherwise the run aborts (sequence scoring would be needed)."""
+        p, _ = build(tok, m, prompt, hint)
+        encs = [p + tok(prefix_text(m, hint) + x, add_special_tokens=False)["input_ids"] for x in LAB]
+        c = 0
+        while all(len(e) > c for e in encs) and len({e[c] for e in encs}) == 1:
+            c += 1
+        assert all(len(e) == c + 1 for e in encs), (m, [e[c:] for e in encs])
+        return encs[0][:c], [e[c] for e in encs]
+
+    per, lab_set = {}, set()
+    for r in inst:  # token-boundary validation: first 50 instances per family, all conditions, both worlds
         if per.get(r["family"], 0) >= 50:
             continue
         per[r["family"]] = per.get(r["family"], 0) + 1
         for w in r["worlds"].values():
             for cond in CONDS:
-                _, a_ids = build(tok, m, w["prompt_text"], w["hints"][cond])
-                for x, i in zip(LAB, lab_ids):
-                    full = tok(prefix_text(m, w["hints"][cond]) + x, add_special_tokens=False)["input_ids"]
-                    assert full == a_ids + [i], (m, r["base"], cond, x)
+                lab_set.add(tuple(canon(w["prompt_text"], w["hints"][cond])[1]))
+    assert len(lab_set) == 1, lab_set  # identical label tokens across instances and conditions
+    lab_ids = list(lab_set.pop())
     path = f"{OUT}/scores_{m}_p{P}.jsonl"
     done = {(x["base"], x["world"], x["cond"]) for x in map(json.loads, open(path))} if os.path.exists(path) else set()
     jobs = [(r, w, c) for r in inst for w in ("A", "B") for c in CONDS if (r["base"], w, c) not in done]
@@ -70,8 +81,7 @@ def main():
     def one(j):
         r, w, c = j
         W = r["worlds"][w]
-        p, s = build(tok, m, W["prompt_text"], W["hints"][c])
-        x = p + s
+        x, _ = canon(W["prompt_text"], W["hints"][c])
         for att in range(5):
             try:
                 if a.backend == "sglang":

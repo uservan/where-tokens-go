@@ -1,0 +1,11 @@
+model,split,depth,both_worlds_correct,n
+tml,heldout,1,0.0407,2014
+tml,heldout,2,0.0834,2014
+tml,heldout,3,0.1013,2014
+tml,heldout,4,0.1212,2014
+tml,heldout,5,0.1212,2014
+tml,dev,1,0.0539,1986
+tml,dev,2,0.0977,1986
+tml,dev,3,0.1173,1986
+tml,dev,4,0.1294,1986
+tml,dev,5,0.1269,1986

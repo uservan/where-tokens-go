@@ -46,6 +46,8 @@ def get_loops(model, key):
 
 def load(key, n, device="cuda", attn="kernels-community/flash-attn3"):
     spec = MODELS[key]
+    if key == "tml" and "flash" in attn:
+        attn = "eager"  # Inkling2Loop supports neither flash-attn nor SDPA in HF (per-token sinks)
     cfg = AutoConfig.from_pretrained(spec["repo"], trust_remote_code=True)
     set_loops(cfg, key, n)
     model = spec["auto"].from_pretrained(

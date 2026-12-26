@@ -1,0 +1,5 @@
+model,split,stratum,estimate,lo,hi,p,n
+tml,heldout,low,0.0192,-0.0009,0.0386,0.05639,1894
+tml,heldout,high,0.0833,-0.0125,0.175,0.09129,120
+tml,dev,low,0.0162,-0.0044,0.0365,0.11859,1856
+tml,dev,high,0.0423,-0.0462,0.1346,0.38246,130
