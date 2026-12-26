@@ -95,6 +95,8 @@ def main():
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--concurrency", type=int, default=128)
+    ap.add_argument("--sub", type=int, default=0)
+    ap.add_argument("--nsub", type=int, default=1)
     ap.add_argument("--done_dirs", default="", help="comma list of earlier v2 output dirs whose exact keys are skipped")
     ap.add_argument("--dry", action="store_true", help="count jobs and reuse only")
     ap.add_argument("--out", required=True)
@@ -132,6 +134,10 @@ def main():
         v3 = {(r["dataset"], r["qid"]): r for r in map(json.loads, open(f"outputs/prob_v3/frame_{m}_questions.jsonl"))}
     os.makedirs(a.out, exist_ok=True)
     path = f"{a.out}/{m}_cont{P}.s{a.shard}of{a.nshard}.jsonl"
+    if a.nsub > 1:  # split a shard further (e.g. to move work off a throttled GPU); keys stay identical
+        rows_sub = {k for k in sel if int(hashlib.sha1(("sub" + k[1]).encode()).hexdigest(), 16) % a.nsub == a.sub}
+        sel = {k: v for k, v in sel.items() if k in rows_sub}
+        path = f"{a.out}/{m}_cont{P}.s{a.shard}of{a.nshard}.sub{a.sub}of{a.nsub}.jsonl"
     done = {json.loads(l)["key2"] for l in open(path)} if os.path.exists(path) else set()
     prior = set()  # exact keys already generated in earlier v2 runs (not copied: the analysis reads those dirs directly)
     for d in a.done_dirs.split(",") if a.done_dirs else []:
