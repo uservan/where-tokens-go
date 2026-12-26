@@ -1,0 +1,34 @@
+# D1 v2 validation — failed pre-registered criterion; D1 branch isolated (2026-12-25)
+
+Protocol §3.4: repeat split-vs-unsplit controls on representative long prompts and compare logits against a same-depth
+numerical reference before trusting mixed-depth results. Code: `src/d1v2.py --validate2 / --validate3`.
+
+Prompts: 2 GPQA + 2 OlympiadBench D1 wave-1 items, question + 2,048 or 8,192 tokens of the shallow source
+reasoning (2.1k–8.6k tokens), split at the last token, TML HF eager attention, bf16.
+
+**validate2** (padded same-depth forward as reference; criterion KL(split) ≤ max(3·KL(ref), 1e-3) and argmax equal):
+13/16 pass. The 3 failures are prompts whose padded reference difference was exactly 0. There split KL was
+0.006 / 0.001 / 0.0015 with argmax equal. Greedy 32-token continuations identical in 12/16.
+
+**validate3** (fp32 reference, same eager path; criterion committed in 81c3925 before running):
+(a) argmax(split) = argmax(fp32) whenever argmax(full bf16) = argmax(fp32): **pass (16/16)**;
+(b) mean KL(fp32‖split) ≤ 2·mean KL(fp32‖full) + 1e-4 per depth: **depth 1 fail** (0.00088 vs limit 0.00077),
+depth 5 pass (0.00060 vs 0.00125);
+(c) max KL(fp32‖split) ≤ 0.01: pass (max 0.0048). **Overall: fail.**
+
+The depth-1 failure is driven by one OlympiadBench 2k prompt: KL(split) 4.8e-3 vs KL(full) 8.3e-4. All other
+prompts are within ~2× of the full bf16 error, and some are below it. Persistent-state audit
+(`state_audit_summary.json`): split and full caches have the same layout (24 / 72 layers; keys, values, four
+short-conv states, cumulative linear length, sliding-window tensor). Element-wise differences are of bf16 magnitude.
+SD synthesis copies pass-1 core layers 6–17 into layers 24–71.
+
+**Decision (protocol §3.5).** The pre-registered criterion failed, so D1 generation at scale is not run and no
+mixed-depth (DS/SD) estimate is reported from the v2 path. The likely cause is numerical: chunked (N−1)+1 prefill
+in bf16 differs from a one-shot prefill by more than bf16-vs-fp32 noise on one prompt. This is not established,
+and loosening the threshold after seeing the result would not be a valid test. Resources go to D2 and E2.
+68 rows already written by an SS/DS lane (`outputs/phase_d_v2/d1/`, local only) before this decision are not analyzed.
+
+To unblock D1 later: run the split path in fp32 (or with a one-shot prefill of the full prompt at P_prompt and a
+recomputed cue step at P_decode), re-validate with the same criterion, then run the held lanes in
+`script/lanes_d1v2_held.json`. The D1 pilot (`results/phase_d/d1`) remains as reported, with the reasoning
+recount noted in `results/phase_d_v2/reanalysis_pilot/REPORT.md`.

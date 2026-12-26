@@ -1,0 +1,82 @@
+{
+ "1": {
+  "n_layers": 24,
+  "state_types": [
+   "_sliding_window_tensor",
+   "conv_states[0]",
+   "conv_states[1]",
+   "conv_states[2]",
+   "conv_states[3]",
+   "cumulative_length_linear",
+   "keys",
+   "values"
+  ],
+  "max_abs_by_role": {
+   "prelude:keys": 0.921875,
+   "prelude:values": 0.7578125,
+   "prelude:_sliding_window_tensor": 0,
+   "prelude:conv_states": 0.25,
+   "prelude:cumulative_length_linear": 0,
+   "core_p1:keys": 7.125,
+   "core_p1:values": 4.95703125,
+   "core_p1:_sliding_window_tensor": 0,
+   "core_p1:conv_states": 1.048828125,
+   "core_p1:cumulative_length_linear": 0,
+   "coda:keys": 8.171875,
+   "coda:values": 9.74609375,
+   "coda:_sliding_window_tensor": 0,
+   "coda:conv_states": 0.546875,
+   "coda:cumulative_length_linear": 0
+  }
+ },
+ "5": {
+  "n_layers": 72,
+  "state_types": [
+   "_sliding_window_tensor",
+   "conv_states[0]",
+   "conv_states[1]",
+   "conv_states[2]",
+   "conv_states[3]",
+   "cumulative_length_linear",
+   "keys",
+   "values"
+  ],
+  "max_abs_by_role": {
+   "prelude:keys": 0.921875,
+   "prelude:values": 0.7578125,
+   "prelude:_sliding_window_tensor": 0,
+   "prelude:conv_states": 0.25,
+   "prelude:cumulative_length_linear": 0,
+   "core_p1:keys": 7.125,
+   "core_p1:values": 4.95703125,
+   "core_p1:_sliding_window_tensor": 0,
+   "core_p1:conv_states": 1.048828125,
+   "core_p1:cumulative_length_linear": 0,
+   "coda:keys": 13.90625,
+   "coda:values": 12.171875,
+   "coda:_sliding_window_tensor": 0,
+   "coda:conv_states": 1.75,
+   "coda:cumulative_length_linear": 0,
+   "core_p2:keys": 13.9375,
+   "core_p2:values": 10.609375,
+   "core_p2:_sliding_window_tensor": 0,
+   "core_p2:conv_states": 2.73046875,
+   "core_p2:cumulative_length_linear": 0,
+   "core_p3:keys": 15.25390625,
+   "core_p3:values": 14.8125,
+   "core_p3:_sliding_window_tensor": 0,
+   "core_p3:conv_states": 1.34765625,
+   "core_p3:cumulative_length_linear": 0,
+   "core_p4:keys": 14.21875,
+   "core_p4:values": 13.125,
+   "core_p4:_sliding_window_tensor": 0,
+   "core_p4:conv_states": 1.7109375,
+   "core_p4:cumulative_length_linear": 0,
+   "core_p5:keys": 19.375,
+   "core_p5:values": 12.53125,
+   "core_p5:_sliding_window_tensor": 0,
+   "core_p5:conv_states": 1.953125,
+   "core_p5:cumulative_length_linear": 0
+  }
+ }
+}
