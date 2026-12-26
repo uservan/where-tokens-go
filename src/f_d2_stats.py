@@ -52,7 +52,7 @@ def main():
                 srct[u] = r.get("src_trunc", False)
                 keep.add(u)
     pairs = collections.defaultdict(dict)
-    for l in open(a.cache):
+    for l in (l for cf_ in [a.cache] + sorted(glob.glob(a.cache + ".s*")) if os.path.exists(cf_) for l in open(cf_)):
         r = json.loads(l)
         if r["uid"] in keep and r["site"] in SITES:
             pairs[(r["model"], r["dataset"], r["src"], r["site"], r["qid"], r["rep"], r["ph"])].setdefault(r["P"], r)
@@ -123,6 +123,8 @@ def main():
     for i, adj in zip(ps, holm([out[i]["p"] for i in ps])):
         out[i]["p_holm"] = round(adj, 4)
     for name, data in (("ratio", out), ("variance", var), ("coverage", cov)):
+        if not data:
+            continue
         with open(f"{a.out}/{name}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0]))
             w.writeheader()
