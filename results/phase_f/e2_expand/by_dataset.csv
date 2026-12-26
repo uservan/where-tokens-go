@@ -1,0 +1,12 @@
+model,dataset,n_pairs,case_minus_control,case_deep_minus_shallow
+tml,aime,9,0.2778,0.3889
+tml,gpqa,48,0.0417,0.1979
+tml,gsm8k,1,0.0,0.0
+tml,math500,14,-0.0357,0.0714
+tml,mmlupro,14,0.0357,0.0714
+tml,olympiad,34,0.3235,0.2941
+dory,aime,7,0.3571,0.4286
+dory,gpqa,37,-0.0405,0.0
+dory,math500,9,0.0,0.0
+dory,mmlupro,9,0.0,0.0
+dory,olympiad,44,0.0795,0.0568
