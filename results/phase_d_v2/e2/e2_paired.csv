@@ -1,0 +1,16 @@
+model,contrast,metric,n,diff,lo,hi
+tml,deep-shallow|control,answered,40,0.15,0.05,0.2625
+tml,deep-shallow|control,correct,40,0.175,0.0625,0.2875
+tml,deep-shallow|control,capped,40,-0.15,-0.2625,-0.05
+tml,deep-shallow|control,t_answer,40,-2810.0625,-4580.275,-1175.4375
+tml,deep-shallow|control,rep8,40,-0.0546,-0.102,-0.0096
+tml,deep-shallow|trunc,answered,40,0.3375,0.2125,0.4625
+tml,deep-shallow|trunc,correct,40,0.3375,0.2125,0.475
+tml,deep-shallow|trunc,capped,40,-0.3375,-0.475,-0.2125
+tml,deep-shallow|trunc,t_answer,40,-2588.1625,-3845.6625,-1495.8
+tml,deep-shallow|trunc,rep8,40,-0.1448,-0.2372,-0.065
+tml,trunc_minus_control,answered,40,0.1875,-0.0125,0.375
+tml,trunc_minus_control,correct,40,0.1625,-0.0375,0.3625
+tml,trunc_minus_control,capped,40,-0.1875,-0.3625,0.0125
+tml,trunc_minus_control,t_answer,40,221.9,-2101.6375,2745.2
+tml,trunc_minus_control,rep8,40,-0.0902,-0.1978,0.0115
