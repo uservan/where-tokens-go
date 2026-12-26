@@ -1,3 +1,5 @@
+> **Next run: [Phase F experiments](phase-f-experiments.md).** The Phase D instructions below are archived for reproducibility.
+
 # Phase D expansion — instructions for Opus
 
 **Run this plan next.** It supersedes earlier pilot quotas and ordering. Baseline commit dc6580c. See [D1](../results/phase_d/d1/PILOT.md), [D2](../results/phase_d/d2/INTERIM.md) and [C3 audit](../results/prob_v3/c3/AUDIT.md). This document specifies work to run, not completed results.
