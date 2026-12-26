@@ -22,7 +22,8 @@ import random
 from transformers import AutoTokenizer
 
 from d2_reanalysis import outcome
-from f3_run import OUT, TH_ALT, TH_ON, TH_REC, W, window_fracs
+from c_run import sha
+from f3_run import OUT, TH_ALT, TH_ON, TH_REC, W, onset, window_fracs
 from force_answer import DEEP
 from loops import MODELS
 
@@ -73,6 +74,8 @@ def main():
         if not st["s1"]:
             continue
         tok = AutoTokenizer.from_pretrained(MODELS[m]["repo"], trust_remote_code=True)
+        cal = json.load(open(f"{OUT}/calibration_{m}.json"))
+        sd = lambda *x: int(sha(["f3", m, *x])[:7], 16)
         cnt = lambda s: len(tok(s, add_special_tokens=False)["input_ids"])
         seg = {(r["arm"], r["seg"], r["dataset"], r["qid"], r["rep"]): r for s in st.values() for r in s}
         res = collections.defaultdict(dict)  # (ds, q, rep) -> arm -> metrics
@@ -100,18 +103,26 @@ def main():
             g = lambda arm, sg: seg.get((arm, sg, ds, q, rep))
             if g("DD", "full"):
                 res[k]["DD"] = finish([g("DD", "full")], [], ds, gold)
+            t_on = onset(R)
+            t_r = random.Random(sd(ds, q, rep, "RANDOM")).choice(cal["onset_times"])
+            has_event = {"EARLY": True, "RANDOM": t_r < len(R), "TRIGGER": t_on is not None, "SHAM": t_on is not None,
+                         "SUSTAIN": t_on is not None}
             for arm in ("EARLY", "RANDOM", "TRIGGER", "SHAM"):
                 w = g(arm, "win")
-                if w is None:
-                    if arm != "EARLY":
-                        res[k][arm] = dict(ss, event=False)
+                if not has_event[arm]:
+                    res[k][arm] = dict(ss, event=False)
                     continue
+                if w is None:
+                    continue  # event but window not generated yet (incomplete)
                 parts = [w] + ([g(arm, "fin")] if w["finish"] == "length" and g(arm, "fin") else [])
                 if w["finish"] == "length" and len(parts) == 1:
                     continue  # finish not yet generated
                 res[k][arm] = dict(finish(parts, R[:w["t"]], ds, gold), event=True, t=w["t"])
             sr = g("SUSTAIN", "rest")
-            res[k]["SUSTAIN"] = dict(finish([sr], R[:sr["t"]], ds, gold), event=True, t=sr["t"]) if sr else dict(ss, event=False)
+            if not has_event["SUSTAIN"]:
+                res[k]["SUSTAIN"] = dict(ss, event=False)
+            elif sr:
+                res[k]["SUSTAIN"] = dict(finish([sr], R[:sr["t"]], ds, gold), event=True, t=sr["t"])
         # arm summaries
         for arm in ARMS:
             v = [x[arm] for x in res.values() if arm in x]
@@ -147,6 +158,7 @@ def main():
                 for k, x in res.items():
                     if arm not in x:
                         continue
+                    x = x[arm]
                     ids = x["ids"]
                     endm = tok(("<|end_message|>" if m == "tml" else "</think>"), add_special_tokens=False)["input_ids"][0]
                     Rr = ids[:ids.index(endm)] if endm in ids else ids
