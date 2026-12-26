@@ -32,3 +32,20 @@ To unblock D1 later: run the split path in fp32 (or with a one-shot prefill of t
 recomputed cue step at P_decode), re-validate with the same criterion, then run the held lanes in
 `script/lanes_d1v2_held.json`. The D1 pilot (`results/phase_d/d1`) remains as reported, with the reasoning
 recount noted in `results/phase_d_v2/reanalysis_pilot/REPORT.md`.
+
+## fp32 split path (criterion committed before running: argmax equal 16/16 and max KL ≤ 1e-5)
+
+`validation_fp32.json`. **Depth 1: split = unsplit to fp32 precision** (KL < 2e-7, max |Δlogit| ≤ 0.04).
+**Depth 5: fails** — max KL 5.0e-5, max |Δlogit| up to 2.43 (8k OlympiadBench prompt) even in fp32. Argmax and greedy
+32-token continuations are identical in 16/16.
+
+A depth-dependent discrepancy that survives fp32 is not rounding noise. In the HF Inkling2Loop implementation,
+incremental decoding of the last token against a cache at 5 passes is not exactly equal to the one-shot forward at 5
+passes. Plausible sources are the inter-pass message gate or per-pass state handling over cached positions; this has not
+been isolated. The discrepancy is small for next-token choice, but it affects every cached D-pass decode, including
+ordinary DD generation, so the D1 arms cannot be certified as differing only by the intended prompt/decode depths.
+**D1 stays isolated.** The D2/E1/E2 results use the SGLang server (a separate implementation) and do not depend on
+this path.
+
+Next discriminating test (not run): locate the first layer and pass where split and unsplit hidden states diverge at
+depth 5 in fp32, by comparing per-pass core outputs for the cue token.

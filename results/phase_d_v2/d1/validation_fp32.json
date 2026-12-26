@@ -1,0 +1,167 @@
+{
+ "criterion": "fp32 split path (model upcast to fp32 for every forward), after validate3 failed in bf16.\n\n    Pre-registered criterion (fixed before running): on the same 8 long prompts at depths 1 and 5, fp32 split vs fp32\n    unsplit forward: argmax equal on 16/16 and max KL(full || split) <= 1e-5; greedy 32-token continuations reported.\n    ",
+ "rows": [
+  {
+   "depth": 1,
+   "dataset": "gpqa",
+   "qid": "gpqa-recs3PLPUEMiqg4P8",
+   "L": 2048,
+   "kl": 4.979152506967566e-12,
+   "argmax_equal": true,
+   "max_abs": 0.00016069412231445312,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "gpqa",
+   "qid": "gpqa-recs3PLPUEMiqg4P8",
+   "L": 8192,
+   "kl": -1.0569758401857143e-08,
+   "argmax_equal": true,
+   "max_abs": 0.008618831634521484,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "gpqa",
+   "qid": "gpqa-recv7GsQg3f0fvB1f",
+   "L": 2048,
+   "kl": -1.7751989389580558e-07,
+   "argmax_equal": true,
+   "max_abs": 2.574920654296875e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "gpqa",
+   "qid": "gpqa-recv7GsQg3f0fvB1f",
+   "L": 8192,
+   "kl": -9.846079030220722e-13,
+   "argmax_equal": true,
+   "max_abs": 2.4318695068359375e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "olympiad",
+   "qid": "olympiad-2891",
+   "L": 2048,
+   "kl": -1.2719785047465848e-07,
+   "argmax_equal": true,
+   "max_abs": 2.574920654296875e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "olympiad",
+   "qid": "olympiad-2891",
+   "L": 8192,
+   "kl": 7.41324583941605e-08,
+   "argmax_equal": true,
+   "max_abs": 2.5153160095214844e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "olympiad",
+   "qid": "olympiad-2612",
+   "L": 2048,
+   "kl": -3.525915559521309e-08,
+   "argmax_equal": true,
+   "max_abs": 2.09808349609375e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 1,
+   "dataset": "olympiad",
+   "qid": "olympiad-2612",
+   "L": 8192,
+   "kl": -3.0367843351086776e-08,
+   "argmax_equal": true,
+   "max_abs": 0.04336071014404297,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "gpqa",
+   "qid": "gpqa-recs3PLPUEMiqg4P8",
+   "L": 2048,
+   "kl": 2.6599811242533633e-09,
+   "argmax_equal": true,
+   "max_abs": 0.1043853759765625,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "gpqa",
+   "qid": "gpqa-recs3PLPUEMiqg4P8",
+   "L": 8192,
+   "kl": 2.107308887389081e-07,
+   "argmax_equal": true,
+   "max_abs": 0.8029251098632812,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "gpqa",
+   "qid": "gpqa-recv7GsQg3f0fvB1f",
+   "L": 2048,
+   "kl": 2.731484710238874e-05,
+   "argmax_equal": true,
+   "max_abs": 0.09428691864013672,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "gpqa",
+   "qid": "gpqa-recv7GsQg3f0fvB1f",
+   "L": 8192,
+   "kl": 2.2741228900002852e-09,
+   "argmax_equal": true,
+   "max_abs": 0.2654914855957031,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "olympiad",
+   "qid": "olympiad-2891",
+   "L": 2048,
+   "kl": 2.0903025870211422e-06,
+   "argmax_equal": true,
+   "max_abs": 0.05497455596923828,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "olympiad",
+   "qid": "olympiad-2891",
+   "L": 8192,
+   "kl": 4.9591995775699615e-05,
+   "argmax_equal": true,
+   "max_abs": 0.3138221502304077,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "olympiad",
+   "qid": "olympiad-2612",
+   "L": 2048,
+   "kl": 8.242127336188787e-08,
+   "argmax_equal": true,
+   "max_abs": 2.574920654296875e-05,
+   "greedy32_identical": true
+  },
+  {
+   "depth": 5,
+   "dataset": "olympiad",
+   "qid": "olympiad-2612",
+   "L": 8192,
+   "kl": 1.137291974373511e-06,
+   "argmax_equal": true,
+   "max_abs": 2.431386947631836,
+   "greedy32_identical": true
+  }
+ ],
+ "max_kl": 4.9591995775699615e-05,
+ "pass_": false
+}
