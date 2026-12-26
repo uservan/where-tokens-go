@@ -648,6 +648,12 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 2 f2dory2 'f2_score.py'"
+  },
+  {
+   "tag": "f1audit",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/f1_audit_lane.sh {gpus} {port}"
   }
  ]
 }
