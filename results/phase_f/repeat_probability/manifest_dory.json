@@ -1,0 +1,13 @@
+{
+ "model": "dory",
+ "items": {
+  "e2_legacy": 80,
+  "e2_new": 228,
+  "unselected": 200,
+  "math_ok": 100
+ },
+ "sites": 9378,
+ "sites_sha": "a9def73be1b8aa91",
+ "unselected_pool": 304,
+ "math_pool": 483
+}

@@ -478,6 +478,116 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 fd2dory1_2 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full3 --done_dirs outputs/phase_d_v2/d2,outputs/phase_d_v2/d2_seeds,outputs/phase_d_v2/d2_smoke --save_ids --shard 2 --nshard 3 --out outputs/phase_f/d2_3seeds'"
+  },
+  {
+   "tag": "f3tml_s1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 f3tml_s1 'f3_run.py --stage s1'"
+  },
+  {
+   "tag": "f3tml_dd",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 f3tml_dd 'f3_run.py --stage dd'"
+  },
+  {
+   "tag": "f3tml_dw",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "f3tml_s1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 f3tml_dw 'f3_run.py --stage dw'"
+  },
+  {
+   "tag": "f3tml_s2",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "f3tml_dd",
+    "f3tml_dw"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 f3tml_s2 'f3_run.py --stage s2'"
+  },
+  {
+   "tag": "f3dory_s1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 f3dory_s1 'f3_run.py --stage s1'"
+  },
+  {
+   "tag": "f3dory_dd",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 f3dory_dd 'f3_run.py --stage dd'"
+  },
+  {
+   "tag": "f3dory_dw",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "f3dory_s1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 4 f3dory_dw 'f3_run.py --stage dw'"
+  },
+  {
+   "tag": "f3dory_s2",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "f3dory_dd",
+    "f3dory_dw"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 f3dory_s2 'f3_run.py --stage s2'"
+  },
+  {
+   "tag": "f2tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 f2tml1 'f2_score.py'"
+  },
+  {
+   "tag": "f2tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 f2tml5 'f2_score.py'"
+  },
+  {
+   "tag": "f2tml2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 2 f2tml2 'f2_score.py'"
+  },
+  {
+   "tag": "f2tml3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 3 f2tml3 'f2_score.py'"
+  },
+  {
+   "tag": "f2tml4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 4 f2tml4 'f2_score.py'"
+  },
+  {
+   "tag": "f2dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 f2dory1 'f2_score.py'"
+  },
+  {
+   "tag": "f2dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 f2dory4 'f2_score.py'"
+  },
+  {
+   "tag": "f2dory2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 2 f2dory2 'f2_score.py'"
   }
  ]
 }

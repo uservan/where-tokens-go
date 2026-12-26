@@ -1,0 +1,13 @@
+{
+ "model": "tml",
+ "items": {
+  "e2_legacy": 80,
+  "e2_new": 320,
+  "unselected": 200,
+  "math_ok": 100
+ },
+ "sites": 7965,
+ "sites_sha": "f2c17f0346daf590",
+ "unselected_pool": 269,
+ "math_pool": 467
+}
