@@ -1,0 +1,5 @@
+model,flagged,n,making_progress,degenerate_loop,legitimate_verification,equations_or_boilerplate,productive_long,other
+tml,True,20,0,20,0,0,0,0
+tml,False,20,16,4,2,6,8,0
+dory,True,20,0,20,0,0,0,0
+dory,False,20,18,2,1,0,17,0
