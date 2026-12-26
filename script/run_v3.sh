@@ -8,7 +8,7 @@ export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src CTX=${CTX
 GPU=$1; PORT=$2; M=$3; P=$4; TAG=$5; shift 5
 MAIN=outputs/logs/v3.log; LOG=outputs/logs/v3srv_$TAG.log; rm -f $LOG
 case $M in
-  dory) bash script/vllm_dory_server.sh $GPU $P $PORT 0.85 > $LOG 2>&1 & B=vllm; READY="Application startup complete";;
+  dory) bash script/vllm_dory_server.sh $GPU $P $PORT 0.85 $VEXTRA > $LOG 2>&1 & B=vllm; READY="Application startup complete";;
   tml) bash script/sglang_tml_server.sh $GPU $P $PORT 0.8 > $LOG 2>&1 & B=sglang; READY="fired up";;
 esac
 until grep -qE "$READY|Traceback|RuntimeError" $LOG; do sleep 15; done
