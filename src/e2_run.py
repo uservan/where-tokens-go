@@ -41,6 +41,8 @@ def build_selection(m, n, out):
         for f in sorted(glob.glob(f"{d}/{m}_cont*.jsonl")):
             for l in open(f):
                 r = json.loads(l)
+                if not r.get("d2_w1", True):  # freeze on pilot + wave-1 items only (full-target rows still growing)
+                    continue
                 pk = (r["dataset"], r["qid"], r["src_passes"], r["site"], r["replicate"], r["prefix_hash"])
                 rows.setdefault(pk, {}).setdefault(r["cont_passes"], r)
     trunc, ctrl = [], collections.defaultdict(list)

@@ -30,6 +30,18 @@
    "cmd": "bash script/py_lane.sh v2d1valfp32 {gpu} 'src/d1v2.py --validate-fp32 --out outputs/phase_d_v2/d1'"
   },
   {
+   "tag": "e2tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 e2tml5 'e2_run.py --out outputs/phase_d_v2/e2'"
+  },
+  {
+   "tag": "e2tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 e2tml1 'e2_run.py --out outputs/phase_d_v2/e2'"
+  },
+  {
    "tag": "d2tml5",
    "ngpu": 1,
    "hopper": true,
