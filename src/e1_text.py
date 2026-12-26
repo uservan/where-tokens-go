@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--depth", type=int, required=True)
     ap.add_argument("--frame", default="outputs/phase_d_v2/frame/frame_questions.jsonl")
     ap.add_argument("--seeds", type=int, default=2)
+    ap.add_argument("--select", default="w1", choices=["w1", "w2"])
     ap.add_argument("--concurrency", type=int, default=96)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -54,7 +55,13 @@ def main():
     enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]
     from data import load_questions
     pre = enc(prefix_text("tml", "\x00").split("\x00")[0])
-    frame = [r for r in map(json.loads, open(a.frame)) if r["e1_w1"]]
+    frame = [json.loads(l) for l in open(a.frame)]
+    if a.select == "w1":
+        frame = [r for r in frame if r["e1_w1"]]
+    else:  # w2: next 60 OlympiadBench items unused by D2/D1/E1 wave 1 (frame order) + all 60 AIME items
+        oly = [r for r in sorted(frame, key=lambda r: r["order"]) if r["dataset"] == "olympiad"
+               and not (r["d2_w1"] or r["d1_w1"] or r["e1_w1"])][:60]
+        frame = oly + [r for r in frame if r["dataset"] == "aime"]
     sel = {(r["dataset"], r["qid"]): r for r in frame}
     prompts = {}
     for ds in {d for d, _ in sel}:

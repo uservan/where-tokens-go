@@ -340,6 +340,12 @@
     "v2d2dory1_1"
    ],
    "cmd": "bash script/run_v3.sh {gpu} {port} dory 1 v2d2fulldory1_1 'd2v2_run.py --datasets gpqa,olympiad,math500,aime,gsm8k,mmlupro --select full --shard 1 --nshard 2 --out outputs/phase_d_v2/d2'"
+  },
+  {
+   "tag": "e1w2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 e1w2d5 'e1_text.py --select w2 --out outputs/phase_d_v2/e1_w2'; bash script/run_v3.sh {gpu} {port} tml 1 e1w2d1 'e1_text.py --select w2 --out outputs/phase_d_v2/e1_w2'; echo \"[v3] e1w2 all done\" >> outputs/logs/v3.log"
   }
  ]
 }
