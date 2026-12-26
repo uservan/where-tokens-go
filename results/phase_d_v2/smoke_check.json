@@ -1,0 +1,189 @@
+{
+ "dory|aime|p1": {
+  "n": 25,
+  "correct": 19,
+  "ended": 19,
+  "prompt_hash_ok": 25,
+  "cap": 6
+ },
+ "dory|aime|p4": {
+  "n": 22,
+  "correct": 19,
+  "ended": 19,
+  "prompt_hash_ok": 22,
+  "cap": 3
+ },
+ "dory|gsm8k|p1": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25
+ },
+ "dory|gsm8k|p4": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25
+ },
+ "dory|mmlupro|p1": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25,
+  "gold_in_options": 25
+ },
+ "dory|mmlupro|p4": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25,
+  "gold_in_options": 25
+ },
+ "tml|aime|p1": {
+  "n": 25,
+  "correct": 16,
+  "ended": 17,
+  "prompt_hash_ok": 25,
+  "wrong": 1,
+  "cap": 8
+ },
+ "tml|aime|p5": {
+  "n": 25,
+  "correct": 21,
+  "ended": 21,
+  "prompt_hash_ok": 25,
+  "cap": 4
+ },
+ "tml|gsm8k|p1": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25
+ },
+ "tml|gsm8k|p5": {
+  "n": 25,
+  "correct": 25,
+  "ended": 25,
+  "prompt_hash_ok": 25
+ },
+ "tml|mmlupro|p1": {
+  "n": 25,
+  "correct": 21,
+  "ended": 25,
+  "prompt_hash_ok": 25,
+  "gold_in_options": 25,
+  "wrong": 4
+ },
+ "tml|mmlupro|p5": {
+  "n": 25,
+  "correct": 20,
+  "ended": 25,
+  "prompt_hash_ok": 25,
+  "gold_in_options": 25,
+  "wrong": 5
+ },
+ "examples": {
+  "dory|gsm8k": [
+   {
+    "gold": "15",
+    "tail": "\\boxed{15}",
+    "cat": "correct"
+   },
+   {
+    "gold": "15",
+    "tail": "\\boxed{15}",
+    "cat": "correct"
+   },
+   {
+    "gold": "15",
+    "tail": "\\boxed{15}",
+    "cat": "correct"
+   }
+  ],
+  "dory|aime": [
+   {
+    "gold": "237",
+    "tail": "\\boxed{237}",
+    "cat": "correct"
+   },
+   {
+    "gold": "16",
+    "tail": "\\boxed{16}",
+    "cat": "correct"
+   },
+   {
+    "gold": "16",
+    "tail": "ficient:\n\n\\[\n\\frac{9!}{6!2!1!}=252,\\quad\n\\frac{9!}{5!3!1!}=504,\\quad\n\\frac{9!}{4!3!2!}=1260.\n\\]\n\nThus\n\n\\[\nN=252+504+1260=2016.\n\\]\n\nSo the remainder when \\(N\\) is divided by \\(1000\\) is \\(\\boxed{16}\\).",
+    "cat": "correct"
+   }
+  ],
+  "dory|mmlupro": [
+   {
+    "gold": "E",
+    "tail": "\\boxed{E}",
+    "cat": "correct"
+   },
+   {
+    "gold": "E",
+    "tail": "\\boxed{E}",
+    "cat": "correct"
+   },
+   {
+    "gold": "A",
+    "tail": "\\boxed{A}",
+    "cat": "correct"
+   }
+  ],
+  "tml|gsm8k": [
+   {
+    "gold": "15",
+    "tail": "<|message_model|><|content_text|>\\boxed{15}<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "15",
+    "tail": "<|message_model|><|content_text|>\\boxed{15}<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "156",
+    "tail": "<|message_model|><|content_text|>\\boxed{156}<|end_message|>",
+    "cat": "correct"
+   }
+  ],
+  "tml|aime": [
+   {
+    "gold": "16",
+    "tail": "ese counts is multinomial:\n\n\\[\nN=\\frac{9!}{6!2!1!}+\\frac{9!}{5!3!1!}+\\frac{9!}{4!3!2!}\n=252+504+1260=2016.\n\\]\n\nThus the remainder when \\(N\\) is divided by \\(1000\\) is\n\n\\[\n\\boxed{16}.\n\\]<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "16",
+    "tail": "9!}{6!2!1!}=252,\n\\]\n\n\\[\n\\frac{9!}{5!3!1!}=504,\n\\]\n\n\\[\n\\frac{9!}{4!3!2!}=1260.\n\\]\n\nThus\n\n\\[\nN=252+504+1260=2016.\n\\]\n\nThe remainder when \\(N\\) is divided by \\(1000\\) is\n\n\\[\n\\boxed{16}.\n\\]<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "16",
+    "tail": " distinct players is\n\n\\[\n\\frac{9!}{c!\\,v!\\,s!}.\n\\]\n\nThus\n\n\\[\nN=\\frac{9!}{6!2!1!}+\\frac{9!}{5!3!1!}+\\frac{9!}{4!3!2!}\n=252+504+1260=2016.\n\\]\n\nTherefore,\n\n\\[\nN \\bmod 1000 = \\boxed{16}.\n\\]<|end_message|>",
+    "cat": "correct"
+   }
+  ],
+  "tml|mmlupro": [
+   {
+    "gold": "E",
+    "tail": "<|message_model|><|content_text|>\\boxed{E}<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "F",
+    "tail": "<|message_model|><|content_text|>\\boxed{F}<|end_message|>",
+    "cat": "correct"
+   },
+   {
+    "gold": "E",
+    "tail": "<|message_model|><|content_text|>\\boxed{E}<|end_message|>",
+    "cat": "correct"
+   }
+  ]
+ }
+}
