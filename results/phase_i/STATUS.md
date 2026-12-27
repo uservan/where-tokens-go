@@ -1,6 +1,6 @@
-# Phase I status — 2026-12-27 15:35 EST
+# Phase I status — 2026-12-27 17:40 EST
 
-Lanes: 16 completed / 4 running / 14 queued of 34. Runner GPU-hours so far: 8.9 (excludes server start-up). Concurrent Phase I GPU cap: 4.
+Lanes: 19 completed / 4 running / 11 queued of 34. Runner GPU-hours so far: 20.0 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
 completed = '[i] TAG all done' logged; running = live Slurm allocation; queued = waiting for dependencies or a free GPU (never reported as completed). Failed task exits are listed; every runner resumes by key.
 
@@ -20,15 +20,15 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | hist_tml5 | completed | 4479134 | 1 | 12-27 11:51 | i_read.py:143 | [i direct tml p5] done 8480/8480 failed=0 gpu_hours=0.03 |
 | hist_dory1 | completed | 4479135 | 1 | 12-27 12:57 |  | [i direct dory p1] done 8480/8480 failed=0 gpu_hours=0.01 |
 | hist_dory4 | completed | 4479133 | 1 | 12-27 13:00 |  | [i direct dory p4] done 8480/8480 failed=0 gpu_hours=0.03 |
-| ouro_p4 | running | 4479132 | 1 | 12-27 13:11 | ouro_hf.py:143 | [ouro gen logic p4] round B=4 maxlen=14543 322s 17 tok/s active=3 |
-| ouro_p1 | running | 4479134 | 1 | 12-27 13:35 |  | [ouro gen logic p1] round B=20 maxlen=12549 152s 265 tok/s active=57 |
+| ouro_p4 | running | 4479132 | 1 | 12-27 13:11 | ouro_hf.py:143 | [ouro gen syn p4] round B=25 maxlen=2443 228s 168 tok/s active=32 |
+| ouro_p1 | running | 4479134 | 1 | 12-27 13:35 |  | [ouro gen nat p1] round B=17 maxlen=14454 170s 205 tok/s active=43 |
 | i8s23_tml1 | completed | 4479135 | 1 | 12-27 14:22 |  | [i i8 tml p1] done 1800/1800 failed=0 gpu_hours=0.27 |
 | i8s23_tml5 | completed | 4479135 | 1 | 12-27 14:40 |  | [i i8 tml p5] done 1800/1800 failed=0 gpu_hours=0.53 |
-| i8s23_dory1 | running | 4479133 | 1 | 12-27 15:04 |  | [i i8 dory p1] 400/1800 failed=0 18.6m |
-| i8s23_dory4 | running | 4479135 | 1 | 12-27 15:15 |  | [i i8 dory p4] 800/1800 failed=0 17.4m |
-| i6_tml1 | queued |  |  |  |  |  |
-| i6_tml5 | queued |  |  |  |  |  |
-| i6_dory1 | queued |  |  |  |  |  |
+| i8s23_dory1 | completed | 4479133 | 1 | 12-27 15:04 |  | [i i8 dory p1] done 1800/1800 failed=0 gpu_hours=2.06 |
+| i8s23_dory4 | completed | 4479135 | 1 | 12-27 15:15 |  | [i i8 dory p4] done 1800/1800 failed=0 gpu_hours=0.70 |
+| i6_tml1 | completed | 4479135 | 1 | 12-27 15:58 |  | [i i6 tml p1] done 7500/7500 failed=0 gpu_hours=0.62 |
+| i6_tml5 | running | 4479135 | 1 | 12-27 16:40 |  | [i i6 tml p5] 4000/7500 failed=0 53.6m |
+| i6_dory1 | running | 4479133 | 1 | 12-27 17:09 |  | [i i6 dory p1] 200/7500 failed=0 14.0m |
 | i6_dory4 | queued |  |  |  |  |  |
 | i7_tml2 | queued |  |  |  |  |  |
 | i7_tml4 | queued |  |  |  |  |  |
@@ -46,10 +46,11 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | model | depth | seed | done |
 |---|---|---|---|
 | dory | 1 | 9101 | 900 |
-| dory | 1 | 9102 | 538 |
+| dory | 1 | 9102 | 900 |
+| dory | 1 | 9103 | 900 |
 | dory | 4 | 9101 | 900 |
-| dory | 4 | 9102 | 825 |
-| dory | 4 | 9103 | 24 |
+| dory | 4 | 9102 | 900 |
+| dory | 4 | 9103 | 900 |
 | tml | 1 | 9101 | 900 |
 | tml | 1 | 9102 | 900 |
 | tml | 1 | 9103 | 900 |
@@ -61,6 +62,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 
 | file | keys |
 |---|---|
+| bench_tml_p1 | 0 |
 | direct_dory_p1 | 8480 |
 | direct_dory_p4 | 8480 |
 | direct_tml_p1 | 8480 |
@@ -85,25 +87,32 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | i5_i8_dory_r4 | 8100 |
 | i5_i8_tml_r1 | 8100 |
 | i5_i8_tml_r5 | 8100 |
-| i8_dory_p1 | 1436 |
-| i8_dory_p4 | 1749 |
+| i6p_hist_dory_r1 | 2500 |
+| i6p_hist_tml_r1 | 2500 |
+| i6p_hist_tml_r5 | 2500 |
+| i8_dory_p1 | 2700 |
+| i8_dory_p4 | 2700 |
 | i8_tml_p1 | 2700 |
 | i8_tml_p5 | 2700 |
-| ouro_logic_p1 | 231 |
-| ouro_logic_p4 | 192 |
+| mc8192_dory_p1 | 391 |
+| mc8192_tml_p1 | 7500 |
+| mc8192_tml_p5 | 4077 |
+| ouro_logic_p1 | 300 |
+| ouro_logic_p4 | 300 |
+| ouro_nat_p1 | 55 |
+| ouro_syn_p1 | 400 |
+| ouro_syn_p4 | 64 |
 
 ## Allocations
 
 ```
-4471937 wtg_h200x4s RUNNING 11:20:06 39:54 gres/gpu:4
-4467619 wtg_h200x4 RUNNING 1-22:58:44 1:01:16 gres/gpu:4
-4479132 wtg_h200x1 RUNNING 7:15:40 4:44:20 gres/gpu:1
-4479133 wtg_h200x1 RUNNING 7:15:40 4:44:20 gres/gpu:1
-4479136 wtg_h200x2 RUNNING 6:17:32 5:42:28 gres/gpu:2
-4479134 wtg_h200x1 RUNNING 6:37:33 5:22:27 gres/gpu:1
-4479135 wtg_h200x1 RUNNING 6:37:33 5:22:27 gres/gpu:1
-4484848 wtgi_disp RUNNING 3:58:25 1-08:01:35 N/A
-4484752 cpu-workspace RUNNING 4:40:28 10-05:19:32 N/A
+4479132 wtg_h200x1 RUNNING 9:20:29 2:39:31 gres/gpu:1
+4479133 wtg_h200x1 RUNNING 9:20:29 2:39:31 gres/gpu:1
+4479136 wtg_h200x2 RUNNING 8:22:21 3:37:39 gres/gpu:2
+4479134 wtg_h200x1 RUNNING 8:42:22 3:17:38 gres/gpu:1
+4479135 wtg_h200x1 RUNNING 8:42:22 3:17:38 gres/gpu:1
+4484848 wtgi_disp RUNNING 6:03:14 1-05:56:46 N/A
+4484752 cpu-workspace RUNNING 6:45:17 10-03:14:43 N/A
 ```
 
 ## Resume
