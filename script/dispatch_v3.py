@@ -50,6 +50,8 @@ while True:
         for j in sorted(jobs, key=lambda j: jobs[j]):
             if L.get("hopper") and "l40s" in names[j]:
                 continue
+            if L.get("h200") and "h200" not in names[j]:  # lanes needing > 93 GB per GPU (fp32 HF references)
+                continue
             free = [g for g in range(jobs[j]) if (j, g) not in used]
             if len(free) >= L["ngpu"]:
                 pick = (j, free[:L["ngpu"]])

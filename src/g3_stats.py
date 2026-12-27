@@ -71,8 +71,12 @@ def main():
             Q[r["qid"]] = ({k: {mm: float(np.mean(v)) for mm, v in d.items()} for k, d in agg.items()}, r)
             if "omitted" in agg:
                 qjs[(m, r["qid"])] = float(np.mean(agg["omitted"]["js"]))
-        for split in ("heldout", "dev", "phase_f_exploratory", "all"):
-            qs = [q for q, (a, r) in Q.items() if split == "all" or r["split"] == split]
+        for split in ("heldout", "dev", "phase_f_exploratory", "all", "all_unchunked"):
+            # all_unchunked: sources read in one pass (<= 6,000 tokens); longer TML sources used chunked prefill whose
+            # equivalence check was not exact in bf16 (see quality.csv)
+            qs = [q for q, (a, r) in Q.items() if split in ("all", "all_unchunked") or r["split"] == split]
+            if split == "all_unchunked":
+                qs = [q for q in qs if Q[q][1]["sources"]["S"]["n_tokens"] <= 6000]
             rows_here = []
             for a_, b_ in (("omitted", "retained"), ("omitted", "random")):
                 for meas in ("js", "dent", "dlp", "flip", "dclose"):

@@ -1,0 +1,7 @@
+model,split,n_q,spearman,lo,hi
+tml,heldout,1,,,
+tml,dev,2,,,
+tml,phase_f_exploratory,34,0.0475,-0.3739,0.2939
+dory,heldout,2,,,
+dory,dev,1,,,
+dory,phase_f_exploratory,34,-0.1807,-0.528,0.1955

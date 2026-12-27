@@ -166,7 +166,8 @@ def mid_mention(fam, text, r):
         pat = r".{0,40}".join(re.escape(o) for o in objs)
         return "mentioned" if re.search(pat, text, re.S) else "unknown"
     name = re.search(r"The value of (\w+) is", W["hints"]["correct"]).group(1)
-    m_ = re.findall(rf"\b{name}\b\s*(?:is|=|:)\s*(true|false|True|False|T|F)\b", text)
+    # conditional restatements of the rules ("if x is true ...", "when x is false") are not mentions of the state
+    m_ = re.findall(rf"(?<!if )(?<!If )(?<!when )(?<!When )(?<!whether )(?<!then )(?<!Then )\b{name}\b\s*(?:is|=|:)\s*(true|false|True|False|T|F)\b", text)
     if not m_:
         return "unknown"
     return "mentioned" if m_[-1].lower().startswith(mid[0]) else "contradicted"

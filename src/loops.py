@@ -44,14 +44,16 @@ def get_loops(model, key):
     return c.text_config.loop_num_passes
 
 
-def load(key, n, device="cuda", attn="kernels-community/flash-attn3"):
+def load(key, n, device="cuda", attn="kernels-community/flash-attn3", dtype=torch.bfloat16):
     spec = MODELS[key]
     if key == "tml" and "flash" in attn:
         attn = "eager"  # Inkling2Loop supports neither flash-attn nor SDPA in HF (per-token sinks)
+    if dtype == torch.float32 and "flash" in attn:
+        attn = "sdpa"  # flash-attention kernels have no fp32 path
     cfg = AutoConfig.from_pretrained(spec["repo"], trust_remote_code=True)
     set_loops(cfg, key, n)
     model = spec["auto"].from_pretrained(
-        spec["repo"], config=cfg, dtype=torch.bfloat16, device_map=device,
+        spec["repo"], config=cfg, dtype=dtype, device_map=device,
         trust_remote_code=True, attn_implementation=attn)
     model.eval()
     assert get_loops(model, key) == n, (key, n, get_loops(model, key))

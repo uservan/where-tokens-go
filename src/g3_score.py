@@ -7,8 +7,8 @@ the step boundaries); the same ids are read at depth S and D with fresh computat
 middle, last token and the first following token; plus two matched random interior sites (outside both steps) per
 question. For retained steps the aligned D paragraph is also scored on the D source (start/middle/last/following).
 Per site and depth: next-token distribution predicting the site token, reduced in FP32: JS divergence (nats) between
-depths, entropy, observed-token log-prob, top-1 flip, mass on the reasoning delimiter. Sources longer than MAXLEN
-tokens up to the last site are skipped and counted. Same-depth repeat noise: every 20th question is re-read at S.
+depths, entropy, observed-token log-prob, top-1 flip, mass on the reasoning delimiter. Sources longer than 6,000 tokens up to the last site are read with chunked prefill (4,096-token chunks, KV cache
+within one depth only; equivalence to the full pass is self-checked and logged); over 32,000 tokens are skipped. Same-depth repeat noise: every 20th question is re-read at S.
 Forced answer margins at the same cuts are scored on the serving backend (g34_forced.py).
   bash script/run_local.sh G g3s_tml 'g3_score.py --model tml --shard 0 --nshard 2'
 """
@@ -25,7 +25,8 @@ from loops import load, load_tokenizer, set_loops
 OUT = "outputs/phase_g/g3"
 DEEP = {"tml": 5, "dory": 4}
 END = {"tml": "<|end_message|>", "dory": "</think>"}
-MAXLEN = {"tml": 9000, "dory": 24000}
+MAXLEN = {"tml": 32000, "dory": 32000}
+CHUNK, FULL_MAX = 4096, 6000  # longer sources: chunked prefill with a within-depth KV cache (exact, same depth)
 RET = ("retained", "paraphrased", "merged", "reordered")
 
 
@@ -69,7 +70,11 @@ def main():
             pairs += [r for r in map(json.loads, open(fn)) if r["model"] == m and r["kind"] == "main"]
     pairs = [r for r in pairs if int(sha(["g3s", r["qid"]])[:8], 16) % a.nshard == a.shard]
     path = f"{OUT}/sites_{m}.s{a.shard}of{a.nshard}.jsonl"
-    done = {json.loads(l)["qid"] for l in open(path)} if os.path.exists(path) else set()
+    done = set()  # rows skipped as too long by an earlier run are redone (stats keep the last row per question)
+    if os.path.exists(path):
+        for x in map(json.loads, open(path)):
+            if "too_long" not in x.get("sources", {}).values():
+                done.add(x["qid"])
     qtext = {}
     if any(r["which"] == "g0" for r in pairs):
         from data import load_questions
@@ -81,12 +86,27 @@ def main():
     t0 = time.time()
     n = skipped = 0
 
-    def read(ids, pos, depth):
+    def read(ids, pos, depth, force_chunk=False):
         set_loops(model.config, m, depth)
+        want = [p - 1 for p in pos]
         with torch.no_grad():
-            lg = model(torch.tensor([ids], device="cuda"), use_cache=False,
-                       logits_to_keep=torch.tensor([p - 1 for p in pos], device="cuda")).logits[0].float()
-        return torch.log_softmax(lg, -1)
+            if len(ids) <= FULL_MAX and not force_chunk:
+                lg = model(torch.tensor([ids], device="cuda"), use_cache=False,
+                           logits_to_keep=torch.tensor(want, device="cuda")).logits[0].float()
+                return torch.log_softmax(lg, -1)
+            cache, got = None, {}
+            for s0 in range(0, len(ids), CHUNK):
+                e0 = min(len(ids), s0 + CHUNK)
+                idx = [w for w in want if s0 <= w < e0]
+                keep = torch.tensor([w - s0 for w in idx] or [e0 - s0 - 1], device="cuda")
+                out = model(torch.tensor([ids[s0:e0]], device="cuda"), cache=cache, use_cache=True, logits_to_keep=keep)
+                cache = getattr(out, "cache", None) or out.past_key_values
+                for j, w in enumerate(idx):
+                    got[w] = out.logits[0, j].float()
+            del cache
+            return torch.log_softmax(torch.stack([got[w] for w in want]), -1)
+
+    chk = {"done": False}
 
     def metrics(lS, lD, tok_ids):
         pS, pD = lS.exp(), lD.exp()
@@ -149,6 +169,11 @@ def main():
                 continue
             pos = [len(p_ids) + i for _, _, i in sites]
             lS, lD = read(ids, pos, 1), read(ids, pos, D)
+            if not chk["done"] and 4500 < len(ids) <= FULL_MAX:  # chunked-prefill equivalence self-check (logged)
+                for dd, ref in ((1, lS), (D, lD)):
+                    rec.setdefault("chunk_check", {})[dd] = float((read(ids, pos, dd, force_chunk=True) - ref).abs().max())
+                print(f"[g3s {m}] chunked vs full max|dlogp| {rec['chunk_check']}", flush=True)
+                chk["done"] = True
             mt = metrics(lS, lD, [ids[p] for p in pos])
             if n % 20 == 0 and src == "S":
                 lS2 = read(ids, pos, 1)

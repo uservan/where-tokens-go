@@ -1,0 +1,18 @@
+{
+ "depth_logit_maxdiff_vs_1": {
+  "1": 0.0,
+  "2": 8.915323257446289,
+  "3": 12.183116912841797,
+  "4": 11.419893264770508,
+  "5": 11.83160400390625
+ },
+ "depth_indexing_ok": true,
+ "greedy_agreement": 0.959375,
+ "greedy_positions": 1600,
+ "label_lp_median_abs_err": 0.16766035556793213,
+ "label_lp_p90_abs_err": 0.6312623023986816,
+ "repeat_noise_max": 0.0,
+ "identity_patch_max": 0.0,
+ "identity_ok": true,
+ "pass": false
+}

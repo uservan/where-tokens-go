@@ -1,4 +1,7 @@
 model,depth,rows_with_missing_label
+dory,1,0
+dory,2,0
+dory,4,0
 tml,1,0
 tml,2,0
 tml,3,0

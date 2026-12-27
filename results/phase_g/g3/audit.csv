@@ -1,0 +1,16 @@
+annotator,heuristic,model,n,agree,uncertain,fine_labels,kappa
+qwen,omitted,tml,44,0.4773,0.0,"{""retained"": 14, ""paraphrased"": 9, ""omitted"": 21}",
+qwen,omitted,dory,81,0.358,0.0,"{""retained"": 29, ""paraphrased"": 23, ""omitted"": 29}",
+qwen,omitted,all,125,0.4,0.0,"{""retained"": 43, ""paraphrased"": 32, ""omitted"": 50}",
+qwen,present,tml,39,0.7949,0.0,"{""omitted"": 8, ""retained"": 27, ""paraphrased"": 4}",
+qwen,present,dory,67,0.8507,0.0,"{""retained"": 48, ""paraphrased"": 9, ""omitted"": 10}",
+qwen,present,all,106,0.8302,0.0,"{""retained"": 75, ""paraphrased"": 13, ""omitted"": 18}",
+glm,omitted,tml,94,0.4574,0.0,"{""retained"": 23, ""omitted"": 43, ""merged"": 3, ""paraphrased"": 25}",
+glm,omitted,dory,106,0.4717,0.0094,"{""paraphrased"": 28, ""retained"": 21, ""omitted"": 50, ""merged"": 6, ""uncertain"": 1}",
+glm,omitted,all,200,0.465,0.005,"{""paraphrased"": 53, ""retained"": 44, ""omitted"": 93, ""merged"": 9, ""uncertain"": 1}",
+glm,present,tml,70,0.7857,0.0,"{""retained"": 37, ""omitted"": 15, ""paraphrased"": 15, ""merged"": 3}",
+glm,present,dory,91,0.7692,0.0,"{""paraphrased"": 18, ""omitted"": 21, ""retained"": 47, ""merged"": 5}",
+glm,present,all,161,0.7764,0.0,"{""paraphrased"": 33, ""omitted"": 36, ""retained"": 84, ""merged"": 8}",
+glm~qwen,inter-annotator,all,231,0.8182,,,0.5837
+"consensus(glm,qwen)",omitted,all,101,0.4158,,,
+"consensus(glm,qwen)",present,all,88,0.875,,,

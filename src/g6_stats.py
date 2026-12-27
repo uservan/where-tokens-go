@@ -22,10 +22,15 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     rows, comp = [], []
     for m, D in DEEP.items():
-        fn = f"outputs/phase_g/g6/patch_{m}.jsonl"
-        if not os.path.exists(fn):
+        import glob
+        seen = {}
+        for fn in sorted(glob.glob(f"outputs/phase_g/g6/patch_{m}*.jsonl")):
+            for l in open(fn):
+                x = json.loads(l)
+                seen[(x["base"], x["recipient"])] = x
+        recs = list(seen.values())
+        if not recs:
             continue
-        recs = [json.loads(l) for l in open(fn)]
         hint = {}
         sc = f"outputs/phase_g/g2/scores_{m}_p{D}.jsonl"
         for s in map(json.loads, open(sc)):

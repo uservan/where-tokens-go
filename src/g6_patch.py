@@ -1,6 +1,7 @@
 """Phase G §G6: counterfactual activation patching at maximum depth (local HF forward passes, no KV cache).
 
-Validation (--validate, must pass before causal claims for a model):
+Validation (--validate, must pass before causal claims for a model; bf16 first, then an fp32 reference; if both fail
+the fp32 patching still runs but is reported as a diagnostic without causal claims):
   * depth indexing: the loaded model reports the requested loop count; logits differ across depths
   * greedy agreement >= 99% on 100 fixed prefixes: HF argmax at every position of the serving backend's 16 greedy
     tokens (g6_ref.py), teacher-forced
@@ -189,18 +190,21 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--per_cell", type=int, default=50)
+    ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
+    ap.add_argument("--shard", type=int, default=None)
+    ap.add_argument("--nshard", type=int, default=1)
     a = ap.parse_args()
     m, P = a.model, DEEP[a.model]
     os.makedirs(OUT, exist_ok=True)
     tok = load_tokenizer(m)
     inst = [json.loads(l) for l in open("outputs/phase_g/g2/instances.jsonl")]
     lab_ids = canon(tok, m, inst[0]["worlds"]["A"]["prompt_text"])[1]
-    model = load(m, P)
+    model = load(m, P, dtype=torch.float32 if a.dtype == "fp32" else torch.bfloat16)
     assert get_loops(model, m) == P
     _, layers = core(model, m)
     pt = Patcher(layers)
     inst = [json.loads(l) for l in open("outputs/phase_g/g2/instances.jsonl")]
-    vpath = f"{OUT}/validation_{m}.json"
+    vpath = f"{OUT}/validation_{m}_{a.dtype}.json"
     if a.validate:
         V = {}
         # depth indexing
@@ -253,13 +257,15 @@ def main():
                          and V["label_lp_median_abs_err"] <= .02 and V["identity_ok"])
         json.dump(V, open(vpath, "w"), indent=1)
         os.makedirs("results/phase_g/g6", exist_ok=True)
-        json.dump(V, open(f"results/phase_g/g6/validation_{m}.json", "w"), indent=1)
+        json.dump(V, open(f"results/phase_g/g6/validation_{m}_{a.dtype}.json", "w"), indent=1)
         print(f"[g6 {m}] validation {json.dumps(V)}", flush=True)
         return
     V = json.load(open(vpath))
     if not V["pass"]:
-        print(f"[g6 {m}] validation failed; causal patching skipped: {V}", flush=True)
-        return
+        if a.dtype == "bf16":
+            print(f"[g6 {m}] bf16 validation failed; patching left to the fp32 lane: {V}", flush=True)
+            return
+        print(f"[g6 {m}] fp32 validation failed too: patching runs as a diagnostic only (no causal claims)", flush=True)
     held = [r for r in inst if r["split"] == "heldout"]
     cells = {}
     for r in held:
@@ -268,8 +274,13 @@ def main():
     sel = []
     for k_, v in sorted(cells.items()):
         sel += v[:a.per_cell]
-    path = f"{OUT}/patch_{m}.jsonl"
-    done = {(x["base"], x["recipient"]) for x in map(json.loads, open(path))} if os.path.exists(path) else set()
+    import glob
+    path = f"{OUT}/patch_{m}.jsonl" if a.shard is None else f"{OUT}/patch_{m}.s{a.shard}of{a.nshard}.jsonl"
+    if a.shard is not None:
+        import hashlib
+        sel = [r for r in sel if int(hashlib.sha1(r["base"].encode()).hexdigest(), 16) % a.nshard == a.shard]
+    print(f"[g6 {m}] patching with dtype {a.dtype}", flush=True)
+    done = {(x["base"], x["recipient"]) for f in glob.glob(f"{OUT}/patch_{m}*.jsonl") for x in map(json.loads, open(f))}
     t0 = time.time()
     n = 0
     for r in sel:

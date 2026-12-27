@@ -24,6 +24,109 @@
  },
  "lanes": [
   {
+   "tag": "g3aud_qwen2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/g_annot_lane.sh qwen {gpus} {port} g3aud_qwen2"
+  },
+  {
+   "tag": "g6p_tml_s3b",
+   "ngpu": 1,
+   "hopper": true,
+   "h200": true,
+   "cmd": "bash script/run_local.sh {gpu} g6p_tml_s3b 'g6_patch.py --model tml --dtype fp32 --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "g6p_tml_s0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6p_tml_s0 'g6_patch.py --model tml --dtype fp32 --shard 0 --nshard 4'"
+  },
+  {
+   "tag": "g6p_tml_s1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6p_tml_s1 'g6_patch.py --model tml --dtype fp32 --shard 1 --nshard 4'"
+  },
+  {
+   "tag": "g6p_tml_s2",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6p_tml_s2 'g6_patch.py --model tml --dtype fp32 --shard 2 --nshard 4'"
+  },
+  {
+   "tag": "g6p_tml_s3",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6p_tml_s3 'g6_patch.py --model tml --dtype fp32 --shard 3 --nshard 4'"
+  },
+  {
+   "tag": "g3s_tml_c0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_c0 'g3_score.py --model tml --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g3s_tml_c1",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_c1 'g3_score.py --model tml --shard 1 --nshard 2'"
+  },
+  {
+   "tag": "g3s_dory_c0",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g3s_dory_c0 'g3_score.py --model dory --shard 0 --nshard 1'"
+  },
+  {
+   "tag": "g4b_tml1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g4a_tml1"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 1 g4b_tml1 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4b_tml5",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g4a_tml5"
+   ],
+   "cmd": "bash script/run_v3.sh {gpu} {port} tml 5 g4b_tml5 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4b_dory1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g4a_dory1"
+   ],
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 1 g4b_dory1 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g4b_dory4",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g4a_dory4"
+   ],
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" bash script/run_v3.sh {gpu} {port} dory 4 g4b_dory4 'g4_run.py' 'g34_forced.py' 'g4_run.py --long'"
+  },
+  {
+   "tag": "g3aud_qwen",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/g_annot_lane.sh qwen {gpus} {port} g3aud_qwen"
+  },
+  {
+   "tag": "g3aud_glm",
+   "ngpu": 4,
+   "hopper": true,
+   "cmd": "bash script/g_annot_lane.sh glm {gpus} {port} g3aud_glm"
+  },
+  {
    "tag": "v2d1locate",
    "ngpu": 1,
    "hopper": true,
@@ -808,6 +911,24 @@
    "cmd": "bash script/run_local.sh {gpu} g6val_dory 'g6_patch.py --model dory --validate' 'g6_patch.py --model dory'"
   },
   {
+   "tag": "g6val32_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6val32_dory 'g6_patch.py --model dory --validate --dtype fp32' 'g6_patch.py --model dory --dtype fp32'"
+  },
+  {
+   "tag": "g6val32b_dory",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6val32b_dory 'g6_patch.py --model dory --validate --dtype fp32' 'g6_patch.py --model dory --dtype fp32'"
+  },
+  {
+   "tag": "g6val32_tml",
+   "ngpu": 1,
+   "hopper": true,
+   "cmd": "bash script/run_local.sh {gpu} g6val32_tml 'g6_patch.py --model tml --validate --dtype fp32' 'g6_patch.py --model tml --dtype fp32'"
+  },
+  {
    "tag": "g3s_tml_a0",
    "ngpu": 1,
    "hopper": true,
@@ -824,6 +945,24 @@
    "ngpu": 1,
    "hopper": true,
    "cmd": "bash script/run_local.sh {gpu} g3s_dory_a0 'g3_score.py --model dory --shard 0 --nshard 1'"
+  },
+  {
+   "tag": "g3s_tml_b0",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g3s_tml_a0"
+   ],
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_b0 'g3_score.py --model tml --shard 0 --nshard 2'"
+  },
+  {
+   "tag": "g3s_tml_b1",
+   "ngpu": 1,
+   "hopper": true,
+   "after": [
+    "g3s_tml_a1"
+   ],
+   "cmd": "bash script/run_local.sh {gpu} g3s_tml_b1 'g3_score.py --model tml --shard 1 --nshard 2'"
   },
   {
    "tag": "g4a_tml1",
