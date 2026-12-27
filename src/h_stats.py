@@ -133,6 +133,8 @@ def h2():
             "primary": [p for p in pairs if p[0]["split"] == "blind" and p[0]["h2_idx"] >= 50],
             "blind_all": [p for p in pairs if p[0]["split"] == "blind"],
             "dev": [p for p in pairs if p[0]["split"] == "dev"],
+            # audit-passing families only (swap recall .895 < .90 on the fresh v2 sample)
+            "primary_excl_swap": [p for p in pairs if p[0]["split"] == "blind" and p[0]["h2_idx"] >= 50 and p[0]["family"] != "swap"],
         }
         for sname, ps in sets.items():
             ok = [(s, d) for s, d in ps if s["correct"] and d["correct"] and not s["cap"] and not d["cap"]]

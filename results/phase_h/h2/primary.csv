@@ -1,0 +1,5 @@
+model,S,D,sample,n_pairs_all,n_pairs_correct_uncapped,outcome,n,estimate,lo,hi,p,p_holm,lo_98.75,hi_98.75,within_pm3pp_simultaneous,n_with_aligned_update
+tml,1,5,primary,3015,2879,coverage_D_minus_S,2879,0.01045,-0.00012,0.02122,0.05549,0.16647,-0.00301,0.02417,True,
+tml,1,5,primary,3015,2879,first_update_tokens_S_minus_D,2717,0.28534,-0.06712,0.63095,0.10869,0.16647,-0.15589,0.73077,,2717
+dory,1,4,primary,3015,2936,coverage_D_minus_S,2936,-0.00993,-0.01623,-0.00363,0.0019,0.0076,-0.01774,-0.00203,True,
+dory,1,4,primary,3015,2936,first_update_tokens_S_minus_D,2908,-0.36213,-0.73423,0.01013,0.05709,0.16647,-0.83727,0.11909,,2908

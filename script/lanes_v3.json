@@ -242,10 +242,7 @@
    "hopper": true,
    "h200": true,
    "pool": "h",
-   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 4 h6g_dory4 'h6.py --task gen'",
-   "after": [
-    "h2x1_dory4"
-   ]
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 4 h6g_dory4 'h6.py --task gen'"
   },
   {
    "tag": "h6p_tml1",
@@ -334,10 +331,7 @@
    "hopper": true,
    "h200": true,
    "pool": "h",
-   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 4 h2x2_dory4 'h_gen.py --task h2 --nmax 300 --seeds 8102'",
-   "after": [
-    "h2x1_dory4"
-   ]
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 4 h2x2_dory4 'h_gen.py --task h2 --nmax 300 --seeds 8102'"
   },
   {
    "tag": "h2mid_tml3",
@@ -357,11 +351,7 @@
    "hopper": true,
    "h200": true,
    "pool": "h",
-   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 2 h2mid_dory2 'h_gen.py --task h2 --nmax 300 --seeds 8101,8102'",
-   "after": [
-    "h2x1_dory1",
-    "h2x1_dory4"
-   ]
+   "cmd": "VEXTRA=\"--max-logprobs 4096\" CTX=40960 bash script/run_v3.sh {gpu} {port} dory 2 h2mid_dory2 'h_gen.py --task h2 --nmax 300 --seeds 8101,8102'"
   },
   {
    "tag": "h1aud_glm",

@@ -1,0 +1,5 @@
+file,n,exact,mean_first_divergence,mean_len
+h5repro_dory_p1.jsonl,40,0.0,144.3,2816.0
+h5repro_dory_p4.jsonl,40,0.0,123.9,3840.0
+h5repro_tml_p1.jsonl,40,0.0,14.9,2918.4
+h5repro_tml_p5.jsonl,40,0.0,21.9,3840.0

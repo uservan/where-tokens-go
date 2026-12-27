@@ -69,8 +69,8 @@ h4,dory,4,incorrect,8102,800,800,100.0
 h4,dory,4,superseded,8101,800,800,100.0
 h4,dory,4,superseded,8102,800,800,100.0
 h6,dory,4,both_orders,8101,600,600,100.0
-h6,dory,4,both_orders,8102,600,599,99.8
-h6,dory,4,both_orders,8103,600,255,42.5
+h6,dory,4,both_orders,8102,600,600,100.0
+h6,dory,4,both_orders,8103,600,600,100.0
 h2,dory,2,natural,8101,4800,4800,100.0
 h2,dory,2,natural,8102,4800,4800,100.0
 h5,dory,1,S_reader_paths,,4800,4800,100.0
@@ -115,6 +115,16 @@ h4_long,tml,5,neutral,8101,,84,
 h4_long,tml,5,neutral,8102,,84,
 h4_long,tml,5,superseded,8101,,84,
 h4_long,tml,5,superseded,8102,,84,
+h6prob,dory,1,cut0,,,3954,
+h6prob,dory,1,cut1024,,,3959,
+h6prob,dory,1,cut2048,,,3937,
+h6prob,dory,1,cut256,,,4005,
+h6prob,dory,1,cut512,,,3966,
+h6prob,dory,4,cut0,,,3954,
+h6prob,dory,4,cut1024,,,3959,
+h6prob,dory,4,cut2048,,,3937,
+h6prob,dory,4,cut256,,,4005,
+h6prob,dory,4,cut512,,,3966,
 h6prob,tml,1,cut0,,,3950,
 h6prob,tml,1,cut1024,,,3963,
 h6prob,tml,1,cut2048,,,3960,
