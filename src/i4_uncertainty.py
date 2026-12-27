@@ -24,12 +24,28 @@ import numpy as np
 from i_common import GEN, MAN, RES, SD, h256, load_jsonl, wcsv
 
 
+def _rank(v):
+    v = np.asarray(v, float)
+    o = np.argsort(v, kind="mergesort")
+    r = np.empty(len(v))
+    r[o] = np.arange(len(v))
+    for u in np.unique(v):  # average ranks for ties
+        m = v == u
+        if m.sum() > 1:
+            r[m] = r[m].mean()
+    return r
+
+
 def spearman(x, y):
-    from scipy.stats import spearmanr
+    """Spearman rho (average ranks) with a two-sided normal-approximation p (z = rho * sqrt(n - 1)); n >= 8."""
     if len(x) < 8:
         return None, None
-    r, p = spearmanr(x, y)
-    return (None, None) if np.isnan(r) else (float(r), float(p))
+    rx, ry = _rank(x), _rank(y)
+    if rx.std() == 0 or ry.std() == 0:
+        return None, None
+    r = float(np.corrcoef(rx, ry)[0, 1])
+    p = math.erfc(abs(r) * math.sqrt(len(x) - 1) / math.sqrt(2))
+    return r, p
 
 
 def mc_uncertainty(m):

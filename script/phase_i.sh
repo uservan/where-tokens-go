@@ -14,7 +14,11 @@ case $1 in
   submit|resume)
     if squeue -u $USER -h -o '%j' | grep -qx wtgi_disp; then echo "dispatcher job already queued/running"; else sbatch script/dispatch_i_job.sh; fi;;
   status) .venv/bin/python src/i_status.py;;
-  analyze) for s in i0_cluster i2_residual i_stats_read i4_uncertainty i6_stats i7_stats i1_stats i_report; do
-             .venv/bin/python src/$s.py || echo "[analyze] $s failed"; done;;
+  analyze) .venv/bin/python src/i0_cluster.py || echo "[analyze] i0 failed"
+           .venv/bin/python src/i2_residual.py --task stats || echo "[analyze] i2 failed"
+           for s in i_stats_read i4_uncertainty i6_stats i7_stats i8_stats i_status i_report; do
+             .venv/bin/python src/$s.py || echo "[analyze] $s failed"; done
+           .venv/bin/python src/i1_stats.py || echo "[analyze] i1 failed"
+           .venv/bin/python src/i_report.py;;
   *) sed -n 2,8p $0;;
 esac

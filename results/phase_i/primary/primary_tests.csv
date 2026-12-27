@@ -1,0 +1,11 @@
+model,test,n,estimate,lo,hi,p,n_by_dataset,cells_present,questions,p_holm
+tml,reader_effect,726,0.05059,0.03149,0.06984,0.0001,arlsat:240;bbh_ld:236;logiqa2:250,w1r1t0:726;w1r1t512:726;w1r5t0:726;w1r5t512:726;w5r1t0:726;w5r1t512:726;w5r5t0:726;w5r5t512:726,726,0.0004
+tml,writer_effect,726,0.08606,0.06005,0.1126,0.0001,arlsat:240;bbh_ld:236;logiqa2:250,w1r1t0:726;w1r1t512:726;w1r5t0:726;w1r5t512:726;w5r1t0:726;w5r1t512:726;w5r5t0:726;w5r5t512:726,726,0.0004
+tml,secondary_cut0_reader_gap,726,0.0,0.0,0.0,1.0,,,,
+tml,secondary_baseline_adjusted_reader_effect,726,0.05059,0.03149,0.06984,0.0001,,,,
+tml,secondary_interaction_512,726,-0.00908,-0.03973,0.02166,0.56244,,,,
+dory,reader_effect,726,0.02062,0.00169,0.03985,0.0322,arlsat:240;bbh_ld:236;logiqa2:250,w1r1t0:726;w1r1t512:726;w1r4t0:726;w1r4t512:726;w4r1t0:726;w4r1t512:726;w4r4t0:726;w4r4t512:726,726,0.0644
+dory,writer_effect,726,0.01545,-0.00619,0.03729,0.16508,arlsat:240;bbh_ld:236;logiqa2:250,w1r1t0:726;w1r1t512:726;w1r4t0:726;w1r4t512:726;w4r1t0:726;w4r1t512:726;w4r4t0:726;w4r4t512:726,726,0.16508
+dory,secondary_cut0_reader_gap,726,0.0012,-0.02183,0.02456,0.92541,,,,
+dory,secondary_baseline_adjusted_reader_effect,726,0.01942,-0.00995,0.04839,0.19228,,,,
+dory,secondary_interaction_512,726,-0.01675,-0.0397,0.00679,0.15648,,,,

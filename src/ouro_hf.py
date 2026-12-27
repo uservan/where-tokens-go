@@ -109,7 +109,7 @@ class Counter:
 
 @torch.no_grad()
 def decode(model, depth, prompts, max_new, seeds=None, greedy=False, temperature=0.6, top_p=0.95, eos=(), force=None,
-           counter=None):
+           counter=None, gens=None, prefill_chunk=4096):
     """Batched generation with a preallocated cache. prompts: list of id lists (left-padded internally).
     force: optional list of id lists to teacher-force (returns argmax per step). -> (out_ids, finish, argmaxes)"""
     B = len(prompts)
@@ -124,15 +124,24 @@ def decode(model, depth, prompts, max_new, seeds=None, greedy=False, temperature
     steps = max_new if force is None else max(map(len, force))
     cache = static_cache_cls(model)(NL * depth, B, L + steps + 1, dev)
     pos = (mask.cumsum(-1) - 1).clamp(min=0)
-    gens = [torch.Generator(device=dev).manual_seed(int(s)) for s in (seeds or [0] * B)]
+    if gens is None:
+        gens = [torch.Generator(device=dev).manual_seed(int(s)) for s in (seeds or [0] * B)]
     out = [[] for _ in range(B)]
     fin = [None] * B
     am = [[] for _ in range(B)]
-    cur, cur_pos = ids, pos
+    # chunked prefill of all but the last prompt position (bounds activation memory for long re-prefills)
+    if L > prefill_chunk:
+        for c0 in range(0, L - 1, prefill_chunk):
+            c1 = min(c0 + prefill_chunk, L - 1)
+            model(input_ids=ids[:, c0:c1], attention_mask=mask[:, :c1], position_ids=pos[:, c0:c1], past_key_values=cache,
+                  use_cache=True, cache_position=torch.arange(c0, c1, device=dev), logits_to_keep=1)
+        cur, cur_pos = ids[:, L - 1:], pos[:, L - 1:]
+    else:
+        cur, cur_pos = ids, pos
     for t in range(steps):
         cp = torch.arange(cache.len, cache.len + cur.shape[1], device=dev)
-        o = model(input_ids=cur, attention_mask=mask, position_ids=cur_pos, past_key_values=cache, use_cache=True,
-                  cache_position=cp, logits_to_keep=1)
+        o = model(input_ids=cur, attention_mask=mask[:, :cache.len + cur.shape[1]], position_ids=cur_pos, past_key_values=cache,
+                  use_cache=True, cache_position=cp, logits_to_keep=1)
         lg = o.logits[:, -1].float()
         a = lg.argmax(-1)
         if force is None and not greedy:
@@ -164,6 +173,46 @@ def decode(model, depth, prompts, max_new, seeds=None, greedy=False, temperature
         cur_pos = cur_pos[:, -1:] + 1
     fin = [f or "length" for f in fin]
     return out, fin, am
+
+
+@torch.no_grad()
+def decode_pool(model, depth, prompts, seeds, cap, eos, kv_bytes, bmax=48, chunk=2048, log=None):
+    """Memory-bounded continuous batching for long sampled generations. Jobs advance in rounds of at most `chunk` new
+    tokens; each round re-prefills prompt + tokens generated so far (recompute preemption, as in vLLM) into a cache sized
+    to the batch's actual length, so batch size follows real lengths instead of the cap. Each job keeps its own seeded
+    torch.Generator across rounds. Yields (index, out_ids, finish) as jobs finish."""
+    n = len(prompts)
+    gens = [torch.Generator(device=DEV).manual_seed(int(s)) for s in seeds]
+    gen_ids = [[] for _ in range(n)]
+    active = list(range(n))
+    while active:
+        active.sort(key=lambda i: len(prompts[i]) + len(gen_ids[i]))  # group similar lengths (less padding)
+        batch = []
+        for i in active:
+            Lb = max([len(prompts[j]) + len(gen_ids[j]) for j in batch + [i]])
+            step = min(chunk, cap - len(gen_ids[i]))
+            if batch and (len(batch) + 1) * (Lb + chunk + 1) * BYTES_PER_TOKEN_STEP * depth > kv_bytes or len(batch) >= bmax:
+                break
+            batch.append(i)
+        steps = min(chunk, max(cap - len(gen_ids[i]) for i in batch))
+        t0 = time.time()
+        o, f, _ = decode(model, depth, [prompts[i] + gen_ids[i] for i in batch], steps, eos=eos, gens=[gens[i] for i in batch])
+        dt = time.time() - t0
+        ntok = 0
+        for i, oi, fi in zip(batch, o, f):
+            room = cap - len(gen_ids[i])
+            oi = oi[:room]
+            ntok += len(oi)
+            gen_ids[i] += oi
+            if fi == "stop" and oi and oi[-1] in eos:
+                active.remove(i)
+                yield i, gen_ids[i], "stop"
+            elif len(gen_ids[i]) >= cap:
+                active.remove(i)
+                yield i, gen_ids[i], "length"
+        if log:
+            log(f"round B={len(batch)} maxlen={max(len(prompts[i]) + len(gen_ids[i]) for i in batch)} {dt:.0f}s "
+                f"{ntok / max(dt, 1e-6):.0f} tok/s active={len(active)}")
 
 
 @torch.no_grad()
@@ -400,21 +449,20 @@ def gen(a):
             if k not in done:
                 jobs.append((q, s, k))
     print(f"[ouro gen {a.set} p{depth}] todo={len(jobs)}", flush=True)
-    # memory-bounded batch: B x (prompt + cap) x bytes/token/step x depth <= budget
-    budget = a.kv_gb * 1e9
+    # continuous batching bounded by actual KV size (decode_pool); results are appended as each job finishes
     t_all = time.time()
     ntok = 0
-    while jobs:
-        P = [prompt_ids(tok, q["prompt_text"]) + think for q, _, _ in jobs[:256]]
-        Lmax = max(map(len, P))
-        B = max(1, min(a.bmax, int(budget // ((Lmax + cap) * BYTES_PER_TOKEN_STEP * depth))))
-        batch, jobs = jobs[:B], jobs[B:]
-        pr = [prompt_ids(tok, q["prompt_text"]) + think for q, _, _ in batch]
+    blk = 96  # jobs per pool call (balanced blocks of the round-robin order)
+    for b0 in range(0, len(jobs), blk):
+        part = jobs[b0:b0 + blk]
+        pr = [prompt_ids(tok, q["prompt_text"]) + think for q, _, _ in part]
+        seeds_ = [gen_seed("ouro", q["qid"], s, cap) for q, s, _ in part]
         t0 = time.time()
-        out, fin, _ = decode(model, depth, pr, cap, seeds=[gen_seed("ouro", q["qid"], s, cap) for q, s, _ in batch], eos=eos)
-        dt = time.time() - t0
         with open(path, "a") as fh:
-            for (q, s, k), p, o, f in zip(batch, pr, out, fin):
+            for i, o, f in decode_pool(model, depth, pr, seeds_, cap, eos, a.kv_gb * 1e9, a.bmax,
+                                       log=lambda m: print(f"[ouro gen {a.set} p{depth}] {m}", flush=True)):
+                q, s, k = part[i]
+                p = pr[i]
                 text = tok.decode(o, skip_special_tokens=False)
                 ntok += len(o)
                 fh.write(json.dumps(dict(key=k, cfg=CFG, lane=f"ouro_{a.set}", model="ouro", P=depth, qid=q["qid"],
@@ -422,10 +470,11 @@ def gen(a):
                                          split=q.get("split"), seed=s, budget=cap, gold=q["gold"], kind=q.get("kind", "mc"),
                                          n_options=q.get("n_options"), n_prompt=len(p), prompt_ids=p, finish=f, out=text,
                                          ids=o, n_gen=len(o), closed=end_id in o,
-                                         n_reason=o.index(end_id) if end_id in o else len(o), batch=len(batch),
-                                         t_sec=round(dt, 2))) + "\n")
-        print(f"[ouro gen {a.set} p{depth}] batch {len(batch)} max_gen {max(map(len, out))} {dt:.0f}s "
-              f"{sum(map(len, out)) / dt:.0f} tok/s left={len(jobs)}", flush=True)
+                                         n_reason=o.index(end_id) if end_id in o else len(o), batch="pool",
+                                         t_sec=round(time.time() - t0, 2))) + "\n")
+                fh.flush()
+        print(f"[ouro gen {a.set} p{depth}] block {b0 // blk + 1}: {len(part)} jobs, {time.time() - t0:.0f}s, "
+              f"left={len(jobs) - b0 - len(part)}", flush=True)
     print(f"[ouro gen {a.set} p{depth}] done gpu_hours={(time.time() - t_all) / 3600:.2f} tokens={ntok}", flush=True)
 
 

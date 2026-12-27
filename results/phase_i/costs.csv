@@ -6,15 +6,15 @@ i8a_dory1,4479134,aiscii01t,Sun Dec 27 11:38:38 AM EST 2026,Sun Dec 27 11:50:31 
 i8a_dory4,4479135,aiscii01t,Sun Dec 27 11:39:23 AM EST 2026,Sun Dec 27 12:04:10 PM EST 2026,0.41,121665
 ouro_val,4479135,,,Sun Dec 27 12:08:12 PM EST 2026,0,0
 i8r_tml1,4479133,aiscii02t,Sun Dec 27 12:28:44 PM EST 2026,Sun Dec 27 01:00:29 PM EST 2026,0.52,130204
-i8r_tml5,4479132,aiscii02t,Sun Dec 27 12:40:02 PM EST 2026,,0,127824
+i8r_tml5,4479132,aiscii02t,Sun Dec 27 12:40:02 PM EST 2026,Sun Dec 27 01:10:51 PM EST 2026,0.51,127826
 i8r_dory1,4479135,aiscii01t,Sun Dec 27 12:09:40 PM EST 2026,Sun Dec 27 12:56:57 PM EST 2026,0.77,122781
-i8r_dory4,4479134,aiscii01t,Sun Dec 27 12:47:31 PM EST 2026,,0,123063
+i8r_dory4,4479134,aiscii01t,Sun Dec 27 12:47:31 PM EST 2026,Sun Dec 27 01:35:29 PM EST 2026,0.79,123063
 hist_tml1,4479132,aiscii02t,Sun Dec 27 11:52:19 AM EST 2026,Sun Dec 27 12:18:15 PM EST 2026,0.22,130202
 hist_tml5,4479134,aiscii01t,Sun Dec 27 11:53:36 AM EST 2026,Sun Dec 27 12:46:07 PM EST 2026,0.67,128508
-hist_dory1,4479135,aiscii01t,Sun Dec 27 12:58:49 PM EST 2026,,0,120941
-hist_dory4,4479133,aiscii02t,Sun Dec 27 01:02:07 PM EST 2026,,0,122835
-ouro_p4,,,,,0,0
-ouro_p1,,,,,0,0
+hist_dory1,4479135,aiscii01t,Sun Dec 27 12:58:49 PM EST 2026,,0,121875
+hist_dory4,4479133,aiscii02t,Sun Dec 27 01:02:07 PM EST 2026,,0,122839
+ouro_p4,4479132,aiscii02t,Sun Dec 27 01:11:08 PM EST 2026,,0,104375
+ouro_p1,4479134,aiscii01t,Sun Dec 27 01:35:48 PM EST 2026,,0,113253
 i8s23_tml1,,,,,0,0
 i8s23_tml5,,,,,0,0
 i8s23_dory1,,,,,0,0
@@ -32,3 +32,4 @@ ouro_read_r4,,,,,0,0
 ouro_p2,,,,,0,0
 ouro_p3,,,,,0,0
 i2aud_qwen,,,,,0,0
+i2aud_glm,,,,,0,0

@@ -202,6 +202,14 @@
    "tag": "i2aud_qwen",
    "ngpu": 1,
    "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane.sh qwen {gpus} {port} i2aud_qwen"
+  },
+  {
+   "tag": "i2aud_glm",
+   "ngpu": 4,
+   "after": [
+    "i2aud_qwen"
+   ],
+   "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane.sh glm {gpus} {port} i2aud_glm"
   }
  ]
 }
