@@ -1,6 +1,6 @@
-# Phase H status — 2026-12-26 23:43 EST
+# Phase H status — 2026-12-27 00:46 EST
 
-Planned generations completed: **28,751 / 117,920** (24.4%). GPU-hours logged by finished tasks: 2.5. Concurrent Phase H GPU cap: 4.
+Planned generations completed: **65,122 / 117,920** (55.2%). GPU-hours logged by finished tasks: 5.4. Concurrent Phase H GPU cap: 4.
 
 Lane states: completed = 'all done' logged; running = live Slurm allocation; queued = waiting for its dependencies or a free GPU (never reported as completed).
 
@@ -15,23 +15,24 @@ Lane states: completed = 'all done' logged; running = live Slurm allocation; que
 | h5_dory1 | completed | 4479894 | [0] | 12-26 22:58 | 0 | [h5repro dory p1] done 40/40 failed=0 gpu_hours=0.01 |
 | h5_dory4 | completed | 4480118 | [0] | 12-26 23:17 | 0 | [h5repro dory p4] done 40/40 failed=0 gpu_hours=0.02 |
 | h34_tml1 | completed | 4480118 | [0] | 12-26 22:52 | 0 | [h h4 tml p1] done 840/840 failed=0 gpu_hours=0.03 |
-| h34_tml5 | running | 4472721 | [0] | 12-26 23:17 | 0 | [h h3 tml p5] 1800/2400 failed=0 21.4m |
-| h34_dory1 | running | 4479893 | [0] | 12-26 23:22 | 0 | [h h3 dory p1] 1600/2400 failed=0 19.1m |
-| h34_dory4 | running | 4480118 | [0] | 12-26 23:43 | 0 |  |
-| h1aud_qwen | running | 4479894 | [0] | 12-26 23:43 | 0 |  |
-| h2x1_tml1 | queued |  |  |  | 0 |  |
-| h2x1_tml5 | queued |  |  |  | 0 |  |
-| h2x1_dory1 | queued |  |  |  | 0 |  |
+| h34_tml5 | completed | 4472721 | [0] | 12-26 23:17 | 0 | [h h4 tml p5] done 840/840 failed=0 gpu_hours=0.08 |
+| h34_dory1 | completed | 4479893 | [0] | 12-26 23:22 | 0 | [h h4 dory p1] done 840/840 failed=0 gpu_hours=0.04 |
+| h34_dory4 | running | 4480118 | [0] | 12-26 23:43 | 0 | [h h3 dory p4] 2000/2400 failed=0 61.2m |
+| h1aud_qwen | completed | 4479894 | [0] | 12-26 23:43 | 0 | [h1aud qwen] todo=263 |
+| h2x1_tml1 | completed | 4479894 | [0] | 12-26 23:50 | 0 | [h h2 tml p1] done 4000/4000 failed=0 gpu_hours=0.14 |
+| h1aud_qwen2 | completed | 4479894 | [0] | 12-27 00:01 | 0 | [h1aud qwen] todo=55 |
+| h2x1_tml5 | running | 4472721 | [0] | 12-27 00:31 | 0 | [h h2 tml p5] 2000/4000 failed=0 12.2m |
+| h2x1_dory1 | completed | 4479893 | [0] | 12-27 00:12 | 0 | [h h2 dory p1] done 4000/4000 failed=0 gpu_hours=0.26 |
 | h2x1_dory4 | queued |  |  |  | 0 |  |
-| h6g_tml1 | queued |  |  |  | 0 |  |
+| h6g_tml1 | completed | 4479894 | [0] | 12-27 00:06 | 0 | [h6 gen tml p1] done 1800/1800 failed=0 gpu_hours=0.44 |
 | h6g_tml5 | queued |  |  |  | 0 |  |
-| h6g_dory1 | queued |  |  |  | 0 |  |
+| h6g_dory1 | running | 4479893 | [0] | 12-27 00:30 | 0 | [h6 gen dory p1] 600/1800 failed=0 11.1m |
 | h6g_dory4 | queued |  |  |  | 0 |  |
 | h6p_tml1 | queued |  |  |  | 0 |  |
 | h6p_tml5 | queued |  |  |  | 0 |  |
 | h6p_dory1 | queued |  |  |  | 0 |  |
 | h6p_dory4 | queued |  |  |  | 0 |  |
-| h2x2_tml1 | queued |  |  |  | 0 |  |
+| h2x2_tml1 | running | 4479894 | [0] | 12-27 00:34 | 0 | [h h2 tml p1] 4600/4800 failed=0 9.1m |
 | h2x2_tml5 | queued |  |  |  | 0 |  |
 | h2x2_dory1 | queued |  |  |  | 0 |  |
 | h2x2_dory4 | queued |  |  |  | 0 |  |
@@ -43,8 +44,8 @@ Lane states: completed = 'all done' logged; running = live Slurm allocation; que
 
 | task | model | depth | arm | seed | done / target |
 |---|---|---|---|---|---|
-| h2 | tml | 1 | natural | 8101 | 800 / 4800 |
-| h2 | tml | 1 | natural | 8102 | 0 / 4800 |
+| h2 | tml | 1 | natural | 8101 | 4800 / 4800 |
+| h2 | tml | 1 | natural | 8102 | 4676 / 4800 |
 | h3 | tml | 1 | compact | 8101 | 1200 / 1200 |
 | h3 | tml | 1 | prose | 8101 | 1200 / 1200 |
 | h4 | tml | 1 | intact | 8101 | 800 / 800 |
@@ -57,23 +58,23 @@ Lane states: completed = 'all done' logged; running = live Slurm allocation; que
 | h4 | tml | 1 | incorrect | 8102 | 800 / 800 |
 | h4 | tml | 1 | superseded | 8101 | 800 / 800 |
 | h4 | tml | 1 | superseded | 8102 | 800 / 800 |
-| h6 | tml | 1 | both_orders | 8101 | 0 / 600 |
-| h6 | tml | 1 | both_orders | 8102 | 0 / 600 |
-| h6 | tml | 1 | both_orders | 8103 | 0 / 600 |
-| h2 | tml | 5 | natural | 8101 | 800 / 4800 |
+| h6 | tml | 1 | both_orders | 8101 | 600 / 600 |
+| h6 | tml | 1 | both_orders | 8102 | 600 / 600 |
+| h6 | tml | 1 | both_orders | 8103 | 600 / 600 |
+| h2 | tml | 5 | natural | 8101 | 2755 / 4800 |
 | h2 | tml | 5 | natural | 8102 | 0 / 4800 |
-| h3 | tml | 5 | compact | 8101 | 999 / 1200 |
-| h3 | tml | 5 | prose | 8101 | 971 / 1200 |
-| h4 | tml | 5 | intact | 8101 | 0 / 800 |
-| h4 | tml | 5 | intact | 8102 | 0 / 800 |
-| h4 | tml | 5 | deleted | 8101 | 0 / 800 |
-| h4 | tml | 5 | deleted | 8102 | 0 / 800 |
-| h4 | tml | 5 | neutral | 8101 | 0 / 800 |
-| h4 | tml | 5 | neutral | 8102 | 0 / 800 |
-| h4 | tml | 5 | incorrect | 8101 | 0 / 800 |
-| h4 | tml | 5 | incorrect | 8102 | 0 / 800 |
-| h4 | tml | 5 | superseded | 8101 | 0 / 800 |
-| h4 | tml | 5 | superseded | 8102 | 0 / 800 |
+| h3 | tml | 5 | compact | 8101 | 1200 / 1200 |
+| h3 | tml | 5 | prose | 8101 | 1200 / 1200 |
+| h4 | tml | 5 | intact | 8101 | 800 / 800 |
+| h4 | tml | 5 | intact | 8102 | 800 / 800 |
+| h4 | tml | 5 | deleted | 8101 | 800 / 800 |
+| h4 | tml | 5 | deleted | 8102 | 800 / 800 |
+| h4 | tml | 5 | neutral | 8101 | 800 / 800 |
+| h4 | tml | 5 | neutral | 8102 | 800 / 800 |
+| h4 | tml | 5 | incorrect | 8101 | 800 / 800 |
+| h4 | tml | 5 | incorrect | 8102 | 800 / 800 |
+| h4 | tml | 5 | superseded | 8101 | 800 / 800 |
+| h4 | tml | 5 | superseded | 8102 | 800 / 800 |
 | h6 | tml | 5 | both_orders | 8101 | 0 / 600 |
 | h6 | tml | 5 | both_orders | 8102 | 0 / 600 |
 | h6 | tml | 5 | both_orders | 8103 | 0 / 600 |
@@ -81,27 +82,27 @@ Lane states: completed = 'all done' logged; running = live Slurm allocation; que
 | h2 | tml | 3 | natural | 8102 | 0 / 4800 |
 | h5 | tml | 1 | S_reader_paths |  | 4800 / 4800 |
 | h5 | tml | 5 | all_D_paths |  | 960 / 960 |
-| h2 | dory | 1 | natural | 8101 | 800 / 4800 |
+| h2 | dory | 1 | natural | 8101 | 4800 / 4800 |
 | h2 | dory | 1 | natural | 8102 | 0 / 4800 |
-| h3 | dory | 1 | compact | 8101 | 839 / 1200 |
-| h3 | dory | 1 | prose | 8101 | 822 / 1200 |
-| h4 | dory | 1 | intact | 8101 | 0 / 800 |
-| h4 | dory | 1 | intact | 8102 | 0 / 800 |
-| h4 | dory | 1 | deleted | 8101 | 0 / 800 |
-| h4 | dory | 1 | deleted | 8102 | 0 / 800 |
-| h4 | dory | 1 | neutral | 8101 | 0 / 800 |
-| h4 | dory | 1 | neutral | 8102 | 0 / 800 |
-| h4 | dory | 1 | incorrect | 8101 | 0 / 800 |
-| h4 | dory | 1 | incorrect | 8102 | 0 / 800 |
-| h4 | dory | 1 | superseded | 8101 | 0 / 800 |
-| h4 | dory | 1 | superseded | 8102 | 0 / 800 |
-| h6 | dory | 1 | both_orders | 8101 | 0 / 600 |
-| h6 | dory | 1 | both_orders | 8102 | 0 / 600 |
+| h3 | dory | 1 | compact | 8101 | 1200 / 1200 |
+| h3 | dory | 1 | prose | 8101 | 1200 / 1200 |
+| h4 | dory | 1 | intact | 8101 | 800 / 800 |
+| h4 | dory | 1 | intact | 8102 | 800 / 800 |
+| h4 | dory | 1 | deleted | 8101 | 800 / 800 |
+| h4 | dory | 1 | deleted | 8102 | 800 / 800 |
+| h4 | dory | 1 | neutral | 8101 | 800 / 800 |
+| h4 | dory | 1 | neutral | 8102 | 800 / 800 |
+| h4 | dory | 1 | incorrect | 8101 | 800 / 800 |
+| h4 | dory | 1 | incorrect | 8102 | 800 / 800 |
+| h4 | dory | 1 | superseded | 8101 | 800 / 800 |
+| h4 | dory | 1 | superseded | 8102 | 800 / 800 |
+| h6 | dory | 1 | both_orders | 8101 | 588 / 600 |
+| h6 | dory | 1 | both_orders | 8102 | 180 / 600 |
 | h6 | dory | 1 | both_orders | 8103 | 0 / 600 |
 | h2 | dory | 4 | natural | 8101 | 800 / 4800 |
 | h2 | dory | 4 | natural | 8102 | 0 / 4800 |
-| h3 | dory | 4 | compact | 8101 | 0 / 1200 |
-| h3 | dory | 4 | prose | 8101 | 0 / 1200 |
+| h3 | dory | 4 | compact | 8101 | 1009 / 1200 |
+| h3 | dory | 4 | prose | 8101 | 994 / 1200 |
 | h4 | dory | 4 | intact | 8101 | 0 / 800 |
 | h4 | dory | 4 | intact | 8102 | 0 / 800 |
 | h4 | dory | 4 | deleted | 8101 | 0 / 800 |
