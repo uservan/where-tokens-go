@@ -1,0 +1,20 @@
+{
+ "syn": 2000,
+ "nat": 2658,
+ "nat_by_set": {
+  "arc": 250,
+  "math500": 250,
+  "minerva": 200,
+  "olympiad": 250,
+  "reclor": 250,
+  "obqa": 250,
+  "svamp": 250,
+  "mmlupro": 250,
+  "logiqa": 250,
+  "gpqa": 198,
+  "gsm8k": 200,
+  "aime": 60
+ },
+ "logic": 300,
+ "logic_eval": 300
+}

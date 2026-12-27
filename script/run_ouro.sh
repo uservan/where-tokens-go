@@ -1,0 +1,22 @@
+#!/bin/bash
+# Phase I Ouro lane (HF, separate env): run each "ouro_hf.py args" task on GPU $1 with retries; same markers as run_i.sh.
+# Usage: bash script/run_ouro.sh GPU TAG "--task validate" ["--task gen --set syn --depth 4" ...]
+cd /home/wxy320/ondemand/program/where-tokens-go
+export HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPATH=src CUDA_VISIBLE_DEVICES=$1
+PY=/scratch/pioneer/jobs/wxy320/envs/ouro/bin/python
+G=$1; TAG=$2; shift 2
+L=outputs/phase_i/logs; MAIN=$L/i.log
+(while true; do nvidia-smi -i $CUDA_VISIBLE_DEVICES --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,noheader >> $L/gpu_$TAG.csv 2>/dev/null; sleep 60; done) &
+MON=$!
+echo "[i] $TAG server up $(cat /proc/sys/kernel/hostname) gpu$G port 0 $(date)" >> $MAIN
+for T in "$@"; do
+  for att in 1 2 3; do
+    $PY src/ouro_hf.py $T >> $L/run_$TAG.log 2>&1
+    rc=$?
+    echo "[i] $TAG task 'ouro_hf.py $T' attempt $att exit=$rc $(date)" >> $MAIN
+    [ $rc -eq 0 ] && break
+    sleep 30
+  done
+done
+echo "[i] $TAG all done $(date)" >> $MAIN
+kill $MON

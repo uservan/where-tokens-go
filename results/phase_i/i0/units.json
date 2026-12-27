@@ -1,0 +1,21 @@
+{
+ "unique_questions": 300,
+ "by_dataset": {
+  "logiqa": 200,
+  "reclor": 100
+ },
+ "passage_clusters": {
+  "logiqa": 194,
+  "reclor": 100
+ },
+ "shared_passages": {
+  "logiqa": 4,
+  "reclor": 0
+ },
+ "raw_generation_rows": {
+  "dory_p1": 1800,
+  "tml_p1": 1800,
+  "tml_p5": 1800,
+  "dory_p4": 1800
+ }
+}

@@ -116,3 +116,4 @@ def run_pool(jobs, fn, path, conc, tag, every=200):
             if k % every == 0 or k == len(jobs):
                 print(f"[{tag}] {k}/{len(jobs)} failed={fail} {(time.time() - t0) / 60:.1f}m", flush=True)
     print(f"[{tag}] done {k}/{len(jobs)} failed={fail} gpu_hours={(time.time() - t0) / 3600:.2f}", flush=True)
+    return fail

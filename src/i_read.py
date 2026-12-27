@@ -53,6 +53,18 @@ def writers(m, source, subset=None, hdr=()):
     return W, Q
 
 
+def prefix_ids(w, cut):
+    """Frozen prefix for a reader: prompt + writer header + first `cut` reasoning ids ('end' = all reasoning ids,
+    never the final text). None if the writer's reasoning ended at or before the cut (not live)."""
+    nh = w["n_header"]
+    reason = w["ids"][nh:nh + w["n_reason"]]
+    if cut == "end":
+        return w["prompt_ids"] + w["ids"][:nh] + reason
+    if cut > 0 and w["n_reason"] <= cut:
+        return None
+    return w["prompt_ids"] + w["ids"][:nh] + reason[:cut]
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("model", "backend", "task"):
@@ -174,8 +186,8 @@ def main():
         if w is not None and cut != 0:
             rec.update(writer=w["writer"], src_key=w["src_key"], n_reason=w["n_reason"], w_closed=w["closed"],
                        w_capped=w["capped"], w_correct=w["correct"])
+        gold = q["gold"]
         if cut == 0:
-            gold = q["gold"]
             if j["arm"] == "rotated":  # rotate options by one place (gold label remapped)
                 body, opts = q["prompt_text"].rsplit("\n\n(A) ", 1)
                 opts = ("(A) " + opts).split("\n")
@@ -188,14 +200,9 @@ def main():
             else:
                 base = prompt(q) + hdr
         else:
-            nh = w["n_header"]
-            reason = w["ids"][nh:nh + w["n_reason"]]
-            if cut == "end":
-                base = w["prompt_ids"] + w["ids"][:nh] + reason
-            else:
-                if w["n_reason"] <= cut:
-                    return dict(rec, survived=False, natural_correct=w["correct"], natural_pred=w["pred"])
-                base = w["prompt_ids"] + w["ids"][:nh] + reason[:cut]
+            base = prefix_ids(w, cut)
+            if base is None:
+                return dict(rec, survived=False, natural_correct=w["correct"], natural_pred=w["pred"])
             assert base[:len(w["prompt_ids"])] == prompt(q) or w["src"] != "i8", "prompt ids changed"
         rec["survived"] = True
         rec["n_base"] = len(base)
@@ -206,7 +213,8 @@ def main():
             return dict(rec, out=out, n_out=len(oids), finish=fr, pred=pick, valid=pick is not None, correct=pick == q["gold"])
         return dict(rec, **summarize(score(base, q["n_options"], j["cue"]), gold))
     print(f"[{tag}] writers/jobs todo={len(jobs)}", flush=True)
-    run_pool(jobs, one, path, a.conc, tag, every=2000)
+    fail = run_pool(jobs, one, path, a.conc, tag, every=2000)
+    raise SystemExit(3 if fail else 0)  # nonzero -> run_i.sh retries (resuming); persistent errors are quarantined
 
 
 if __name__ == "__main__":

@@ -1,14 +1,16 @@
 lane,job,node,server_up,finished,runner_gpu_hours,peak_mem_mib
-i8a_tml1,4479132,aiscii02t,Sun Dec 27 11:40:09 AM EST 2026,,0.02,130302
-i8a_tml5,4479133,aiscii02t,Sun Dec 27 11:41:24 AM EST 2026,,0.03,128074
-i8a_dory1,4479134,aiscii01t,Sun Dec 27 11:38:38 AM EST 2026,,0.02,121709
-i8a_dory4,4479135,aiscii01t,Sun Dec 27 11:39:23 AM EST 2026,,0.06,121663
+ouro_val2,4479132,aiscii02t,Sun Dec 27 12:18:51 PM EST 2026,,0,0
+i8a_tml1,4479132,aiscii02t,Sun Dec 27 11:40:09 AM EST 2026,Sun Dec 27 11:49:56 AM EST 2026,0.15,130312
+i8a_tml5,4479133,aiscii02t,Sun Dec 27 11:41:24 AM EST 2026,,0.03,128100
+i8a_dory1,4479134,aiscii01t,Sun Dec 27 11:38:38 AM EST 2026,Sun Dec 27 11:50:31 AM EST 2026,0.19,121709
+i8a_dory4,4479135,aiscii01t,Sun Dec 27 11:39:23 AM EST 2026,Sun Dec 27 12:04:10 PM EST 2026,0.41,121665
+ouro_val,4479135,,,Sun Dec 27 12:08:12 PM EST 2026,0,0
 i8r_tml1,,,,,0,0
 i8r_tml5,,,,,0,0
-i8r_dory1,,,,,0,0
+i8r_dory1,4479135,aiscii01t,Sun Dec 27 12:09:40 PM EST 2026,,0,121877
 i8r_dory4,,,,,0,0
-hist_tml1,,,,,0,0
-hist_tml5,,,,,0,0
+hist_tml1,4479132,aiscii02t,Sun Dec 27 11:52:19 AM EST 2026,Sun Dec 27 12:18:15 PM EST 2026,0.22,130202
+hist_tml5,4479134,aiscii01t,Sun Dec 27 11:53:36 AM EST 2026,,0,128506
 hist_dory1,,,,,0,0
 hist_dory4,,,,,0,0
 i8s23_tml1,,,,,0,0

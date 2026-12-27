@@ -165,7 +165,8 @@ def main():
             rec["subtask"] = q["task"]
         return rec
     print(f"[i {a.task} {m} p{P}] todo={len(jobs)}", flush=True)
-    run_pool(jobs, one, path, a.conc, f"i {a.task} {m} p{P}")
+    fail = run_pool(jobs, one, path, a.conc, f"i {a.task} {m} p{P}")
+    raise SystemExit(3 if fail else 0)
 
 
 if __name__ == "__main__":

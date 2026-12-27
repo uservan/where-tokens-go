@@ -3,6 +3,11 @@
  "autosubmit": true,
  "lanes": [
   {
+   "tag": "ouro_val2",
+   "ngpu": 1,
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_val2 '--task validate --depths 4,1,2,3'"
+  },
+  {
    "tag": "i8a_tml1",
    "ngpu": 1,
    "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i8a_tml1 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
@@ -21,6 +26,11 @@
    "tag": "i8a_dory4",
    "ngpu": 1,
    "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i8a_dory4 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
+  },
+  {
+   "tag": "ouro_val",
+   "ngpu": 1,
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_val '--task validate --depths 4,1,2,3'"
   },
   {
    "tag": "i8r_tml1",
