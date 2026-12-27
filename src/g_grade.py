@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from analyze import last_boxed
 
-END = {"tml": "<|end_message|>", "dory": "</think>"}
+END = {"tml": "<|end_message|>", "dory": "</think>", "ouro": "</think>"}
 
 
 def final_text(model, out, sensitivity=False):

@@ -8,7 +8,7 @@ from transformers import AutoTokenizer
 
 from loops import MODELS
 
-END = {"tml": "<|end_message|>", "dory": "</think>"}
+END = {"tml": "<|end_message|>", "dory": "</think>", "ouro": "</think>"}
 
 
 class Client:

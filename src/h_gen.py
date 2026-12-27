@@ -128,12 +128,13 @@ def main():
     ap.add_argument("--seeds", default="8101")
     ap.add_argument("--long", action="store_true")
     ap.add_argument("--conc", type=int, default=192)
+    ap.add_argument("--outdir", default=OUT, help="Phase I writes its new depths elsewhere (H outputs stay immutable)")
     a = ap.parse_args()
     from g_gen_util import Client, run_pool
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(a.outdir, exist_ok=True)
     c = Client(a.model, a.backend, a.port)
     seeds = [int(s) for s in a.seeds.split(",")]
-    path = f"{OUT}/{a.task}_{a.model}_p{a.depth}.jsonl"
+    path = f"{a.outdir}/{a.task}_{a.model}_p{a.depth}.jsonl"
     done = {r["key"] for r in load_jsonl(path)}
     rows = instances()
     jobs = []

@@ -1,0 +1,9 @@
+lane,model,depth,seed,done,target,file
+i8,dory,1,9101,542,900,
+i8,dory,4,9101,184,900,
+i8,tml,1,9101,692,900,
+i8,tml,5,9101,127,900,
+file,,,,542,,i8_dory_p1
+file,,,,183,,i8_dory_p4
+file,,,,692,,i8_tml_p1
+file,,,,126,,i8_tml_p5

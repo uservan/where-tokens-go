@@ -1,0 +1,104 @@
+{
+ "logiqa2": {
+  "pool": 3141,
+  "flagged": 1105,
+  "flagged_by": {
+   "exact:reclor": 1023,
+   "exact:logiqa1": 3,
+   "near:logiqa1": 12,
+   "near:reclor": 3,
+   "exact_new:logiqa2": 60,
+   "near_new:logiqa2": 3,
+   "near:logiqa": 1
+  },
+  "excluded_groups": 1101,
+  "eligible": 1971,
+  "target": 300,
+  "selected": 300,
+  "deficit": 0,
+  "eval": 250,
+  "dev": 50,
+  "by_task": {
+   "logiqa2": 300
+  },
+  "by_source_split": {
+   "test": 298,
+   "dev": 2
+  },
+  "gold_canonical": {
+   "A": 72,
+   "B": 70,
+   "C": 76,
+   "D": 82
+  },
+  "no_balanced_perm": 0,
+  "license": "CC BY-NC-SA 4.0 (dataset card; repo LICENSE file absent)",
+  "revision": "71940b37ae0184b6"
+ },
+ "arlsat": {
+  "pool": 461,
+  "flagged": 7,
+  "flagged_by": {
+   "exact_new:arlsat": 7
+  },
+  "excluded_groups": 6,
+  "eligible": 428,
+  "target": 300,
+  "selected": 300,
+  "deficit": 0,
+  "eval": 240,
+  "dev": 60,
+  "by_task": {
+   "arlsat": 300
+  },
+  "by_source_split": {
+   "test": 207,
+   "validation": 93
+  },
+  "gold_canonical": {
+   "A": 69,
+   "B": 55,
+   "C": 61,
+   "D": 59,
+   "E": 56
+  },
+  "no_balanced_perm": 0,
+  "license": "MIT (repo LICENSE)",
+  "revision": "e2c57962e5f7b6e4"
+ },
+ "bbh_ld": {
+  "pool": 750,
+  "flagged": 0,
+  "flagged_by": {},
+  "excluded_groups": 0,
+  "eligible": 750,
+  "target": 300,
+  "selected": 300,
+  "deficit": 0,
+  "eval": 236,
+  "dev": 64,
+  "by_task": {
+   "three": 100,
+   "five": 100,
+   "seven": 100
+  },
+  "by_source_split": {
+   "test": 300
+  },
+  "gold_canonical": {
+   "A": 56,
+   "B": 75,
+   "C": 61,
+   "D": 43,
+   "E": 40,
+   "F": 13,
+   "G": 12
+  },
+  "no_balanced_perm": 0,
+  "license": "MIT (BIG-Bench Hard, suzgunmirac/BIG-Bench-Hard)",
+  "revision": "982bb89fd79532a8"
+ },
+ "_manifest_sha": "de2c6191e314c126",
+ "_n_questions": 900,
+ "_eligible_sets": 3
+}

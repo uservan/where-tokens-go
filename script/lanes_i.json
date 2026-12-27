@@ -1,0 +1,122 @@
+{
+ "cap": 4,
+ "autosubmit": true,
+ "lanes": [
+  {
+   "tag": "i8a_tml1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i8a_tml1 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
+  },
+  {
+   "tag": "i8a_tml5",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i8a_tml5 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
+  },
+  {
+   "tag": "i8a_dory1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i8a_dory1 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
+  },
+  {
+   "tag": "i8a_dory4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i8a_dory4 'i_gen.py --task i8 --limit 8' 'i_gen.py --task i8 --seeds 9101'"
+  },
+  {
+   "tag": "i8r_tml1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i8r_tml1 'i_read.py --task i3 --source i8' 'i_read.py --task i5 --source i8'",
+   "after": [
+    "i8a_tml1",
+    "i8a_tml5"
+   ]
+  },
+  {
+   "tag": "i8r_tml5",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i8r_tml5 'i_read.py --task i3 --source i8' 'i_read.py --task i5 --source i8'",
+   "after": [
+    "i8a_tml1",
+    "i8a_tml5"
+   ]
+  },
+  {
+   "tag": "i8r_dory1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i8r_dory1 'i_read.py --task i3 --source i8' 'i_read.py --task i5 --source i8'",
+   "after": [
+    "i8a_dory1",
+    "i8a_dory4"
+   ]
+  },
+  {
+   "tag": "i8r_dory4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i8r_dory4 'i_read.py --task i3 --source i8' 'i_read.py --task i5 --source i8'",
+   "after": [
+    "i8a_dory1",
+    "i8a_dory4"
+   ]
+  },
+  {
+   "tag": "hist_tml1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 hist_tml1 'i_read.py --task i3 --source hist' 'i_read.py --task i5 --source hist' 'i_read.py --task i4mc' 'i_gen.py --task direct'"
+  },
+  {
+   "tag": "hist_tml5",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 hist_tml5 'i_read.py --task i3 --source hist' 'i_read.py --task i5 --source hist' 'i_read.py --task i4mc' 'i_gen.py --task direct'"
+  },
+  {
+   "tag": "hist_dory1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 hist_dory1 'i_read.py --task i3 --source hist' 'i_read.py --task i5 --source hist' 'i_read.py --task i4mc' 'i_gen.py --task direct'"
+  },
+  {
+   "tag": "hist_dory4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 hist_dory4 'i_read.py --task i3 --source hist' 'i_read.py --task i5 --source hist' 'i_read.py --task i4mc' 'i_gen.py --task direct'"
+  },
+  {
+   "tag": "i8s23_tml1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i8s23_tml1 'i_gen.py --task i8 --seeds 9102,9103'"
+  },
+  {
+   "tag": "i8s23_tml5",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i8s23_tml5 'i_gen.py --task i8 --seeds 9102,9103'"
+  },
+  {
+   "tag": "i8s23_dory1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i8s23_dory1 'i_gen.py --task i8 --seeds 9102,9103'"
+  },
+  {
+   "tag": "i8s23_dory4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i8s23_dory4 'i_gen.py --task i8 --seeds 9102,9103'"
+  },
+  {
+   "tag": "i6_tml1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i6_tml1 'i_gen.py --task i6'"
+  },
+  {
+   "tag": "i6_tml5",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i6_tml5 'i_gen.py --task i6'"
+  },
+  {
+   "tag": "i6_dory1",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i6_dory1 'i_gen.py --task i6'"
+  },
+  {
+   "tag": "i6_dory4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i6_dory4 'i_gen.py --task i6'"
+  }
+ ]
+}

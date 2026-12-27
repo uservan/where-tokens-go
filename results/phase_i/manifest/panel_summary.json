@@ -1,0 +1,67 @@
+{
+ "logiqa": {
+  "pool": 400,
+  "with_ids_all_writers": 400,
+  "selected": 250,
+  "deficit": 0,
+  "eval": 204
+ },
+ "reclor": {
+  "pool": 400,
+  "with_ids_all_writers": 400,
+  "selected": 250,
+  "deficit": 0,
+  "eval": 207
+ },
+ "arc": {
+  "pool": 400,
+  "with_ids_all_writers": 400,
+  "selected": 250,
+  "deficit": 0,
+  "eval": 197
+ },
+ "obqa": {
+  "pool": 400,
+  "with_ids_all_writers": 400,
+  "selected": 250,
+  "deficit": 0,
+  "eval": 207
+ },
+ "gpqa": {
+  "pool": 128,
+  "with_ids_all_writers": 121,
+  "selected": 121,
+  "deficit": 129,
+  "eval": 99
+ },
+ "mmlupro": {
+  "pool": 300,
+  "with_ids_all_writers": 300,
+  "selected": 250,
+  "deficit": 0,
+  "eval": 190
+ },
+ "_notes": {
+  "gpqa:missing_ids_dory_p1": 7,
+  "gpqa:missing_ids_dory_p4": 7
+ },
+ "_n": 1371,
+ "_i6": {
+  "logiqa": 84,
+  "reclor": 84,
+  "arc": 83,
+  "obqa": 83,
+  "gpqa": 83,
+  "mmlupro": 83
+ },
+ "_i7_mc": {
+  "logiqa": 50,
+  "reclor": 50,
+  "arc": 50,
+  "obqa": 50,
+  "gpqa": 50,
+  "mmlupro": 50
+ },
+ "_i7_syn_cells": 16,
+ "_sha": "8fc525791d2dcc32"
+}
