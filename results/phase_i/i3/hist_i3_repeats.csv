@@ -1,0 +1,5 @@
+source,split,model,reader,kind,n,mean
+hist,all,tml,1,alternate_cue_abs_gold_p_diff,1326,0.0229
+hist,all,tml,1,rotated_order_cut0_top1_consistency,109,0.7064
+hist,all,tml,5,alternate_cue_abs_gold_p_diff,1156,0.0117
+hist,all,tml,5,rotated_order_cut0_top1_consistency,95,0.8

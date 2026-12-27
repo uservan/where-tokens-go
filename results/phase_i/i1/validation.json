@@ -1,0 +1,86 @@
+{
+ "4": {
+  "depth": 4,
+  "config_total_ut_steps": 4,
+  "early_exit_threshold": 1.0,
+  "layer_calls_prefill": 192,
+  "layer_calls_decode": 192,
+  "cache_entries_written": 192,
+  "expected_calls": 192,
+  "official_generate_sec": 482.6,
+  "greedy_next_token_agreement": 0.995,
+  "n_tokens_compared": 4800,
+  "early_exit_steps_last_pos": {
+   "3": 30
+  },
+  "option_lp_abs_err_median": 0.034681538473204654,
+  "option_lp_abs_err_p95": 0.1279949855473861,
+  "n_option_lps": 488,
+  "gate_pass": false,
+  "peak_mem_gb": 20.5,
+  "complete": true
+ },
+ "1": {
+  "depth": 1,
+  "config_total_ut_steps": 1,
+  "early_exit_threshold": 1.0,
+  "layer_calls_prefill": 48,
+  "layer_calls_decode": 48,
+  "cache_entries_written": 48,
+  "expected_calls": 48,
+  "official_generate_sec": 37.1,
+  "greedy_next_token_agreement": 0.9944444444444445,
+  "n_tokens_compared": 1440,
+  "early_exit_steps_last_pos": {
+   "0": 30
+  },
+  "option_lp_abs_err_median": 0.015000140578292909,
+  "option_lp_abs_err_p95": 0.07901193048641364,
+  "n_option_lps": 141,
+  "gate_pass": true,
+  "peak_mem_gb": 20.5,
+  "complete": true
+ },
+ "2": {
+  "depth": 2,
+  "config_total_ut_steps": 2,
+  "early_exit_threshold": 1.0,
+  "layer_calls_prefill": 96,
+  "layer_calls_decode": 96,
+  "cache_entries_written": 96,
+  "expected_calls": 96,
+  "official_generate_sec": 72.2,
+  "greedy_next_token_agreement": 0.9951388888888889,
+  "n_tokens_compared": 1440,
+  "early_exit_steps_last_pos": {
+   "1": 30
+  },
+  "option_lp_abs_err_median": 0.024269272517560836,
+  "option_lp_abs_err_p95": 0.1103559182839251,
+  "n_option_lps": 141,
+  "gate_pass": false,
+  "peak_mem_gb": 29.4,
+  "complete": true
+ },
+ "3": {
+  "depth": 3,
+  "config_total_ut_steps": 3,
+  "early_exit_threshold": 1.0,
+  "layer_calls_prefill": 144,
+  "layer_calls_decode": 144,
+  "cache_entries_written": 144,
+  "expected_calls": 144,
+  "official_generate_sec": 108.1,
+  "greedy_next_token_agreement": 0.9951388888888889,
+  "n_tokens_compared": 1440,
+  "early_exit_steps_last_pos": {
+   "2": 30
+  },
+  "option_lp_abs_err_median": 0.024103545070939703,
+  "option_lp_abs_err_p95": 0.1185043288088039,
+  "n_option_lps": 141,
+  "gate_pass": false,
+  "peak_mem_gb": 40.9,
+  "complete": true
+ }
+}

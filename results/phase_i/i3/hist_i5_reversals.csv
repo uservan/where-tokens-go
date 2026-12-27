@@ -1,0 +1,9 @@
+source,split,model,writer,reader,measure,n,estimate,lo,hi,p,n_by_dataset,q_bh
+hist,all,tml,1,1,any_correct_to_wrong_reversal,609,0.11349,0.08372,0.14756,0.0001,arc:22;gpqa:96;logiqa:191;mmlupro:115;obqa:29;reclor:156,0.00013
+hist,all,tml,1,1,switch_rate,609,0.25247,0.21627,0.28998,0.0001,arc:22;gpqa:96;logiqa:191;mmlupro:115;obqa:29;reclor:156,0.00013
+hist,all,tml,1,5,any_correct_to_wrong_reversal,0,,,,,,
+hist,all,tml,1,5,switch_rate,0,,,,,,
+hist,all,tml,5,1,any_correct_to_wrong_reversal,489,0.10198,0.06068,0.15098,0.0002,arc:12;gpqa:82;logiqa:167;mmlupro:103;obqa:16;reclor:109,0.0002
+hist,all,tml,5,1,switch_rate,489,0.34023,0.28135,0.40395,0.0001,arc:12;gpqa:82;logiqa:167;mmlupro:103;obqa:16;reclor:109,0.00013
+hist,all,tml,5,5,any_correct_to_wrong_reversal,0,,,,,,
+hist,all,tml,5,5,switch_rate,0,,,,,,

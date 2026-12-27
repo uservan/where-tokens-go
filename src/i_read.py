@@ -129,7 +129,15 @@ def main():
                     brier=sum((x - (i == gi)) ** 2 for i, x in enumerate(p)))
 
     jobs = []
-    if a.task == "i4mc":
+    if a.task == "i6p":  # I6 initial probability shift: cut-0 label scoring of every arm's prompt (reader = depth)
+        from i_gen import ARMS6, i6_prompt
+        for q in [x for x in map(json.loads, open(f"{MAN}/panel.jsonl")) if x["i6"]]:
+            for arm in ARMS6:
+                k = key(lane="i6p", model=m, qid=q["qid"], reader=R, cut=0, arm=arm)
+                if k not in done:
+                    jobs.append(dict(kind="i6p", k=k, q=dict(q, prompt_text=i6_prompt(q, arm)), w=None, cut=0, cue=CUE,
+                                     arm=arm, rep=0))
+    elif a.task == "i4mc":
         import g_baseline as GB
         from data import load_questions
         g1 = {r["qid"]: r for r in map(json.loads, open("outputs/phase_g/manifest/g1_questions.jsonl")) if r["kind"] == "mc"}
@@ -188,7 +196,9 @@ def main():
                        w_capped=w["capped"], w_correct=w["correct"])
         gold = q["gold"]
         if cut == 0:
-            if j["arm"] == "rotated":  # rotate options by one place (gold label remapped)
+            if j["kind"] == "i6p":
+                base = c.prompt_ids(q["prompt_text"]) + hdr
+            elif j["arm"] == "rotated":  # rotate options by one place (gold label remapped)
                 body, opts = q["prompt_text"].rsplit("\n\n(A) ", 1)
                 opts = ("(A) " + opts).split("\n")
                 texts = [o.split(") ", 1)[1] for o in opts]

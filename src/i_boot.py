@@ -24,6 +24,7 @@ class Joint:
         n = len(self.units)
         self.W = np.zeros((b, n), dtype=np.float32)
         self.b = b
+        self.dsmask = {d: np.array([x == d for x in self.ds]) for d in self.dsets}
         for d in self.dsets:
             members = [i for i in range(n) if self.ds[i] == d]
             cl = collections.defaultdict(list)
@@ -47,7 +48,7 @@ class Joint:
         ok = np.isfinite(v)
         pts, bss, nds = [], [], {}
         for d in (datasets or self.dsets):
-            m = np.array([self.ds[i] == d for i in range(len(self.units))]) & ok
+            m = self.dsmask[d] & ok
             if m.sum() == 0:
                 continue
             nds[d] = int(m.sum())

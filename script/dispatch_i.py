@@ -52,6 +52,8 @@ while True:
             continue
         if n_used + L["ngpu"] > cap:
             waiting = True
+            if L.get("block"):  # drain: launch nothing after a blocking lane until it fits
+                break
             continue
         pick = None
         for j in sorted(jobs, key=lambda j: (jobs[j], j)):  # smallest allocation that fits

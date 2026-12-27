@@ -89,6 +89,22 @@
    "cmd": "bash script/run_i.sh {gpu} {port} dory 4 hist_dory4 'i_read.py --task i3 --source hist' 'i_read.py --task i5 --source hist' 'i_read.py --task i4mc' 'i_gen.py --task direct'"
   },
   {
+   "tag": "ouro_p4",
+   "ngpu": 1,
+   "after": [
+    "ouro_val2"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_p4 '--task validate --depths 4 --revalidate' '--task gen --set logic --depth 4' '--task gen --set syn --depth 4 --limit 400' '--task gen --set nat --depth 4 --limit 300'"
+  },
+  {
+   "tag": "ouro_p1",
+   "ngpu": 1,
+   "after": [
+    "ouro_val2"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_p1 '--task validate --depths 1 --revalidate' '--task gen --set logic --depth 1' '--task gen --set syn --depth 1 --limit 400' '--task gen --set nat --depth 1 --limit 300'"
+  },
+  {
    "tag": "i8s23_tml1",
    "ngpu": 1,
    "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i8s23_tml1 'i_gen.py --task i8 --seeds 9102,9103'"
@@ -111,22 +127,81 @@
   {
    "tag": "i6_tml1",
    "ngpu": 1,
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i6_tml1 'i_gen.py --task i6'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 i6_tml1 'i_read.py --task i6p' 'i_gen.py --task i6' 'i_bench.py'"
   },
   {
    "tag": "i6_tml5",
    "ngpu": 1,
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i6_tml5 'i_gen.py --task i6'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 i6_tml5 'i_read.py --task i6p' 'i_gen.py --task i6' 'i_bench.py'"
   },
   {
    "tag": "i6_dory1",
    "ngpu": 1,
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i6_dory1 'i_gen.py --task i6'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 i6_dory1 'i_read.py --task i6p' 'i_gen.py --task i6' 'i_bench.py'"
   },
   {
    "tag": "i6_dory4",
    "ngpu": 1,
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i6_dory4 'i_gen.py --task i6'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 i6_dory4 'i_read.py --task i6p' 'i_gen.py --task i6' 'i_bench.py'"
+  },
+  {
+   "tag": "i7_tml2",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 2 i7_tml2 'i_gen.py --task i7' 'h_gen.py --task h2 --nmax 19 --seeds 8101,8102 --outdir outputs/phase_i/gen/h2mid' 'i_read.py --task i3 --source hist --subset i7_mc --writers 1 --cuts 0,128,512' 'i_bench.py'"
+  },
+  {
+   "tag": "i7_tml4",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 4 i7_tml4 'i_gen.py --task i7' 'h_gen.py --task h2 --nmax 19 --seeds 8101,8102 --outdir outputs/phase_i/gen/h2mid' 'i_read.py --task i3 --source hist --subset i7_mc --writers 1 --cuts 0,128,512' 'i_bench.py'"
+  },
+  {
+   "tag": "i7_tml3",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 i7_tml3 'i_gen.py --task i7' 'i_read.py --task i3 --source hist --subset i7_mc --writers 1 --cuts 0,128,512' 'i_bench.py'"
+  },
+  {
+   "tag": "i7_dory2",
+   "ngpu": 1,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 i7_dory2 'i_gen.py --task i7' 'i_read.py --task i3 --source hist --subset i7_mc --writers 1 --cuts 0,128,512' 'i_bench.py'"
+  },
+  {
+   "tag": "ouro_read_r1",
+   "ngpu": 1,
+   "after": [
+    "ouro_p1",
+    "ouro_p4"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_read_r1 '--task read --depth 1'"
+  },
+  {
+   "tag": "ouro_read_r4",
+   "ngpu": 1,
+   "after": [
+    "ouro_p1",
+    "ouro_p4"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_read_r4 '--task read --depth 4'"
+  },
+  {
+   "tag": "ouro_p2",
+   "ngpu": 1,
+   "after": [
+    "ouro_val2"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_p2 '--task validate --depths 2 --revalidate' '--task gen --set syn --depth 2 --limit 400' '--task gen --set nat --depth 2 --limit 300'"
+  },
+  {
+   "tag": "ouro_p3",
+   "ngpu": 1,
+   "after": [
+    "ouro_val2"
+   ],
+   "cmd": "bash script/run_ouro.sh {gpu} ouro_p3 '--task validate --depths 3 --revalidate' '--task gen --set syn --depth 3 --limit 400' '--task gen --set nat --depth 3 --limit 300'"
+  },
+  {
+   "tag": "i2aud_qwen",
+   "ngpu": 1,
+   "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane.sh qwen {gpus} {port} i2aud_qwen"
   }
  ]
 }

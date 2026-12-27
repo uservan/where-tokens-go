@@ -216,12 +216,76 @@ def dev_prompts(n=100):
     return Q[:n]
 
 
+@torch.no_grad()
+def official_cache_lps(model, prompt_ids, shared, rests):
+    """Label-sequence log-probs through the unmodified official cache (UniversalTransformerCache, incremental)."""
+    out = []
+    for r in rests:
+        seq = prompt_ids + shared + r
+        x = torch.tensor([seq], device=DEV)
+        n0 = len(prompt_ids) + len(shared)
+        o = model(input_ids=x[:, :n0], use_cache=True, logits_to_keep=1)
+        pkv, lgs = o.past_key_values, [o.logits[0, -1].float()]
+        for i in range(len(r) - 1):
+            o = model(input_ids=x[:, n0 + i:n0 + i + 1], past_key_values=pkv, use_cache=True, logits_to_keep=1)
+            pkv = o.past_key_values
+            lgs.append(o.logits[0, -1].float())
+        out.append(sum(float(torch.log_softmax(lg, -1)[t]) for lg, t in zip(lgs, r)))
+    return out
+
+
+def revalidate(a, res, path):
+    """v2: separate our static cache from the official cache, and both from the uncached official forward (the path
+    every Ouro label readout uses). Prefixes = prompt + 48 greedy tokens from our batched decoder (100 at depth 4)."""
+    Q = dev_prompts(100)
+    for depth in [int(x) for x in a.depths.split(",")]:
+        r = res.get(str(depth), {})
+        if r.get("v2_complete"):
+            continue
+        model, tok = load(depth)
+        think = tok("<think>\n", add_special_tokens=False)["input_ids"]
+        n_val = 100 if depth == 4 else 30
+        P = [prompt_ids(tok, q["prompt_text"]) + think for q in Q[:n_val]]
+        gen = []
+        for b in range(0, len(P), 10):
+            o, _, _ = decode(model, depth, P[b:b + 10], 48, greedy=True)
+            gen += o
+        e_so, e_ou, e_su = [], [], []
+        for p, o, q in zip(P, gen, Q):
+            shared, rests = label_split(tok, q["n_options"])
+            norm = lambda c: [x - math.log(sum(math.exp(y) for y in c)) for x in c]
+            st = norm(option_lps(model, p + o, shared, rests, True, depth))
+            un = norm(option_lps(model, p + o, shared, rests, False, depth))
+            oc = norm(official_cache_lps(model, p + o, shared, rests))
+            e_so += [abs(x - y) for x, y in zip(st, oc)]
+            e_ou += [abs(x - y) for x, y in zip(oc, un)]
+            e_su += [abs(x - y) for x, y in zip(st, un)]
+        med = lambda e: sorted(e)[len(e) // 2]
+        r.update(v2_static_vs_official_cache_median=med(e_so), v2_static_vs_official_cache_p95=sorted(e_so)[int(.95 * len(e_so))],
+                 v2_official_cache_vs_uncached_median=med(e_ou), v2_static_vs_uncached_median=med(e_su),
+                 v2_readout_path="uncached official forward (identical to official by construction)", v2_n=len(e_so))
+        r["gate_pass_v1"] = r.get("gate_pass_v1", r.get("gate_pass"))
+        r["gate_pass"] = bool(r["layer_calls_prefill"] == NL * depth == r["layer_calls_decode"] and r["cache_entries_written"] == NL * depth
+                              and (depth != 4 or r["greedy_next_token_agreement"] >= .99)
+                              and r["v2_static_vs_official_cache_median"] <= .02)
+        r["gate_rule"] = ("v2: iteration counts; greedy agreement >= .99 vs official generate (depth 4); median |option log-prob| "
+                          "error <= .02 between our cache and the official cache; readouts use the uncached official forward")
+        r["v2_complete"] = True
+        res[str(depth)] = r
+        json.dump(res, open(path, "w"), indent=1)
+        print(json.dumps({k: v for k, v in r.items() if k.startswith(("v2", "gate", "depth"))}), flush=True)
+        del model
+        torch.cuda.empty_cache()
+
+
 def validate(a):
     os.makedirs(f"{RES}/i1", exist_ok=True)
     res = {}
     path = f"{RES}/i1/validation.json"
     if os.path.exists(path):
         res = json.load(open(path))
+    if a.revalidate:
+        return revalidate(a, res, path)
     Q = dev_prompts(100)
     for depth in [int(x) for x in a.depths.split(",")]:
         if str(depth) in res and res[str(depth)].get("complete"):
@@ -318,7 +382,13 @@ def gen(a):
     eos = {tok.convert_tokens_to_ids("<|im_end|>")}
     think = tok("<think>\n", add_special_tokens=False)["input_ids"]
     end_id = tok.convert_tokens_to_ids("</think>")
+    gate = json.load(open(f"{RES}/i1/validation.json")).get(str(depth), {}) if os.path.exists(f"{RES}/i1/validation.json") else {}
+    if not gate.get("gate_pass"):
+        print(f"[ouro gen {a.set} p{depth}] SKIPPED: depth {depth} did not pass the port validation gate: {gate}", flush=True)
+        return
     items = gen_items(a.set)
+    if a.limit:
+        items = items[:a.limit]  # round-robin order: the first N form balanced blocks
     cap = 8192 if a.set == "syn" else a.cap
     path = f"{GEN}/ouro_{a.set}_p{depth}.jsonl"
     done = {r["key"] for r in load_jsonl(path)}
@@ -430,6 +500,8 @@ if __name__ == "__main__":
     ap.add_argument("--cap", type=int, default=16384)
     ap.add_argument("--kv_gb", type=float, default=100)
     ap.add_argument("--bmax", type=int, default=48)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--revalidate", action="store_true")
     for k in ("model", "backend", "port"):
         ap.add_argument(f"--{k}")
     a = ap.parse_args()

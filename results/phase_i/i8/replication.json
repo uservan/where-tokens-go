@@ -1,0 +1,8 @@
+{
+ "eval_sets_with_data": [
+  "arlsat",
+  "bbh_ld",
+  "logiqa2"
+ ],
+ "replication_complete": true
+}

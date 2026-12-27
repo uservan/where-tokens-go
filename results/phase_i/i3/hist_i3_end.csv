@@ -1,0 +1,9 @@
+source,split,model,writer,cut,measure,contrast,n,estimate,lo,hi,p,n_by_dataset,q_bh
+hist,all,tml,1,end,gold_p,readerD_minus_readerS,1111,-8e-05,-0.00026,1e-05,0.53575,arc:248;gpqa:92;logiqa:219;mmlupro:75;obqa:250;reclor:227,0.71433
+hist,all,tml,1,end,margin,readerD_minus_readerS,1111,0.88888,0.79092,0.98738,0.0001,arc:248;gpqa:92;logiqa:219;mmlupro:75;obqa:250;reclor:227,0.0002
+hist,all,tml,1,end,top1,readerD_minus_readerS,1111,0.0,0.0,0.0,1.0,arc:248;gpqa:92;logiqa:219;mmlupro:75;obqa:250;reclor:227,1.0
+hist,all,tml,1,end,natural_final_correct,level,1111,0.84347,0.81777,0.86772,0.0001,arc:248;gpqa:92;logiqa:219;mmlupro:75;obqa:250;reclor:227,0.0002
+hist,all,tml,5,end,gold_p,readerD_minus_readerS,1202,0.0,0.0,1e-05,0.07909,arc:250;gpqa:115;logiqa:250;mmlupro:87;obqa:250;reclor:250,0.12654
+hist,all,tml,5,end,margin,readerD_minus_readerS,1202,1.08734,0.9846,1.19046,0.0001,arc:250;gpqa:115;logiqa:250;mmlupro:87;obqa:250;reclor:250,0.0002
+hist,all,tml,5,end,top1,readerD_minus_readerS,1202,0.0,0.0,0.0,1.0,arc:250;gpqa:115;logiqa:250;mmlupro:87;obqa:250;reclor:250,1.0
+hist,all,tml,5,end,natural_final_correct,level,1202,0.88226,0.86088,0.90288,0.0001,arc:250;gpqa:115;logiqa:250;mmlupro:87;obqa:250;reclor:250,0.0002

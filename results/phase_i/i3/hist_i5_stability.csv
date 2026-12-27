@@ -1,0 +1,14 @@
+source,split,model,writer,reader,measure,n,estimate,lo,hi,p,n_by_dataset,q_bh,share_draws_never,median_draw,reference_acc
+hist,all,tml,1,1,never_stable,1371,0.24878,0.2261,0.27216,0.0001,arc:250;gpqa:121;logiqa:250;mmlupro:250;obqa:250;reclor:250,0.0001,,,
+hist,all,tml,1,1,wrong_stable,1371,0.24878,0.2261,0.27216,0.0001,arc:250;gpqa:121;logiqa:250;mmlupro:250;obqa:250;reclor:250,0.0001,,,
+hist,all,tml,1,1,first_stable_correct_cut_mean_if_stable,1049,492.45171,452.91348,532.28752,0.0001,arc:241;gpqa:73;logiqa:134;mmlupro:166;obqa:229;reclor:206,0.0001,,,
+hist,all,tml,1,5,never_stable,0,,,,,,,,,
+hist,all,tml,1,5,wrong_stable,0,,,,,,,,,
+hist,all,tml,1,5,first_stable_correct_cut_mean_if_stable,0,,,,,,,,,
+hist,all,tml,5,1,never_stable,1371,0.16483,0.14452,0.18581,0.0001,arc:250;gpqa:121;logiqa:250;mmlupro:250;obqa:250;reclor:250,0.0001,,,
+hist,all,tml,5,1,wrong_stable,1371,0.16483,0.14452,0.18581,0.0001,arc:250;gpqa:121;logiqa:250;mmlupro:250;obqa:250;reclor:250,0.0001,,,
+hist,all,tml,5,1,first_stable_correct_cut_mean_if_stable,1160,456.40906,422.73259,489.38101,0.0001,arc:242;gpqa:87;logiqa:162;mmlupro:197;obqa:240;reclor:232,0.0001,,,
+hist,all,tml,5,5,never_stable,0,,,,,,,,,
+hist,all,tml,5,5,wrong_stable,0,,,,,,,,,
+hist,all,tml,5,5,first_stable_correct_cut_mean_if_stable,0,,,,,,,,,
+hist,all,tml,,1,earliest_budget_reaching_shallow2048_minus2pp,,2048,2048.0,2048.0,,,,0.0,2048.0,0.7932

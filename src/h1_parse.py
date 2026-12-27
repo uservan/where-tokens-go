@@ -24,8 +24,8 @@ after the end-of-thinking marker) are 'final'. The per-trace sum is asserted.
 import re
 
 FAMILIES = ("modaff", "swap", "pointer", "bool")
-END = {"tml": "<|end_message|>", "dory": "</think>"}
-HEADER = {"tml": "<|message_model|><|content_thinking|>", "dory": ""}
+END = {"tml": "<|end_message|>", "dory": "</think>", "ouro": "</think>"}
+HEADER = {"tml": "<|message_model|><|content_thinking|>", "dory": "", "ouro": ""}
 
 SEG_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Za-z(\[])")
 IDX_PATTERNS = [

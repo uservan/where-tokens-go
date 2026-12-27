@@ -1,18 +1,20 @@
 lane,job,node,server_up,finished,runner_gpu_hours,peak_mem_mib
-ouro_val2,4479132,aiscii02t,Sun Dec 27 12:18:51 PM EST 2026,,0,0
+ouro_val2,4479132,aiscii02t,Sun Dec 27 12:18:51 PM EST 2026,Sun Dec 27 12:36:51 PM EST 2026,0,34549
 i8a_tml1,4479132,aiscii02t,Sun Dec 27 11:40:09 AM EST 2026,Sun Dec 27 11:49:56 AM EST 2026,0.15,130312
-i8a_tml5,4479133,aiscii02t,Sun Dec 27 11:41:24 AM EST 2026,,0.03,128100
+i8a_tml5,4479133,aiscii02t,Sun Dec 27 11:41:24 AM EST 2026,Sun Dec 27 12:24:12 PM EST 2026,0.7,128102
 i8a_dory1,4479134,aiscii01t,Sun Dec 27 11:38:38 AM EST 2026,Sun Dec 27 11:50:31 AM EST 2026,0.19,121709
 i8a_dory4,4479135,aiscii01t,Sun Dec 27 11:39:23 AM EST 2026,Sun Dec 27 12:04:10 PM EST 2026,0.41,121665
 ouro_val,4479135,,,Sun Dec 27 12:08:12 PM EST 2026,0,0
-i8r_tml1,,,,,0,0
-i8r_tml5,,,,,0,0
-i8r_dory1,4479135,aiscii01t,Sun Dec 27 12:09:40 PM EST 2026,,0,121877
-i8r_dory4,,,,,0,0
+i8r_tml1,4479133,aiscii02t,Sun Dec 27 12:28:44 PM EST 2026,Sun Dec 27 01:00:29 PM EST 2026,0.52,130204
+i8r_tml5,4479132,aiscii02t,Sun Dec 27 12:40:02 PM EST 2026,,0,127824
+i8r_dory1,4479135,aiscii01t,Sun Dec 27 12:09:40 PM EST 2026,Sun Dec 27 12:56:57 PM EST 2026,0.77,122781
+i8r_dory4,4479134,aiscii01t,Sun Dec 27 12:47:31 PM EST 2026,,0,123063
 hist_tml1,4479132,aiscii02t,Sun Dec 27 11:52:19 AM EST 2026,Sun Dec 27 12:18:15 PM EST 2026,0.22,130202
-hist_tml5,4479134,aiscii01t,Sun Dec 27 11:53:36 AM EST 2026,,0,128506
-hist_dory1,,,,,0,0
-hist_dory4,,,,,0,0
+hist_tml5,4479134,aiscii01t,Sun Dec 27 11:53:36 AM EST 2026,Sun Dec 27 12:46:07 PM EST 2026,0.67,128508
+hist_dory1,4479135,aiscii01t,Sun Dec 27 12:58:49 PM EST 2026,,0,120941
+hist_dory4,4479133,aiscii02t,Sun Dec 27 01:02:07 PM EST 2026,,0,122835
+ouro_p4,,,,,0,0
+ouro_p1,,,,,0,0
 i8s23_tml1,,,,,0,0
 i8s23_tml5,,,,,0,0
 i8s23_dory1,,,,,0,0
@@ -21,3 +23,12 @@ i6_tml1,,,,,0,0
 i6_tml5,,,,,0,0
 i6_dory1,,,,,0,0
 i6_dory4,,,,,0,0
+i7_tml2,,,,,0,0
+i7_tml4,,,,,0,0
+i7_tml3,,,,,0,0
+i7_dory2,,,,,0,0
+ouro_read_r1,,,,,0,0
+ouro_read_r4,,,,,0,0
+ouro_p2,,,,,0,0
+ouro_p3,,,,,0,0
+i2aud_qwen,,,,,0,0
