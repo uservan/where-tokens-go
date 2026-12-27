@@ -1,0 +1,69 @@
+lane,model,set,arm,planned,eligible,attempted,valid,failed,pending
+G1,tml,arc,depth1,1200,1200,1200,1200,0,0
+G1,tml,arc,depth3,1200,1200,1200,1200,0,0
+G1,tml,arc,depth5,1200,1200,1200,1200,0,0
+G1,tml,obqa,depth1,1200,1200,1200,1200,0,0
+G1,tml,obqa,depth3,1200,1200,1200,1200,0,0
+G1,tml,obqa,depth5,1200,1200,1200,1200,0,0
+G1,tml,logiqa,depth1,1200,1200,1200,1200,0,0
+G1,tml,logiqa,depth3,1200,1200,1200,1200,0,0
+G1,tml,logiqa,depth5,1200,1200,1200,1200,0,0
+G1,tml,reclor,depth1,1200,1200,1200,1200,0,0
+G1,tml,reclor,depth3,1200,1200,1200,1200,0,0
+G1,tml,reclor,depth5,1200,1200,1200,1200,0,0
+G1,tml,svamp,depth1,1200,1200,1200,1200,0,0
+G1,tml,svamp,depth3,1200,1200,1200,1200,0,0
+G1,tml,svamp,depth5,1200,1200,1200,1200,0,0
+G1,tml,minerva,depth1,600,600,600,600,0,0
+G1,tml,minerva,depth3,600,600,600,600,0,0
+G1,tml,minerva,depth5,600,600,600,600,0,0
+G1,dory,arc,depth1,1200,1200,1200,1200,0,0
+G1,dory,arc,depth2,1200,1200,1200,1200,0,0
+G1,dory,arc,depth4,1200,1200,1200,1200,0,0
+G1,dory,obqa,depth1,1200,1200,1200,1200,0,0
+G1,dory,obqa,depth2,1200,1200,1200,1200,0,0
+G1,dory,obqa,depth4,1200,1200,1200,1200,0,0
+G1,dory,logiqa,depth1,1200,1200,1200,1200,0,0
+G1,dory,logiqa,depth2,1200,1200,1200,1200,0,0
+G1,dory,logiqa,depth4,1200,1200,1200,1200,0,0
+G1,dory,reclor,depth1,1200,1200,1200,1200,0,0
+G1,dory,reclor,depth2,1200,1200,1200,1200,0,0
+G1,dory,reclor,depth4,1200,1200,1200,1200,0,0
+G1,dory,svamp,depth1,1200,1200,1200,1200,0,0
+G1,dory,svamp,depth2,1200,1200,1200,1200,0,0
+G1,dory,svamp,depth4,1200,1200,1200,1200,0,0
+G1,dory,minerva,depth1,600,600,600,600,0,0
+G1,dory,minerva,depth2,600,600,600,600,0,0
+G1,dory,minerva,depth4,600,600,600,600,0,0
+G2_scores,tml,synthetic,depth1,32000,32000,32000,32000,0,0
+G2_scores,tml,synthetic,depth2,32000,32000,32000,32000,0,0
+G2_scores,tml,synthetic,depth3,32000,32000,32000,32000,0,0
+G2_scores,tml,synthetic,depth4,32000,32000,32000,32000,0,0
+G2_scores,tml,synthetic,depth5,32000,32000,32000,32000,0,0
+G2_cot,tml,synthetic,depth1,1600,1600,1600,1600,0,0
+G2_cot,tml,synthetic,depth5,1600,1600,1600,1600,0,0
+G2_scores,dory,synthetic,depth1,32000,32000,32000,32000,0,0
+G2_scores,dory,synthetic,depth2,32000,32000,32000,32000,0,0
+G2_scores,dory,synthetic,depth4,32000,32000,32000,32000,0,0
+G2_cot,dory,synthetic,depth1,1600,1600,1600,1600,0,0
+G2_cot,dory,synthetic,depth4,1600,1600,1600,1600,0,0
+G3_pairs,tml,12 sets,main,1200,1082,1082,1082,,
+G3_sites,tml,12 sets,omitted+retained,1082,325,1082,325,0,
+G4,tml,12 sets,reader1,7560,37,783,783,,
+G4_long,tml,12 sets,reader1,,37,189,189,,
+G4,tml,12 sets,reader5,7560,37,783,783,,
+G4_long,tml,12 sets,reader5,,37,189,189,,
+G5_s1,tml,12 sets,s1,,,2828,2828,,
+G5_dd,tml,12 sets,dd,,,2828,2828,,
+G5_s2,tml,12 sets,s2,,,2606,2606,,
+G6,tml,synthetic,recipients,1600,1600,1600,1600,,0
+G3_pairs,dory,12 sets,main,1200,1079,1079,1079,,
+G3_sites,dory,12 sets,omitted+retained,1079,423,1079,423,0,
+G4,dory,12 sets,reader1,7560,37,783,783,,
+G4_long,dory,12 sets,reader1,,37,189,189,,
+G4,dory,12 sets,reader4,7560,37,783,783,,
+G4_long,dory,12 sets,reader4,,37,189,189,,
+G5_s1,dory,12 sets,s1,,,3840,3840,,
+G5_dd,dory,12 sets,dd,,,3840,3840,,
+G5_s2,dory,12 sets,s2,,,4942,4942,,
+G6,dory,synthetic,recipients,1600,1600,1600,1600,,0

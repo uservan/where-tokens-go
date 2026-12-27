@@ -59,7 +59,7 @@ def main():
         for st in ("s1", "dd", "s2"):
             n = count(f"outputs/phase_g/g5/{st}_{m}.jsonl")
             rows.append(dict(lane=f"G5_{st}", model=m, set="12 sets", arm=st, attempted=n, valid=n))
-        n = count(f"outputs/phase_g/g6/patch_{m}.jsonl")
+        n = sum(count(f) for f in glob.glob(f"outputs/phase_g/g6/patch_{m}*.jsonl"))  # unsharded + shard files are disjoint
         rows.append(dict(lane="G6", model=m, set="synthetic", arm="recipients", planned=1600, eligible=1600, attempted=n, valid=n, pending=1600 - n))
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(f"{OUT}/tracking.csv", "w", newline="") as fh:

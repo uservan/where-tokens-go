@@ -1,0 +1,5 @@
+test,n,estimate,lo,hi,p,testable,p_holm_m4,reject_m4,p_holm_testable_only
+G2_hint_benefit_S_minus_D_tml,2014,0.0212,0.0034,0.0393,0.0221,1,0.0884,0,0.0442
+G2_hint_benefit_S_minus_D_dory,2014,0.0035,-0.0106,0.0174,0.61864,1,1.0,0,0.6186
+G4_D_prefix_interaction_tml,1,,,,1.0,0,1.0,0,
+G4_D_prefix_interaction_dory,2,,,,1.0,0,1.0,0,
