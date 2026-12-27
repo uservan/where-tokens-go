@@ -10,7 +10,7 @@ bash script/vllm_annotator_server.sh $NAME $GPUS $PORT > $LOG 2>&1 &
 until grep -qE "ready to accept|Application startup complete|Traceback|Error:" $LOG; do sleep 20; done
 grep -qE "ready to accept|Application startup complete" $LOG || { echo "[v3] $TAG server failed $(hostname)" >> $MAIN; exit 1; }
 echo "[v3] $TAG server up $(date)" >> $MAIN
-HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src .venv/bin/python src/g3_audit.py --port $PORT --name $NAME >> outputs/logs/v3_$TAG.log 2>&1
+HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface PYTHONPATH=src .venv/bin/python src/${SCRIPT:-g3_audit.py} --port $PORT --name $NAME >> outputs/logs/v3_$TAG.log 2>&1
 echo "[v3] $TAG task annotate exit=$? $(date)" >> $MAIN
 echo "[v3] $TAG all done $(date)" >> $MAIN
 pkill -u $USER -f "vllm serve.*--port $PORT( |$)"

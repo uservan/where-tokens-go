@@ -38,6 +38,8 @@ def counts():
     c = {}
     for f in glob.glob(f"{GEN}/*.jsonl"):
         name = os.path.basename(f)[:-6]
+        if name.startswith("h5repro"):
+            continue
         rows = {r["key"]: r for r in load_jsonl(f)}.values()
         task = name.split("_")[0]
         for r in rows:
@@ -93,6 +95,8 @@ def costs(lanes_):
     tok = {}
     for f in glob.glob(f"{GEN}/*.jsonl"):
         name = os.path.basename(f)[:-6]
+        if name.startswith("h5repro"):
+            continue
         R = list({r["key"]: r for r in load_jsonl(f)}.values())
         n = sum(r.get("n_gen", r.get("n_ext", 0)) or 0 for r in R)
         tsec = sum(r.get("t_sec", 0) for r in R)

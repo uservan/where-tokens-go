@@ -144,6 +144,14 @@
    ]
   },
   {
+   "tag": "h1aud_qwen",
+   "ngpu": 1,
+   "hopper": true,
+   "h200": true,
+   "pool": "h",
+   "cmd": "SCRIPT=h1_audit.py bash script/g_annot_lane.sh qwen {gpus} {port} h1aud_qwen"
+  },
+  {
    "tag": "h2x1_tml1",
    "ngpu": 1,
    "hopper": true,
@@ -346,6 +354,14 @@
     "h2x1_dory1",
     "h2x1_dory4"
    ]
+  },
+  {
+   "tag": "h1aud_glm",
+   "ngpu": 4,
+   "hopper": true,
+   "h200": true,
+   "pool": "h",
+   "cmd": "SCRIPT=h1_audit.py bash script/g_annot_lane.sh glm {gpus} {port} h1aud_glm"
   },
   {
    "tag": "g3aud_qwen2",
