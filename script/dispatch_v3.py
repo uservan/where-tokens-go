@@ -38,12 +38,21 @@ while True:
             print(time.strftime("%m-%d %H:%M"), f"job {jid} ({names[jid]}): codex -> {out.strip() or 'none'}", flush=True)
             checked.add(jid)
     used = {(v["job"], g) for t, v in state.items() if not done(t) and v["job"] in jobs for g in v["gpus"]}
+    # per-pool concurrent GPU caps, e.g. "caps": {"h": 4} limits lanes with "pool": "h" to 4 GPUs at once
+    pool_of = {L["tag"]: L.get("pool") for L in cfg["lanes"]}
+    pool_used = {}
+    for t, v in state.items():
+        if pool_of.get(t) and not done(t) and v["job"] in jobs:
+            pool_used[pool_of[t]] = pool_used.get(pool_of[t], 0) + len(v["gpus"])
     for i, L in enumerate(cfg["lanes"]):
         t = L["tag"]
         if done(t) or not all(done(x) for x in L.get("after", [])):
             continue
         cur = state.get(t)
         if cur and cur["job"] in jobs:
+            continue
+        pool = L.get("pool")
+        if pool and pool_used.get(pool, 0) + L["ngpu"] > cfg.get("caps", {}).get(pool, 99):
             continue
         pick = None
         # prefer the smallest job that fits, so 4-GPU jobs stay free for 4-GPU lanes
@@ -64,6 +73,8 @@ while True:
         subprocess.Popen(f"nohup srun --jobid={j} --overlap --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
         state[t] = {"job": j, "gpus": gs, "t": time.strftime("%m-%d %H:%M")}
         used |= {(j, g) for g in gs}
+        if pool:
+            pool_used[pool] = pool_used.get(pool, 0) + len(gs)
         print(time.strftime("%m-%d %H:%M"), f"launch {t} on job {j} gpus {gs} port {port}", flush=True)
         json.dump(state, open(STATE, "w"), indent=1)
     if all(done(L["tag"]) for L in cfg["lanes"]) and not os.path.exists("outputs/logs/dispatch_keepalive"):

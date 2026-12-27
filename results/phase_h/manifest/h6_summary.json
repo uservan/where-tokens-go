@@ -1,0 +1,49 @@
+{
+ "logiqa": {
+  "pool": 651,
+  "excluded": {
+   "g1_item": 400,
+   "near_g1": 6,
+   "g1_group": 1
+  },
+  "eligible": 244,
+  "target": 200,
+  "selected": 200,
+  "shortfall": 0,
+  "gold_original": {
+   "C": 57,
+   "B": 50,
+   "D": 60,
+   "A": 33
+  },
+  "gold_balanced": {
+   "A": 50,
+   "B": 50,
+   "C": 50,
+   "D": 50
+  }
+ },
+ "reclor": {
+  "pool": 500,
+  "excluded": {
+   "g1_item": 400
+  },
+  "eligible": 100,
+  "target": 100,
+  "selected": 100,
+  "shortfall": 0,
+  "gold_original": {
+   "C": 31,
+   "B": 23,
+   "A": 25,
+   "D": 21
+  },
+  "gold_balanced": {
+   "A": 25,
+   "B": 25,
+   "C": 25,
+   "D": 25
+  }
+ },
+ "sha": "a4e0e355372c89bb"
+}

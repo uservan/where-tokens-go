@@ -1,0 +1,123 @@
+# Phase H status — 2026-12-26 22:57 EST
+
+Planned generations completed: **5,122 / 117,920** (4.3%). GPU-hours logged by finished tasks: 0.2. Concurrent Phase H GPU cap: 4.
+
+Lane states: completed = 'all done' logged; running = live Slurm allocation; queued = waiting for its dependencies or a free GPU (never reported as completed).
+
+| lane | status | job | gpu | started | failures | last progress |
+|---|---|---|---|---|---|---|
+| h2w1_tml1 | completed | 4480118 | [0] | 12-26 22:47 | 0 | [h h2 tml p1] done 800/800 failed=0 gpu_hours=0.04 |
+| h2w1_tml5 | completed | 4472721 | [0] | 12-26 22:47 | 0 | [h h2 tml p5] done 800/800 failed=0 gpu_hours=0.09 |
+| h2w1_dory1 | completed | 4479893 | [0] | 12-26 22:47 | 0 | [h h2 dory p1] done 800/800 failed=0 gpu_hours=0.06 |
+| h2w1_dory4 | running | 4479894 | [0] | 12-26 22:47 | 0 | [h h2 dory p4] 600/800 failed=0 5.3m |
+| h5_tml1 | running | 4479893 | [0] | 12-26 22:54 | 0 | [h5 tml p1] 1000/4800 failed=0 0.0m |
+| h5_tml5 | running | 4472721 | [0] | 12-26 22:56 | 0 |  |
+| h5_dory1 | queued |  |  |  | 0 |  |
+| h5_dory4 | queued |  |  |  | 0 |  |
+| h34_tml1 | running | 4480118 | [0] | 12-26 22:52 | 0 | [h h3 tml p1] 800/2400 failed=0 2.7m |
+| h34_tml5 | queued |  |  |  | 0 |  |
+| h34_dory1 | queued |  |  |  | 0 |  |
+| h34_dory4 | queued |  |  |  | 0 |  |
+| h2x1_tml1 | queued |  |  |  | 0 |  |
+| h2x1_tml5 | queued |  |  |  | 0 |  |
+| h2x1_dory1 | queued |  |  |  | 0 |  |
+| h2x1_dory4 | queued |  |  |  | 0 |  |
+| h6g_tml1 | queued |  |  |  | 0 |  |
+| h6g_tml5 | queued |  |  |  | 0 |  |
+| h6g_dory1 | queued |  |  |  | 0 |  |
+| h6g_dory4 | queued |  |  |  | 0 |  |
+| h6p_tml1 | queued |  |  |  | 0 |  |
+| h6p_tml5 | queued |  |  |  | 0 |  |
+| h6p_dory1 | queued |  |  |  | 0 |  |
+| h6p_dory4 | queued |  |  |  | 0 |  |
+| h2x2_tml1 | queued |  |  |  | 0 |  |
+| h2x2_tml5 | queued |  |  |  | 0 |  |
+| h2x2_dory1 | queued |  |  |  | 0 |  |
+| h2x2_dory4 | queued |  |  |  | 0 |  |
+| h2mid_tml3 | queued |  |  |  | 0 |  |
+| h2mid_dory2 | queued |  |  |  | 0 |  |
+
+## Coverage (target vs done)
+
+| task | model | depth | arm | seed | done / target |
+|---|---|---|---|---|---|
+| h2 | tml | 1 | natural | 8101 | 800 / 4800 |
+| h2 | tml | 1 | natural | 8102 | 0 / 4800 |
+| h3 | tml | 1 | compact | 8101 | 438 / 1200 |
+| h3 | tml | 1 | prose | 8101 | 418 / 1200 |
+| h4 | tml | 1 | intact | 8101 | 0 / 800 |
+| h4 | tml | 1 | intact | 8102 | 0 / 800 |
+| h4 | tml | 1 | deleted | 8101 | 0 / 800 |
+| h4 | tml | 1 | deleted | 8102 | 0 / 800 |
+| h4 | tml | 1 | neutral | 8101 | 0 / 800 |
+| h4 | tml | 1 | neutral | 8102 | 0 / 800 |
+| h4 | tml | 1 | incorrect | 8101 | 0 / 800 |
+| h4 | tml | 1 | incorrect | 8102 | 0 / 800 |
+| h4 | tml | 1 | superseded | 8101 | 0 / 800 |
+| h4 | tml | 1 | superseded | 8102 | 0 / 800 |
+| h6 | tml | 1 | both_orders | 8101 | 0 / 600 |
+| h6 | tml | 1 | both_orders | 8102 | 0 / 600 |
+| h6 | tml | 1 | both_orders | 8103 | 0 / 600 |
+| h2 | tml | 5 | natural | 8101 | 800 / 4800 |
+| h2 | tml | 5 | natural | 8102 | 0 / 4800 |
+| h3 | tml | 5 | compact | 8101 | 0 / 1200 |
+| h3 | tml | 5 | prose | 8101 | 0 / 1200 |
+| h4 | tml | 5 | intact | 8101 | 0 / 800 |
+| h4 | tml | 5 | intact | 8102 | 0 / 800 |
+| h4 | tml | 5 | deleted | 8101 | 0 / 800 |
+| h4 | tml | 5 | deleted | 8102 | 0 / 800 |
+| h4 | tml | 5 | neutral | 8101 | 0 / 800 |
+| h4 | tml | 5 | neutral | 8102 | 0 / 800 |
+| h4 | tml | 5 | incorrect | 8101 | 0 / 800 |
+| h4 | tml | 5 | incorrect | 8102 | 0 / 800 |
+| h4 | tml | 5 | superseded | 8101 | 0 / 800 |
+| h4 | tml | 5 | superseded | 8102 | 0 / 800 |
+| h6 | tml | 5 | both_orders | 8101 | 0 / 600 |
+| h6 | tml | 5 | both_orders | 8102 | 0 / 600 |
+| h6 | tml | 5 | both_orders | 8103 | 0 / 600 |
+| h2 | tml | 3 | natural | 8101 | 0 / 4800 |
+| h2 | tml | 3 | natural | 8102 | 0 / 4800 |
+| h5 | tml | 1 | S_reader_paths |  | 1155 / 4800 |
+| h5 | tml | 5 | all_D_paths |  | 0 / 960 |
+| h2 | dory | 1 | natural | 8101 | 800 / 4800 |
+| h2 | dory | 1 | natural | 8102 | 0 / 4800 |
+| h3 | dory | 1 | compact | 8101 | 0 / 1200 |
+| h3 | dory | 1 | prose | 8101 | 0 / 1200 |
+| h4 | dory | 1 | intact | 8101 | 0 / 800 |
+| h4 | dory | 1 | intact | 8102 | 0 / 800 |
+| h4 | dory | 1 | deleted | 8101 | 0 / 800 |
+| h4 | dory | 1 | deleted | 8102 | 0 / 800 |
+| h4 | dory | 1 | neutral | 8101 | 0 / 800 |
+| h4 | dory | 1 | neutral | 8102 | 0 / 800 |
+| h4 | dory | 1 | incorrect | 8101 | 0 / 800 |
+| h4 | dory | 1 | incorrect | 8102 | 0 / 800 |
+| h4 | dory | 1 | superseded | 8101 | 0 / 800 |
+| h4 | dory | 1 | superseded | 8102 | 0 / 800 |
+| h6 | dory | 1 | both_orders | 8101 | 0 / 600 |
+| h6 | dory | 1 | both_orders | 8102 | 0 / 600 |
+| h6 | dory | 1 | both_orders | 8103 | 0 / 600 |
+| h2 | dory | 4 | natural | 8101 | 711 / 4800 |
+| h2 | dory | 4 | natural | 8102 | 0 / 4800 |
+| h3 | dory | 4 | compact | 8101 | 0 / 1200 |
+| h3 | dory | 4 | prose | 8101 | 0 / 1200 |
+| h4 | dory | 4 | intact | 8101 | 0 / 800 |
+| h4 | dory | 4 | intact | 8102 | 0 / 800 |
+| h4 | dory | 4 | deleted | 8101 | 0 / 800 |
+| h4 | dory | 4 | deleted | 8102 | 0 / 800 |
+| h4 | dory | 4 | neutral | 8101 | 0 / 800 |
+| h4 | dory | 4 | neutral | 8102 | 0 / 800 |
+| h4 | dory | 4 | incorrect | 8101 | 0 / 800 |
+| h4 | dory | 4 | incorrect | 8102 | 0 / 800 |
+| h4 | dory | 4 | superseded | 8101 | 0 / 800 |
+| h4 | dory | 4 | superseded | 8102 | 0 / 800 |
+| h6 | dory | 4 | both_orders | 8101 | 0 / 600 |
+| h6 | dory | 4 | both_orders | 8102 | 0 / 600 |
+| h6 | dory | 4 | both_orders | 8103 | 0 / 600 |
+| h2 | dory | 2 | natural | 8101 | 0 / 4800 |
+| h2 | dory | 2 | natural | 8102 | 0 / 4800 |
+| h5 | dory | 1 | S_reader_paths |  | 0 / 4800 |
+| h5 | dory | 4 | all_D_paths |  | 0 / 960 |
+
+## Resume
+
+All runners skip existing keys. To resume everything: `bash script/phase_h.sh resume` (restarts the dispatcher, which relaunches unfinished lanes). Per-lane commands are in coverage/costs and `script/lanes_v3.json`.
