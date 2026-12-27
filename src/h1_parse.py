@@ -443,3 +443,30 @@ def argument_metrics(model, tok, out):
     return dict(closed=closed, n_reason_tok=len(enc), options_considered=len(set(seq)), option_visits=len(seq),
                 returns_to_rejected=returns, tok_per_option=per_opt, answer_revisions=revisions, n_conclusions=len(concl),
                 ambiguous_segments=amb)
+
+
+# ---------------- natural math proxy: verified arithmetic equations ----------------
+EQ_RE = re.compile(r"(?<![\w.])(-?\d+(?:\.\d+)?)\s*([+\-*/×÷·])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)(?![\d.]*\s*[*×÷·/^(])")
+
+
+def verified_equations(model, tok, out):
+    """Binary arithmetic equations 'a op b = c' in the reasoning; verified when exact (or within rounding of c's
+    decimals). Returns counts and tokens per unique verified equation. A proxy for explicit intermediate results."""
+    text, closed = reasoning_text(model, out)
+    ver, bad, seen = 0, 0, set()
+    for m in EQ_RE.finditer(text):
+        a, op, b, c = float(m.group(1)), m.group(2), float(m.group(3)), float(m.group(4))
+        try:
+            v = {"+": a + b, "-": a - b, "*": a * b, "×": a * b, "·": a * b, "/": a / b, "÷": a / b}[op]
+        except ZeroDivisionError:
+            continue
+        dec = len(m.group(4).split(".")[1]) if "." in m.group(4) else 0
+        ok = abs(v - c) <= (0.5 * 10 ** -dec if dec else 1e-9)
+        if ok:
+            ver += 1
+            seen.add((m.group(1), op, m.group(3)))
+        else:
+            bad += 1
+    n = len(tok(text, add_special_tokens=False)["input_ids"])
+    return dict(closed=closed, n_reason_tok=n, eq_verified=ver, eq_unique_verified=len(seen), eq_wrong=bad,
+                tok_per_unique_verified=n / len(seen) if seen else None)

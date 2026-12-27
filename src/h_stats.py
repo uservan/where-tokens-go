@@ -242,6 +242,8 @@ def h3():
                          first_update_tok_per_step=round(np.mean([np.mean(list(r["fu_tok"].values())) for r in pres]), 2) if pres else None,
                          fmt_complete=round(np.mean([r.get("fmt_complete", False) for r in v]), 4) if arm == "compact" else None,
                          fmt_exact=round(np.mean([r.get("fmt_exact", False) for r in v]), 4) if arm == "compact" else None,
+                         fmt_in_reasoning=round(np.mean([bool(r.get("fmt_in_reasoning")) for r in v]), 4) if arm == "compact" else None,
+                         fmt_only_in_final=round(np.mean([bool(r.get("fmt_only_in_final")) for r in v]), 4) if arm == "compact" else None,
                          free_tokens_before_format=round(np.mean([r["free_tokens_before_format"] for r in v if r.get("free_tokens_before_format") is not None]), 1)
                          if arm == "compact" and any(r.get("free_tokens_before_format") is not None for r in v) else None))
     wcsv(f"{out}/arms.csv", desc)
@@ -517,8 +519,42 @@ def h6():
     print("h6", [(r["model"], r["contrast"], r["order"], r["n"], r["estimate"]) for r in con if r["order"] == "both"])
 
 
+def nat():
+    """Natural-data proxies (exploratory): verified equations in G1 SVAMP / Minerva traces; logic argument metrics in G1
+    LogiQA / ReClor traces. S vs D on the same question (seeds averaged)."""
+    out = f"{RES}/h1_natural"
+    os.makedirs(out, exist_ok=True)
+    E = load_jsonl("outputs/phase_h/h1/eqs.jsonl")
+    G = [r for r in load_jsonl("outputs/phase_h/h1/args.jsonl") if r["src"] == "g1"]
+    desc, con = [], []
+    for name, R, fields in (("math_equations", E, ("eq_unique_verified", "eq_wrong", "n_reason_tok")),
+                            ("logic_arguments", G, ("options_considered", "returns_to_rejected", "answer_revisions", "n_gen"))):
+        g = collections.defaultdict(list)
+        for r in R:
+            g[(r["model"], r["P"], r["dataset"])].append(r)
+        for k, v in sorted(g.items()):
+            d = dict(proxy=name, model=k[0], P=k[1], dataset=k[2], n=len(v))
+            for f in fields:
+                d[f] = round(float(np.mean([r[f] for r in v])), 3)
+            if name == "math_equations":
+                t = [r["tok_per_unique_verified"] for r in v if r["tok_per_unique_verified"]]
+                d["tok_per_unique_verified_eq"] = round(float(np.mean(t)), 1) if t else None
+            desc.append(d)
+        for m, (S, D) in SD.items():
+            by = collections.defaultdict(lambda: collections.defaultdict(list))
+            for r in R:
+                if r["model"] == m:
+                    by[r["qid"]][r["P"]].append(r)
+            rows = [dict(q=q, ds=v[S][0]["dataset"], v=v) for q, v in by.items() if S in v and D in v]
+            for f in fields:
+                con.append(contrast(rows, lambda r, f=f: np.mean([x[f] for x in r["v"][S]]) - np.mean([x[f] for x in r["v"][D]]),
+                                    lambda r: (r["ds"],), dict(proxy=name, model=m, contrast=f"{f}_S_minus_D")))
+    wcsv(f"{out}/by_depth.csv", desc)
+    wcsv(f"{out}/contrasts.csv", strip(add_bh(con)))
+
+
 def main():
-    todo = sys.argv[1:] or ["h2", "h3", "h4", "h5", "h6"]
+    todo = sys.argv[1:] or ["h2", "h3", "h4", "h5", "h6", "nat"]
     for t in todo:
         try:
             globals()[t]()

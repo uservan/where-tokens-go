@@ -1,0 +1,19 @@
+item,published,found
+G0 S/D pairs,9348,9348
+G1 trajectories,39600,39600
+rows model=dory P=1 closed=False capped=True,,235
+rows model=dory P=1 closed=True capped=False,,17635
+rows model=dory P=1 closed=True capped=True,,4
+rows model=dory P=2 closed=False capped=True,,7
+rows model=dory P=2 closed=True capped=False,,6593
+rows model=dory P=4 closed=False capped=True,,128
+rows model=dory P=4 closed=True capped=False,,17745
+rows model=dory P=4 closed=True capped=True,,1
+rows model=tml P=1 closed=False capped=True,,1056
+rows model=tml P=1 closed=True capped=False,,16818
+rows model=tml P=3 closed=False capped=True,,19
+rows model=tml P=3 closed=True capped=False,,6581
+rows model=tml P=5 closed=False capped=True,,237
+rows model=tml P=5 closed=True capped=False,,17637
+G2 natural CoTs,6400,6400
+"G5 paths (6 arms, both models)",11520,11520

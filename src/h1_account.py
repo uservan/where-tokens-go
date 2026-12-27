@@ -82,10 +82,15 @@ def one(r):
                step_status={j: s["status"] for j, s in a["steps"].items()}, fu_tok=a["fu_tok"], first_tok_pos=a["first_tok_pos"],
                step_wrong={j: s["n_wrong"] for j, s in a["steps"].items() if s["n_wrong"]})
     if r["task"] == "h3":
-        text, _ = H.reasoning_text(m, r["out"])
-        cc = compact_compliance(r["family"], I["inst"], A, text, L)
+        # the requested format may be written inside the reasoning or only in the final output: search both
+        text, closed = H.reasoning_text(m, r["out"])
+        final = r["out"].split(H.END[m], 1)[1] if H.END[m] in r["out"] else ""
+        final = re.sub(r"<\|[a-z_]+\|>", "\n", final)
+        cc = compact_compliance(r["family"], I["inst"], A, text + "\n" + final, L)
+        cc["fmt_in_reasoning"] = cc["fmt_first_char"] is not None and cc["fmt_first_char"] < len(text)
+        cc["fmt_only_in_final"] = cc["fmt_first_char"] is not None and cc["fmt_first_char"] >= len(text)
         if cc["fmt_first_char"] is not None:
-            enc = tok(text[:cc["fmt_first_char"]], add_special_tokens=False)["input_ids"]
+            enc = tok(text[:min(cc["fmt_first_char"], len(text))], add_special_tokens=False)["input_ids"]
             cc["free_tokens_before_format"] = len(enc)
         row.update(cc)
     if r["task"] == "h4":
@@ -108,6 +113,14 @@ def one_arg(x):
     a = H.argument_metrics(m, tok, r["out"])
     return dict(key=r["key"], src=src, model=m, P=r["P"], qid=r["qid"], dataset=r["dataset"], order=r.get("order"), seed=r["seed"],
                 correct=grade_mc(m, r["out"], r["gold"], r.get("n_options", 4)), cap=r["finish"] == "length", n_gen=r["n_gen"], **a)
+
+
+def one_eq(r):
+    import h1_parse as H
+    tok, _ = _W[r["model"]]
+    a = H.verified_equations(r["model"], tok, r["out"])
+    return dict(key=r["key"], model=r["model"], P=r["P"], qid=r["qid"], dataset=r["dataset"], seed=r["seed"],
+                cap=r["finish"] == "length", n_gen=r["n_gen"], **a)
 
 
 def main():
@@ -140,7 +153,18 @@ def main():
             adone.add(k)
             atodo.append((dict(r, key=k, dataset=q["dataset"], gold=q["gold"], n_options=q["n_options"], P=r.get("depth"),
                                n_gen=r["n_gen"], finish=r["finish"]), "g1"))
-    print(f"[h1] synthetic todo={len(todo)} logic todo={len(atodo)}", flush=True)
+    # natural math traces (G1 SVAMP / Minerva): verified-equation proxy
+    epath = f"{OUT}/eqs.jsonl"
+    edone = {r["key"] for r in load_jsonl(epath)}
+    etodo = []
+    for f in sorted(glob.glob("outputs/phase_g/g1/*_p*.s*of*.jsonl")):
+        for r in load_jsonl(f):
+            q = man.get(r.get("qid"))
+            if q and q["dataset"] in ("svamp", "minerva") and "g1:" + r["key"] not in edone:
+                edone.add("g1:" + r["key"])
+                etodo.append(dict(key="g1:" + r["key"], model=r["model"], P=r["depth"], qid=r["qid"], dataset=q["dataset"],
+                                  seed=r["seed"], out=r["out"], finish=r["finish"], n_gen=r["n_gen"]))
+    print(f"[h1] synthetic todo={len(todo)} logic todo={len(atodo)} math todo={len(etodo)}", flush=True)
     with mp.Pool(3, initializer=_init) as pool:
         with open(path, "a") as fh:
             for i, row in enumerate(pool.imap_unordered(one, todo, chunksize=16)):
@@ -149,6 +173,9 @@ def main():
                     print(f"[h1] {i}/{len(todo)}", flush=True)
         with open(apath, "a") as fh:
             for row in pool.imap_unordered(one_arg, atodo, chunksize=16):
+                fh.write(json.dumps(row) + "\n")
+        with open(epath, "a") as fh:
+            for row in pool.imap_unordered(one_eq, etodo, chunksize=32):
                 fh.write(json.dumps(row) + "\n")
     print("[h1] done", flush=True)
 
