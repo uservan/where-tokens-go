@@ -163,6 +163,14 @@
    ]
   },
   {
+   "tag": "h1aud_qwen2",
+   "ngpu": 1,
+   "hopper": true,
+   "h200": true,
+   "pool": "h",
+   "cmd": "SCRIPT=h1_audit.py bash script/g_annot_lane.sh qwen {gpus} {port} h1aud_qwen2"
+  },
+  {
    "tag": "h2x1_tml5",
    "ngpu": 1,
    "hopper": true,

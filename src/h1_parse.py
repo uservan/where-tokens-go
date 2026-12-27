@@ -217,9 +217,19 @@ def m_swap(s, inst, A, L, objs):
     for m in re.finditer(r"\b([A-Z])\s*(\d)\b", s):
         if m.group(1) in alias and 1 <= int(m.group(2)) <= 5:
             asg.setdefault(int(m.group(2)), alias[m.group(1)])
-    for m in re.finditer(rf"\[\s*((?:(?:the\s+)?(?:{ob})\s*,\s*){{4}}(?:the\s+)?(?:{ob}))\s*\]", s, re.I):
+    for m in re.finditer(rf"[\[(]\s*((?:(?:the\s+)?(?:{ob})\s*,\s*){{4}}(?:the\s+)?(?:{ob}))\s*[\])]", s, re.I):
         for k, o in enumerate(re.split(r"\s*,\s*", m.group(1)), 1):
             asg[k] = o.replace("the ", "").strip().lower()
+    # v2 (audit-driven, see results/phase_h/manifest/frozen_rules.md): abbreviated notations
+    if alias:
+        al = "".join(sorted(alias))
+        for m in re.finditer(rf"[\[(]\s*([{al}])\s*,\s*([{al}])\s*,\s*([{al}])\s*,\s*([{al}])\s*,\s*([{al}])\s*[\])]", s):
+            for k in range(5):
+                asg[k + 1] = alias[m.group(k + 1)]
+        for m in re.finditer(rf"\b(?:b|box|pos)\s*(\d)\s*(?:=|:|->|→|becomes|gets|has|holds|now)?\s*([{al}])\b(?![a-z])", s):
+            asg[int(m.group(1))] = alias[m.group(2)]
+    for m in re.finditer(rf"\bb(\d)\s*(?:=|:)\s*(?:the\s+)?({ob})\b", s, re.I):
+        asg[int(m.group(1))] = m.group(2).lower()
     asg = {b: o for b, o in asg.items() if 1 <= b <= 5}
     return anchors, asg
 

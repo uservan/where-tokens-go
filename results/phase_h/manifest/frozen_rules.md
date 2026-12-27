@@ -12,3 +12,17 @@
   equally). Equal-weight family x length cells, instance average first, cluster bootstrap by base (10,000, seed 417),
   Holm over the four tests.
 - Any parser change after this point is logged here with its reason and reported as a deviation.
+
+## Logged change — parser v2 (swap notation), 2026-12-26 23:58 EST
+
+- Reason: the blinded Qwen audit of the frozen v1 sample showed swap recall .50 (precision .96): the judge's evidence
+  quotes showed abbreviated notations the v1 parser ignored (`b1=A`, `box2 M`, letter tuples `(A,H,B,G,L)`, name
+  tuples in parentheses). Patterns for these notations were added (src/h1_parse.py, "v2" block in m_swap). Other
+  families unchanged. All swap accounting rows were recomputed.
+- Exposure: the change was made before any primary-sample (blind, h2_idx >= 50) S-vs-D contrast was computed, but
+  the per-model swap coverage printed while checking the fix included about 140 TML depth-1 expansion traces
+  (S side only). No D-side or contrast value from the primary sample was seen.
+- Validation: (a) the first sample re-scored under v2 with v1-strata weights (in-sample for swap: the patterns were
+  designed from these judge quotes), and (b) a fresh out-of-sample swap audit (50 dev items not in the first sample,
+  stratified by v2 prediction; outputs/phase_h/h1/audit_frozen_swapv2.jsonl) labelled by both judges.
+  Parser sha256[:16] v2 = 4c84f969888b8237.

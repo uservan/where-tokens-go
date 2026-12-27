@@ -107,10 +107,59 @@ def freeze():
     print(collections.Counter((it["kind"], it["family"], it["stratum"]) for it in items))
 
 
+def freeze_swap_v2():
+    """Fresh out-of-sample swap items for parser v2 (dev traces not used by the first audit sample)."""
+    import glob
+    import h1_parse as H
+    path = f"{OUT}/audit_frozen_swapv2.jsonl"
+    assert not os.path.exists(path), "frozen"
+    used = {it["key"] for it in load_jsonl(f"{OUT}/audit_frozen.jsonl")}
+    man = {r["base"]: r for r in map(json.loads, open("outputs/phase_h/manifest/h2_instances.jsonl"))}
+    gen = {}
+    for f in glob.glob("outputs/phase_h/gen/h2_*.jsonl"):
+        for r in load_jsonl(f):
+            gen[r["key"]] = r
+    acct = [a for a in load_jsonl(f"{OUT}/acct.jsonl") if a["task"] == "h2" and a["split"] == "dev" and a["family"] == "swap"
+            and a["key"] not in used and a["key"] in gen]
+    cand = {"present": [], "not_present": []}
+    for a in acct:
+        for j, st in a["step_status"].items():
+            cand["present" if st == "present" else "not_present"].append((a, int(j)))
+    items = []
+    for k, v in cand.items():
+        v.sort(key=lambda x: sha(["h1aud_swapv2", x[0]["key"], x[1]]))
+        seen = set()
+        for a, j in v:
+            if a["key"] in seen:
+                continue
+            seen.add(a["key"])
+            r, I = gen[a["key"]], man[a["base"]]
+            text, _ = H.reasoning_text(r["model"], r["out"])
+            items.append(dict(uid=sha(["h1aud_swapv2", a["key"], j]), kind="synthetic", family="swap_v2fresh", stratum=k, parser=k,
+                              step=j, key=a["key"], model=r["model"], P=r["P"], question=I["worlds"]["A"]["prompt_text"],
+                              what=DESC["swap"].format(j=j), val=I["worlds"]["A"]["states"][j], text=text))
+            if len(seen) == 25:
+                break
+    prev = collections.Counter(("present" if st == "present" else "not_present") for a in acct for st in a["step_status"].values())
+    json.dump(dict(prev), open(f"{OUT}/audit_strata_prev_swapv2.json", "w"))
+    with open(path, "w") as fh:
+        for it in items:
+            fh.write(json.dumps(it) + "\n")
+    print(collections.Counter(it["stratum"] for it in items), dict(prev))
+
+
+def all_items():
+    import glob
+    out = []
+    for f in sorted(glob.glob(f"{OUT}/audit_frozen*.jsonl")):
+        out += load_jsonl(f)
+    return out
+
+
 def annotate(port, name):
     import requests
     from episodes import ANNOTATORS
-    items = load_jsonl(f"{OUT}/audit_frozen.jsonl")
+    items = all_items()
     out = f"{OUT}/audit_labels_{name}.jsonl"
     done = {r["uid"] for r in load_jsonl(out)}
     url = f"http://127.0.0.1:{port}/v1"
@@ -155,7 +204,7 @@ def kappa(a, b):
 def summarize():
     from g_baseline import wcsv
     os.makedirs(RES, exist_ok=True)
-    items = {it["uid"]: it for it in load_jsonl(f"{OUT}/audit_frozen.jsonl")}
+    items = {it["uid"]: it for it in all_items()}
     acct = load_jsonl(f"{OUT}/acct.jsonl")
     # prevalence of parser-present among eligible dev steps (for the recall weighting)
     prev = collections.Counter()
@@ -170,6 +219,10 @@ def summarize():
             c = len(a["tok_per_option"])
             prev[(a["dataset"], True)] += c
             prev[(a["dataset"], False)] += K - c
+    if os.path.exists(f"{OUT}/audit_strata_prev_v1.json"):  # the first sample was stratified by parser v1 predictions
+        for k, v in json.load(open(f"{OUT}/audit_strata_prev_v1.json")).items():
+            fam, pr = k.split("|")
+            prev[(fam, pr == "True")] = v
     labels = {}
     for name in ("qwen", "glm"):
         for r in load_jsonl(f"{OUT}/audit_labels_{name}.jsonl"):
@@ -194,6 +247,9 @@ def summarize():
             prec = sum(lab(u) == "yes" for u in posd) / len(posd) if posd else None
             npv = sum(lab(u) == "no" for u in negd) / len(negd) if negd else None
             rec = None
+            if fam == "swap_v2fresh" and os.path.exists(f"{OUT}/audit_strata_prev_swapv2.json"):
+                pz = json.load(open(f"{OUT}/audit_strata_prev_swapv2.json"))
+                prev[(fam, True)], prev[(fam, False)] = pz.get("present", 0), pz.get("not_present", 0)
             if prec is not None and npv is not None and fam in fams:
                 pp, pn = prev[(fam, True)], prev[(fam, False)]
                 tp, fn = pp * prec, pn * (1 - npv)
@@ -208,6 +264,33 @@ def summarize():
         a, b = [labels["qwen"][u] for u in us], [labels["glm"][u] for u in us]
         rows.append(dict(judge="qwen~glm", family="all", n=len(us), agreement=round(sum(x == y for x, y in zip(a, b)) / len(us), 3) if us else None,
                          kappa=round(kappa(a, b), 3) if us else None))
+    # current-parser (v2) predictions on the same judged synthetic items, reweighted to the frozen v1 strata
+    pv = os.path.join(OUT, "audit_strata_prev_v1.json")
+    if os.path.exists(pv):
+        prev1 = json.load(open(pv))
+        cur = {a["key"]: a for a in acct if a["task"] == "h2"}
+        nstrat = collections.Counter((it["family"], it["stratum"]) for it in items.values() if it["kind"] == "synthetic")
+        for j in judges:
+            for fam in ("modaff", "swap", "pointer", "bool"):
+                tp = fp = fn = 0.0
+                n = 0
+                for u, it in items.items():
+                    if it["kind"] != "synthetic" or it["family"] != fam:  # first (v1-stratified) sample only
+                        continue
+                    lb = labels[j].get(u) if j != "consensus" else (labels["qwen"].get(u) if labels["qwen"].get(u) == labels["glm"].get(u) else None)
+                    if lb in (None, "unclear") or it["key"] not in cur:
+                        continue
+                    pred = cur[it["key"]]["step_status"].get(str(it["step"])) == "present"
+                    w = prev1.get(f"{fam}|{it['stratum'] == 'present'}", 0) / nstrat[(fam, it["stratum"])]
+                    n += 1
+                    tp += w * (pred and lb == "yes")
+                    fp += w * (pred and lb == "no")
+                    fn += w * ((not pred) and lb == "yes")
+                prec = tp / (tp + fp) if tp + fp else None
+                rec = tp / (tp + fn) if tp + fn else None
+                rows.append(dict(judge=j, family=fam + "_parser_v2", n=n, precision=round(prec, 3) if prec is not None else None,
+                                 recall_weighted=round(rec, 3) if rec is not None else None,
+                                 passes_90=bool(prec is not None and rec is not None and prec >= .9 and rec >= .9)))
     wcsv(f"{RES}/audit.csv", rows)
     for r in rows:
         print(r)
@@ -217,11 +300,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--freeze", action="store_true")
     ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--freeze-swap-v2", action="store_true")
     ap.add_argument("--name")
     ap.add_argument("--port", type=int)
     a = ap.parse_args()
     if a.freeze:
         freeze()
+    elif a.freeze_swap_v2:
+        freeze_swap_v2()
     elif a.summarize:
         summarize()
     else:
