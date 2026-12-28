@@ -1,8 +1,8 @@
-# Phases J-L report — 2026-12-28 13:13 EST
+# Phases J-L report — 2026-12-28 17:20 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (64: Phase I repair + J-L): 48 completed, 11 queued, 5 running.
+**Run state.** Lanes (64: Phase I repair + J-L): 51 completed, 6 queued, 7 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
@@ -109,7 +109,38 @@ _no rows yet_
 
 ## K1 historical KV replacement (discovery, exploratory)
 
-_no rows yet_
+| model | kind | arm | measure | n | estimate | lo | hi | q_bh |
+|---|---|---|---|---|---|---|---|---|
+| dory | all | adjacent | js_next | 399 | 0.00025 | 0.00017 | 0.00034 | 0.00029 |
+| dory | all | adjacent | delta_gold_margin_vs_D | 400 | -0.01905 | -0.03563 | -0.00256 | 0.0396 |
+| dory | all | all_past | js_next | 399 | 0.00871 | 0.00671 | 0.01096 | 0.00029 |
+| dory | all | all_past | delta_gold_margin_vs_D | 400 | -0.27812 | -0.38336 | -0.18097 | 0.00029 |
+| dory | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00029 |
+| dory | all | identity | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | last32 | js_next | 399 | 0.00665 | 0.00478 | 0.00889 | 0.00029 |
+| dory | all | last32 | delta_gold_margin_vs_D | 400 | 0.08061 | 0.03351 | 0.12281 | 0.00178 |
+| dory | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00029 |
+| dory | all | native_D | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | native_S | js_next | 399 | 0.01076 | 0.0085 | 0.01326 | 0.00029 |
+| dory | all | native_S | delta_gold_margin_vs_D | 400 | -0.48514 | -0.60951 | -0.36818 | 0.00029 |
+| dory | all | norm_matched | js_next | 399 | 0.01481 | 0.01143 | 0.01862 | 0.00029 |
+| dory | all | norm_matched | delta_gold_margin_vs_D | 400 | 0.01762 | -0.21954 | 0.25467 | 0.99269 |
+| dory | all | question_only | js_next | 399 | 0.00015 | 8e-05 | 0.00024 | 0.00198 |
+| dory | all | question_only | delta_gold_margin_vs_D | 400 | -0.01027 | -0.05103 | 0.02969 | 0.73239 |
+| dory | all | random32 | js_next | 399 | 2e-05 | 2e-05 | 4e-05 | 0.00051 |
+| dory | all | random32 | delta_gold_margin_vs_D | 400 | -0.00786 | -0.01935 | 0.00404 | 0.26031 |
+| dory | all | reasoning_only | js_next | 399 | 0.0086 | 0.0065 | 0.01102 | 0.00029 |
+| dory | all | reasoning_only | delta_gold_margin_vs_D | 400 | -0.30729 | -0.40416 | -0.21907 | 0.00029 |
+| dory | all | single_p2 | js_next | 399 | 1e-05 | 0.0 | 1e-05 | 0.00485 |
+| dory | all | single_p2 | delta_gold_margin_vs_D | 400 | 0.00121 | -0.00088 | 0.00307 | 0.30106 |
+| dory | all | single_p3 | js_next | 399 | 0.00018 | 0.00011 | 0.00028 | 0.00051 |
+| dory | all | single_p3 | delta_gold_margin_vs_D | 400 | 0.02459 | 0.01606 | 0.03331 | 0.00029 |
+| dory | all | single_p4 | js_next | 399 | 0.00748 | 0.00582 | 0.00931 | 0.00029 |
+| dory | all | single_p4 | delta_gold_margin_vs_D | 400 | -0.29792 | -0.4031 | -0.20136 | 0.00029 |
+| dory | all | last32-random32 | js_next | 399 | 0.00662 | 0.00476 | 0.00886 | 0.00029 |
+| dory | all | all_past-norm_matched | js_next | 399 | -0.0061 | -0.01 | -0.00241 | 0.00456 |
+| dory | all | all_past-adjacent | js_next | 399 | 0.00847 | 0.0065 | 0.01068 | 0.00029 |
+| dory | all | all_past-identity | js_next | 399 | 0.00871 | 0.00671 | 0.01096 | 0.00029 |
 
 ## J1 token scoring (serving runtime; discovery panel)
 
@@ -134,24 +165,44 @@ HF full-vocabulary metrics and J2 motion (diagnostic where the J0 gate failed):
 
 | model | measure | writer | n | estimate | lo | hi | j0_gate |
 |---|---|---|---|---|---|---|---|
-| dory | final_cosdist_SD | equal_writer | 312 | 0.02623 | 0.02564 | 0.02662 | fail_or_pending (diagnostic) |
-| dory | flip_rate_hf | equal_writer | 312 | 0.06401 | 0.0627 | 0.06587 | fail_or_pending (diagnostic) |
-| dory | js_share_top10 | equal_writer | 312 | 0.70524 | 0.69722 | 0.70971 | fail_or_pending (diagnostic) |
-| dory | mean_abs_dlp_hf | equal_writer | 312 | 0.10056 | 0.09825 | 0.10355 | fail_or_pending (diagnostic) |
-| dory | mean_cosdist_p12 | equal_writer | 312 | 0.0005 | 0.00048 | 0.0005 | fail_or_pending (diagnostic) |
-| dory | mean_cosdist_p23 | equal_writer | 312 | 0.00013 | 0.00013 | 0.00013 | fail_or_pending (diagnostic) |
-| dory | mean_cosdist_p34 | equal_writer | 312 | 7e-05 | 7e-05 | 8e-05 | fail_or_pending (diagnostic) |
-| dory | mean_dent | equal_writer | 312 | -0.02042 | -0.02137 | -0.01969 | fail_or_pending (diagnostic) |
-| dory | mean_dstop | equal_writer | 312 | -0.0 | -1e-05 | -0.0 | fail_or_pending (diagnostic) |
-| dory | mean_js | equal_writer | 312 | 0.01055 | 0.01023 | 0.0109 | fail_or_pending (diagnostic) |
-| dory | mean_net_over_path | equal_writer | 312 | 0.77582 | 0.77433 | 0.77836 | fail_or_pending (diagnostic) |
-| dory | mean_path | equal_writer | 312 | 0.18458 | 0.18106 | 0.18636 | fail_or_pending (diagnostic) |
-| dory | mean_rell2_p12 | equal_writer | 312 | 0.0296 | 0.02917 | 0.02984 | fail_or_pending (diagnostic) |
-| dory | mean_rell2_p23 | equal_writer | 312 | 0.01112 | 0.01084 | 0.01126 | fail_or_pending (diagnostic) |
-| dory | mean_rell2_p34 | equal_writer | 312 | 0.00671 | 0.00649 | 0.00681 | fail_or_pending (diagnostic) |
-| dory | spearman_js_motion | equal_writer | 312 | -0.16059 | -0.16747 | -0.14672 | fail_or_pending (diagnostic) |
-| dory | top10_overlap | equal_writer | 312 | 0.03713 | 0.03506 | 0.04066 | fail_or_pending (diagnostic) |
-| dory | top10_overlap_expected | equal_writer | 312 | 0.09979 | 0.09977 | 0.09981 | fail_or_pending (diagnostic) |
+| tml | final_cosdist_SD | equal_writer | 1443 | 0.03557 | 0.03531 | 0.03584 | fail_or_pending (diagnostic) |
+| tml | flip_rate_hf | equal_writer | 1443 | 0.0617 | 0.06082 | 0.06257 | fail_or_pending (diagnostic) |
+| tml | js_share_top10 | equal_writer | 1443 | 0.7182 | 0.71527 | 0.72117 | fail_or_pending (diagnostic) |
+| tml | mean_abs_dlp_hf | equal_writer | 1443 | 0.10803 | 0.10655 | 0.10948 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p12 | equal_writer | 1443 | 0.06843 | 0.06806 | 0.0688 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p23 | equal_writer | 1443 | 0.05616 | 0.05582 | 0.05651 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p34 | equal_writer | 1443 | 0.01872 | 0.01854 | 0.01891 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p45 | equal_writer | 1443 | 0.01186 | 0.01172 | 0.01201 | fail_or_pending (diagnostic) |
+| tml | mean_dent | equal_writer | 1443 | -0.03769 | -0.03833 | -0.03705 | fail_or_pending (diagnostic) |
+| tml | mean_dstop | equal_writer | 1443 | 0.00037 | 0.00035 | 0.00039 | fail_or_pending (diagnostic) |
+| tml | mean_js | equal_writer | 1443 | 0.0133 | 0.0131 | 0.0135 | fail_or_pending (diagnostic) |
+| tml | mean_net_over_path | equal_writer | 1443 | 0.34716 | 0.34682 | 0.34751 | fail_or_pending (diagnostic) |
+| tml | mean_path | equal_writer | 1443 | 265.19527 | 264.59153 | 265.79269 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p12 | equal_writer | 1443 | 0.36662 | 0.36583 | 0.36743 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p23 | equal_writer | 1443 | 0.3928 | 0.39166 | 0.39396 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p34 | equal_writer | 1443 | 0.17011 | 0.16937 | 0.17085 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p45 | equal_writer | 1443 | 0.12914 | 0.12843 | 0.12985 | fail_or_pending (diagnostic) |
+| tml | spearman_js_motion | equal_writer | 1443 | -0.33335 | -0.33698 | -0.32965 | fail_or_pending (diagnostic) |
+| tml | top10_overlap | equal_writer | 1443 | 0.00749 | 0.0068 | 0.0082 | fail_or_pending (diagnostic) |
+| tml | top10_overlap_expected | equal_writer | 1443 | 0.09897 | 0.09893 | 0.09902 | fail_or_pending (diagnostic) |
+| dory | final_cosdist_SD | equal_writer | 1769 | 0.02619 | 0.02603 | 0.02635 | fail_or_pending (diagnostic) |
+| dory | flip_rate_hf | equal_writer | 1769 | 0.06457 | 0.06398 | 0.06515 | fail_or_pending (diagnostic) |
+| dory | js_share_top10 | equal_writer | 1769 | 0.70378 | 0.70147 | 0.70604 | fail_or_pending (diagnostic) |
+| dory | mean_abs_dlp_hf | equal_writer | 1769 | 0.10154 | 0.10057 | 0.10249 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p12 | equal_writer | 1769 | 0.0005 | 0.0005 | 0.0005 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p23 | equal_writer | 1769 | 0.00013 | 0.00013 | 0.00013 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p34 | equal_writer | 1769 | 7e-05 | 7e-05 | 7e-05 | fail_or_pending (diagnostic) |
+| dory | mean_dent | equal_writer | 1769 | -0.02038 | -0.02074 | -0.02003 | fail_or_pending (diagnostic) |
+| dory | mean_dstop | equal_writer | 1769 | -1e-05 | -1e-05 | -0.0 | fail_or_pending (diagnostic) |
+| dory | mean_js | equal_writer | 1769 | 0.01069 | 0.01056 | 0.01082 | fail_or_pending (diagnostic) |
+| dory | mean_net_over_path | equal_writer | 1769 | 0.77507 | 0.77436 | 0.77579 | fail_or_pending (diagnostic) |
+| dory | mean_path | equal_writer | 1769 | 0.18463 | 0.1838 | 0.18549 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p12 | equal_writer | 1769 | 0.02963 | 0.02952 | 0.02974 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p23 | equal_writer | 1769 | 0.01112 | 0.01106 | 0.01118 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p34 | equal_writer | 1769 | 0.00669 | 0.00664 | 0.00673 | fail_or_pending (diagnostic) |
+| dory | spearman_js_motion | equal_writer | 1769 | -0.15454 | -0.15771 | -0.1514 | fail_or_pending (diagnostic) |
+| dory | top10_overlap | equal_writer | 1769 | 0.03663 | 0.03559 | 0.03765 | fail_or_pending (diagnostic) |
+| dory | top10_overlap_expected | equal_writer | 1769 | 0.09979 | 0.09978 | 0.0998 | fail_or_pending (diagnostic) |
 
 
 J3 motion x JS quadrants (dev-frozen quartiles, blind positions):
@@ -159,11 +210,16 @@ J3 motion x JS quadrants (dev-frozen quartiles, blind positions):
 
 | model | quadrant | n_positions | frac_positions | mean_abs_dlp | n_questions |
 |---|---|---|---|---|---|
-| dory | highMotion_highJS | 361581 | 0.055 | 0.5709 | 938 |
-| dory | highMotion_lowJS | 782234 | 0.119 | 0.0 | 952 |
-| dory | lowMotion_highJS | 211120 | 0.0321 | 0.3736 | 952 |
-| dory | lowMotion_lowJS | 378181 | 0.0575 | 0.0 | 952 |
-| dory | middle | 4841187 | 0.7364 | 0.1243 | 952 |
+| tml | highMotion_highJS | 31926 | 0.0044 | 0.5689 | 1076 |
+| tml | highMotion_lowJS | 788389 | 0.1085 | 0.0 | 1416 |
+| tml | lowMotion_highJS | 778202 | 0.1071 | 0.4198 | 1416 |
+| tml | lowMotion_lowJS | 215926 | 0.0297 | 0.0 | 1416 |
+| tml | middle | 5449348 | 0.7502 | 0.1154 | 1416 |
+| dory | highMotion_highJS | 848490 | 0.0542 | 0.5697 | 1420 |
+| dory | highMotion_lowJS | 1833872 | 0.1172 | 0.0 | 1431 |
+| dory | lowMotion_highJS | 504568 | 0.0323 | 0.3748 | 1431 |
+| dory | lowMotion_lowJS | 879583 | 0.0562 | 0.0 | 1431 |
+| dory | middle | 11575006 | 0.74 | 0.1265 | 1431 |
 
 ## I-repair (exploratory; Phase I readouts in three views)
 
