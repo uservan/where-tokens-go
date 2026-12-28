@@ -323,7 +323,8 @@ def run_j0(R, a):
                                    and out[P]["lp_err_median"] is not None and out[P]["lp_err_median"] <= .02)
     out["reference"] = "serving runtime teacher-forced log-probs (j1s lane, the runtime that wrote the traces)"
     out["gpu"] = torch.cuda.get_device_name()
-    json.dump(out, open(f"{OUT}/j0/{m}.json", "w"), indent=1)
+    json.dump(dict(out, fakequant=os.environ.get("TML_FAKEQUANT") == "1"),
+              open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}.json", "w"), indent=1)
     print(json.dumps(out, indent=1)[:3000])
     return 0
 
@@ -468,6 +469,10 @@ def main():
     a = ap.parse_args()
     ledger("start", f"hf_{a.task}", model=a.model)
     R = Runner(a.model)
+    if a.model == "tml" and os.environ.get("TML_FAKEQUANT") == "1":  # SGLang SM90 NVFP4/MXFP8 expert emulation
+        import tml_fakequant
+        tml_fakequant.patch_tml_experts(R.model)
+        print("[jkl] TML fake-quant experts patched", flush=True)
     rc = {"j0": run_j0, "j1": run_j1, "sites": run_sites}[a.task](R, a)
     ledger("done" if not rc else "error", f"hf_{a.task}", model=a.model, failed=rc)
     raise SystemExit(3 if rc else 0)

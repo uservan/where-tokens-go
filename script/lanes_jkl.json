@@ -366,6 +366,20 @@
    ],
    "prio": 2,
    "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_ir3_dory4 'i_read.py --task i5cue --source i8 --cuts 0,128,512,2048' 'i_read.py --task i5g256 --source i8 --cuts 0,128,512,2048'"
+  },
+  {
+   "tag": "jkl_j0_tml_fq",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl_j1s_tml1",
+    "jkl_j1s_tml5"
+   ],
+   "cmd": "TML_FAKEQUANT=1 bash script/run_hf.sh {gpu} jkl_j0_tml_fq 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'",
+   "prio": 2
   }
  ],
  "group_caps": {
