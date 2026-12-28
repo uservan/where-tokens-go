@@ -410,6 +410,44 @@ def run_sites(R, a):
                 continue
             Hd, _, _ = R.forward(ids, d)
             save[f"final_d{d}"] = Hd[jx].half().cpu().numpy()
+        # J4 native lens (fp32): rank of the emitted next token and top-1 per depth; earliest stable top-1 depth
+        nt = torch.as_tensor([ids[j + 1] for _, j in sites], device=R.model.device)
+        depths = sorted(A.ARCH[m]["depths"])
+        tops, ranks = [], []
+        for d in depths:
+            Lp = R.logp(torch.as_tensor(save[f"final_d{d}"], device=R.model.device).float())
+            g = Lp.gather(1, nt[:, None])
+            ranks.append((Lp > g).sum(1).cpu().numpy())
+            tops.append(Lp.argmax(1).cpu().numpy())
+        save["lens_depths"] = np.asarray(depths, np.int32)
+        save["lens_rank_next"] = np.stack(ranks).astype(np.int32)
+        save["lens_top1"] = np.stack(tops).astype(np.int32)
+        # exact logit-gap decomposition S -> D for (a = emitted next token, b = S top-1 competitor != a)
+        hS = torch.as_tensor(save[f"final_d{S}"], device=R.model.device).float()
+        hDf = torch.as_tensor(save[f"final_d{D}"], device=R.model.device).float()
+        W = R.model.lm_head.weight
+        zS = F.linear(hS, W.float())
+        zD = F.linear(hDf, W.float())
+        if m == "dory":
+            sc = R.model.lm_head.logit_scale.float() * R.model.lm_head.logit_scale_factor
+            zS, zD = zS * sc, zD * sc
+        zS2 = zS.clone()
+        zS2.scatter_(1, nt[:, None], -1e30)
+        b = zS2.argmax(1)
+        dvec = torch.stack([A.gap_direction(R.model, m, int(nt[i]), int(b[i])) for i in range(len(nt))])
+        dh = hDf - hS
+        pred = (dvec * dh).sum(1)
+        gap = lambda z: z.gather(1, nt[:, None])[:, 0] - z.gather(1, b[:, None])[:, 0]
+        actual = gap(zD) - gap(zS)
+        dn = dvec / dvec.norm(dim=1, keepdim=True).clamp_min(1e-12)
+        along = (dn * dh).sum(1)
+        save["gap_change_actual"] = actual.cpu().numpy()
+        save["gap_change_dot"] = pred.cpu().numpy()
+        save["gap_recon_abs_err"] = (actual - pred).abs().cpu().numpy()
+        save["dh_along_dir"] = along.cpu().numpy()
+        save["dh_orth_norm"] = (dh - along[:, None] * dn).norm(dim=1).cpu().numpy()
+        save["dh_norm"] = dh.norm(dim=1).cpu().numpy()
+        save["gap_pre_softcap"] = np.asarray(m == "tml")
         save["site_pos"] = np.asarray([j for _, j in sites], np.int32)
         save["next_tok"] = np.asarray([ids[j + 1] for _, j in sites], np.int32)
         np.savez_compressed(f"{outd}/{kk}.npz", **save)

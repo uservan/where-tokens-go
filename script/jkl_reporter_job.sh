@@ -16,7 +16,7 @@ while [ ! -f outputs/phase_jkl/reporter_stop ]; do
   {
     echo "== $(date)"
     $PY src/jkl_status.py
-    for s in jkl_stats_l1 jkl_stats_j1 jkl_stats_k; do timeout 3h $PY src/$s.py || echo "$s failed"; done
+    for s in jkl_stats_l1 jkl_stats_j1 jkl_stats_j45 jkl_stats_k; do timeout 3h $PY src/$s.py || echo "$s failed"; done
     $PY src/i_status.py > /dev/null 2>&1
     $PY src/jkl_report.py
     (

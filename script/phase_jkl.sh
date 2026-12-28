@@ -49,7 +49,7 @@ for f in ("script/lanes_i.json", "script/lanes_jkl.json"):
 EOF
     ;;
   pilot)
-    $PY -m pytest -q tests/test_jkl.py && $PY src/jkl_data.py 2>/dev/null | tail -3; $PY src/jkl_panel.py | tail -3 ;;
+    $PY tests/test_jkl.py && $PY src/jkl_data.py 2>/dev/null | tail -3; $PY src/jkl_panel.py | tail -3 ;;
   submit|resume)
     [ -n "$MAXG" ] && $PY -c "import json,sys; p='script/lanes_jkl.json'; c=json.load(open(p)); c['cap']=int(sys.argv[1]); json.dump(c,open(p,'w'),indent=1)" $MAXG
     [ -n "$GH" ] && $PY -c "import json,sys; p='script/lanes_jkl.json'; c=json.load(open(p)); c['gpu_hours_budget']=float(sys.argv[1]); json.dump(c,open(p,'w'),indent=1)" $GH
@@ -57,7 +57,7 @@ EOF
   status)
     $PY src/jkl_status.py && cat results/phase_jkl/STATUS.md | head -60 ;;
   analyze)
-    for s in jkl_status jkl_stats_l1 jkl_stats_j1 jkl_stats_k jkl_irepair; do
+    for s in jkl_status jkl_stats_l1 jkl_stats_j1 jkl_stats_j45 jkl_stats_k jkl_irepair; do
       [ -f src/$s.py ] && { echo "[analyze] $s"; $PY src/$s.py || echo "[analyze] $s FAILED"; }
     done ;;
   report)

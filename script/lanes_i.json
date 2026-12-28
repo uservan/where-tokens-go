@@ -280,7 +280,7 @@
    "after": [
     "i2aud_qwen"
    ],
-   "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane.sh glm {gpus} {port} i2aud_glm",
+   "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane2.sh glm {gpus} {port} i2aud_glm",
    "types": [
     "h200"
    ],
