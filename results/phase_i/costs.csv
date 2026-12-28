@@ -13,7 +13,7 @@ hist_tml1,4479132,aiscii02t,Sun Dec 27 11:52:19 AM EST 2026,Sun Dec 27 12:18:15 
 hist_tml5,4479134,aiscii01t,Sun Dec 27 11:53:36 AM EST 2026,Sun Dec 27 12:46:07 PM EST 2026,0.67,128508
 hist_dory1,4479135,aiscii01t,Sun Dec 27 12:58:49 PM EST 2026,Sun Dec 27 02:21:23 PM EST 2026,1.27,123053
 hist_dory4,4479133,aiscii02t,Sun Dec 27 01:02:07 PM EST 2026,Sun Dec 27 03:04:01 PM EST 2026,1.92,124189
-ouro_p4,4479136,aiscii02t,Sun Dec 27 01:11:08 PM EST 2026,,6.08,106343
+ouro_p4b,4488102,gput072,Mon Dec 28 04:45:22 EST 2026,,0.0,84427
 ouro_p1,4479134,aiscii01t,Sun Dec 27 01:35:48 PM EST 2026,Sun Dec 27 07:13:09 PM EST 2026,5.6,120451
 i8s23_tml1,4479135,aiscii01t,Sun Dec 27 02:23:51 PM EST 2026,Sun Dec 27 02:40:00 PM EST 2026,0.27,129774
 i8s23_tml5,4479135,aiscii01t,Sun Dec 27 02:43:08 PM EST 2026,Sun Dec 27 03:15:09 PM EST 2026,0.53,127774
@@ -22,7 +22,7 @@ i8s23_dory4,4479135,aiscii01t,Sun Dec 27 03:16:39 PM EST 2026,Sun Dec 27 03:58:5
 i6_tml1,4479135,aiscii01t,Sun Dec 27 04:00:45 PM EST 2026,Sun Dec 27 04:40:02 PM EST 2026,0.63,130130
 i6_tml5,4479135,aiscii01t,Sun Dec 27 04:42:30 PM EST 2026,Sun Dec 27 06:33:02 PM EST 2026,1.81,127780
 i6_dory1,4479136,aiscii02t,Sun Dec 27 05:10:09 PM EST 2026,Sun Dec 27 08:47:58 PM EST 2026,0.53,122027
-i6_dory4,4479135,aiscii01t,Sun Dec 27 06:34:44 PM EST 2026,,0.11,123161
+i6_dory4,4488102,aiscii01t,Sun Dec 27 06:34:44 PM EST 2026,(marker written by operator Mon Dec 28 00:54:33 EST 2026: all 3 tasks exited 0; the runner script exited without a marker after it was edited mid-run),0.51,123161
 i7_tml2,4479134,aiscii01t,Sun Dec 27 07:15:43 PM EST 2026,Sun Dec 27 07:25:21 PM EST 2026,0.12,128736
 i7_tml4,4479134,aiscii01t,Sun Dec 27 07:28:39 PM EST 2026,Sun Dec 27 07:42:04 PM EST 2026,0.19,127548
 i7_tml3,4479134,aiscii01t,Sun Dec 27 07:44:56 PM EST 2026,Sun Dec 27 07:53:01 PM EST 2026,0.11,128046
@@ -31,5 +31,5 @@ ouro_read_r1,,,,,0,0
 ouro_read_r4,,,,,0,0
 ouro_p2,4479134,aiscii01t,Sun Dec 27 08:07:44 PM EST 2026,,0,108851
 ouro_p3,4479136,aiscii04t,Sun Dec 27 08:48:07 PM EST 2026,,0,104047
-i2aud_qwen,,,,,0,0
+i2aud_qwen,4486146,aiscii05t,Mon Dec 28 03:02:25 AM EST 2026,Mon Dec 28 03:05:10 AM EST 2026,0,0
 i2aud_glm,,,,,0,0

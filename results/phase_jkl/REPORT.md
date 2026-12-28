@@ -1,31 +1,94 @@
-# Phases J-L report — 2026-12-28 00:51 EST
+# Phases J-L report — 2026-12-28 05:02 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (50: Phase I repair + J-L): 26 completed, 23 queued, 1 running.
+**Run state.** Lanes (63: Phase I repair + J-L): 41 completed, 18 queued, 4 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
 | test | status | n | estimate | lo | hi | p | p_holm | runtime |
 |---|---|---|---|---|---|---|---|---|
-| L1-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | serving runtime (validated) |
-| L1-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | serving runtime (validated) |
-| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
-| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
+| L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
+| L1-Dory | available | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.0393 | serving runtime (validated) |
+| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
+| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
-_no rows yet_
+| model | depth | gpu | n_traces | greedy_agreement | lp_err_median | lp_err_p95 | lp_err_max | oneshot_vs_chunk_max | incremental_vs_chunk_max | future_change_max | identity_patch_max | restore_max | gate_pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tml | 1 | NVIDIA H200 | 100 | 0.979209090168608 | 0.0010298232082277536 | 0.15697031021118157 | 6.775791645050049 | 6.822746276855469 | 7.971355438232422 | 0.0 |  | 0.0 | False |
+| tml | 5 | NVIDIA H200 | 100 | 0.98358719556895 | 0.0005428456352092326 | 0.13258431553840627 | 5.6657538414001465 | 1.647672176361084 | 9.923904418945312 | 0.0 | 0.0 | 0.0 | False |
+| dory | 1 | NVIDIA H200 | 100 | 0.8022924745569574 | 0.05014306306838989 | 2.634014415740964 | 23.753538131713867 | 20.060508728027344 | 43.38538360595703 | 0.0 |  | 0.0 | False |
+| dory | 4 | NVIDIA H200 | 100 | 0.806349597568607 | 0.04749472439289093 | 2.548035597801206 | 25.29412841796875 | 20.456979751586914 | 42.87047576904297 | 0.0 | 0.0 | 0.0 | False |
 
 ## L1 common-reader continuation (blind, switch at 512)
 
-_not yet available_
+| model | budget | contrast | n | estimate | lo | hi | p | q_bh |
+|---|---|---|---|---|---|---|---|---|
+| tml | 640 | writer_D_minus_S_success | 713 | 0.13723 | 0.10934 | 0.167 | 0.0001 | 0.00016 |
+| tml | 640 | reader_D_minus_S_success | 713 | 0.01788 | 0.01064 | 0.02509 | 0.0001 | 0.00016 |
+| tml | 640 | interaction_success | 713 | -0.00846 | -0.02379 | 0.00717 | 0.27677 | 0.31806 |
+| tml | 768 | writer_D_minus_S_success | 713 | 0.14009 | 0.11368 | 0.16728 | 0.0001 | 0.00016 |
+| tml | 768 | reader_D_minus_S_success | 713 | 0.03202 | 0.02259 | 0.04185 | 0.0001 | 0.00016 |
+| tml | 768 | interaction_success | 713 | -0.00782 | -0.02724 | 0.01159 | 0.42716 | 0.48139 |
+| tml | 1024 | writer_D_minus_S_success | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.00016 |
+| tml | 1024 | reader_D_minus_S_success | 713 | 0.05832 | 0.04492 | 0.07222 | 0.0001 | 0.00016 |
+| tml | 1024 | interaction_success | 713 | -0.01811 | -0.04169 | 0.00552 | 0.13409 | 0.17216 |
+| tml | 1024 | writer_D_minus_S_success_both_live_noans | 406 | 0.17867 | 0.13742 | 0.22065 | 0.0001 | 0.00016 |
+| tml | 1024 | writer_D_minus_S_success_both_live | 422 | 0.17134 | 0.13258 | 0.2107 | 0.0001 | 0.00016 |
+| tml | 1536 | writer_D_minus_S_success | 713 | 0.0922 | 0.07122 | 0.11361 | 0.0001 | 0.00016 |
+| tml | 1536 | reader_D_minus_S_success | 713 | 0.07674 | 0.06232 | 0.09145 | 0.0001 | 0.00016 |
+| tml | 1536 | interaction_success | 713 | -0.0516 | -0.0785 | -0.02513 | 0.0002 | 0.00032 |
+| tml | 2560 | writer_D_minus_S_success | 713 | 0.07362 | 0.05494 | 0.09295 | 0.0001 | 0.00016 |
+| tml | 2560 | reader_D_minus_S_success | 713 | 0.09416 | 0.07807 | 0.11008 | 0.0001 | 0.00016 |
+| tml | 2560 | interaction_success | 713 | -0.02912 | -0.05067 | -0.00686 | 0.0091 | 0.01305 |
+| tml | 4608 | writer_D_minus_S_success | 713 | 0.05703 | 0.04004 | 0.0742 | 0.0001 | 0.00016 |
+| tml | 4608 | reader_D_minus_S_success | 713 | 0.09786 | 0.08302 | 0.11318 | 0.0001 | 0.00016 |
+| tml | 4608 | interaction_success | 713 | -0.03462 | -0.05496 | -0.01345 | 0.0019 | 0.00284 |
+| tml | 4608 | writer_D_minus_S_tokens_to_correct | 713 | -368.86393 | -437.35277 | -302.20682 | 0.0001 | 0.00016 |
+| tml | 4608 | reader_D_minus_S_tokens_to_correct | 713 | -335.61796 | -380.1852 | -291.73354 | 0.0001 | 0.00016 |
+| dory | 640 | writer_D_minus_S_success | 581 | 0.0062 | 0.00103 | 0.01291 | 0.0479 | 0.06387 |
+| dory | 640 | reader_D_minus_S_success | 581 | 0.0 | -0.00207 | 0.00207 | 1.0 | 1.0 |
+| dory | 640 | interaction_success | 581 | -0.00413 | -0.01033 | 0.00103 | 0.19998 | 0.24613 |
+| dory | 768 | writer_D_minus_S_success | 581 | 0.00681 | -0.00032 | 0.01498 | 0.07349 | 0.09554 |
+| dory | 768 | reader_D_minus_S_success | 581 | 0.00455 | -0.0001 | 0.01023 | 0.09349 | 0.12078 |
+| dory | 768 | interaction_success | 581 | -0.0029 | -0.01116 | 0.00433 | 0.50295 | 0.55351 |
+| dory | 1024 | writer_D_minus_S_success | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.01841 |
+| dory | 1024 | reader_D_minus_S_success | 581 | 0.00443 | -0.0018 | 0.01075 | 0.16638 | 0.20848 |
+| dory | 1024 | interaction_success | 581 | 0.00512 | -0.00802 | 0.01834 | 0.44176 | 0.49137 |
+| dory | 1024 | writer_D_minus_S_success_both_live_noans | 273 | 0.00919 | -0.00268 | 0.02156 | 0.13699 | 0.17481 |
+| dory | 1024 | writer_D_minus_S_success_both_live | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.01841 |
+| dory | 1536 | writer_D_minus_S_success | 581 | 0.01727 | 0.0062 | 0.02922 | 0.0037 | 0.00546 |
+| dory | 1536 | reader_D_minus_S_success | 581 | 0.02016 | 0.01091 | 0.02954 | 0.0001 | 0.00016 |
+| dory | 1536 | interaction_success | 581 | 0.0065 | -0.00978 | 0.02219 | 0.41636 | 0.47324 |
+| dory | 2560 | writer_D_minus_S_success | 581 | 0.03841 | 0.02299 | 0.05459 | 0.0001 | 0.00016 |
+| dory | 2560 | reader_D_minus_S_success | 581 | 0.05358 | 0.0401 | 0.06791 | 0.0001 | 0.00016 |
+| dory | 2560 | interaction_success | 581 | 0.01799 | -0.00562 | 0.0418 | 0.14239 | 0.18059 |
+| dory | 4608 | writer_D_minus_S_success | 581 | 0.02051 | 0.00566 | 0.03545 | 0.0068 | 0.00982 |
+| dory | 4608 | reader_D_minus_S_success | 581 | 0.08729 | 0.07047 | 0.10422 | 0.0001 | 0.00016 |
+| dory | 4608 | interaction_success | 581 | -0.01039 | -0.03559 | 0.01537 | 0.42816 | 0.48139 |
+| dory | 4608 | writer_D_minus_S_tokens_to_correct | 581 | -89.95071 | -120.81472 | -59.90223 | 0.0001 | 0.00016 |
+| dory | 4608 | reader_D_minus_S_tokens_to_correct | 581 | -192.46622 | -225.44564 | -161.95204 | 0.0001 | 0.00016 |
 
 
 Decomposition of the writer contrast at budget 1024 (components sum to the total):
 
 
-_not yet available_
+| model | split | component | n_in_component | estimate | lo | hi |
+|---|---|---|---|---|---|---|
+| tml | blind | both_finished | 127 | 0.00378 | -0.00245 | 0.01168 |
+| tml | blind | one_finished | 164 | 0.0404 | 0.02641 | 0.05541 |
+| tml | blind | both_live | 422 | 0.08397 | 0.06399 | 0.105 |
+| tml | dev | both_finished | 36 | 0.01163 | 0.0 | 0.02907 |
+| tml | dev | one_finished | 35 | 0.03222 | 0.00963 | 0.0575 |
+| tml | dev | both_live | 135 | 0.06359 | 0.02969 | 0.10028 |
+| dory | blind | both_finished | 0 | 0.0 | 0.0 | 0.0 |
+| dory | blind | one_finished | 0 | 0.0 | 0.0 | 0.0 |
+| dory | blind | both_live | 581 | 0.01451 | 0.00368 | 0.02629 |
+| dory | dev | both_finished | 0 | 0.0 | 0.0 | 0.0 |
+| dory | dev | one_finished | 0 | 0.0 | 0.0 | 0.0 |
+| dory | dev | both_live | 169 | 0.01541 | 0.00202 | 0.03154 |
 
 
 Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
@@ -46,7 +109,20 @@ _no rows yet_
 
 ## J1 token scoring (serving runtime; discovery panel)
 
-_not yet available_
+| model | measure | writer | n | estimate | lo | hi |
+|---|---|---|---|---|---|---|
+| tml | flip_rate | equal_writer | 1860 | 0.06266 | 0.06191 | 0.06342 |
+| tml | frac_strengthen | equal_writer | 1860 | 0.68396 | 0.68212 | 0.68575 |
+| tml | frac_suppress | equal_writer | 1860 | 0.25618 | 0.25421 | 0.25814 |
+| tml | mean_abs_dlp | equal_writer | 1860 | 0.10866 | 0.10735 | 0.10993 |
+| tml | mean_dlp | equal_writer | 1860 | 0.00726 | 0.00642 | 0.00808 |
+| tml | sum_dlp | equal_writer | 1860 | -8.71011 | -13.5188 | -3.81213 |
+| dory | flip_rate | equal_writer | 1860 | 0.06518 | 0.0646 | 0.06575 |
+| dory | frac_strengthen | equal_writer | 1860 | 0.51928 | 0.51807 | 0.52044 |
+| dory | frac_suppress | equal_writer | 1860 | 0.41477 | 0.4137 | 0.41586 |
+| dory | mean_abs_dlp | equal_writer | 1860 | 0.10251 | 0.10157 | 0.10343 |
+| dory | mean_dlp | equal_writer | 1860 | 0.00443 | 0.00405 | 0.00482 |
+| dory | sum_dlp | equal_writer | 1860 | 14.42227 | 9.53961 | 19.25063 |
 
 
 HF full-vocabulary metrics and J2 motion (diagnostic where the J0 gate failed):

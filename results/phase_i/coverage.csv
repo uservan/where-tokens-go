@@ -13,6 +13,7 @@ i8,tml,5,9102,900,900,
 i8,tml,5,9103,900,900,
 file,,,,0,,bench_dory_p1
 file,,,,0,,bench_dory_p2
+file,,,,0,,bench_dory_p4
 file,,,,0,,bench_tml_p1
 file,,,,0,,bench_tml_p2
 file,,,,0,,bench_tml_p3
@@ -56,7 +57,7 @@ file,,,,2700,,i8_tml_p1
 file,,,,2700,,i8_tml_p5
 file,,,,7500,,mc8192_dory_p1
 file,,,,600,,mc8192_dory_p2
-file,,,,6919,,mc8192_dory_p4
+file,,,,7500,,mc8192_dory_p4
 file,,,,7500,,mc8192_tml_p1
 file,,,,600,,mc8192_tml_p2
 file,,,,600,,mc8192_tml_p3
@@ -65,7 +66,7 @@ file,,,,7500,,mc8192_tml_p5
 file,,,,300,,ouro_logic_p1
 file,,,,300,,ouro_logic_p4
 file,,,,300,,ouro_nat_p1
-file,,,,153,,ouro_nat_p4
+file,,,,193,,ouro_nat_p4
 file,,,,400,,ouro_syn_p1
 file,,,,366,,ouro_syn_p2
 file,,,,151,,ouro_syn_p3

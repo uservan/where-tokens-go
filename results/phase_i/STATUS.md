@@ -1,6 +1,6 @@
-# Phase I status — 2026-12-27 21:25 EST
+# Phase I status — 2026-12-28 05:02 EST
 
-Lanes: 26 completed / 0 running / 8 queued of 34. Runner GPU-hours so far: 27.0 (excludes server start-up). Concurrent Phase I GPU cap: 4.
+Lanes: 28 completed / 1 running / 5 queued of 34. Runner GPU-hours so far: 21.4 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
 completed = '[i] TAG all done' logged; running = live Slurm allocation; queued = waiting for dependencies or a free GPU (never reported as completed). Failed task exits are listed; every runner resumes by key.
 
@@ -20,7 +20,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | hist_tml5 | completed | 4479134 | 1 | 12-27 11:51 | i_read.py:143 | [i direct tml p5] done 8480/8480 failed=0 gpu_hours=0.03 |
 | hist_dory1 | completed | 4479135 | 1 | 12-27 12:57 |  | [i direct dory p1] done 8480/8480 failed=0 gpu_hours=0.01 |
 | hist_dory4 | completed | 4479133 | 1 | 12-27 13:00 |  | [i direct dory p4] done 8480/8480 failed=0 gpu_hours=0.03 |
-| ouro_p4 | queued (allocation ended, will relaunch) | 4479136 | 2 | 12-27 20:20 | ouro_hf.py:143 | [ouro gen nat p4] round B=7 maxlen=8442 232s 62 tok/s active=24 |
+| ouro_p4b | running | 4488102 | 1 | 12-28 04:45 |  | [ouro gen nat p4] round B=21 maxlen=2394 196s 182 tok/s active=56 |
 | ouro_p1 | completed | 4479134 | 1 | 12-27 13:35 |  | [ouro gen nat p1] done gpu_hours=2.02 tokens=2685189 |
 | i8s23_tml1 | completed | 4479135 | 1 | 12-27 14:22 |  | [i i8 tml p1] done 1800/1800 failed=0 gpu_hours=0.27 |
 | i8s23_tml5 | completed | 4479135 | 1 | 12-27 14:40 |  | [i i8 tml p5] done 1800/1800 failed=0 gpu_hours=0.53 |
@@ -29,7 +29,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | i6_tml1 | completed | 4479135 | 1 | 12-27 15:58 |  | [i i6 tml p1] done 7500/7500 failed=0 gpu_hours=0.62 |
 | i6_tml5 | completed | 4479135 | 1 | 12-27 16:40 |  | [i i6 tml p5] done 7500/7500 failed=0 gpu_hours=1.78 |
 | i6_dory1 | completed | 4479136 | 2 | 12-27 20:20 |  | [i i6 dory p1] done 2800/2800 failed=0 gpu_hours=0.42 |
-| i6_dory4 | queued (allocation ended, will relaunch) | 4479135 | 1 | 12-27 18:33 |  | [i i6 dory p4] 6800/7500 failed=0 133.3m |
+| i6_dory4 | completed | 4488102 | 2 | 12-28 00:22 |  | [i i6 dory p4] done 581/581 failed=0 gpu_hours=0.40 |
 | i7_tml2 | completed | 4479134 | 1 | 12-27 19:13 |  | [i3_hist_i7_mc_tml_r2] done 1318/1318 failed=0 gpu_hours=0.02 |
 | i7_tml4 | completed | 4479134 | 1 | 12-27 19:26 |  | [i3_hist_i7_mc_tml_r4] done 1318/1318 failed=0 gpu_hours=0.03 |
 | i7_tml3 | completed | 4479134 | 1 | 12-27 19:42 |  | [i3_hist_i7_mc_tml_r3] done 1318/1318 failed=0 gpu_hours=0.02 |
@@ -38,7 +38,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | ouro_read_r4 | queued |  |  |  |  |  |
 | ouro_p2 | queued (allocation ended, will relaunch) | 4479134 | 1 | 12-27 20:07 |  | [ouro gen syn p2] round B=27 maxlen=4477 143s 218 tok/s active=18 |
 | ouro_p3 | queued (allocation ended, will relaunch) | 4479136 | 1 | 12-27 20:48 |  | [ouro gen syn p3] round B=34 maxlen=2430 178s 259 tok/s active=41 |
-| i2aud_qwen | queued |  |  |  |  |  |
+| i2aud_qwen | completed | 4486146 | 3 | 12-28 02:54 |  | [i2aud qwen] todo=595 |
 | i2aud_glm | queued |  |  |  |  |  |
 
 ## I8 trajectories (target 900 per model x depth x seed)
@@ -64,6 +64,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 |---|---|
 | bench_dory_p1 | 0 |
 | bench_dory_p2 | 0 |
+| bench_dory_p4 | 0 |
 | bench_tml_p1 | 0 |
 | bench_tml_p2 | 0 |
 | bench_tml_p3 | 0 |
@@ -107,7 +108,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | i8_tml_p5 | 2700 |
 | mc8192_dory_p1 | 7500 |
 | mc8192_dory_p2 | 600 |
-| mc8192_dory_p4 | 6919 |
+| mc8192_dory_p4 | 7500 |
 | mc8192_tml_p1 | 7500 |
 | mc8192_tml_p2 | 600 |
 | mc8192_tml_p3 | 600 |
@@ -116,7 +117,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | ouro_logic_p1 | 300 |
 | ouro_logic_p4 | 300 |
 | ouro_nat_p1 | 300 |
-| ouro_nat_p4 | 153 |
+| ouro_nat_p4 | 193 |
 | ouro_syn_p1 | 400 |
 | ouro_syn_p2 | 366 |
 | ouro_syn_p3 | 151 |
@@ -125,11 +126,26 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 ## Allocations
 
 ```
-4486148 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4486147 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4486146 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4484848 wtgi_disp RUNNING 9:47:51 1-02:12:09 N/A
-4484752 cpu-workspace RUNNING 10:29:54 9-23:30:06 N/A
+4488080 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488084 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488081 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488088 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488428 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488430 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488429 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488676 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4486146 wtg_i_h200x1 RUNNING 2:09:06 21:50:54 gres/gpu:1
+4486147 wtg_i_h200x1 RUNNING 2:09:06 21:50:54 gres/gpu:1
+4486148 wtg_i_h200x1 RUNNING 2:09:06 21:50:54 gres/gpu:1
+4487919 wtg_i_h200x1 RUNNING 2:56 23:57:04 gres/gpu:1
+4488168 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
+4488167 wtgi_disp PENDING 0:00 1-12:00:00 N/A
+4488067 wtgi_disp RUNNING 4:55:17 1-07:04:43 N/A
+4488166 wtgjkl_report RUNNING 3:56 1-11:56:04 N/A
+4484752 cpu-workspace RUNNING 18:07:16 9-15:52:44 N/A
+4488103 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488107 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488102 wtg_i_h100x1 RUNNING 4:45:17 19:14:43 gres/gpu:1
 ```
 
 ## Resume

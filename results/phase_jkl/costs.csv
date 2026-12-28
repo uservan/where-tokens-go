@@ -13,7 +13,7 @@ hist_tml1,phase_i,4479132,1,0.22,,,
 hist_tml5,phase_i,4479134,1,0.67,,,
 hist_dory1,phase_i,4479135,1,1.27,,,
 hist_dory4,phase_i,4479133,1,1.92,,,
-ouro_p4b,phase_i,,1,0.0,,,
+ouro_p4b,phase_i,4488102,1,0.0,,,
 ouro_p1,phase_i,4479134,1,5.6,,,
 i8s23_tml1,phase_i,4479135,1,0.27,,,
 i8s23_tml5,phase_i,4479135,1,0.53,,,
@@ -22,7 +22,7 @@ i8s23_dory4,phase_i,4479135,1,0.7,,,
 i6_tml1,phase_i,4479135,1,0.63,,,
 i6_tml5,phase_i,4479135,1,1.81,,,
 i6_dory1,phase_i,4479136,1,0.53,,,
-i6_dory4,phase_i,4488102,1,0.11,,,
+i6_dory4,phase_i,4488102,1,0.51,,,
 i7_tml2,phase_i,4479134,1,0.12,,,
 i7_tml4,phase_i,4479134,1,0.19,,,
 i7_tml3,phase_i,4479134,1,0.11,,,
@@ -31,32 +31,48 @@ ouro_read_r1,phase_i,,1,0.0,,,
 ouro_read_r4,phase_i,,1,0.0,,,
 ouro_p2,phase_i,4479134,1,0,,,
 ouro_p3,phase_i,4479136,1,0,,,
-i2aud_qwen,phase_i,,1,0.0,,,
+i2aud_qwen,phase_i,4486146,1,0,,,
 i2aud_glm,phase_i,,4,0.0,,,
-jkl_w_tml1,jkl,,1,0.0,,,
-jkl_w_tml5,jkl,,1,0.0,,,
-jkl_j1s_tml1,jkl,,1,0.0,,,
-jkl_j1s_tml5,jkl,,1,0.0,,,
-jkl_l1c_tml1,jkl,,1,0.0,,,
-jkl_l1c_tml5,jkl,,1,0.0,,,
-jkl_w_dory1,jkl,,1,0.0,,,
-jkl_w_dory4,jkl,,1,0.0,,,
-jkl_j1s_dory1,jkl,,1,0.0,,,
-jkl_j1s_dory4,jkl,,1,0.0,,,
-jkl_l1c_dory1,jkl,,1,0.0,,,
-jkl_l1c_dory4,jkl,,1,0.0,,,
-jkl_j0_dory,jkl,,1,0.0,,,
+jkl_w_tml1,jkl,4486147,1,0.22,,,
+jkl_w_tml5,jkl,4486148,1,0.44,,,
+jkl_j1s_tml1,jkl,4486147,1,0.15,,,
+jkl_j1s_tml5,jkl,4486147,1,0.37,,,
+jkl_l1c_tml1,jkl,4486148,1,0.39,,,
+jkl_l1c_tml5,jkl,4486147,1,0.59,,,
+jkl_w_dory1,jkl,4488102,1,0.48,,,
+jkl_w_dory4,jkl,4488102,1,1.14,,,
+jkl_j1s_dory1,jkl,4488102,1,1.0,,,
+jkl_j1s_dory4,jkl,4486146,1,1.22,,,
+jkl_l1c_dory1,jkl,4488102,1,0.9,,,
+jkl_l1c_dory4,jkl,4486146,1,0,,,
+jkl_j0_dory,jkl,4486148,1,0,,,
 jkl_j1hf_dory,jkl,,1,0.0,,,
-jkl_j0_tml,jkl,,1,0.0,,,
+jkl_j0_tml,jkl,4486148,1,0,,,
 jkl_j1hf_tml,jkl,,1,0.0,,,
-ALLOCATION wtg_i_h200x1,,4486146,0,,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h200x1,,4486147,0,,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h200x1,,4486148,0,,0.0,PENDING,None assigned
+jkl_k1_dory,jkl,,1,0.0,,,
+jkl_l2_dory_s0,jkl,,1,0.0,,,
+jkl_l2_dory_s1,jkl,,1,0.0,,,
+jkl_k1_tml,jkl,,1,0.0,,,
+jkl_l2_tml_s0,jkl,,1,0.0,,,
+jkl_l2_tml_s1,jkl,,1,0.0,,,
+jkl_sites_dory,jkl,,1,0.0,,,
+jkl_sites_tml,jkl,,1,0.0,,,
+jkl_ir3_tml1,jkl,4486148,1,0.07,,,
+jkl_ir3_tml5,jkl,4486148,1,0.06,,,
+jkl_ir3_dory1,jkl,,1,0.0,,,
+jkl_ir3_dory4,jkl,,1,0.0,,,
+jkl_j0_tml_fq,jkl,,1,0.0,,,
+ALLOCATION wtg_i_h200x1,,4486146,1,,2.086,RUNNING,aisciit05
+ALLOCATION wtg_i_h200x1,,4486147,1,,2.086,RUNNING,aisciit05
+ALLOCATION wtg_i_h200x1,,4486148,1,,2.086,RUNNING,aisciit05
 ALLOCATION wtg_i_h200x1,,4487919,0,,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488080,0,,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488081,0,,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488084,0,,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488088,0,,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h100x1,,4488102,1,,0.422,RUNNING,gput072
+ALLOCATION wtg_i_h100x1,,4488102,1,,4.689,RUNNING,gput072
 ALLOCATION wtg_i_h100x1,,4488103,0,,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h100x1,,4488107,0,,0.0,PENDING,None assigned
+ALLOCATION wtg_i_h200x1,,4488428,0,,0.0,PENDING,None assigned
+ALLOCATION wtg_i_h200x1,,4488429,0,,0.0,PENDING,None assigned
+ALLOCATION wtg_i_h200x1,,4488430,0,,0.0,PENDING,None assigned

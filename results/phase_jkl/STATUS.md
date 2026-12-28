@@ -1,8 +1,8 @@
-# Phases J-L status — 2026-12-28 00:42 EST
+# Phases J-L status — 2026-12-28 04:58 EST
 
-Lanes (50: Phase I repair + J-L): 26 completed, 23 queued, 1 running.
+Lanes (63: Phase I repair + J-L): 41 completed, 18 queued, 4 running.
 
-GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **0.4** (sacct, idle included); active J-L runner GPU-hours: 0.0.
+GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **10.9** (sacct, idle included); active J-L runner GPU-hours: 7.0.
 
 Status meanings: completed = every task of the lane exited 0; incomplete = a run ended with failed tasks (relaunched, resume by key); quarantined = relaunched too often, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -22,7 +22,7 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | hist_tml5 | phase_i |  | completed | 4479134 |  | 1 | 12-27 11:51 | i_read.py:143x1 | [i direct tml p5] done 8480/8480 failed=0 gpu_hours=0.03 |
 | hist_dory1 | phase_i |  | completed | 4479135 |  | 1 | 12-27 12:57 |  | [i direct dory p1] done 8480/8480 failed=0 gpu_hours=0.01 |
 | hist_dory4 | phase_i |  | completed | 4479133 |  | 1 | 12-27 13:00 |  | [i direct dory p4] done 8480/8480 failed=0 gpu_hours=0.03 |
-| ouro_p4b | phase_i | ouro | queued |  |  |  |  |  |  |
+| ouro_p4b | phase_i | ouro | running | 4488102 | wtg_i_h100x1 | 1 | 12-28 04:45 |  | [ouro gen nat p4] round B=22 maxlen=2284 192s 195 tok/s active=63 |
 | ouro_p1 | phase_i | ouro | completed | 4479134 |  | 1 | 12-27 13:35 |  | [ouro gen nat p1] done gpu_hours=2.02 tokens=2685189 |
 | i8s23_tml1 | phase_i |  | completed | 4479135 |  | 1 | 12-27 14:22 |  | [i i8 tml p1] done 1800/1800 failed=0 gpu_hours=0.27 |
 | i8s23_tml5 | phase_i |  | completed | 4479135 |  | 1 | 12-27 14:40 |  | [i i8 tml p5] done 1800/1800 failed=0 gpu_hours=0.53 |
@@ -31,7 +31,7 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | i6_tml1 | phase_i |  | completed | 4479135 |  | 1 | 12-27 15:58 |  | [i i6 tml p1] done 7500/7500 failed=0 gpu_hours=0.62 |
 | i6_tml5 | phase_i |  | completed | 4479135 |  | 1 | 12-27 16:40 |  | [i i6 tml p5] done 7500/7500 failed=0 gpu_hours=1.78 |
 | i6_dory1 | phase_i |  | completed | 4479136 |  | 2 | 12-27 20:20 |  | [i i6 dory p1] done 2800/2800 failed=0 gpu_hours=0.42 |
-| i6_dory4 | phase_i | phase_i | running | 4488102 |  | 2 | 12-28 00:22 |  | [i i6 dory p4] 200/581 failed=0 10.7m |
+| i6_dory4 | phase_i | phase_i | completed | 4488102 |  | 2 | 12-28 00:22 |  | [i i6 dory p4] done 581/581 failed=0 gpu_hours=0.40 |
 | i7_tml2 | phase_i |  | completed | 4479134 |  | 1 | 12-27 19:13 |  | [i3_hist_i7_mc_tml_r2] done 1318/1318 failed=0 gpu_hours=0.02 |
 | i7_tml4 | phase_i |  | completed | 4479134 |  | 1 | 12-27 19:26 |  | [i3_hist_i7_mc_tml_r4] done 1318/1318 failed=0 gpu_hours=0.03 |
 | i7_tml3 | phase_i |  | completed | 4479134 |  | 1 | 12-27 19:42 |  | [i3_hist_i7_mc_tml_r3] done 1318/1318 failed=0 gpu_hours=0.02 |
@@ -40,62 +40,104 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | ouro_read_r4 | phase_i | ouro | queued |  |  |  |  |  |  |
 | ouro_p2 | phase_i | ouro | queued (allocation ended, will relaunch) | 4479134 |  | 1 | 12-27 20:07 |  | [ouro gen syn p2] round B=27 maxlen=4477 143s 218 tok/s active=18 |
 | ouro_p3 | phase_i | ouro | queued (allocation ended, will relaunch) | 4479136 |  | 1 | 12-27 20:48 |  | [ouro gen syn p3] round B=34 maxlen=2430 178s 259 tok/s active=41 |
-| i2aud_qwen | phase_i | phase_i | queued |  |  |  |  |  |  |
+| i2aud_qwen | phase_i | phase_i | completed | 4486146 | wtg_i_h200x1 | 3 | 12-28 02:54 |  | [i2aud qwen] todo=595 |
 | i2aud_glm | phase_i | phase_i | queued |  |  |  |  |  |  |
-| jkl_w_tml1 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_w_tml5 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_j1s_tml1 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_j1s_tml5 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_l1c_tml1 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_l1c_tml5 | jkl | tml | queued |  |  |  |  |  |  |
-| jkl_w_dory1 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_w_dory4 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_j1s_dory1 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_j1s_dory4 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_l1c_dory1 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_l1c_dory4 | jkl | dory | queued |  |  |  |  |  |  |
-| jkl_j0_dory | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_w_tml1 | jkl | tml | completed | 4486147 | wtg_i_h200x1 | 1 | 12-28 02:54 |  | [jkl l2w tml p1] done 1600/1600 failed=0 gpu_hours=0.06 |
+| jkl_w_tml5 | jkl | tml | completed | 4486148 | wtg_i_h200x1 | 1 | 12-28 02:54 |  | [jkl l2w tml p5] done 1600/1600 failed=0 gpu_hours=0.16 |
+| jkl_j1s_tml1 | jkl | tml | completed | 4486147 | wtg_i_h200x1 | 1 | 12-28 03:14 |  | [jkl j1s tml p1] done 4681/4681 failed=0 gpu_hours=0.15 |
+| jkl_j1s_tml5 | jkl | tml | completed | 4486147 | wtg_i_h200x1 | 1 | 12-28 03:26 |  | [jkl j1s tml p5] done 4681/4681 failed=0 gpu_hours=0.37 |
+| jkl_l1c_tml1 | jkl | tml | completed | 4486148 | wtg_i_h200x1 | 1 | 12-28 03:28 |  | [jkl l1c tml p1] done 1078/1078 failed=0 gpu_hours=0.08 |
+| jkl_l1c_tml5 | jkl | tml | running | 4486147 | wtg_i_h200x1 | 1 | 12-28 03:51 |  | [jkl l1c tml p5] 1000/1220 failed=0 27.5m |
+| jkl_w_dory1 | jkl | dory | completed | 4488102 | wtg_i_h100x1 | 1 | 12-28 01:04 |  | [jkl l2w dory p1] done 1600/1600 failed=0 gpu_hours=0.16 |
+| jkl_w_dory4 | jkl | dory | completed | 4488102 | wtg_i_h100x1 | 1 | 12-28 01:36 |  | [jkl l2w dory p4] done 1600/1600 failed=0 gpu_hours=0.37 |
+| jkl_j1s_dory1 | jkl | dory | completed | 4488102 | wtg_i_h100x1 | 1 | 12-28 02:46 |  | [jkl j1s dory p1] done 4681/4681 failed=0 gpu_hours=1.00 |
+| jkl_j1s_dory4 | jkl | dory | completed | 4486146 | wtg_i_h200x1 | 1 | 12-28 03:05 |  | [jkl j1s dory p4] done 4681/4681 failed=0 gpu_hours=1.22 |
+| jkl_l1c_dory1 | jkl | dory | completed | 4488102 | wtg_i_h100x1 | 1 | 12-28 03:48 |  | [jkl l1c dory p1] done 1564/1564 failed=0 gpu_hours=0.21 |
+| jkl_l1c_dory4 | jkl | dory | running | 4486146 | wtg_i_h200x1 | 1 | 12-28 04:21 |  | [jkl l1c dory p4] 2800/3676 failed=0 33.2m |
+| jkl_j0_dory | jkl | interv | completed | 4486148 | wtg_i_h200x1 | 1 | 12-28 04:27 |  | [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead. |
 | jkl_j1hf_dory | jkl | interv | queued |  |  |  |  |  |  |
-| jkl_j0_tml | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_j0_tml | jkl | interv | completed | 4486148 | wtg_i_h200x1 | 1 | 12-28 03:55 |  | [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead. |
 | jkl_j1hf_tml | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_k1_dory | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_l2_dory_s0 | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_l2_dory_s1 | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_k1_tml | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_l2_tml_s0 | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_l2_tml_s1 | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_sites_dory | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_sites_tml | jkl | interv | queued |  |  |  |  |  |  |
+| jkl_ir3_tml1 | jkl | phase_i | completed | 4486148 | wtg_i_h200x1 | 1 | 12-28 04:20 |  | [i5g256_i8_tml_r1] done 6300/6300 failed=0 gpu_hours=0.05 |
+| jkl_ir3_tml5 | jkl | phase_i | running | 4486148 | wtg_i_h200x1 | 1 | 12-28 04:45 |  | [i5g256_i8_tml_r5] 4000/6300 failed=0 5.5m |
+| jkl_ir3_dory1 | jkl | phase_i | queued |  |  |  |  |  |  |
+| jkl_ir3_dory4 | jkl | phase_i | queued |  |  |  |  |  |  |
+| jkl_j0_tml_fq | jkl | interv | queued |  |  |  |  |  |  |
 
 ## J-L outputs (unique keys)
 
 | file | keys | target |
 |---|---|---|
+| ir3_i5cue_i8_tml_r1 | 6300 |  |
+| ir3_i5cue_i8_tml_r5 | 6300 |  |
+| ir3_i5g256_i8_tml_r1 | 6300 |  |
+| ir3_i5g256_i8_tml_r5 | 5257 |  |
+| l1c_dory_r1 | 6888 |  |
+| l1c_dory_r4 | 2929 |  |
+| l1c_tml_r1 | 4924 |  |
+| l1c_tml_r5 | 3651 |  |
+| l1w_dory_p1 | 919 | 919 |
+| l1w_dory_p4 | 919 | 919 |
+| l1w_tml_p1 | 919 | 919 |
+| l1w_tml_p5 | 919 | 919 |
+| l2w_dory_p1 | 1600 | 1600 |
+| l2w_dory_p4 | 1600 | 1600 |
+| l2w_tml_p1 | 1600 | 1600 |
+| l2w_tml_p5 | 1600 | 1600 |
+| j1s_dory_r1 | 4697 | 4697 |
+| j1s_dory_r4 | 4697 | 4697 |
+| j1s_tml_r1 | 4697 | 4697 |
+| j1s_tml_r5 | 4697 | 4697 |
 
 ## Allocations (sacct, since J-L start)
 
 | job | name | state | node | GPUs | GPU-h |
 |---|---|---|---|---|---|
-| 4486146 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
-| 4486147 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
-| 4486148 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
+| 4486146 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 2.086 |
+| 4486147 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 2.086 |
+| 4486148 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 2.086 |
 | 4487919 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488080 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488081 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488084 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488088 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
-| 4488102 | wtg_i_h100x1 | RUNNING | gput072 | 1 | 0.422 |
+| 4488102 | wtg_i_h100x1 | RUNNING | gput072 | 1 | 4.689 |
 | 4488103 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488107 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 |
+| 4488428 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
+| 4488429 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
+| 4488430 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 
 ## Live queue
 
 ```
-4486148 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4486147 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4486146 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4487919 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488084 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4488081 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4488080 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4488088 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488067 wtgi_disp RUNNING 35:19 1-11:24:41 N/A compt271
-4484752 cpu-workspace RUNNING 13:47:18 9-20:12:42 N/A compt369
+4488084 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488429 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488428 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488430 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4486146 wtg_i_h200x1 RUNNING 2:05:11 21:54:49 gres/gpu:1 aisciit05
+4486147 wtg_i_h200x1 RUNNING 2:05:11 21:54:49 gres/gpu:1 aisciit05
+4486148 wtg_i_h200x1 RUNNING 2:05:11 21:54:49 gres/gpu:1 aisciit05
+4488168 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
+4488167 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
+4488067 wtgi_disp RUNNING 4:51:22 1-07:08:38 N/A compt271
+4488166 wtgjkl_report RUNNING 0:01 1-11:59:59 N/A compt343
+4484752 cpu-workspace RUNNING 18:03:21 9-15:56:39 N/A compt369
 4488103 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4488107 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488102 wtg_i_h100x1 RUNNING 25:19 23:34:41 gres/gpu:1 gput072
+4488102 wtg_i_h100x1 RUNNING 4:41:22 19:18:38 gres/gpu:1 gput072
 ```
 
 ## Resume
