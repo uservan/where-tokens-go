@@ -397,7 +397,7 @@
    ],
    "cmd": "TML_FAKEQUANT=1 bash script/run_hf.sh {gpu} jkl2_j0_tml_fq 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'",
    "prio": 1,
-   "hold": "L2 grading/decoding check (0 correct in every arm)"
+   "hold": "fq pilot showed no gain over bf16; full run stopped (see deviations)"
   },
   {
    "tag": "jkl2_j0_dory_fp32",
