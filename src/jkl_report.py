@@ -44,6 +44,13 @@ DEVIATIONS = [
     "TML fake-quant: the weight sanity check compares HF's loaded weights with the raw-code dequant within 1 bf16 ulp "
     "(the GPU load path rounds in a different order from the CPU test path, 23% of layer-0 elements differ by 1 ulp); "
     "the patched weights are always the raw codes decoded from the checkpoint.",
+    "L2 decoding v2 bug (2026-12-28): suffix decoding stopped at the end-of-reasoning token (</think> / "
+    "<|end_message|>) instead of EOS, so no arm reached its boxed answer and every row was graded wrong. The rows "
+    "(Dory: 18 dev + 12 blind items, fp32 runtime) are moved to invalid_runtime_v1 and not analysed; the lanes re-run "
+    "with EOS-only stopping (regression test test_l2_stop_excludes_end_of_reasoning). Those blind items are re-run "
+    "once; their invalid rows carried no correctness information.",
+    "Ouro read lanes failed on a missing math-verify package in the Ouro environment (installed, same version as "
+    "the main environment: math-verify 0.9.0) and were re-queued as ouro_read_r1b / r4b.",
 ]
 
 

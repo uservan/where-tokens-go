@@ -287,6 +287,13 @@ def top_p_sample(logits, gens, T=0.6, p=0.95):
 
 
 @torch.no_grad()
+def l2_stop_ids(tok):
+    """L2 suffixes run through the final answer: stop at EOS only. The end-of-reasoning token (Dory </think>, TML
+    <|end_message|>) is followed by the boxed answer, so it must not stop decoding (v1 bug: every arm ended before
+    the answer and was graded wrong)."""
+    return {tok.eos_token_id}
+
+
 def run_l2(R, a):
     import h1_parse as H
     from h1_account import grade_mc
@@ -315,7 +322,7 @@ def run_l2(R, a):
     if a.shard:
         i, n = map(int, a.shard.split("/"))
         order = order[i::n]
-    stop = set(R.stop_ids)
+    stop = l2_stop_ids(tok)
     t0 = time.time()
     for qid in order:
         kk = key(lane="l2", model=m, qid=qid, writer=D, config=L2_CAP)

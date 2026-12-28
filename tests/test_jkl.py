@@ -184,6 +184,17 @@ def test_l1_failure_scoring_and_early_finish():
     assert o == "unfinished"
 
 
+def test_l2_stop_excludes_end_of_reasoning():
+    import jkl_kv
+    from jkl_common import END
+
+    class T:
+        eos_token_id = 11
+        def __call__(self, s, add_special_tokens=False):
+            return {"input_ids": [99 if s in END.values() else 5]}
+    assert jkl_kv.l2_stop_ids(T()) == {11}
+
+
 if __name__ == "__main__":
     n = 0
     for name, f in sorted(globals().items()):
@@ -192,3 +203,4 @@ if __name__ == "__main__":
             n += 1
             print("ok", name)
     print(f"{n} tests passed")
+
