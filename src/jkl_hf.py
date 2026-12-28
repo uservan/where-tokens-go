@@ -248,7 +248,7 @@ def run_j0(R, a):
         for r in load_jsonl(f"{OUT}/j1s/{m}_r{P}/index.jsonl"):
             srv[(P, r["qid"], r["writer"], r["seed"], r["role"])] = f"{OUT}/j1s/{m}_r{P}/{r['file']}"
     res = {P: dict(err=[], greedy=[], first=[], last=[], oneshot_vs_chunk=[], incr_vs_oneshot=[], hook=[], future=[],
-                   identity=[], restore=[], tap=[], incr_js=[], incr_lp=[], incr_top1=[], oneshot_js=[]) for P in (S, D)}
+                   identity=[], restore=[], tap=[], incr_js=[], incr_lp=[], incr_top1=[], oneshot_js=[], restore_js=[], identity_js=[], restore_top1=[], identity_top1=[]) for P in (S, D)}
     for t in T:
         ids = t["prompt_ids"] + t["ids"]
         n0 = len(t["prompt_ids"])
@@ -283,7 +283,10 @@ def run_j0(R, a):
             r["incr_top1"] += (Li.argmax(1) == Lc.argmax(1)).float().cpu().tolist()
             cache3 = copy.deepcopy(snap)
             Hr, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
-            r["restore"].append(float((R.logp(Hr[-1:].float()) - R.logp(Hi[:1].float())).abs().max()))
+            La, Lb = R.logp(Hr[-1:].float()), R.logp(Hi[:1].float())
+            r["restore"].append(float((La - Lb).abs().max()))
+            r["restore_js"].append(float(_js(La, Lb).max()))
+            r["restore_top1"].append(float(La.argmax() == Lb.argmax()))
             if P > 1:
                 cache3 = copy.deepcopy(snap)
                 s_, e_ = A.ARCH[m]["core"]
@@ -293,7 +296,10 @@ def run_j0(R, a):
                         Kp.copy_(Kp.clone())
                         Vp.copy_(Vp.clone())
                 Hid, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
-                r["identity"].append(float((R.logp(Hid[-1:].float()) - R.logp(Hi[:1].float())).abs().max()))
+                La = R.logp(Hid[-1:].float())
+                r["identity"].append(float((La - Lb).abs().max()))
+                r["identity_js"].append(float(_js(La, Lb).max()))
+                r["identity_top1"].append(float(La.argmax() == Lb.argmax()))
             del snap, cache3
             # (b) hooked vs unhooked: final-norm hook only captures; compare against model logits path
             # (d) causality: change the last 8 tokens, positions before them unchanged
@@ -339,7 +345,11 @@ def run_j0(R, a):
                       oneshot_js_max=max(r["oneshot_js"]) if r["oneshot_js"] else None,
                       future_change_max=max(r["future"]) if r["future"] else None,
                       identity_patch_max=max(r["identity"]) if r["identity"] else None,
-                      restore_max=max(r["restore"]) if r["restore"] else None, early_tap=r["tap"][:12])
+                      restore_max=max(r["restore"]) if r["restore"] else None,
+                      restore_js_max=max(r["restore_js"]) if r["restore_js"] else None,
+                      restore_top1_agreement=float(np.mean(r["restore_top1"])) if r["restore_top1"] else None,
+                      identity_js_max=max(r["identity_js"]) if r["identity_js"] else None,
+                      identity_top1_agreement=float(np.mean(r["identity_top1"])) if r["identity_top1"] else None, early_tap=r["tap"][:12])
         out[P]["gate_pass"] = bool(out[P]["greedy_agreement"] is not None and out[P]["greedy_agreement"] >= .99
                                    and out[P]["lp_err_median"] is not None and out[P]["lp_err_median"] <= .02)
     out["reference"] = "serving runtime teacher-forced log-probs (j1s lane, the runtime that wrote the traces)"
