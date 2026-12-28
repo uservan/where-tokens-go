@@ -268,8 +268,7 @@
    "ngpu": 1,
    "cmd": "SCRIPT='i2_residual.py --task annotate' bash script/i_annot_lane.sh qwen {gpus} {port} i2aud_qwen",
    "types": [
-    "h200",
-    "h100"
+    "h200"
    ],
    "group": "phase_i",
    "prio": 1
