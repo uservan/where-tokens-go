@@ -123,6 +123,13 @@ def _crop(cache, n):
         cache.crop(n)
 
 
+def _js(lp, lq):
+    """exact JS (nats) between rows of two fp32 log-prob matrices."""
+    p, q = lp.exp(), lq.exp()
+    lm = (0.5 * (p + q)).clamp_min(1e-45).log()
+    return (0.5 * ((p * (lp - lm)).nan_to_num().sum(1) + (q * (lq - lm)).nan_to_num().sum(1))).clamp_min(0)
+
+
 def metrics_pair(lpS, lpD, nxt, stop_ids):
     """per-position metrics for two fp32 log-prob matrices [n, V] and the emitted next tokens [n]."""
     pS, pD = lpS.exp(), lpD.exp()
@@ -241,7 +248,7 @@ def run_j0(R, a):
         for r in load_jsonl(f"{OUT}/j1s/{m}_r{P}/index.jsonl"):
             srv[(P, r["qid"], r["writer"], r["seed"], r["role"])] = f"{OUT}/j1s/{m}_r{P}/{r['file']}"
     res = {P: dict(err=[], greedy=[], first=[], last=[], oneshot_vs_chunk=[], incr_vs_oneshot=[], hook=[], future=[],
-                   identity=[], restore=[], tap=[]) for P in (S, D)}
+                   identity=[], restore=[], tap=[], incr_js=[], incr_lp=[], incr_top1=[], oneshot_js=[]) for P in (S, D)}
     for t in T:
         ids = t["prompt_ids"] + t["ids"]
         n0 = len(t["prompt_ids"])
@@ -254,6 +261,9 @@ def run_j0(R, a):
                 H0, _, _ = R.forward(ids, P, chunk=len(ids))
                 lp0, _ = R.lp_tokens(H0, ids, n0)
                 r["oneshot_vs_chunk"].append(float((lp0 - lp1).abs().max()))
+                for q0 in range(n0, len(ids) - 1, 1024):  # full-vocab JS one-shot vs chunked (subsampled blocks)
+                    a0, a1 = R.logp(H0[q0:q0 + 64].float()), R.logp(H1[q0:q0 + 64].float())
+                    r["oneshot_js"].append(float(_js(a0, a1).max()))
                 del H0
             # incremental decode of the last k positions vs chunked; snapshot / identity / restore on the same cache
             k = min(16, len(ids) - n0)
@@ -264,7 +274,13 @@ def run_j0(R, a):
                 Hj, cache2, _ = R.forward(ids[j:j + 1], P, cache=cache2)
                 inc.append(Hj[-1])
             Hi = torch.stack(inc)
-            r["incr_vs_oneshot"].append(float((R.logp(Hi.float()) - R.logp(H1[-k:].float())).abs().max()))
+            Li, Lc = R.logp(Hi.float()), R.logp(H1[-k:].float())
+            r["incr_vs_oneshot"].append(float((Li - Lc).abs().max()))
+            r["incr_js"].append(float(_js(Li, Lc).max()))
+            nx = torch.as_tensor(ids[len(ids) - k + 1:] , device=Li.device)
+            if len(nx):
+                r["incr_lp"].append(float((Li[:-1].gather(1, nx[:, None]) - Lc[:-1].gather(1, nx[:, None])).abs().max()))
+            r["incr_top1"] += (Li.argmax(1) == Lc.argmax(1)).float().cpu().tolist()
             cache3 = copy.deepcopy(snap)
             Hr, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
             r["restore"].append(float((R.logp(Hr[-1:].float()) - R.logp(Hi[:1].float())).abs().max()))
@@ -316,6 +332,11 @@ def run_j0(R, a):
                       last_token_err_median=float(np.median(r["last"])) if r["last"] else None,
                       oneshot_vs_chunk_max=max(r["oneshot_vs_chunk"]) if r["oneshot_vs_chunk"] else None,
                       incremental_vs_chunk_max=max(r["incr_vs_oneshot"]) if r["incr_vs_oneshot"] else None,
+                      incremental_js_max=max(r["incr_js"]) if r["incr_js"] else None,
+                      incremental_js_median=float(np.median(r["incr_js"])) if r["incr_js"] else None,
+                      incremental_emitted_lp_max=max(r["incr_lp"]) if r["incr_lp"] else None,
+                      incremental_top1_agreement=float(np.mean(r["incr_top1"])) if r["incr_top1"] else None,
+                      oneshot_js_max=max(r["oneshot_js"]) if r["oneshot_js"] else None,
                       future_change_max=max(r["future"]) if r["future"] else None,
                       identity_patch_max=max(r["identity"]) if r["identity"] else None,
                       restore_max=max(r["restore"]) if r["restore"] else None, early_tap=r["tap"][:12])
