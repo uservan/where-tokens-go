@@ -469,12 +469,19 @@ def patch_tml_experts(model, checkpoint_dir=None, patch_router=True, verify=True
                         sc = ck.get(pre + f"{w}_weight_scale", sl).to(dev)
                         raw = _raw_nvfp4(codes, sc, inter)
                         if verify:
-                            hf = (raw * f[sl, None, None]).to(p.dtype)
+                            ref = raw * f[sl, None, None]
+                            hf = ref.to(p.dtype)
                             mism += int((hf != p.data[sl]).sum())
+                            # the GPU load path may round differently (bf16 op order): allow 1 bf16 ulp, catch layout errors
+                            rel = (p.data[sl].float() - ref).abs() / ref.abs().clamp_min(1e-30)
+                            bad = int(((rel > 2 ** -7) & (ref.abs() > 1e-30)).sum())
+                            info[f"{w}_hf_bad"] = info.get(f"{w}_hf_bad", 0) + bad
+                            info[f"{w}_hf_maxrel"] = max(info.get(f"{w}_hf_maxrel", 0.0), float(rel[ref.abs() > 1e-30].max()))
                         p.data[sl] = raw.to(p.dtype)
                 info[f"{w}_hf_mismatch"] = mism
-                if verify and mism:
-                    raise RuntimeError(f"layer {L} {pname}: HF weights != HF dequant of raw codes ({mism} elems)")
+                if verify and info.get(f"{w}_hf_bad", 0):
+                    raise RuntimeError(f"layer {L} {pname}: HF weights differ from the raw-code dequant by > 1 bf16 ulp "
+                                       f"({info[f'{w}_hf_bad']} elems; exact mismatches {mism})")
             info["inplace"] = True
         elif verify:
             for w, pname, inter in (("w13", "gate_up_proj", True), ("w2", "down_proj", False)):

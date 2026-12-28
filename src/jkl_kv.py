@@ -339,7 +339,7 @@ def run_l2(R, a):
         x = torch.as_tensor(pref, device=R.model.device)[None].repeat(B, 1)
         R.set_depth(D)
         out = R.model(input_ids=x, use_cache=True, logits_to_keep=1)
-        cache = out.past_key_values
+        cache = out.cache
         h_last = R._h[:, -1]
         gens = [torch.Generator().manual_seed(gen_seed("l2", qid, s)) for _, s in arms]
         first = top_p_sample(A.readout(R.model, m, h_last, fp32=True), gens)
@@ -364,8 +364,8 @@ def run_l2(R, a):
         for step in range(1, L2_CAP):
             if all(fin):
                 break
-            o = R.model(input_ids=cur, past_key_values=cache, use_cache=True, logits_to_keep=1)
-            cache = o.past_key_values
+            o = R.model(input_ids=cur, cache=cache, use_cache=True, logits_to_keep=1)
+            cache = o.cache
             lg = A.readout(R.model, m, R._h[:, -1], fp32=True)
             if step == 1:
                 second_diff = {arm: float((lg[b] - lg[[i for i, (aa, ss) in enumerate(arms) if aa == "identity" and ss == s][0]]).abs().max())
@@ -401,6 +401,7 @@ def run_l2(R, a):
 
 
 def main():
+    torch.set_grad_enabled(False)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--task", required=True)

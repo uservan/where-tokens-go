@@ -88,12 +88,12 @@ class Runner:
         for s in range(0, x.shape[1], chunk):
             self._loop = []
             self.capture_loop = loop
-            kw = dict(input_ids=x[:, s:s + chunk], use_cache=True, past_key_values=cache)
+            kw = dict(input_ids=x[:, s:s + chunk], use_cache=True, cache=cache)
             try:
                 out = self.model(**kw, logits_to_keep=1)
             except TypeError:
                 out = self.model(**kw)
-            cache = out.past_key_values
+            cache = out.cache
             hs.append(self._h[0])
             if loop:
                 assert len(self._loop) == P, (len(self._loop), P)
@@ -460,6 +460,7 @@ def run_sites(R, a):
 
 
 def main():
+    torch.set_grad_enabled(False)  # inference only (no autograd graph; .numpy() safe)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--task", required=True)

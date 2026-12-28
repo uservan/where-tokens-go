@@ -1,5 +1,5 @@
 test,model,contrast,n,estimate,lo,hi,p,status,runtime,p_for_holm,p_holm
 L1-TML,tml,"D writer - S writer, success at budget 1024 (switch 512)",713,0.12816,0.10313,0.15375,0.0001,available,serving runtime (validated),0.0001,0.0004
 L1-Dory,dory,"D writer - S writer, success at budget 1024 (switch 512)",713,0.01407,0.00386,0.02472,0.0086,available,serving runtime (validated),0.0086,0.0258
-L2-TML,tml,"anchor swap - control swap, failure-penalized suffix tokens",0,,,,,unavailable (not yet run),HF local (J0 gate fail),1.0,1.0
-L2-Dory,dory,"anchor swap - control swap, failure-penalized suffix tokens",68,0.0,0.0,0.0,1.0,diagnostic (J0 gate failed on the HF intervention runtime),HF local (J0 gate fail),1.0,1.0
+L2-TML,tml,"anchor swap - control swap, failure-penalized suffix tokens",0,,,,,unavailable (not yet run),HF local (J0 gate pending),1.0,1.0
+L2-Dory,dory,"anchor swap - control swap, failure-penalized suffix tokens",0,,,,,unavailable (not yet run),HF local (J0 gate pending),1.0,1.0

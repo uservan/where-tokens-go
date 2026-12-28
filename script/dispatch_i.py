@@ -80,7 +80,7 @@ while True:
     for strict in (True, False):
         for L in lanes_sorted:
             t = L["tag"]
-            if done(t) or t in live or not all(done(x) for x in L.get("after", [])):
+            if L.get("hold") or done(t) or t in live or not all(done(x) for x in L.get("after", [])):
                 continue
             if state.get(t, {}).get("n_launch", 0) >= cfg.get("max_launch", 6):
                 continue  # quarantined: relaunched too often (no hot resubmission loop); see STATUS

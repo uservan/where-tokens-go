@@ -1,4 +1,4 @@
-# Phases J-L report — 2026-12-28 09:08 EST
+# Phases J-L report — 2026-12-28 09:48 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
@@ -10,17 +10,12 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 |---|---|---|---|---|---|---|---|---|
 | L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
 | L1-Dory | available | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.0258 | serving runtime (validated) |
-| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
-| L2-Dory | diagnostic (J0 gate failed on the HF intervention runtime) | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | HF local (J0 gate fail) |
+| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
+| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
-| model | depth | gpu | n_traces | greedy_agreement | lp_err_median | lp_err_p95 | lp_err_max | oneshot_vs_chunk_max | incremental_vs_chunk_max | future_change_max | identity_patch_max | restore_max | gate_pass |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tml | 1 | NVIDIA H200 | 100 | 0.979209090168608 | 0.0010298232082277536 | 0.15697031021118157 | 6.775791645050049 | 6.822746276855469 | 7.971355438232422 | 0.0 |  | 0.0 | False |
-| tml | 5 | NVIDIA H200 | 100 | 0.98358719556895 | 0.0005428456352092326 | 0.13258431553840627 | 5.6657538414001465 | 1.647672176361084 | 9.923904418945312 | 0.0 | 0.0 | 0.0 | False |
-| dory | 1 | NVIDIA H200 | 100 | 0.8022924745569574 | 0.05014306306838989 | 2.634014415740964 | 23.753538131713867 | 20.060508728027344 | 43.38538360595703 | 0.0 |  | 0.0 | False |
-| dory | 4 | NVIDIA H200 | 100 | 0.806349597568607 | 0.04749472439289093 | 2.548035597801206 | 25.29412841796875 | 20.456979751586914 | 42.87047576904297 | 0.0 | 0.0 | 0.0 | False |
+_no rows yet_
 
 ## L1 common-reader continuation (blind, switch at 512)
 
@@ -95,92 +90,17 @@ Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
 
 ## L2 historical-state intervention (fresh synthetic)
 
-| model | split | measure | contrast | n | estimate | lo | hi | p | q_bh |
-|---|---|---|---|---|---|---|---|---|---|
-| dory | blind | fp_tokens | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | fp_tokens | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | fp_tokens | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | correct | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | correct | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | correct | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | next_update_present | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | next_update_present | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | next_update_present | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | capped | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | capped | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | capped | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_wrong | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_wrong | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_wrong | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_suffix | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_suffix | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | blind | n_suffix | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | fp_tokens | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | fp_tokens | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | fp_tokens | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | correct | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | correct | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | correct | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | next_update_present | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | next_update_present | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | next_update_present | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | capped | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | capped | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | capped | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_wrong | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_wrong | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_wrong | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_suffix | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_suffix | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
-| dory | dev | n_suffix | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+_no rows yet_
 
 
 Eligibility:
 
 
-| model | split | eligible | reason | n |
-|---|---|---|---|---|
-| dory | blind | False | next_update_before_prefix_end | 10 |
-| dory | blind | False | no_matched_control | 17 |
-| dory | blind | True | ok | 68 |
-| dory | dev | False | next_update_before_prefix_end | 1 |
-| dory | dev | False | no_matched_control | 2 |
-| dory | dev | True | ok | 13 |
+_no rows yet_
 
 ## K1 historical KV replacement (discovery, exploratory)
 
-| model | kind | arm | measure | n | estimate | lo | hi | q_bh |
-|---|---|---|---|---|---|---|---|---|
-| dory | all | adjacent | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | adjacent | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | all_past | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | all_past | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | identity | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | last32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | last32 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | native_D | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | native_S | js_next | 400 | 0.00284 | 0.00225 | 0.00361 | 0.00045 |
-| dory | all | native_S | delta_gold_margin_vs_D | 400 | 0.01112 | -0.02199 | 0.04446 | 1.0 |
-| dory | all | norm_matched | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | norm_matched | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | question_only | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | question_only | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | random32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | random32 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | reasoning_only | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | reasoning_only | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | single_p2 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | single_p2 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | single_p3 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | single_p3 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | single_p4 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
-| dory | all | single_p4 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | last32-random32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | all_past-norm_matched | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | all_past-adjacent | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | all_past-identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+_no rows yet_
 
 ## J1 token scoring (serving runtime; discovery panel)
 

@@ -33,6 +33,17 @@ DEVIATIONS = [
     "(account xxh584, gpu partition, gpu2h100 nodes) was added and Dory / Ouro / Phase I lanes run on either type. The "
     "GPU type of every run is recorded in the dispatcher state and the J0 json.",
     "The cluster maintenance window (2027-01-07 09:00 to 01-09) bounds the first wave; allocations must end before it.",
+    "HF runtime bug found by J0 (2026-12-28): the local runner passed the cache as `past_key_values=` and read "
+    "`out.past_key_values`; this transformers version names it `cache`, so the cache was silently dropped and every "
+    "2048-token chunk / decoded token restarted at position 0 (one-shot vs chunked up to 20 nats). J0 failed as it "
+    "should. All HF-runtime outputs produced before the fix (J0 v1, J1-HF, K1-Dory, L2-Dory dev + 83 blind items in "
+    "which every arm, identity included, hit the 2048 cap) are moved to outputs/phase_jkl/invalid_runtime_v1 and are "
+    "not analysed. The L2 blind cohort is re-run once on the fixed runtime after J0 v2 passes; no L2 outcome "
+    "information was gained from the invalid rows (all arms capped, none correct). Serving-runtime results (writers, "
+    "J1 server scoring, L1) never used this code path and are unaffected.",
+    "TML fake-quant: the weight sanity check compares HF's loaded weights with the raw-code dequant within 1 bf16 ulp "
+    "(the GPU load path rounds in a different order from the CPU test path, 23% of layer-0 elements differ by 1 ulp); "
+    "the patched weights are always the raw codes decoded from the checkpoint.",
 ]
 
 
