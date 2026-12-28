@@ -1,0 +1,6 @@
+model,quadrant,n_positions,frac_positions,mean_abs_dlp,n_questions,js_lo,js_hi,mot_lo,mot_hi
+dory,highMotion_highJS,361581,0.055,0.5709,938,1e-05,0.016265,2e-06,1e-05
+dory,highMotion_lowJS,782234,0.119,0.0,952,1e-05,0.016265,2e-06,1e-05
+dory,lowMotion_highJS,211120,0.0321,0.3736,952,1e-05,0.016265,2e-06,1e-05
+dory,lowMotion_lowJS,378181,0.0575,0.0,952,1e-05,0.016265,2e-06,1e-05
+dory,middle,4841187,0.7364,0.1243,952,1e-05,0.016265,2e-06,1e-05

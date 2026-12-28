@@ -1,8 +1,8 @@
-# Phases J-L report — 2026-12-28 09:48 EST
+# Phases J-L report — 2026-12-28 13:13 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (63: Phase I repair + J-L): 47 completed, 8 queued, 8 running.
+**Run state.** Lanes (64: Phase I repair + J-L): 48 completed, 11 queued, 5 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
@@ -10,12 +10,21 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 |---|---|---|---|---|---|---|---|---|
 | L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
 | L1-Dory | available | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.0258 | serving runtime (validated) |
-| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
-| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pending) |
+| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
+| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pass) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
-_no rows yet_
+| model | depth | gpu | n_traces | greedy_agreement | lp_err_median | lp_err_p95 | lp_err_max | oneshot_vs_chunk_max | incremental_vs_chunk_max | future_change_max | identity_patch_max | restore_max | gate_pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tml | 1 | NVIDIA H200 | 100 | 0.979209090168608 | 0.0010298232082277536 | 0.15697031021118157 | 6.775791645050049 | 6.822746276855469 | 7.971355438232422 | 0.0 |  | 0.0 | False |
+| tml | 5 | NVIDIA H200 | 100 | 0.98358719556895 | 0.0005428456352092326 | 0.13258431553840627 | 5.6657538414001465 | 1.647672176361084 | 9.923904418945312 | 0.0 | 0.0 | 0.0 | False |
+| tml_fq | 1 | NVIDIA H200 | 8 | 0.9802508799697621 | 3.3615877327974886e-05 | 0.15923044085502625 | 3.9943575859069824 | 1.5882318019866943 | 7.379190444946289 | 13.297958374023438 |  | 0.0 | False |
+| tml_fq | 5 | NVIDIA H200 | 8 | 0.9850700432307292 | 2.264915019623004e-05 | 0.1399824619293213 | 1.587269902229309 | 1.924428939819336 | 9.0926513671875 | 15.875957489013672 | 0.0 | 0.0 | False |
+| dory | 1 | NVIDIA H200 | 100 | 0.9887936980956329 | 0.003193594515323639 | 0.06618770956993102 | 3.207362651824951 | 0.6717087030410767 | 7.794116973876953 | 0.0 |  | 0.4485816955566406 | False |
+| dory | 4 | NVIDIA H200 | 100 | 0.9874141162273717 | 0.003167111426591873 | 0.07668133974075317 | 2.78104305267334 | 1.8354988098144531 | 2.7378463745117188 | 0.0 | 0.3431377410888672 | 0.8323402404785156 | False |
+| dory_fp32 | 1 | NVIDIA H200 | 100 | 0.9921706328311677 | 0.0022183209657669067 | 0.045003652572631836 | 1.7349095344543457 | 0.00023412704467773438 | 0.000698089599609375 | 0.0 |  | 0.0 | True |
+| dory_fp32 | 4 | NVIDIA H200 | 100 | 0.9911463493094889 | 0.0022016242146492004 | 0.052387487888336165 | 3.037931442260742 | 0.08139872550964355 | 0.00246429443359375 | 0.0 | 0.0 | 0.0 | True |
 
 ## L1 common-reader continuation (blind, switch at 512)
 
@@ -123,13 +132,38 @@ _no rows yet_
 HF full-vocabulary metrics and J2 motion (diagnostic where the J0 gate failed):
 
 
-_not yet available_
+| model | measure | writer | n | estimate | lo | hi | j0_gate |
+|---|---|---|---|---|---|---|---|
+| dory | final_cosdist_SD | equal_writer | 312 | 0.02623 | 0.02564 | 0.02662 | fail_or_pending (diagnostic) |
+| dory | flip_rate_hf | equal_writer | 312 | 0.06401 | 0.0627 | 0.06587 | fail_or_pending (diagnostic) |
+| dory | js_share_top10 | equal_writer | 312 | 0.70524 | 0.69722 | 0.70971 | fail_or_pending (diagnostic) |
+| dory | mean_abs_dlp_hf | equal_writer | 312 | 0.10056 | 0.09825 | 0.10355 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p12 | equal_writer | 312 | 0.0005 | 0.00048 | 0.0005 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p23 | equal_writer | 312 | 0.00013 | 0.00013 | 0.00013 | fail_or_pending (diagnostic) |
+| dory | mean_cosdist_p34 | equal_writer | 312 | 7e-05 | 7e-05 | 8e-05 | fail_or_pending (diagnostic) |
+| dory | mean_dent | equal_writer | 312 | -0.02042 | -0.02137 | -0.01969 | fail_or_pending (diagnostic) |
+| dory | mean_dstop | equal_writer | 312 | -0.0 | -1e-05 | -0.0 | fail_or_pending (diagnostic) |
+| dory | mean_js | equal_writer | 312 | 0.01055 | 0.01023 | 0.0109 | fail_or_pending (diagnostic) |
+| dory | mean_net_over_path | equal_writer | 312 | 0.77582 | 0.77433 | 0.77836 | fail_or_pending (diagnostic) |
+| dory | mean_path | equal_writer | 312 | 0.18458 | 0.18106 | 0.18636 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p12 | equal_writer | 312 | 0.0296 | 0.02917 | 0.02984 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p23 | equal_writer | 312 | 0.01112 | 0.01084 | 0.01126 | fail_or_pending (diagnostic) |
+| dory | mean_rell2_p34 | equal_writer | 312 | 0.00671 | 0.00649 | 0.00681 | fail_or_pending (diagnostic) |
+| dory | spearman_js_motion | equal_writer | 312 | -0.16059 | -0.16747 | -0.14672 | fail_or_pending (diagnostic) |
+| dory | top10_overlap | equal_writer | 312 | 0.03713 | 0.03506 | 0.04066 | fail_or_pending (diagnostic) |
+| dory | top10_overlap_expected | equal_writer | 312 | 0.09979 | 0.09977 | 0.09981 | fail_or_pending (diagnostic) |
 
 
 J3 motion x JS quadrants (dev-frozen quartiles, blind positions):
 
 
-_not yet available_
+| model | quadrant | n_positions | frac_positions | mean_abs_dlp | n_questions |
+|---|---|---|---|---|---|
+| dory | highMotion_highJS | 361581 | 0.055 | 0.5709 | 938 |
+| dory | highMotion_lowJS | 782234 | 0.119 | 0.0 | 952 |
+| dory | lowMotion_highJS | 211120 | 0.0321 | 0.3736 | 952 |
+| dory | lowMotion_lowJS | 378181 | 0.0575 | 0.0 | 952 |
+| dory | middle | 4841187 | 0.7364 | 0.1243 | 952 |
 
 ## I-repair (exploratory; Phase I readouts in three views)
 
