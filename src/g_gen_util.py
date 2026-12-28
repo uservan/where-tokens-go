@@ -94,6 +94,35 @@ class Client:
                 time.sleep(3)
 
 
+def _seq_lp_top(self, ids, start, k):
+    """Raw (T = 1) log-probs of ids[start:] given the preceding ids, plus the top-k (id, lp) at each of those
+    positions (the distribution that predicted that token). Phase J-L addition; existing methods unchanged."""
+    n = len(ids) - start
+    for att in range(5):
+        try:
+            if self.backend == "sglang":
+                r = requests.post(f"{self.url}/generate", json={"input_ids": ids, "sampling_params": {"temperature": 1.0, "max_new_tokens": 1},
+                                                              "return_logprob": True, "logprob_start_len": start - 1,
+                                                              "top_logprobs_num": k}, timeout=3600).json()
+                rows = r["meta_info"]["input_token_logprobs"][-n:]
+                tops = r["meta_info"]["input_top_logprobs"][-n:]
+                assert [x[1] for x in rows] == ids[start:]
+                return [x[0] for x in rows], [[(int(t[1]), float(t[0])) for t in (tp or [])] for tp in tops]
+            r = requests.post(f"{self.url}/v1/completions", json={"model": self.served, "prompt": ids, "max_tokens": 1, "temperature": 1.0,
+                                                                "prompt_logprobs": k}, timeout=3600).json()
+            pl = r["choices"][0]["prompt_logprobs"][start:]
+            lp = [d[str(t)]["logprob"] for t, d in zip(ids[start:], pl)]
+            top = [sorted(((int(i), v["logprob"]) for i, v in d.items() if v.get("rank", 1) <= k), key=lambda x: -x[1])[:k] for d in pl]
+            return lp, top
+        except Exception:
+            if att == 4:
+                raise
+            time.sleep(3)
+
+
+Client.seq_lp_top = _seq_lp_top
+
+
 def run_pool(jobs, fn, path, conc, tag, every=200):
     """Run fn(job) -> record dict in a thread pool, appending JSON lines to path."""
     import json

@@ -19,6 +19,7 @@ esac
 until grep -qE "$READY|Traceback|RuntimeError" $SLOG; do sleep 15; done
 grep -q "$READY" $SLOG || { echo "[i] $TAG server failed $H $(date)" >> $MAIN; kill $MON; exit 1; }
 echo "[i] $TAG server up $H gpu$GPU port $PORT $(date)" >> $MAIN
+NFAIL=0
 for T in "$@"; do
   set -- $T; S=$1; shift
   for att in 1 2 3; do
@@ -28,7 +29,9 @@ for T in "$@"; do
     [ $rc -eq 0 ] && break
     sleep 30
   done
+  [ $rc -ne 0 ] && NFAIL=$((NFAIL+1))
 done
-echo "[i] $TAG all done $(date)" >> $MAIN
+# "all done" only when every task exited 0 (never mark failed work complete; the dispatcher relaunches, resume by key)
+if [ $NFAIL -eq 0 ]; then echo "[i] $TAG all done $(date)" >> $MAIN; else echo "[i] $TAG incomplete: $NFAIL task(s) failed $(date)" >> $MAIN; fi
 kill $MON
 pkill -u $USER -f "(vllm serve|sglang.launch_server).*--port $PORT( |$)"

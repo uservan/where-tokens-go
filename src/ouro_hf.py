@@ -459,7 +459,7 @@ def gen(a):
         seeds_ = [gen_seed("ouro", q["qid"], s, cap) for q, s, _ in part]
         t0 = time.time()
         with open(path, "a") as fh:
-            for i, o, f in decode_pool(model, depth, pr, seeds_, cap, eos, a.kv_gb * 1e9, a.bmax,
+            for i, o, f in decode_pool(model, depth, pr, seeds_, cap, eos, (a.kv_gb or max(8.0, torch.cuda.mem_get_info()[0] / 1e9 - 14)) * 1e9, a.bmax,
                                        log=lambda m: print(f"[ouro gen {a.set} p{depth}] {m}", flush=True)):
                 q, s, k = part[i]
                 p = pr[i]
@@ -547,7 +547,7 @@ if __name__ == "__main__":
     ap.add_argument("--set", default="syn")
     ap.add_argument("--seeds", default="9101")
     ap.add_argument("--cap", type=int, default=16384)
-    ap.add_argument("--kv_gb", type=float, default=100)
+    ap.add_argument("--kv_gb", type=float, default=0, help="KV budget in GB; 0 = auto (free GPU memory after load - 14 GB)")
     ap.add_argument("--bmax", type=int, default=48)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--revalidate", action="store_true")

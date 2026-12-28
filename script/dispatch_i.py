@@ -12,13 +12,16 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import time
 
+LANE_FILES = ["script/lanes_i.json", "script/lanes_jkl.json"]  # lanes from all files share one GPU cap
 LANES, STATE, MAIN = "script/lanes_i.json", "outputs/phase_i/logs/dispatch_i.json", "outputs/phase_i/logs/i.log"
 sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True).stdout
 state = json.load(open(STATE)) if os.path.exists(STATE) else {}
 last_submit = 0
 idle_since = {}
+SELF_MTIME = os.path.getmtime(__file__)
 
 
 def done(tag):
@@ -30,63 +33,92 @@ def log(*a):
 
 
 while True:
+    if os.path.getmtime(__file__) != SELF_MTIME:  # code updated: re-exec in place (keeps the Slurm job and its steps)
+        log("dispatcher code changed, re-exec")
+        json.dump(state, open(STATE, "w"), indent=1)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
     cfg = json.load(open(LANES))  # re-read: lanes can be appended while running
+    for extra in LANE_FILES[1:]:
+        if os.path.exists(extra):
+            x = json.load(open(extra))
+            cfg["lanes"] = cfg["lanes"] + x.get("lanes", [])
+            for k in ("cap", "holders", "group_caps", "max_launch"):
+                if k in x:
+                    cfg[k] = x[k]
     cap = cfg.get("cap", 4)
-    jobs, names, pending = {}, {}, 0
+    holders = cfg.get("holders") or [{"script": "script/h200_1gpu_i.sh", "name": "wtg_i_h200x1", "type": "h200",
+                                       "standing": cfg.get("standing", cap)}]
+    HOLDER_NAMES = {h["name"] for h in holders}
+    jobs, names, pending_by = {}, {}, {}
     for l in sh("squeue -u $USER -h -o '%A %j %b %T'").splitlines():
         p = l.split()
         if len(p) == 4 and p[1].startswith("wtg_") and "gpu" in p[2]:
             if p[3] == "RUNNING":
                 jobs[p[0]] = int(p[2].split(":")[-1])
                 names[p[0]] = p[1]
-            elif p[3] == "PENDING" and p[1] == "wtg_i_h200x1":
-                pending += 1
+            elif p[3] == "PENDING" and p[1] in HOLDER_NAMES:
+                pending_by[p[1]] = pending_by.get(p[1], 0) + 1
     allowed = cfg.get("jobs")  # optional whitelist of allocation ids
     if allowed:
-        jobs = {j: n for j, n in jobs.items() if j in allowed or names[j] == "wtg_i_h200x1"}
+        jobs = {j: n for j, n in jobs.items() if j in allowed or names[j] in HOLDER_NAMES}
     live = {t: v for t, v in state.items() if not done(t) and v["job"] in jobs}
     used = {(v["job"], g) for v in live.values() for g in v["gpus"]}
     n_used = len(used)
     waiting = False
-    for L in cfg["lanes"]:
-        t = L["tag"]
-        if done(t) or t in live or not all(done(x) for x in L.get("after", [])):
-            continue
-        if n_used + L["ngpu"] > cap:
-            waiting = True
-            if L.get("block"):  # drain: launch nothing after a blocking lane until it fits
-                break
-            continue
-        pick = None
-        for j in sorted(jobs, key=lambda j: (jobs[j], j)):  # smallest allocation that fits
-            if "h200" not in names[j]:
+    gcap = cfg.get("group_caps", {})  # soft per-group GPU caps: strict pass first, then idle slots are reassigned
+    gused = {}
+    for v in live.values():
+        gused[v.get("group")] = gused.get(v.get("group"), 0) + len(v["gpus"])
+    for strict in (True, False):
+        for L in cfg["lanes"]:
+            t = L["tag"]
+            if done(t) or t in live or not all(done(x) for x in L.get("after", [])):
                 continue
-            free = [g for g in range(jobs[j]) if (j, g) not in used]
-            if len(free) >= L["ngpu"]:
-                pick = (j, free[:L["ngpu"]])
-                break
-        if not pick:
-            waiting = True
-            continue
-        j, gs = pick
-        port = 41000 + (int(hashlib.sha1(t.encode()).hexdigest(), 16) % 1500) * 4 + gs[0]
-        cmd = L["cmd"].format(gpu=gs[0], gpus=",".join(map(str, gs)), port=port)
-        subprocess.Popen(f"nohup srun --jobid={j} --overlap --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
-        state[t] = {"job": j, "gpus": gs, "t": time.strftime("%m-%d %H:%M"), "n_launch": state.get(t, {}).get("n_launch", 0) + 1}
-        live[t] = state[t]
-        used |= {(j, g) for g in gs}
-        n_used += len(gs)
-        log(f"launch {t} on job {j} gpus {gs} port {port} (launch #{state[t]['n_launch']})")
-        json.dump(state, open(STATE, "w"), indent=1)
+            if state.get(t, {}).get("n_launch", 0) >= cfg.get("max_launch", 6):
+                continue  # quarantined: relaunched too often (no hot resubmission loop); see STATUS
+            g = L.get("group")
+            if strict and g in gcap and gused.get(g, 0) + L["ngpu"] > gcap[g]:
+                continue
+            if n_used + L["ngpu"] > cap:
+                waiting = True
+                if L.get("block"):  # drain: launch nothing after a blocking lane until it fits
+                    break
+                continue
+            pick = None
+            for j in sorted(jobs, key=lambda j: (jobs[j], j)):  # smallest allocation that fits
+                if not any(ty in names[j] for ty in L.get("types", ["h200"])):
+                    continue
+                free = [x for x in range(jobs[j]) if (j, x) not in used]
+                if len(free) >= L["ngpu"]:
+                    pick = (j, free[:L["ngpu"]])
+                    break
+            if not pick:
+                waiting = True
+                continue
+            j, gs = pick
+            port = 41000 + (int(hashlib.sha1(t.encode()).hexdigest(), 16) % 1500) * 4 + gs[0]
+            cmd = L["cmd"].format(gpu=gs[0], gpus=",".join(map(str, gs)), port=port)
+            subprocess.Popen(f"nohup srun --jobid={j} --overlap --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
+            state[t] = {"job": j, "gpus": gs, "group": g, "t": time.strftime("%m-%d %H:%M"),
+                        "n_launch": state.get(t, {}).get("n_launch", 0) + 1, "host_type": names[j]}
+            live[t] = state[t]
+            used |= {(j, x) for x in gs}
+            n_used += len(gs)
+            gused[g] = gused.get(g, 0) + len(gs)
+            log(f"launch {t} on job {j} gpus {gs} port {port} (launch #{state[t]['n_launch']}, {'strict' if strict else 'reassigned'})")
+            json.dump(state, open(STATE, "w"), indent=1)
     unfinished = not all(done(L["tag"]) for L in cfg["lanes"])
-    if unfinished and pending < cfg.get("standing", cap) and time.time() - last_submit > 60 and cfg.get("autosubmit", True):
-        out = sh("sbatch script/h200_1gpu_i.sh")
-        log(f"standing queue {pending}->{pending + 1}:", out.strip())
-        last_submit = time.time()
-    held = sum(n for j, n in jobs.items() if "h200" in names[j])
+    if unfinished and cfg.get("autosubmit", True) and time.time() - last_submit > 60:
+        for h in holders:  # standing queue per holder type: always keep these PENDING so queue age accrues
+            if pending_by.get(h["name"], 0) < h.get("standing", cap):
+                out = sh(f"sbatch {h['script']}")
+                log(f"standing queue {h['name']} {pending_by.get(h['name'], 0)}->{pending_by.get(h['name'], 0) + 1}:", out.strip())
+                last_submit = time.time()
+                break
+    held = sum(n for j, n in jobs.items() if names[j] in HOLDER_NAMES)
     busy_jobs = {v["job"] for v in live.values()}
     for j in sorted(jobs, key=lambda j: j, reverse=True):  # release surplus idle holders, newest first
-        if names[j] != "wtg_i_h200x1" or j in busy_jobs:
+        if names[j] not in HOLDER_NAMES or j in busy_jobs:
             idle_since.pop(j, None)
             continue
         idle_since.setdefault(j, time.time())

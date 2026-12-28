@@ -1,0 +1,406 @@
+{
+ "tml": {
+  "n_items": 1860,
+  "n_traces": 4697,
+  "by_role": {
+   "main_p1": 1860,
+   "main_p5": 1860,
+   "middle_p3": 221,
+   "seed2_p1": 378,
+   "seed2_p5": 378
+  },
+  "per_set": {
+   "arc": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "logiqa": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "obqa": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "reclor": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "svamp": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "minerva": {
+    "pool": 200,
+    "with_SD": 200,
+    "selected": 100,
+    "deficit": 0
+   },
+   "aime": {
+    "pool": 60,
+    "with_SD": 60,
+    "selected": 60,
+    "deficit": 40
+   },
+   "gpqa": {
+    "pool": 198,
+    "with_SD": 128,
+    "selected": 100,
+    "deficit": 0
+   },
+   "gsm8k": {
+    "pool": 1319,
+    "with_SD": 200,
+    "selected": 100,
+    "deficit": 0
+   },
+   "math500": {
+    "pool": 500,
+    "with_SD": 430,
+    "selected": 100,
+    "deficit": 0
+   },
+   "mmlupro": {
+    "pool": 10441,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "olympiad": {
+    "pool": 674,
+    "with_SD": 230,
+    "selected": 100,
+    "deficit": 0
+   },
+   "logiqa2": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "arlsat": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "bbh_ld": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "h2_modaff_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   }
+  },
+  "notes": {},
+  "dev": 355,
+  "sha": "89e79ca2affcaf23"
+ },
+ "dory": {
+  "n_items": 1860,
+  "n_traces": 4697,
+  "by_role": {
+   "main_p1": 1860,
+   "main_p4": 1860,
+   "middle_p2": 221,
+   "seed2_p1": 378,
+   "seed2_p4": 378
+  },
+  "per_set": {
+   "arc": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "logiqa": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "obqa": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "reclor": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "svamp": {
+    "pool": 400,
+    "with_SD": 400,
+    "selected": 100,
+    "deficit": 0
+   },
+   "minerva": {
+    "pool": 200,
+    "with_SD": 200,
+    "selected": 100,
+    "deficit": 0
+   },
+   "aime": {
+    "pool": 60,
+    "with_SD": 60,
+    "selected": 60,
+    "deficit": 40
+   },
+   "gpqa": {
+    "pool": 198,
+    "with_SD": 121,
+    "selected": 100,
+    "deficit": 0
+   },
+   "gsm8k": {
+    "pool": 1319,
+    "with_SD": 200,
+    "selected": 100,
+    "deficit": 0
+   },
+   "math500": {
+    "pool": 500,
+    "with_SD": 428,
+    "selected": 100,
+    "deficit": 0
+   },
+   "mmlupro": {
+    "pool": 10441,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "olympiad": {
+    "pool": 674,
+    "with_SD": 230,
+    "selected": 100,
+    "deficit": 0
+   },
+   "logiqa2": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "arlsat": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "bbh_ld": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 100,
+    "deficit": 0
+   },
+   "h2_modaff_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_modaff_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_swap_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_pointer_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_4": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_8": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_12": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   },
+   "h2_bool_16": {
+    "pool": 300,
+    "with_SD": 300,
+    "selected": 25,
+    "deficit": 0
+   }
+  },
+  "notes": {},
+  "dev": 356,
+  "sha": "8ca6748669869399"
+ }
+}

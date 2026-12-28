@@ -1,0 +1,170 @@
+{
+ "natural": {
+  "logiqa2": {
+   "pool": 3141,
+   "flagged": 478,
+   "flagged_by": {
+    "exact:phase_i": 370,
+    "near:logiqa1": 12,
+    "exact:reclor": 27,
+    "exact_new:logiqa2": 61,
+    "near:logiqa": 1,
+    "near:reclor": 1,
+    "exact:logiqa1": 3,
+    "near:phase_i": 1,
+    "near_new:logiqa2": 2
+   },
+   "excluded_groups": 1397,
+   "eligible": 1669,
+   "target": 250,
+   "selected": 250,
+   "deficit": 0,
+   "blind": 207,
+   "dev": 43,
+   "by_source_split": {
+    "test": 250
+   },
+   "by_task": {
+    "logiqa2": 250
+   },
+   "gold": {
+    "A": 41,
+    "B": 71,
+    "C": 82,
+    "D": 56
+   },
+   "license": "CC BY-NC-SA 4.0 (dataset card; repo LICENSE file absent)"
+  },
+  "arlsat": {
+   "pool": 2046,
+   "flagged": 352,
+   "flagged_by": {
+    "exact:phase_i": 300,
+    "exact_new:arlsat": 52
+   },
+   "excluded_groups": 84,
+   "eligible": 1533,
+   "target": 250,
+   "selected": 247,
+   "deficit": 3,
+   "blind": 177,
+   "dev": 70,
+   "by_source_split": {
+    "validation": 128,
+    "train": 119
+   },
+   "by_task": {
+    "arlsat": 247
+   },
+   "gold": {
+    "A": 44,
+    "B": 59,
+    "C": 49,
+    "D": 46,
+    "E": 49
+   },
+   "license": "MIT (repo LICENSE)"
+  },
+  "bbh_ld": {
+   "pool": 750,
+   "flagged": 578,
+   "flagged_by": {
+    "exact:phase_i": 570,
+    "near:phase_i": 8
+   },
+   "excluded_groups": 578,
+   "eligible": 172,
+   "target": 250,
+   "selected": 172,
+   "deficit": 78,
+   "blind": 135,
+   "dev": 37,
+   "by_source_split": {
+    "test": 172
+   },
+   "by_task": {
+    "three": 49,
+    "seven": 52,
+    "five": 71
+   },
+   "gold": {
+    "A": 37,
+    "B": 45,
+    "C": 37,
+    "D": 21,
+    "E": 18,
+    "F": 7,
+    "G": 7
+   },
+   "license": "MIT (BIG-Bench Hard, suzgunmirac/BIG-Bench-Hard)"
+  },
+  "reclor": {
+   "pool": 4638,
+   "flagged": 1023,
+   "flagged_by": {
+    "exact_new:logiqa2": 937,
+    "near:reclor": 7,
+    "exact:phase_i": 30,
+    "exact_new:reclor": 11,
+    "exact:reclor": 16,
+    "near:phase_i": 1,
+    "near_new:logiqa2": 10,
+    "near_new:reclor": 11
+   },
+   "excluded_groups": 1018,
+   "eligible": 3596,
+   "target": 250,
+   "selected": 250,
+   "deficit": 0,
+   "blind": 194,
+   "dev": 56,
+   "by_source_split": {
+    "train": 250
+   },
+   "by_task": {
+    "reclor": 250
+   },
+   "gold": {
+    "A": 64,
+    "B": 58,
+    "C": 65,
+    "D": 63
+   },
+   "license": "ReClor: research use (non-commercial), metaeval/reclor mirror of the official release"
+  },
+  "_sha": "9acb1b6cd93c3446",
+  "_n": 919,
+  "_blind_natural": 713,
+  "_sets_with_items": 4,
+  "_replication_limited": false
+ },
+ "synthetic": {
+  "n": 1600,
+  "rejected": {
+   "shortcut_or_degenerate": 2574,
+   "no_change": 695
+  },
+  "by_cell": {
+   "modaff_4": 100,
+   "modaff_8": 100,
+   "modaff_12": 100,
+   "modaff_16": 100,
+   "swap_4": 100,
+   "swap_8": 100,
+   "swap_12": 100,
+   "swap_16": 100,
+   "pointer_4": 100,
+   "pointer_8": 100,
+   "pointer_12": 100,
+   "pointer_16": 100,
+   "bool_4": 100,
+   "bool_8": 100,
+   "bool_12": 100,
+   "bool_16": 100
+  },
+  "blind": 1304,
+  "dev": 296,
+  "alt_wording": 1600,
+  "_sha": "8407be4ad49add1a"
+ }
+}
