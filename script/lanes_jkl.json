@@ -297,6 +297,33 @@
    ],
    "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_l2_tml_s1 'jkl_kv.py --model tml --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model tml --task l2 --split blind --max_items 800 --shard 1/2'",
    "prio": 3
+  },
+  {
+   "tag": "jkl_sites_dory",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "jkl_j0_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} jkl_sites_dory 'jkl_hf.py --model dory --task sites --limit 4' 'jkl_hf.py --model dory --task sites'"
+  },
+  {
+   "tag": "jkl_sites_tml",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "jkl_j0_tml"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} jkl_sites_tml 'jkl_hf.py --model tml --task sites --limit 4' 'jkl_hf.py --model tml --task sites'"
   }
  ],
  "group_caps": {

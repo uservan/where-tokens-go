@@ -61,7 +61,14 @@ while True:
     allowed = cfg.get("jobs")  # optional whitelist of allocation ids
     if allowed:
         jobs = {j: n for j, n in jobs.items() if j in allowed or names[j] in HOLDER_NAMES}
-    live = {t: v for t, v in state.items() if not done(t) and v["job"] in jobs}
+    # a lane is live only while its own job step (srun --job-name=TAG) exists; an allocation alone is not enough
+    steps = set()
+    for l in sh("squeue -s -u $USER -h -o '%i %j'").splitlines():
+        p_ = l.split()
+        if len(p_) == 2:
+            steps.add((p_[0].split(".")[0], p_[1]))
+    live = {t: v for t, v in state.items() if not done(t) and v["job"] in jobs
+            and ((v["job"], t) in steps or time.time() - v.get("ts", 0) < 120)}
     used = {(v["job"], g) for v in live.values() for g in v["gpus"]}
     n_used = len(used)
     waiting = False
@@ -99,9 +106,9 @@ while True:
             j, gs = pick
             port = 41000 + (int(hashlib.sha1(t.encode()).hexdigest(), 16) % 1500) * 4 + gs[0]
             cmd = L["cmd"].format(gpu=gs[0], gpus=",".join(map(str, gs)), port=port)
-            subprocess.Popen(f"nohup srun --jobid={j} --overlap --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
+            subprocess.Popen(f"nohup srun --jobid={j} --overlap --job-name={t} --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
             state[t] = {"job": j, "gpus": gs, "group": g, "t": time.strftime("%m-%d %H:%M"),
-                        "n_launch": state.get(t, {}).get("n_launch", 0) + 1, "host_type": names[j]}
+                        "n_launch": state.get(t, {}).get("n_launch", 0) + 1, "host_type": names[j], "ts": time.time()}
             live[t] = state[t]
             used |= {(j, x) for x in gs}
             n_used += len(gs)

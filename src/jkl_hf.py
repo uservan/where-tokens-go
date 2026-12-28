@@ -328,6 +328,98 @@ def run_j0(R, a):
     return 0
 
 
+SITE_KINDS = ("random", "step_onset", "interior", "number", "operator", "logical_switch", "recheck", "ending")
+_LOGIC = ("however", "but", "therefore", "thus", "so", "because", "if", "unless", "not")
+_RECHECK = ("wait", "check", "verify", "recheck", "double", "actually", "hmm")
+
+
+def pick_sites(tok, ids, n0, qid, k=32):
+    """up to k scored positions (index j = state predicting token j+1) of each kind, frozen hash order."""
+    import random as _r
+    gen = list(range(n0, len(ids) - 1))
+    if not gen:
+        return []
+    pieces = [tok.decode([t], skip_special_tokens=False) for t in ids[n0:]]
+    kinds = {kd: [] for kd in SITE_KINDS}
+    for i, pc in enumerate(pieces[:-1]):
+        j = n0 + i
+        low = pc.strip().lower()
+        if i > 0 and pieces[i - 1].endswith("\n"):
+            kinds["step_onset"].append(j)
+        elif any(ch.isdigit() for ch in pc):
+            kinds["number"].append(j)
+        elif low in ("+", "-", "*", "/", "=", "<", ">", "^"):
+            kinds["operator"].append(j)
+        elif low in _LOGIC:
+            kinds["logical_switch"].append(j)
+        elif low in _RECHECK:
+            kinds["recheck"].append(j)
+        else:
+            kinds["interior"].append(j)
+    kinds["ending"] = gen[-4:]
+    rng = _r.Random(int(h256("jkl_sites", qid)[:8], 16))
+    kinds["random"] = rng.sample(gen, min(4, len(gen)))
+    out, per = [], max(1, k // len(SITE_KINDS))
+    for kd in SITE_KINDS:
+        v = kinds[kd]
+        rng.shuffle(v)
+        out += [(kd, j) for j in sorted(v[:per])]
+    return out[:k]
+
+
+@torch.no_grad()
+def run_sites(R, a):
+    """J2 selected-site vectors + J4 native logit lens: for 240 discovery items per model (balanced across datasets /
+    families, D writer main trace, <= 8192 tokens), at up to 32 sites: loop-end residual of every pass of the D run and
+    the final normalized state of a native run at EVERY validated depth (early tap of depth k == native depth k with
+    the coda recomputed, so the lens is the native head). Saved fp16 (private); readouts in fp32 at analysis time."""
+    m = R.m
+    S, D = SD[m]
+    outd = f"{OUT}/sites/{m}"
+    os.makedirs(outd, exist_ok=True)
+    path = f"{outd}/index.jsonl"
+    done = done_keys(path)
+    items = {r["qid"]: r for r in load_jsonl(f"{MAN}/discovery_{m}.jsonl")}
+    T = [t for t in load_jsonl(f"{MAN}/discovery_traces_{m}.jsonl") if t["role"] == "main" and t["writer"] == D
+         and not j0_subset(t["qid"]) and len(t["prompt_ids"]) + len(t["ids"]) <= 8192]
+    byds = {}
+    for t in sorted(T, key=lambda t: h256("jkl_sites_pick", t["qid"])):
+        byds.setdefault(t["dataset"], []).append(t)
+    sel, k = [], 0
+    while len(sel) < (a.limit or 240) and any(k < len(v) for v in byds.values()):
+        for ds in sorted(byds):
+            if k < len(byds[ds]) and len(sel) < (a.limit or 240):
+                sel.append(byds[ds][k])
+        k += 1
+    t0 = time.time()
+    for t in sel:
+        kk = key(lane="sites", model=m, dataset=t["dataset"], qid=t["qid"], writer=D, seed=t["seed"])
+        if kk in done:
+            continue
+        ids = t["prompt_ids"] + t["ids"]
+        n0 = len(t["prompt_ids"])
+        sites = pick_sites(R.tok, ids, n0, t["qid"])
+        jx = torch.as_tensor([j for _, j in sites], device=R.model.device)
+        save = {}
+        HD, _, loops = R.forward(ids, D, loop=True)
+        for p_ in range(D):
+            save[f"loop_p{p_ + 1}"] = loops[p_][jx].half().cpu().numpy()
+        save[f"final_d{D}"] = HD[jx].half().cpu().numpy()
+        for d in A.ARCH[m]["depths"]:
+            if d == D:
+                continue
+            Hd, _, _ = R.forward(ids, d)
+            save[f"final_d{d}"] = Hd[jx].half().cpu().numpy()
+        save["site_pos"] = np.asarray([j for _, j in sites], np.int32)
+        save["next_tok"] = np.asarray([ids[j + 1] for _, j in sites], np.int32)
+        np.savez_compressed(f"{outd}/{kk}.npz", **save)
+        with open(path, "a") as fh:
+            fh.write(json.dumps(dict(key=kk, cfg=CFG, model=m, qid=t["qid"], dataset=t["dataset"], split=items[t["qid"]]["split"],
+                                     kinds=[kd for kd, _ in sites], n=len(ids))) + "\n")
+    print(f"[jkl sites {m}] done gpu_hours={(time.time() - t0) / 3600:.2f}", flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -338,7 +430,7 @@ def main():
     a = ap.parse_args()
     ledger("start", f"hf_{a.task}", model=a.model)
     R = Runner(a.model)
-    rc = {"j0": run_j0, "j1": run_j1}[a.task](R, a)
+    rc = {"j0": run_j0, "j1": run_j1, "sites": run_sites}[a.task](R, a)
     ledger("done" if not rc else "error", f"hf_{a.task}", model=a.model, failed=rc)
     raise SystemExit(3 if rc else 0)
 
