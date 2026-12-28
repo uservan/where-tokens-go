@@ -4,7 +4,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=5-00:00:00
+#SBATCH --time=1-12:00:00
 #SBATCH --output=/home/wxy320/ondemand/program/where-tokens-go/outputs/phase_jkl/reporter_%j.log
 # Periodic CPU reporting for Phases J-L (plan: "schedule afterany CPU reporting; push status after checkpoints").
 # Every 4 h: status + analyses + report, then commit ONLY results/phase_jkl and results/phase_i (aggregates, no raw
