@@ -56,6 +56,8 @@ def edit(cache, m, P, positions, n_cached, mode="pass1", passes=None, conv=False
     """In-place edit of a (copied) cache: core layers, passes `passes` (default 2..P)."""
     s, e = A.ARCH[m]["core"]
     passes = passes or list(range(2, P + 1))
+    # in-place edits: for 'adjacent' the source (p-1) must still be original -> process passes from deep to shallow
+    passes = sorted(passes, reverse=(mode == "adjacent"))
     for lay in range(s, e):
         for p in passes:
             Kp, Vp = A.pass_kv(cache, m, lay, p)

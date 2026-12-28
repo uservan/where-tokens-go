@@ -51,6 +51,12 @@ DEVIATIONS = [
     "once; their invalid rows carried no correctness information.",
     "Ouro read lanes failed on a missing math-verify package in the Ouro environment (installed, same version as "
     "the main environment: math-verify 0.9.0) and were re-queued as ouro_read_r1b / r4b.",
+    "K1 'adjacent' arm v1 bug: passes were edited in place from shallow to deep, so pass p read an already-replaced "
+    "pass p-1 and the arm equalled all_past. Fixed (deep-to-shallow order, test_adjacent_edit_uses_original_previous_pass); "
+    "K1-Dory re-run in full.",
+    "TML: HF fake-quant emulation did not raise greedy agreement on the 8-trace J0 pilot (0.980 / 0.985 vs bf16 "
+    "0.979 / 0.984 on 100 traces) and made incremental decoding less consistent; the full fq J0 was stopped after 4.5 h "
+    "on one GPU. TML J1-HF / J2 / J4 / K1 / L2 run on the bf16 HF runtime and are diagnostic; L2-TML enters Holm as p = 1.",
 ]
 
 

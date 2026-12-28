@@ -195,6 +195,22 @@ def test_l2_stop_excludes_end_of_reasoning():
     assert jkl_kv.l2_stop_ids(T()) == {11}
 
 
+def test_adjacent_edit_uses_original_previous_pass():
+    import torch
+    import jkl_arch as A
+    import jkl_kv
+    kv = {p: (torch.full((1, 1, 4, 2), float(p)), torch.full((1, 1, 4, 2), float(p))) for p in range(1, 5)}
+    old_pk, old_arch = A.pass_kv, A.ARCH.get("dory")
+    try:
+        A.pass_kv = lambda cache, m, lay, p: kv[p]
+        A.ARCH["dory"] = dict(old_arch, core=(0, 1))
+        jkl_kv.edit(None, "dory", 4, [0, 1], 4, mode="adjacent")
+    finally:
+        A.pass_kv, A.ARCH["dory"] = old_pk, old_arch
+    assert [float(kv[p][0][0, 0, 0, 0]) for p in range(1, 5)] == [1.0, 1.0, 2.0, 3.0]
+    assert float(kv[4][0][0, 0, 3, 0]) == 4.0  # untouched slot
+
+
 if __name__ == "__main__":
     n = 0
     for name, f in sorted(globals().items()):

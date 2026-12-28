@@ -220,10 +220,10 @@
    ],
    "cmd": "bash script/run_hf.sh {gpu} jkl2_j1hf_tml 'jkl_hf.py --model tml --task j1 --limit 16' 'jkl_hf.py --model tml --task j1'",
    "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   },
   {
-   "tag": "jkl2_k1_dory",
+   "tag": "jkl3_k1_dory",
    "ngpu": 1,
    "group": "interv",
    "types": [
@@ -233,8 +233,8 @@
    "after": [
     "jkl2_j0_dory_fp32"
    ],
-   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_k1_dory 'jkl_kv.py --model dory --task k1 --limit 4' 'jkl_kv.py --model dory --task k1'",
-   "prio": 3
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl3_k1_dory 'jkl_kv.py --model dory --task k1 --limit 4' 'jkl_kv.py --model dory --task k1'",
+   "prio": 2
   },
   {
    "tag": "jkl2_l2_dory_s0",
@@ -278,7 +278,7 @@
    ],
    "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl2_k1_tml 'jkl_kv.py --model tml --task k1 --limit 4' 'jkl_kv.py --model tml --task k1'",
    "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   },
   {
    "tag": "jkl2_l2_tml_s0",
@@ -292,7 +292,8 @@
     "jkl_w_tml5"
    ],
    "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl2_l2_tml_s0 'jkl_kv.py --model tml --task l2 --split dev --max_items 16 --shard 0/2' 'jkl_kv.py --model tml --task l2 --split blind --max_items 800 --shard 0/2'",
-   "prio": 3
+   "prio": 3,
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   },
   {
    "tag": "jkl2_l2_tml_s1",
@@ -306,7 +307,8 @@
     "jkl_w_tml5"
    ],
    "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl2_l2_tml_s1 'jkl_kv.py --model tml --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model tml --task l2 --split blind --max_items 800 --shard 1/2'",
-   "prio": 3
+   "prio": 3,
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   },
   {
    "tag": "jkl2_sites_dory",
@@ -334,7 +336,7 @@
     "jkl2_j0_tml"
    ],
    "cmd": "bash script/run_hf.sh {gpu} jkl2_sites_tml 'jkl_hf.py --model tml --task sites --limit 4' 'jkl_hf.py --model tml --task sites'",
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   },
   {
    "tag": "jkl_ir3_tml1",
