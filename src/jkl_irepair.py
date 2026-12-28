@@ -11,7 +11,8 @@ I-repair 2: recompute the crossed writer x reader readouts on all existing cuts 
   baseline-adjusted reader gap (minus the cut-0 gap), and counts. The full-policy writer effect is never called pure
   text quality (it includes early completion).
   Leakage rule (frozen before outcome inspection; flag rates on dev reported in leak_rates.csv): any of
-    \\boxed{ ; "(final) answer is/: X" ; "option/choice X is (the) correct/right/answer/best" ; "X is (the) correct
+    \\boxed{X} with an option label X (v2: v1 matched the empty \\boxed{} that Dory restates from the instruction in
+    ~90% of dev prefixes; revised on dev prefix text before any J-L outcome) ; "(final) answer is/: X" ; "option/choice X is (the) correct/right/answer/best" ; "X is (the) correct
     answer/option" ; "I('ll) choose/pick/go with/select X" ; "so the answer/option/choice" ; "Answer: X".
   200 prefixes (stratified by model, flag, cut) are written to outputs/phase_jkl/irepair/leak_audit_sample.jsonl
   (private) for a blinded audit; implicit leakage cannot be excluded by a rule and is flagged as a limitation.
@@ -34,7 +35,7 @@ from i_boot import add_bh, row
 from i_common import GEN as IGEN, MAN as IMAN, SD, load_jsonl
 from jkl_common import OUT, RES, h256, wcsv, wjsonl
 
-LEAK = [r"\\boxed\{", r"\b(?:final\s+)?answer\s*(?:is|:|=|would be|should be|must be)\s*(?:option\s*|choice\s*)?\(?\s*[A-J]\b",
+LEAK = [r"\\boxed\{\s*\(?[A-J]\)?\s*\}", r"\b(?:final\s+)?answer\s*(?:is|:|=|would be|should be|must be)\s*(?:option\s*|choice\s*)?\(?\s*[A-J]\b",
         r"\b(?:option|choice)\s*\(?[A-J]\)?\s*(?:is|seems|appears|must be)\s*(?:the\s*)?(?:correct|right|answer|best)",
         r"\b\(?[A-J]\)?\s*is\s*(?:the\s*)?(?:correct|right)\s*(?:answer|option|choice)",
         r"\bI(?:'ll| will)?\s*(?:choose|pick|go with|select)\s*(?:option\s*)?\(?[A-J]\b",

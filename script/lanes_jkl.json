@@ -22,7 +22,8 @@
    "types": [
     "h200"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_w_tml1 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_w_tml1 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'",
+   "prio": 2
   },
   {
    "tag": "jkl_w_tml5",
@@ -31,7 +32,8 @@
    "types": [
     "h200"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_w_tml5 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_w_tml5 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1s_tml1",
@@ -40,7 +42,8 @@
    "types": [
     "h200"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_j1s_tml1 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_j1s_tml1 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1s_tml5",
@@ -49,7 +52,8 @@
    "types": [
     "h200"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_j1s_tml5 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_j1s_tml5 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'",
+   "prio": 2
   },
   {
    "tag": "jkl_l1c_tml1",
@@ -62,7 +66,8 @@
     "jkl_w_tml1",
     "jkl_w_tml5"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_l1c_tml1 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_l1c_tml1 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'",
+   "prio": 2
   },
   {
    "tag": "jkl_l1c_tml5",
@@ -75,7 +80,8 @@
     "jkl_w_tml1",
     "jkl_w_tml5"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_l1c_tml5 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_l1c_tml5 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'",
+   "prio": 2
   },
   {
    "tag": "jkl_w_dory1",
@@ -85,7 +91,8 @@
     "h200",
     "h100"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_w_dory1 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_w_dory1 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'",
+   "prio": 2
   },
   {
    "tag": "jkl_w_dory4",
@@ -95,7 +102,8 @@
     "h200",
     "h100"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_w_dory4 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_w_dory4 'jkl_gen.py --task l1w --limit 8' 'jkl_gen.py --task l1w' 'jkl_gen.py --task l2w'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1s_dory1",
@@ -105,7 +113,8 @@
     "h200",
     "h100"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_j1s_dory1 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_j1s_dory1 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1s_dory4",
@@ -115,7 +124,8 @@
     "h200",
     "h100"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_j1s_dory4 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_j1s_dory4 'jkl_gen.py --task j1s --limit 16' 'jkl_gen.py --task j1s --conc 32'",
+   "prio": 2
   },
   {
    "tag": "jkl_l1c_dory1",
@@ -129,7 +139,8 @@
     "jkl_w_dory1",
     "jkl_w_dory4"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_l1c_dory1 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_l1c_dory1 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'",
+   "prio": 2
   },
   {
    "tag": "jkl_l1c_dory4",
@@ -143,7 +154,8 @@
     "jkl_w_dory1",
     "jkl_w_dory4"
    ],
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_l1c_dory4 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_l1c_dory4 'jkl_gen.py --task l1c --cuts 512' 'jkl_gen.py --task l1c --cuts 512 --arms filler,shuffle --split dev' 'jkl_gen.py --task l1c --cuts 128,2048'",
+   "prio": 2
   },
   {
    "tag": "jkl_j0_dory",
@@ -157,7 +169,8 @@
     "jkl_j1s_dory1",
     "jkl_j1s_dory4"
    ],
-   "cmd": "bash script/run_hf.sh {gpu} jkl_j0_dory 'jkl_hf.py --model dory --task j0 --n_j0 8' 'jkl_hf.py --model dory --task j0'"
+   "cmd": "bash script/run_hf.sh {gpu} jkl_j0_dory 'jkl_hf.py --model dory --task j0 --n_j0 8' 'jkl_hf.py --model dory --task j0'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1hf_dory",
@@ -170,7 +183,8 @@
    "after": [
     "jkl_j0_dory"
    ],
-   "cmd": "bash script/run_hf.sh {gpu} jkl_j1hf_dory 'jkl_hf.py --model dory --task j1 --limit 16' 'jkl_hf.py --model dory --task j1'"
+   "cmd": "bash script/run_hf.sh {gpu} jkl_j1hf_dory 'jkl_hf.py --model dory --task j1 --limit 16' 'jkl_hf.py --model dory --task j1'",
+   "prio": 3
   },
   {
    "tag": "jkl_j0_tml",
@@ -183,7 +197,8 @@
     "jkl_j1s_tml1",
     "jkl_j1s_tml5"
    ],
-   "cmd": "bash script/run_hf.sh {gpu} jkl_j0_tml 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'"
+   "cmd": "bash script/run_hf.sh {gpu} jkl_j0_tml 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'",
+   "prio": 2
   },
   {
    "tag": "jkl_j1hf_tml",
@@ -195,7 +210,93 @@
    "after": [
     "jkl_j0_tml"
    ],
-   "cmd": "bash script/run_hf.sh {gpu} jkl_j1hf_tml 'jkl_hf.py --model tml --task j1 --limit 16' 'jkl_hf.py --model tml --task j1'"
+   "cmd": "bash script/run_hf.sh {gpu} jkl_j1hf_tml 'jkl_hf.py --model tml --task j1 --limit 16' 'jkl_hf.py --model tml --task j1'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_k1_dory",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl_j0_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} jkl_k1_dory 'jkl_kv.py --model dory --task k1 --limit 4' 'jkl_kv.py --model dory --task k1'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_l2_dory_s0",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl_j0_dory",
+    "jkl_w_dory4"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} jkl_l2_dory_s0 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 0/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 0/2'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_l2_dory_s1",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl_j0_dory",
+    "jkl_w_dory4"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} jkl_l2_dory_s1 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 1/2'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_k1_tml",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl_j0_tml"
+   ],
+   "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_k1_tml 'jkl_kv.py --model tml --task k1 --limit 4' 'jkl_kv.py --model tml --task k1'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_l2_tml_s0",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl_j0_tml",
+    "jkl_w_tml5"
+   ],
+   "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_l2_tml_s0 'jkl_kv.py --model tml --task l2 --split dev --max_items 16 --shard 0/2' 'jkl_kv.py --model tml --task l2 --split blind --max_items 800 --shard 0/2'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_l2_tml_s1",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl_j0_tml",
+    "jkl_w_tml5"
+   ],
+   "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_l2_tml_s1 'jkl_kv.py --model tml --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model tml --task l2 --split blind --max_items 800 --shard 1/2'",
+   "prio": 3
   }
  ],
  "group_caps": {

@@ -69,8 +69,9 @@ while True:
     gused = {}
     for v in live.values():
         gused[v.get("group")] = gused.get(v.get("group"), 0) + len(v["gpus"])
+    lanes_sorted = sorted(cfg["lanes"], key=lambda L: L.get("prio", 5))  # stable: file order within a priority
     for strict in (True, False):
-        for L in cfg["lanes"]:
+        for L in lanes_sorted:
             t = L["tag"]
             if done(t) or t in live or not all(done(x) for x in L.get("after", [])):
                 continue

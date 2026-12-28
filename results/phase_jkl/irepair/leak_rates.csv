@@ -1,7 +1,7 @@
 source,split,model,dev_prefixes,flag_rate_dev,flag_rate_all
-hist,all,tml,4272,0.4478,0.4451
-hist,all,dory,4272,0.9237,0.9272
-i8,eval,tml,2784,0.343,0.3315
-i8,dev,tml,2784,0.343,0.3315
-i8,eval,dory,2784,0.9472,0.9417
-i8,dev,dory,2784,0.9472,0.9417
+hist,all,tml,4272,0.4445,0.4426
+hist,all,dory,4272,0.4438,0.4571
+i8,eval,tml,2784,0.342,0.3305
+i8,dev,tml,2784,0.342,0.3305
+i8,eval,dory,2784,0.408,0.3979
+i8,dev,dory,2784,0.408,0.3979

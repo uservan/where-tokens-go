@@ -160,7 +160,7 @@ def test_keys_distinguish_seed_order_and_dedup_on_restart():
 def test_leak_rule():
     from jkl_irepair import leak
     assert leak("so the answer is (C) because")
-    assert leak("Thus \\boxed{B}")
+    assert leak("Thus \\boxed{B}") and not leak("final should include letter in \\boxed{} only")
     assert leak("Option D is correct here")
     assert leak("I'll go with B.")
     assert not leak("Let us examine option C and its premise about cats.")
