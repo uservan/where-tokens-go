@@ -1,0 +1,7 @@
+model,split,eligible,reason,n
+dory,blind,False,next_update_before_prefix_end,10
+dory,blind,False,no_matched_control,17
+dory,blind,True,ok,68
+dory,dev,False,next_update_before_prefix_end,1
+dory,dev,False,no_matched_control,2
+dory,dev,True,ok,13

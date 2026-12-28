@@ -1,17 +1,17 @@
-# Phases J-L report — 2026-12-28 05:02 EST
+# Phases J-L report — 2026-12-28 09:08 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (63: Phase I repair + J-L): 41 completed, 18 queued, 4 running.
+**Run state.** Lanes (63: Phase I repair + J-L): 47 completed, 8 queued, 8 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
 | test | status | n | estimate | lo | hi | p | p_holm | runtime |
 |---|---|---|---|---|---|---|---|---|
 | L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
-| L1-Dory | available | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.0393 | serving runtime (validated) |
+| L1-Dory | available | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.0258 | serving runtime (validated) |
 | L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
-| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
+| L2-Dory | diagnostic (J0 gate failed on the HF intervention runtime) | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 | HF local (J0 gate fail) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
@@ -28,13 +28,13 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 |---|---|---|---|---|---|---|---|---|
 | tml | 640 | writer_D_minus_S_success | 713 | 0.13723 | 0.10934 | 0.167 | 0.0001 | 0.00016 |
 | tml | 640 | reader_D_minus_S_success | 713 | 0.01788 | 0.01064 | 0.02509 | 0.0001 | 0.00016 |
-| tml | 640 | interaction_success | 713 | -0.00846 | -0.02379 | 0.00717 | 0.27677 | 0.31806 |
+| tml | 640 | interaction_success | 713 | -0.00846 | -0.02379 | 0.00717 | 0.27677 | 0.31889 |
 | tml | 768 | writer_D_minus_S_success | 713 | 0.14009 | 0.11368 | 0.16728 | 0.0001 | 0.00016 |
 | tml | 768 | reader_D_minus_S_success | 713 | 0.03202 | 0.02259 | 0.04185 | 0.0001 | 0.00016 |
-| tml | 768 | interaction_success | 713 | -0.00782 | -0.02724 | 0.01159 | 0.42716 | 0.48139 |
+| tml | 768 | interaction_success | 713 | -0.00782 | -0.02724 | 0.01159 | 0.42716 | 0.48169 |
 | tml | 1024 | writer_D_minus_S_success | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.00016 |
 | tml | 1024 | reader_D_minus_S_success | 713 | 0.05832 | 0.04492 | 0.07222 | 0.0001 | 0.00016 |
-| tml | 1024 | interaction_success | 713 | -0.01811 | -0.04169 | 0.00552 | 0.13409 | 0.17216 |
+| tml | 1024 | interaction_success | 713 | -0.01811 | -0.04169 | 0.00552 | 0.13409 | 0.16624 |
 | tml | 1024 | writer_D_minus_S_success_both_live_noans | 406 | 0.17867 | 0.13742 | 0.22065 | 0.0001 | 0.00016 |
 | tml | 1024 | writer_D_minus_S_success_both_live | 422 | 0.17134 | 0.13258 | 0.2107 | 0.0001 | 0.00016 |
 | tml | 1536 | writer_D_minus_S_success | 713 | 0.0922 | 0.07122 | 0.11361 | 0.0001 | 0.00016 |
@@ -42,34 +42,34 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 | tml | 1536 | interaction_success | 713 | -0.0516 | -0.0785 | -0.02513 | 0.0002 | 0.00032 |
 | tml | 2560 | writer_D_minus_S_success | 713 | 0.07362 | 0.05494 | 0.09295 | 0.0001 | 0.00016 |
 | tml | 2560 | reader_D_minus_S_success | 713 | 0.09416 | 0.07807 | 0.11008 | 0.0001 | 0.00016 |
-| tml | 2560 | interaction_success | 713 | -0.02912 | -0.05067 | -0.00686 | 0.0091 | 0.01305 |
+| tml | 2560 | interaction_success | 713 | -0.02912 | -0.05067 | -0.00686 | 0.0091 | 0.01295 |
 | tml | 4608 | writer_D_minus_S_success | 713 | 0.05703 | 0.04004 | 0.0742 | 0.0001 | 0.00016 |
 | tml | 4608 | reader_D_minus_S_success | 713 | 0.09786 | 0.08302 | 0.11318 | 0.0001 | 0.00016 |
 | tml | 4608 | interaction_success | 713 | -0.03462 | -0.05496 | -0.01345 | 0.0019 | 0.00284 |
 | tml | 4608 | writer_D_minus_S_tokens_to_correct | 713 | -368.86393 | -437.35277 | -302.20682 | 0.0001 | 0.00016 |
 | tml | 4608 | reader_D_minus_S_tokens_to_correct | 713 | -335.61796 | -380.1852 | -291.73354 | 0.0001 | 0.00016 |
-| dory | 640 | writer_D_minus_S_success | 581 | 0.0062 | 0.00103 | 0.01291 | 0.0479 | 0.06387 |
-| dory | 640 | reader_D_minus_S_success | 581 | 0.0 | -0.00207 | 0.00207 | 1.0 | 1.0 |
-| dory | 640 | interaction_success | 581 | -0.00413 | -0.01033 | 0.00103 | 0.19998 | 0.24613 |
-| dory | 768 | writer_D_minus_S_success | 581 | 0.00681 | -0.00032 | 0.01498 | 0.07349 | 0.09554 |
-| dory | 768 | reader_D_minus_S_success | 581 | 0.00455 | -0.0001 | 0.01023 | 0.09349 | 0.12078 |
-| dory | 768 | interaction_success | 581 | -0.0029 | -0.01116 | 0.00433 | 0.50295 | 0.55351 |
-| dory | 1024 | writer_D_minus_S_success | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.01841 |
-| dory | 1024 | reader_D_minus_S_success | 581 | 0.00443 | -0.0018 | 0.01075 | 0.16638 | 0.20848 |
-| dory | 1024 | interaction_success | 581 | 0.00512 | -0.00802 | 0.01834 | 0.44176 | 0.49137 |
-| dory | 1024 | writer_D_minus_S_success_both_live_noans | 273 | 0.00919 | -0.00268 | 0.02156 | 0.13699 | 0.17481 |
-| dory | 1024 | writer_D_minus_S_success_both_live | 581 | 0.01451 | 0.00368 | 0.02629 | 0.0131 | 0.01841 |
-| dory | 1536 | writer_D_minus_S_success | 581 | 0.01727 | 0.0062 | 0.02922 | 0.0037 | 0.00546 |
-| dory | 1536 | reader_D_minus_S_success | 581 | 0.02016 | 0.01091 | 0.02954 | 0.0001 | 0.00016 |
-| dory | 1536 | interaction_success | 581 | 0.0065 | -0.00978 | 0.02219 | 0.41636 | 0.47324 |
-| dory | 2560 | writer_D_minus_S_success | 581 | 0.03841 | 0.02299 | 0.05459 | 0.0001 | 0.00016 |
-| dory | 2560 | reader_D_minus_S_success | 581 | 0.05358 | 0.0401 | 0.06791 | 0.0001 | 0.00016 |
-| dory | 2560 | interaction_success | 581 | 0.01799 | -0.00562 | 0.0418 | 0.14239 | 0.18059 |
-| dory | 4608 | writer_D_minus_S_success | 581 | 0.02051 | 0.00566 | 0.03545 | 0.0068 | 0.00982 |
-| dory | 4608 | reader_D_minus_S_success | 581 | 0.08729 | 0.07047 | 0.10422 | 0.0001 | 0.00016 |
-| dory | 4608 | interaction_success | 581 | -0.01039 | -0.03559 | 0.01537 | 0.42816 | 0.48139 |
-| dory | 4608 | writer_D_minus_S_tokens_to_correct | 581 | -89.95071 | -120.81472 | -59.90223 | 0.0001 | 0.00016 |
-| dory | 4608 | reader_D_minus_S_tokens_to_correct | 581 | -192.46622 | -225.44564 | -161.95204 | 0.0001 | 0.00016 |
+| dory | 640 | writer_D_minus_S_success | 713 | 0.00556 | 0.00093 | 0.01157 | 0.05119 | 0.06825 |
+| dory | 640 | reader_D_minus_S_success | 713 | 0.0 | -0.00185 | 0.00185 | 1.0 | 1.0 |
+| dory | 640 | interaction_success | 713 | -0.0037 | -0.00926 | 0.00093 | 0.20128 | 0.24245 |
+| dory | 768 | writer_D_minus_S_success | 713 | 0.00616 | -4e-05 | 0.01389 | 0.08229 | 0.10509 |
+| dory | 768 | reader_D_minus_S_success | 713 | 0.0031 | -0.00231 | 0.00866 | 0.27187 | 0.31668 |
+| dory | 768 | interaction_success | 713 | -0.00064 | -0.00805 | 0.00676 | 0.89271 | 0.90988 |
+| dory | 1024 | writer_D_minus_S_success | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.01232 |
+| dory | 1024 | reader_D_minus_S_success | 713 | 0.00264 | -0.00322 | 0.00847 | 0.37356 | 0.4235 |
+| dory | 1024 | interaction_success | 713 | 0.00584 | -0.00652 | 0.01848 | 0.36696 | 0.41826 |
+| dory | 1024 | writer_D_minus_S_success_both_live_noans | 331 | 0.00794 | -0.00215 | 0.01902 | 0.14039 | 0.17304 |
+| dory | 1024 | writer_D_minus_S_success_both_live | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.01232 |
+| dory | 1536 | writer_D_minus_S_success | 713 | 0.01505 | 0.00444 | 0.0263 | 0.0072 | 0.01045 |
+| dory | 1536 | reader_D_minus_S_success | 713 | 0.01974 | 0.01107 | 0.02877 | 0.0001 | 0.00016 |
+| dory | 1536 | interaction_success | 713 | 0.00236 | -0.01374 | 0.01838 | 0.76912 | 0.80322 |
+| dory | 2560 | writer_D_minus_S_success | 713 | 0.03825 | 0.02364 | 0.05284 | 0.0001 | 0.00016 |
+| dory | 2560 | reader_D_minus_S_success | 713 | 0.04919 | 0.0374 | 0.06158 | 0.0001 | 0.00016 |
+| dory | 2560 | interaction_success | 713 | 0.02191 | -0.00086 | 0.04478 | 0.06089 | 0.08018 |
+| dory | 4608 | writer_D_minus_S_success | 713 | 0.02153 | 0.00848 | 0.03448 | 0.0015 | 0.00226 |
+| dory | 4608 | reader_D_minus_S_success | 713 | 0.08621 | 0.07068 | 0.10259 | 0.0001 | 0.00016 |
+| dory | 4608 | interaction_success | 713 | -0.00598 | -0.02903 | 0.01725 | 0.61914 | 0.67026 |
+| dory | 4608 | writer_D_minus_S_tokens_to_correct | 713 | -85.40238 | -115.45373 | -56.12972 | 0.0001 | 0.00016 |
+| dory | 4608 | reader_D_minus_S_tokens_to_correct | 713 | -185.11523 | -213.94561 | -158.06432 | 0.0001 | 0.00016 |
 
 
 Decomposition of the writer contrast at budget 1024 (components sum to the total):
@@ -85,27 +85,102 @@ Decomposition of the writer contrast at budget 1024 (components sum to the total
 | tml | dev | both_live | 135 | 0.06359 | 0.02969 | 0.10028 |
 | dory | blind | both_finished | 0 | 0.0 | 0.0 | 0.0 |
 | dory | blind | one_finished | 0 | 0.0 | 0.0 | 0.0 |
-| dory | blind | both_live | 581 | 0.01451 | 0.00368 | 0.02629 |
+| dory | blind | both_live | 713 | 0.01407 | 0.00386 | 0.02472 |
 | dory | dev | both_finished | 0 | 0.0 | 0.0 | 0.0 |
 | dory | dev | one_finished | 0 | 0.0 | 0.0 | 0.0 |
-| dory | dev | both_live | 169 | 0.01541 | 0.00202 | 0.03154 |
+| dory | dev | both_live | 206 | 0.02139 | 0.00561 | 0.04051 |
 
 
 Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
 
 ## L2 historical-state intervention (fresh synthetic)
 
-_no rows yet_
+| model | split | measure | contrast | n | estimate | lo | hi | p | q_bh |
+|---|---|---|---|---|---|---|---|---|---|
+| dory | blind | fp_tokens | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | fp_tokens | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | fp_tokens | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | correct | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | correct | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | correct | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | next_update_present | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | next_update_present | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | next_update_present | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | capped | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | capped | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | capped | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_wrong | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_wrong | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_wrong | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_suffix | anchor_minus_control | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_suffix | anchor_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | blind | n_suffix | control_minus_identity | 68 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | fp_tokens | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | fp_tokens | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | fp_tokens | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | correct | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | correct | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | correct | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | next_update_present | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | next_update_present | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | next_update_present | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | capped | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | capped | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | capped | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_wrong | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_wrong | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_wrong | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_suffix | anchor_minus_control | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_suffix | anchor_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| dory | dev | n_suffix | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
 
 
 Eligibility:
 
 
-_no rows yet_
+| model | split | eligible | reason | n |
+|---|---|---|---|---|
+| dory | blind | False | next_update_before_prefix_end | 10 |
+| dory | blind | False | no_matched_control | 17 |
+| dory | blind | True | ok | 68 |
+| dory | dev | False | next_update_before_prefix_end | 1 |
+| dory | dev | False | no_matched_control | 2 |
+| dory | dev | True | ok | 13 |
 
 ## K1 historical KV replacement (discovery, exploratory)
 
-_no rows yet_
+| model | kind | arm | measure | n | estimate | lo | hi | q_bh |
+|---|---|---|---|---|---|---|---|---|
+| dory | all | adjacent | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | adjacent | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | all_past | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | all_past | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | identity | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | last32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | last32 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | native_D | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | native_S | js_next | 400 | 0.00284 | 0.00225 | 0.00361 | 0.00045 |
+| dory | all | native_S | delta_gold_margin_vs_D | 400 | 0.01112 | -0.02199 | 0.04446 | 1.0 |
+| dory | all | norm_matched | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | norm_matched | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | question_only | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | question_only | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | random32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | random32 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | reasoning_only | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | reasoning_only | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | single_p2 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | single_p2 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | single_p3 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | single_p3 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | single_p4 | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00045 |
+| dory | all | single_p4 | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | last32-random32 | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | all_past-norm_matched | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | all_past-adjacent | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| dory | all | all_past-identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
 
 ## J1 token scoring (serving runtime; discovery panel)
 
