@@ -249,7 +249,7 @@
     "jkl_w_dory4"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_l2_dory_s0 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 0/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 0/2'",
-   "prio": 3
+   "prio": 2
   },
   {
    "tag": "jkl2_l2_dory_s1",
@@ -264,7 +264,7 @@
     "jkl_w_dory4"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_l2_dory_s1 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 1/2'",
-   "prio": 3
+   "prio": 2
   },
   {
    "tag": "jkl2_k1_tml",
