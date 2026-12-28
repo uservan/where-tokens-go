@@ -402,6 +402,21 @@
    ],
    "cmd": "TML_FAKEQUANT=1 bash script/run_hf.sh {gpu} jkl2_j0_tml_fq 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'",
    "prio": 1
+  },
+  {
+   "tag": "jkl2_j0_dory_fp32",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl_j1s_dory1",
+    "jkl_j1s_dory4"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_j0_dory_fp32 'jkl_hf.py --model dory --task j0 --n_j0 8' 'jkl_hf.py --model dory --task j0'",
+   "prio": 1
   }
  ],
  "group_caps": {

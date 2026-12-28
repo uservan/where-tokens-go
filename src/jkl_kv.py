@@ -411,7 +411,7 @@ def main():
     ap.add_argument("--max_items", type=int, default=800)
     a = ap.parse_args()
     ledger("start", f"kv_{a.task}", model=a.model, shard=a.shard)
-    R = Runner(a.model)
+    R = Runner(a.model, dtype=torch.float32 if os.environ.get("JKL_DTYPE") == "fp32" else torch.bfloat16)
     if a.model == "tml" and os.environ.get("TML_FAKEQUANT") == "1":
         import tml_fakequant
         tml_fakequant.patch_tml_experts(R.model)

@@ -29,7 +29,7 @@ ABS_BINS = (0, 128, 512, 2048, 8192, 10 ** 9)
 
 def validation():
     rows = []
-    for m in ("tml", "tml_fq", "dory", "ouro"):
+    for m in ("tml", "tml_fq", "dory", "dory_fp32", "ouro"):
         p = f"{OUT}/j0/{m}.json"
         if not os.path.exists(p):
             continue

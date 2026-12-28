@@ -344,8 +344,8 @@ def run_j0(R, a):
                                    and out[P]["lp_err_median"] is not None and out[P]["lp_err_median"] <= .02)
     out["reference"] = "serving runtime teacher-forced log-probs (j1s lane, the runtime that wrote the traces)"
     out["gpu"] = torch.cuda.get_device_name()
-    json.dump(dict(out, fakequant=os.environ.get("TML_FAKEQUANT") == "1"),
-              open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}.json", "w"), indent=1)
+    json.dump(dict(out, dtype=os.environ.get("JKL_DTYPE", "bf16"), fakequant=os.environ.get("TML_FAKEQUANT") == "1"),
+              open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}{'_fp32' if os.environ.get('JKL_DTYPE') == 'fp32' else ''}.json", "w"), indent=1)
     print(json.dumps(out, indent=1)[:3000])
     return 0
 
@@ -490,7 +490,7 @@ def main():
     ap.add_argument("--oneshot_max", type=int, default=8192)
     a = ap.parse_args()
     ledger("start", f"hf_{a.task}", model=a.model)
-    R = Runner(a.model)
+    R = Runner(a.model, dtype=torch.float32 if os.environ.get("JKL_DTYPE") == "fp32" else torch.bfloat16)
     if a.model == "tml" and os.environ.get("TML_FAKEQUANT") == "1":  # SGLang SM90 NVFP4/MXFP8 expert emulation
         import tml_fakequant
         tml_fakequant.patch_tml_experts(R.model)
