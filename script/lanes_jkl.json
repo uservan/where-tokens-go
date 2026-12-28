@@ -192,8 +192,7 @@
     "jkl2_j0_dory_fp32"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_j1hf_dory 'jkl_hf.py --model dory --task j1 --limit 16' 'jkl_hf.py --model dory --task j1'",
-   "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "prio": 3
   },
   {
    "tag": "jkl2_j0_tml",
@@ -235,8 +234,7 @@
     "jkl2_j0_dory_fp32"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_k1_dory 'jkl_kv.py --model dory --task k1 --limit 4' 'jkl_kv.py --model dory --task k1'",
-   "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "prio": 3
   },
   {
    "tag": "jkl2_l2_dory_s0",
@@ -251,8 +249,7 @@
     "jkl_w_dory4"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_l2_dory_s0 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 0/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 0/2'",
-   "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "prio": 3
   },
   {
    "tag": "jkl2_l2_dory_s1",
@@ -267,8 +264,7 @@
     "jkl_w_dory4"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_l2_dory_s1 'jkl_kv.py --model dory --task l2 --split dev --max_items 16 --shard 1/2' 'jkl_kv.py --model dory --task l2 --split blind --max_items 800 --shard 1/2'",
-   "prio": 3,
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "prio": 3
   },
   {
    "tag": "jkl2_k1_tml",
@@ -326,8 +322,7 @@
    "after": [
     "jkl2_j0_dory_fp32"
    ],
-   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_sites_dory 'jkl_hf.py --model dory --task sites --limit 4' 'jkl_hf.py --model dory --task sites'",
-   "hold": "waiting for J0 v2 review (runtime fixed: cache kwarg)"
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_sites_dory 'jkl_hf.py --model dory --task sites --limit 4' 'jkl_hf.py --model dory --task sites'"
   },
   {
    "tag": "jkl2_sites_tml",
