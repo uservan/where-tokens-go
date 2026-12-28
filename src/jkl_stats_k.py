@@ -109,8 +109,9 @@ def l2():
 
 def gates():
     g = {}
-    for m in ("tml", "dory"):
-        p = f"{OUT}/j0/{m}.json"
+    # the runtime the K/L2 lanes use: Dory = fp32 HF (bf16 failed the gate narrowly), TML = bf16 HF (fake-quant did not help)
+    for m, var in (("tml", "tml"), ("dory", "dory_fp32")):
+        p = f"{OUT}/j0/{var}.json"
         if os.path.exists(p):
             j = json.load(open(p))
             g[m] = all(j.get(str(P), j.get(P, {})).get("gate_pass") for P in SD[m])
