@@ -76,9 +76,18 @@
   "option_lp_abs_err_median": 0.024269272517560836,
   "option_lp_abs_err_p95": 0.1103559182839251,
   "n_option_lps": 141,
-  "gate_pass": false,
+  "gate_pass": true,
   "peak_mem_gb": 29.4,
-  "complete": true
+  "complete": true,
+  "v2_static_vs_official_cache_median": 0.0,
+  "v2_static_vs_official_cache_p95": 0.0,
+  "v2_official_cache_vs_uncached_median": 0.024269272517560836,
+  "v2_static_vs_uncached_median": 0.024269272517560836,
+  "v2_readout_path": "uncached official forward (identical to official by construction)",
+  "v2_n": 141,
+  "gate_pass_v1": false,
+  "gate_rule": "v2: iteration counts; greedy agreement >= .99 vs official generate (depth 4); median |option log-prob| error <= .02 between our cache and the official cache; readouts use the uncached official forward",
+  "v2_complete": true
  },
  "3": {
   "depth": 3,
@@ -97,8 +106,17 @@
   "option_lp_abs_err_median": 0.024103545070939703,
   "option_lp_abs_err_p95": 0.1185043288088039,
   "n_option_lps": 141,
-  "gate_pass": false,
+  "gate_pass": true,
   "peak_mem_gb": 40.9,
-  "complete": true
+  "complete": true,
+  "v2_static_vs_official_cache_median": 0.0,
+  "v2_static_vs_official_cache_p95": 0.0,
+  "v2_official_cache_vs_uncached_median": 0.024103545070939703,
+  "v2_static_vs_uncached_median": 0.024103545070939703,
+  "v2_readout_path": "uncached official forward (identical to official by construction)",
+  "v2_n": 141,
+  "gate_pass_v1": false,
+  "gate_rule": "v2: iteration counts; greedy agreement >= .99 vs official generate (depth 4); median |option log-prob| error <= .02 between our cache and the official cache; readouts use the uncached official forward",
+  "v2_complete": true
  }
 }

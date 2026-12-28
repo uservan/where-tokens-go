@@ -1,0 +1,13 @@
+{
+ "rules": "02b0e930839a",
+ "verdict": {
+  "formatting": "exploratory",
+  "uncertainty": "exploratory",
+  "self_check": "exploratory",
+  "premise": "exploratory",
+  "derivation": "exploratory",
+  "plan": "exploratory",
+  "unresolved": "exploratory"
+ },
+ "n_traces": 22586
+}

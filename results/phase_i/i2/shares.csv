@@ -1,0 +1,5 @@
+model,P,n_traces,mean_reason_tok,share_c:derivation,share_c:formatting,share_c:plan,share_c:premise,share_c:self_check,share_c:uncertainty,share_c:unresolved,share_first_update,share_restatement,share_unknown,share_wrong
+dory,1,5629,2790.6,0.3026,0.1685,0.0276,0.0315,0.0477,0.1387,0.0363,0.0476,0.1093,0.0339,0.0563
+dory,4,5629,2415.1,0.3053,0.1802,0.0267,0.0302,0.049,0.1303,0.0378,0.0562,0.1059,0.0315,0.0468
+tml,1,5664,854.0,0.2947,0.0795,0.0334,0.0456,0.0186,0.1528,0.0458,0.1275,0.108,0.038,0.056
+tml,5,5664,698.4,0.2968,0.0925,0.0333,0.0337,0.0138,0.1526,0.0415,0.1579,0.0995,0.0383,0.04

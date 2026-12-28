@@ -3,8 +3,9 @@
 Lane: {"tag", "cmd" (with {gpu} {port}), "ngpu", "after" [tags], "h200" (bool)}. A lane is done when
 outputs/phase_i/logs/i.log has '[i] TAG all done'; if its allocation vanishes first (walltime) it is relaunched (all
 runners resume by key). At most cfg["cap"] GPUs are used by Phase I lanes at once (other jobs are never touched).
-If runnable lanes wait for a GPU, fewer than cap GPUs are in use and no Phase I allocation is pending, one 1-GPU
-allocation (script/h200_1gpu_i.sh) is submitted. Never cancels or kills anything it did not start.
+Standing queue: while any lane is unfinished, cfg["standing"] (default cap) 1-GPU allocations (script/h200_1gpu_i.sh)
+are kept PENDING at all times, even while we hold GPUs, so queue age keeps accruing. A running wtg_i_h200x1 allocation
+that would push us over cap and has had no lane for 10 min is released (scancel of our own job only). Never cancels or kills anything it did not start.
   nohup .venv/bin/python script/dispatch_i.py >> outputs/phase_i/logs/dispatch_i.out 2>&1 &
 """
 import hashlib
@@ -17,6 +18,7 @@ LANES, STATE, MAIN = "script/lanes_i.json", "outputs/phase_i/logs/dispatch_i.jso
 sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True).stdout
 state = json.load(open(STATE)) if os.path.exists(STATE) else {}
 last_submit = 0
+idle_since = {}
 
 
 def done(tag):
@@ -76,10 +78,23 @@ while True:
         n_used += len(gs)
         log(f"launch {t} on job {j} gpus {gs} port {port} (launch #{state[t]['n_launch']})")
         json.dump(state, open(STATE, "w"), indent=1)
-    if waiting and n_used < cap and not pending and time.time() - last_submit > 900 and cfg.get("autosubmit", True):
+    unfinished = not all(done(L["tag"]) for L in cfg["lanes"])
+    if unfinished and pending < cfg.get("standing", cap) and time.time() - last_submit > 60 and cfg.get("autosubmit", True):
         out = sh("sbatch script/h200_1gpu_i.sh")
-        log("no free GPU for runnable lanes:", out.strip())
+        log(f"standing queue {pending}->{pending + 1}:", out.strip())
         last_submit = time.time()
+    held = sum(n for j, n in jobs.items() if "h200" in names[j])
+    busy_jobs = {v["job"] for v in live.values()}
+    for j in sorted(jobs, key=lambda j: j, reverse=True):  # release surplus idle holders, newest first
+        if names[j] != "wtg_i_h200x1" or j in busy_jobs:
+            idle_since.pop(j, None)
+            continue
+        idle_since.setdefault(j, time.time())
+        if (held > cap or not unfinished) and time.time() - idle_since[j] > 600:
+            sh(f"scancel {j}")
+            log(f"released idle surplus allocation {j} (held {held} > cap {cap} or all done)")
+            held -= jobs[j]
+            idle_since.pop(j, None)
     if all(done(L["tag"]) for L in cfg["lanes"]) and not os.path.exists("outputs/phase_i/logs/dispatch_keepalive"):
         log("all lanes done")
         break

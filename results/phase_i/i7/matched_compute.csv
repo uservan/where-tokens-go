@@ -1,0 +1,7 @@
+model,depth,mean_gen_tokens,core_pass_token_budget,shallow_cut_used,shallow_full_policy_acc,deep_natural_acc,overlap
+tml,2,1658.2,3316.4,2048,0.7667,0.835,False
+tml,3,1495.6,4486.7,2048,0.7667,0.8417,False
+tml,4,1466.5,5866.1,2048,0.7667,0.8533,False
+tml,5,1451.4,7257.0,2048,0.7667,0.855,False
+dory,2,4550.8,9101.5,2048,0.74,0.69,False
+dory,4,4415.9,17663.5,2048,0.74,0.7117,False

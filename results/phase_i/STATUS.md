@@ -1,6 +1,6 @@
-# Phase I status — 2026-12-27 17:40 EST
+# Phase I status — 2026-12-27 21:25 EST
 
-Lanes: 19 completed / 4 running / 11 queued of 34. Runner GPU-hours so far: 20.0 (excludes server start-up). Concurrent Phase I GPU cap: 4.
+Lanes: 26 completed / 0 running / 8 queued of 34. Runner GPU-hours so far: 27.0 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
 completed = '[i] TAG all done' logged; running = live Slurm allocation; queued = waiting for dependencies or a free GPU (never reported as completed). Failed task exits are listed; every runner resumes by key.
 
@@ -20,24 +20,24 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | hist_tml5 | completed | 4479134 | 1 | 12-27 11:51 | i_read.py:143 | [i direct tml p5] done 8480/8480 failed=0 gpu_hours=0.03 |
 | hist_dory1 | completed | 4479135 | 1 | 12-27 12:57 |  | [i direct dory p1] done 8480/8480 failed=0 gpu_hours=0.01 |
 | hist_dory4 | completed | 4479133 | 1 | 12-27 13:00 |  | [i direct dory p4] done 8480/8480 failed=0 gpu_hours=0.03 |
-| ouro_p4 | running | 4479132 | 1 | 12-27 13:11 | ouro_hf.py:143 | [ouro gen syn p4] round B=25 maxlen=2443 228s 168 tok/s active=32 |
-| ouro_p1 | running | 4479134 | 1 | 12-27 13:35 |  | [ouro gen nat p1] round B=17 maxlen=14454 170s 205 tok/s active=43 |
+| ouro_p4 | queued (allocation ended, will relaunch) | 4479136 | 2 | 12-27 20:20 | ouro_hf.py:143 | [ouro gen nat p4] round B=7 maxlen=8442 232s 62 tok/s active=24 |
+| ouro_p1 | completed | 4479134 | 1 | 12-27 13:35 |  | [ouro gen nat p1] done gpu_hours=2.02 tokens=2685189 |
 | i8s23_tml1 | completed | 4479135 | 1 | 12-27 14:22 |  | [i i8 tml p1] done 1800/1800 failed=0 gpu_hours=0.27 |
 | i8s23_tml5 | completed | 4479135 | 1 | 12-27 14:40 |  | [i i8 tml p5] done 1800/1800 failed=0 gpu_hours=0.53 |
 | i8s23_dory1 | completed | 4479133 | 1 | 12-27 15:04 |  | [i i8 dory p1] done 1800/1800 failed=0 gpu_hours=2.06 |
 | i8s23_dory4 | completed | 4479135 | 1 | 12-27 15:15 |  | [i i8 dory p4] done 1800/1800 failed=0 gpu_hours=0.70 |
 | i6_tml1 | completed | 4479135 | 1 | 12-27 15:58 |  | [i i6 tml p1] done 7500/7500 failed=0 gpu_hours=0.62 |
-| i6_tml5 | running | 4479135 | 1 | 12-27 16:40 |  | [i i6 tml p5] 4000/7500 failed=0 53.6m |
-| i6_dory1 | running | 4479133 | 1 | 12-27 17:09 |  | [i i6 dory p1] 200/7500 failed=0 14.0m |
-| i6_dory4 | queued |  |  |  |  |  |
-| i7_tml2 | queued |  |  |  |  |  |
-| i7_tml4 | queued |  |  |  |  |  |
-| i7_tml3 | queued |  |  |  |  |  |
-| i7_dory2 | queued |  |  |  |  |  |
+| i6_tml5 | completed | 4479135 | 1 | 12-27 16:40 |  | [i i6 tml p5] done 7500/7500 failed=0 gpu_hours=1.78 |
+| i6_dory1 | completed | 4479136 | 2 | 12-27 20:20 |  | [i i6 dory p1] done 2800/2800 failed=0 gpu_hours=0.42 |
+| i6_dory4 | queued (allocation ended, will relaunch) | 4479135 | 1 | 12-27 18:33 |  | [i i6 dory p4] 6800/7500 failed=0 133.3m |
+| i7_tml2 | completed | 4479134 | 1 | 12-27 19:13 |  | [i3_hist_i7_mc_tml_r2] done 1318/1318 failed=0 gpu_hours=0.02 |
+| i7_tml4 | completed | 4479134 | 1 | 12-27 19:26 |  | [i3_hist_i7_mc_tml_r4] done 1318/1318 failed=0 gpu_hours=0.03 |
+| i7_tml3 | completed | 4479134 | 1 | 12-27 19:42 |  | [i3_hist_i7_mc_tml_r3] done 1318/1318 failed=0 gpu_hours=0.02 |
+| i7_dory2 | completed | 4479134 | 1 | 12-27 19:53 |  | [i3_hist_i7_mc_dory_r2] done 1345/1345 failed=0 gpu_hours=0.06 |
 | ouro_read_r1 | queued |  |  |  |  |  |
 | ouro_read_r4 | queued |  |  |  |  |  |
-| ouro_p2 | queued |  |  |  |  |  |
-| ouro_p3 | queued |  |  |  |  |  |
+| ouro_p2 | queued (allocation ended, will relaunch) | 4479134 | 1 | 12-27 20:07 |  | [ouro gen syn p2] round B=27 maxlen=4477 143s 218 tok/s active=18 |
+| ouro_p3 | queued (allocation ended, will relaunch) | 4479136 | 1 | 12-27 20:48 |  | [ouro gen syn p3] round B=34 maxlen=2430 178s 259 tok/s active=41 |
 | i2aud_qwen | queued |  |  |  |  |  |
 | i2aud_glm | queued |  |  |  |  |  |
 
@@ -62,13 +62,23 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 
 | file | keys |
 |---|---|
+| bench_dory_p1 | 0 |
+| bench_dory_p2 | 0 |
 | bench_tml_p1 | 0 |
+| bench_tml_p2 | 0 |
+| bench_tml_p3 | 0 |
+| bench_tml_p4 | 0 |
+| bench_tml_p5 | 0 |
 | direct_dory_p1 | 8480 |
 | direct_dory_p4 | 8480 |
 | direct_tml_p1 | 8480 |
 | direct_tml_p5 | 8480 |
 | i3_hist_dory_r1 | 28198 |
 | i3_hist_dory_r4 | 28198 |
+| i3_hist_i7_mc_dory_r2 | 1345 |
+| i3_hist_i7_mc_tml_r2 | 1318 |
+| i3_hist_i7_mc_tml_r3 | 1318 |
+| i3_hist_i7_mc_tml_r4 | 1318 |
 | i3_hist_tml_r1 | 28106 |
 | i3_hist_tml_r5 | 28106 |
 | i3_i8_dory_r1 | 18745 |
@@ -88,31 +98,38 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | i5_i8_tml_r1 | 8100 |
 | i5_i8_tml_r5 | 8100 |
 | i6p_hist_dory_r1 | 2500 |
+| i6p_hist_dory_r4 | 2500 |
 | i6p_hist_tml_r1 | 2500 |
 | i6p_hist_tml_r5 | 2500 |
 | i8_dory_p1 | 2700 |
 | i8_dory_p4 | 2700 |
 | i8_tml_p1 | 2700 |
 | i8_tml_p5 | 2700 |
-| mc8192_dory_p1 | 391 |
+| mc8192_dory_p1 | 7500 |
+| mc8192_dory_p2 | 600 |
+| mc8192_dory_p4 | 6919 |
 | mc8192_tml_p1 | 7500 |
-| mc8192_tml_p5 | 4077 |
+| mc8192_tml_p2 | 600 |
+| mc8192_tml_p3 | 600 |
+| mc8192_tml_p4 | 600 |
+| mc8192_tml_p5 | 7500 |
 | ouro_logic_p1 | 300 |
 | ouro_logic_p4 | 300 |
-| ouro_nat_p1 | 55 |
+| ouro_nat_p1 | 300 |
+| ouro_nat_p4 | 153 |
 | ouro_syn_p1 | 400 |
-| ouro_syn_p4 | 64 |
+| ouro_syn_p2 | 366 |
+| ouro_syn_p3 | 151 |
+| ouro_syn_p4 | 400 |
 
 ## Allocations
 
 ```
-4479132 wtg_h200x1 RUNNING 9:20:29 2:39:31 gres/gpu:1
-4479133 wtg_h200x1 RUNNING 9:20:29 2:39:31 gres/gpu:1
-4479136 wtg_h200x2 RUNNING 8:22:21 3:37:39 gres/gpu:2
-4479134 wtg_h200x1 RUNNING 8:42:22 3:17:38 gres/gpu:1
-4479135 wtg_h200x1 RUNNING 8:42:22 3:17:38 gres/gpu:1
-4484848 wtgi_disp RUNNING 6:03:14 1-05:56:46 N/A
-4484752 cpu-workspace RUNNING 6:45:17 10-03:14:43 N/A
+4486148 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4486147 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4486146 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4484848 wtgi_disp RUNNING 9:47:51 1-02:12:09 N/A
+4484752 cpu-workspace RUNNING 10:29:54 9-23:30:06 N/A
 ```
 
 ## Resume

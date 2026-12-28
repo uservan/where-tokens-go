@@ -1,0 +1,13 @@
+set,step,measure,n,estimate,lo,hi,p,n_by_dataset,q_bh
+syn,1->2,correct,366,0.67973,0.63064,0.72663,0.0001,h2_bool:95;h2_modaff:81;h2_pointer:94;h2_swap:96,0.00017
+syn,1->2,log_gen,366,-1.29854,-1.37762,-1.21913,0.0001,h2_bool:95;h2_modaff:81;h2_pointer:94;h2_swap:96,0.00017
+syn,1->2,cap,366,-0.49124,-0.54676,-0.43429,0.0001,h2_bool:95;h2_modaff:81;h2_pointer:94;h2_swap:96,0.00017
+syn,1->2,coverage,366,0.29139,0.24876,0.33375,0.0001,h2_bool:95;h2_modaff:81;h2_pointer:94;h2_swap:96,0.00017
+syn,2->3,correct,151,0.21696,0.14873,0.28735,0.0001,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.00017
+syn,2->3,log_gen,151,-0.30196,-0.42577,-0.17765,0.0001,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.00017
+syn,2->3,cap,151,-0.15086,-0.20812,-0.09304,0.0001,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.00017
+syn,2->3,coverage,151,0.02006,-0.05079,0.09018,0.57164,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.62361
+syn,3->4,correct,151,-0.01039,-0.05674,0.03472,0.66103,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.66103
+syn,3->4,log_gen,151,-0.06015,-0.14927,0.03314,0.18708,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.28062
+syn,3->4,cap,151,-0.01045,-0.04432,0.02286,0.55734,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.62361
+syn,3->4,coverage,151,0.03138,-0.03814,0.10025,0.37236,h2_bool:36;h2_modaff:31;h2_pointer:44;h2_swap:40,0.49648
