@@ -85,6 +85,9 @@ def main():
     cuts = [int(x) for x in a.cuts.split(",")] if a.cuts else list(CUTS3 if a.task == "i3" else CUTS5)
     tag = f"{a.task}_{a.source}{'_' + a.subset if a.subset else ''}_{m}_r{R}"
     path = f"{GEN}/{tag}.jsonl"
+    if a.task in ("i5cue", "i5g256"):  # Phases J-L I-repair 3 readouts: written under outputs/phase_jkl (Phase I files untouched)
+        os.makedirs("outputs/phase_jkl/gen", exist_ok=True)
+        path = f"outputs/phase_jkl/gen/ir3_{tag}.jsonl"
     done = {r["key"] for r in load_jsonl(path)}
     seqs = {}
 
@@ -216,6 +219,18 @@ def main():
             assert base[:len(w["prompt_ids"])] == prompt(q) or w["src"] != "i8", "prompt ids changed"
         rec["survived"] = True
         rec["n_base"] = len(base)
+        if j["kind"] == "i5cue":  # I-repair 3: native close + answer cue, greedy 8 tokens (label read after the cue)
+            fr, out, oids = c.gen(base + c.enc(CLOSE[m] + CUE), 0, 8, temperature=0.0, top_p=1.0)
+            pred = extract(m, CLOSE[m] + CUE + out)
+            pick = mc_pick(pred, q["n_options"]) if pred is not None else None
+            return dict(rec, out=out, n_out=len(oids), finish=fr, pred=pick, valid=pick is not None, correct=pick == q["gold"],
+                        cue_ids=c.enc(CLOSE[m] + CUE))
+        if j["kind"] == "i5g256":  # I-repair 3: native close, greedy unconstrained 256 tokens
+            fr, out, oids = c.gen(base + c.enc(CLOSE[m]), 0, 256, temperature=0.0, top_p=1.0)
+            pred = extract(m, CLOSE[m] + out)
+            pick = mc_pick(pred, q["n_options"]) if pred is not None else None
+            return dict(rec, out=out, n_out=len(oids), finish=fr, pred=pick, valid=pick is not None, correct=pick == q["gold"],
+                        capped=fr == "length")
         if j["kind"] == "i5":
             fr, out, oids = c.gen(base + c.enc(CLOSE[m]), 0, 64, temperature=0.0, top_p=1.0)
             pred = extract(m, CLOSE[m] + out)

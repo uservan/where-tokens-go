@@ -324,6 +324,48 @@
     "jkl_j0_tml"
    ],
    "cmd": "bash script/run_hf.sh {gpu} jkl_sites_tml 'jkl_hf.py --model tml --task sites --limit 4' 'jkl_hf.py --model tml --task sites'"
+  },
+  {
+   "tag": "jkl_ir3_tml1",
+   "ngpu": 1,
+   "group": "phase_i",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 jkl_ir3_tml1 'i_read.py --task i5cue --source i8 --cuts 0,128,512,2048' 'i_read.py --task i5g256 --source i8 --cuts 0,128,512,2048'"
+  },
+  {
+   "tag": "jkl_ir3_tml5",
+   "ngpu": 1,
+   "group": "phase_i",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 jkl_ir3_tml5 'i_read.py --task i5cue --source i8 --cuts 0,128,512,2048' 'i_read.py --task i5g256 --source i8 --cuts 0,128,512,2048'"
+  },
+  {
+   "tag": "jkl_ir3_dory1",
+   "ngpu": 1,
+   "group": "phase_i",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 jkl_ir3_dory1 'i_read.py --task i5cue --source i8 --cuts 0,128,512,2048' 'i_read.py --task i5g256 --source i8 --cuts 0,128,512,2048'"
+  },
+  {
+   "tag": "jkl_ir3_dory4",
+   "ngpu": 1,
+   "group": "phase_i",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 jkl_ir3_dory4 'i_read.py --task i5cue --source i8 --cuts 0,128,512,2048' 'i_read.py --task i5g256 --source i8 --cuts 0,128,512,2048'"
   }
  ],
  "group_caps": {
