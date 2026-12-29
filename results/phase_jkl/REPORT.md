@@ -1,8 +1,8 @@
-# Phases J-L report — 2026-12-29 05:40 EST
+# Phases J-L report — 2026-12-29 09:46 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (71: Phase I repair + J-L): 65 completed, 3 queued, 3 running.
+**Run state.** Lanes (71: Phase I repair + J-L): 68 completed, 2 queued, 1 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
@@ -10,8 +10,8 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 |---|---|---|---|---|---|---|---|---|
 | L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
 | L1-Dory | available | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.0258 | serving runtime (validated) |
-| L2-TML | diagnostic (J0 gate failed on the HF intervention runtime) | 385 | -12.98002 | -26.55564 | 0.23905 | 0.05819 | 1.0 | HF local (J0 gate fail) |
-| L2-Dory | interim (L2 blind lanes still running; not a final result) | 443 | -1.77736 | -30.1369 | 27.01061 | 0.90381 | 1.0 | HF local (J0 gate pass) |
+| L2-TML | diagnostic (J0 gate failed on the HF intervention runtime) | 472 | -9.47741 | -22.09355 | 2.97631 | 0.14379 | 1.0 | HF local (J0 gate fail) |
+| L2-Dory | available | 550 | 0.02434 | -24.74074 | 24.61749 | 0.9992 | 1.0 | HF local (J0 gate pass) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
@@ -104,24 +104,24 @@ Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
 
 | model | split | measure | contrast | n | estimate | lo | hi | p | q_bh |
 |---|---|---|---|---|---|---|---|---|---|
-| tml | blind | fp_tokens | anchor_minus_control | 385 | -12.98002 | -26.55564 | 0.23905 | 0.05819 | 0.09208 |
-| tml | blind | fp_tokens | anchor_minus_identity | 385 | -9.1779 | -21.16255 | 2.64445 | 0.12889 | 0.19134 |
-| tml | blind | fp_tokens | control_minus_identity | 385 | 3.80212 | -9.60477 | 17.14527 | 0.58014 | 0.74589 |
-| tml | blind | correct | anchor_minus_control | 385 | 0.00279 | -0.00104 | 0.0073 | 0.20238 | 0.29143 |
-| tml | blind | correct | anchor_minus_identity | 385 | 0.00231 | -0.00119 | 0.00657 | 0.26297 | 0.36064 |
-| tml | blind | correct | control_minus_identity | 385 | -0.00048 | -0.00593 | 0.00466 | 0.86601 | 1.0 |
-| tml | blind | next_update_present | anchor_minus_control | 385 | 0.00285 | -0.01032 | 0.01672 | 0.67613 | 0.83216 |
-| tml | blind | next_update_present | anchor_minus_identity | 385 | -0.00462 | -0.0181 | 0.00923 | 0.49805 | 0.64612 |
-| tml | blind | next_update_present | control_minus_identity | 385 | -0.00747 | -0.01891 | 0.00363 | 0.19098 | 0.28062 |
-| tml | blind | capped | anchor_minus_control | 385 | -0.00168 | -0.00582 | 0.00156 | 0.39706 | 0.52941 |
-| tml | blind | capped | anchor_minus_identity | 385 | -0.00231 | -0.00657 | 0.00119 | 0.26297 | 0.36064 |
-| tml | blind | capped | control_minus_identity | 385 | -0.00064 | -0.00541 | 0.0042 | 0.80892 | 0.94703 |
-| tml | blind | n_wrong | anchor_minus_control | 385 | 0.06701 | -0.01511 | 0.15196 | 0.11099 | 0.17003 |
-| tml | blind | n_wrong | anchor_minus_identity | 385 | 0.06822 | 0.002 | 0.14257 | 0.05639 | 0.09022 |
-| tml | blind | n_wrong | control_minus_identity | 385 | 0.00121 | -0.05645 | 0.06075 | 0.97 | 1.0 |
-| tml | blind | n_suffix | anchor_minus_control | 385 | -10.96328 | -23.79002 | 1.86152 | 0.09359 | 0.14649 |
-| tml | blind | n_suffix | anchor_minus_identity | 385 | -9.1779 | -21.16255 | 2.64445 | 0.12889 | 0.19134 |
-| tml | blind | n_suffix | control_minus_identity | 385 | 1.78538 | -11.04488 | 14.44538 | 0.79032 | 0.93284 |
+| tml | blind | fp_tokens | anchor_minus_control | 472 | -9.47741 | -22.09355 | 2.97631 | 0.14379 | 0.22027 |
+| tml | blind | fp_tokens | anchor_minus_identity | 472 | -5.77962 | -17.18019 | 5.08731 | 0.30387 | 0.43757 |
+| tml | blind | fp_tokens | control_minus_identity | 472 | 3.69779 | -7.86029 | 15.71799 | 0.53605 | 0.72112 |
+| tml | blind | correct | anchor_minus_control | 472 | 0.00367 | -0.00076 | 0.00855 | 0.11389 | 0.17635 |
+| tml | blind | correct | anchor_minus_identity | 472 | 0.00157 | -0.00285 | 0.00671 | 0.54585 | 0.72112 |
+| tml | blind | correct | control_minus_identity | 472 | -0.0021 | -0.00798 | 0.00404 | 0.49055 | 0.67275 |
+| tml | blind | next_update_present | anchor_minus_control | 472 | 0.0002 | -0.01118 | 0.01182 | 0.9727 | 1.0 |
+| tml | blind | next_update_present | anchor_minus_identity | 472 | -2e-05 | -0.01175 | 0.01205 | 0.9981 | 1.0 |
+| tml | blind | next_update_present | control_minus_identity | 472 | -0.00022 | -0.00997 | 0.00965 | 0.9652 | 1.0 |
+| tml | blind | capped | anchor_minus_control | 472 | -0.00267 | -0.00692 | 0.00146 | 0.19638 | 0.29767 |
+| tml | blind | capped | anchor_minus_identity | 472 | -0.00157 | -0.00671 | 0.00285 | 0.54585 | 0.72112 |
+| tml | blind | capped | control_minus_identity | 472 | 0.00109 | -0.00481 | 0.00678 | 0.67743 | 0.86327 |
+| tml | blind | n_wrong | anchor_minus_control | 472 | 0.03094 | -0.0396 | 0.10182 | 0.39056 | 0.54078 |
+| tml | blind | n_wrong | anchor_minus_identity | 472 | 0.03366 | -0.02719 | 0.09925 | 0.29567 | 0.43445 |
+| tml | blind | n_wrong | control_minus_identity | 472 | 0.00272 | -0.05142 | 0.05565 | 0.91691 | 1.0 |
+| tml | blind | n_suffix | anchor_minus_control | 472 | -7.65584 | -19.72177 | 4.33507 | 0.21868 | 0.32464 |
+| tml | blind | n_suffix | anchor_minus_identity | 472 | -5.77962 | -17.18019 | 5.08731 | 0.30387 | 0.43757 |
+| tml | blind | n_suffix | control_minus_identity | 472 | 1.87622 | -9.17333 | 13.08641 | 0.74733 | 0.91979 |
 | tml | dev | fp_tokens | anchor_minus_control | 11 | -39.31818 | -39.31818 | -39.31818 | 0.0001 | 0.00016 |
 | tml | dev | fp_tokens | anchor_minus_identity | 11 | -37.45455 | -37.45455 | -37.45455 | 0.0001 | 0.00016 |
 | tml | dev | fp_tokens | control_minus_identity | 11 | 1.86364 | 1.86364 | 1.86364 | 0.0001 | 0.00016 |
@@ -140,24 +140,24 @@ Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
 | tml | dev | n_suffix | anchor_minus_control | 11 | -39.31818 | -39.31818 | -39.31818 | 0.0001 | 0.00016 |
 | tml | dev | n_suffix | anchor_minus_identity | 11 | -37.45455 | -37.45455 | -37.45455 | 0.0001 | 0.00016 |
 | tml | dev | n_suffix | control_minus_identity | 11 | 1.86364 | 1.86364 | 1.86364 | 0.0001 | 0.00016 |
-| dory | blind | fp_tokens | anchor_minus_control | 443 | -1.77736 | -30.1369 | 27.01061 | 0.90381 | 1.0 |
-| dory | blind | fp_tokens | anchor_minus_identity | 443 | 3.56799 | -21.95535 | 28.30312 | 0.78482 | 0.93284 |
-| dory | blind | fp_tokens | control_minus_identity | 443 | 5.34535 | -24.05389 | 35.97863 | 0.71423 | 0.86428 |
-| dory | blind | correct | anchor_minus_control | 443 | 0.00932 | -0.02703 | 0.04568 | 0.62274 | 0.77978 |
-| dory | blind | correct | anchor_minus_identity | 443 | -0.01543 | -0.05105 | 0.02042 | 0.40446 | 0.53433 |
-| dory | blind | correct | control_minus_identity | 443 | -0.02475 | -0.06603 | 0.01616 | 0.23588 | 0.32977 |
-| dory | blind | next_update_present | anchor_minus_control | 443 | 0.00498 | -0.00799 | 0.01759 | 0.45065 | 0.58994 |
-| dory | blind | next_update_present | anchor_minus_identity | 443 | 0.00604 | -0.00592 | 0.01849 | 0.33077 | 0.44515 |
-| dory | blind | next_update_present | control_minus_identity | 443 | 0.00105 | -0.01141 | 0.01407 | 0.86951 | 1.0 |
-| dory | blind | capped | anchor_minus_control | 443 | -0.00729 | -0.04376 | 0.02904 | 0.70323 | 0.85818 |
-| dory | blind | capped | anchor_minus_identity | 443 | 0.01819 | -0.01795 | 0.05411 | 0.32537 | 0.44201 |
-| dory | blind | capped | control_minus_identity | 443 | 0.02548 | -0.01558 | 0.06743 | 0.22668 | 0.32319 |
-| dory | blind | n_wrong | anchor_minus_control | 443 | 0.132 | -0.02736 | 0.29596 | 0.11279 | 0.17097 |
-| dory | blind | n_wrong | anchor_minus_identity | 443 | 0.0268 | -0.14921 | 0.20608 | 0.77582 | 0.93098 |
-| dory | blind | n_wrong | control_minus_identity | 443 | -0.1052 | -0.27049 | 0.05466 | 0.20048 | 0.29143 |
-| dory | blind | n_suffix | anchor_minus_control | 443 | -0.20599 | -28.51453 | 28.93174 | 0.9872 | 1.0 |
-| dory | blind | n_suffix | anchor_minus_identity | 443 | 6.70233 | -19.00598 | 31.60501 | 0.60904 | 0.77612 |
-| dory | blind | n_suffix | control_minus_identity | 443 | 6.90832 | -22.4968 | 37.64866 | 0.63454 | 0.7877 |
+| dory | blind | fp_tokens | anchor_minus_control | 550 | 0.02434 | -24.74074 | 24.61749 | 0.9992 | 1.0 |
+| dory | blind | fp_tokens | anchor_minus_identity | 550 | 2.34487 | -23.05695 | 26.90716 | 0.86111 | 1.0 |
+| dory | blind | fp_tokens | control_minus_identity | 550 | 2.32053 | -22.9649 | 27.95288 | 0.85661 | 1.0 |
+| dory | blind | correct | anchor_minus_control | 550 | 0.01037 | -0.02262 | 0.04302 | 0.53555 | 0.72112 |
+| dory | blind | correct | anchor_minus_identity | 550 | -0.00655 | -0.03866 | 0.0261 | 0.69383 | 0.8693 |
+| dory | blind | correct | control_minus_identity | 550 | -0.01693 | -0.05609 | 0.02161 | 0.38536 | 0.54078 |
+| dory | blind | next_update_present | anchor_minus_control | 550 | 0.00305 | -0.00827 | 0.01436 | 0.59134 | 0.77298 |
+| dory | blind | next_update_present | anchor_minus_identity | 550 | 0.00224 | -0.00846 | 0.01358 | 0.69423 | 0.8693 |
+| dory | blind | next_update_present | control_minus_identity | 550 | -0.00081 | -0.01175 | 0.01031 | 0.88631 | 1.0 |
+| dory | blind | capped | anchor_minus_control | 550 | -0.00884 | -0.04166 | 0.02414 | 0.59584 | 0.77298 |
+| dory | blind | capped | anchor_minus_identity | 550 | 0.00816 | -0.02475 | 0.04053 | 0.63034 | 0.81044 |
+| dory | blind | capped | control_minus_identity | 550 | 0.017 | -0.02202 | 0.05628 | 0.38736 | 0.54078 |
+| dory | blind | n_wrong | anchor_minus_control | 550 | 0.09291 | -0.05011 | 0.23808 | 0.20028 | 0.30042 |
+| dory | blind | n_wrong | anchor_minus_identity | 550 | 0.02179 | -0.13082 | 0.17525 | 0.78182 | 0.95409 |
+| dory | blind | n_wrong | control_minus_identity | 550 | -0.07112 | -0.21942 | 0.07121 | 0.34067 | 0.48571 |
+| dory | blind | n_suffix | anchor_minus_control | 550 | 0.92504 | -23.82652 | 25.72986 | 0.94441 | 1.0 |
+| dory | blind | n_suffix | anchor_minus_identity | 550 | 4.36305 | -21.29259 | 29.49719 | 0.74463 | 0.91979 |
+| dory | blind | n_suffix | control_minus_identity | 550 | 3.43801 | -21.9765 | 29.32476 | 0.79352 | 0.96023 |
 | dory | dev | fp_tokens | anchor_minus_control | 13 | -76.69231 | -76.69231 | -76.69231 | 0.0001 | 0.00016 |
 | dory | dev | fp_tokens | anchor_minus_identity | 13 | -117.61538 | -117.61538 | -117.61538 | 0.0001 | 0.00016 |
 | dory | dev | fp_tokens | control_minus_identity | 13 | -40.92308 | -40.92308 | -40.92308 | 0.0001 | 0.00016 |
@@ -173,18 +173,18 @@ Eligibility:
 
 | model | split | eligible | reason | n |
 |---|---|---|---|---|
-| tml | blind | False | next_update_before_prefix_end | 23 |
-| tml | blind | False | no_eligible_update | 24 |
-| tml | blind | False | no_matched_control | 156 |
-| tml | blind | True | ok | 385 |
+| tml | blind | False | next_update_before_prefix_end | 27 |
+| tml | blind | False | no_eligible_update | 27 |
+| tml | blind | False | no_matched_control | 193 |
+| tml | blind | True | ok | 472 |
 | tml | dev | False | no_eligible_update | 1 |
 | tml | dev | False | no_matched_control | 4 |
 | tml | dev | True | ok | 11 |
-| dory | blind | False | anchor_unmapped | 4 |
-| dory | blind | False | next_update_before_prefix_end | 68 |
-| dory | blind | False | no_eligible_update | 8 |
-| dory | blind | False | no_matched_control | 124 |
-| dory | blind | True | ok | 443 |
+| dory | blind | False | anchor_unmapped | 6 |
+| dory | blind | False | next_update_before_prefix_end | 82 |
+| dory | blind | False | no_eligible_update | 9 |
+| dory | blind | False | no_matched_control | 153 |
+| dory | blind | True | ok | 550 |
 | dory | dev | False | next_update_before_prefix_end | 1 |
 | dory | dev | False | no_matched_control | 2 |
 | dory | dev | True | ok | 13 |
