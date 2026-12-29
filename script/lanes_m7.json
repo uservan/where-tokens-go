@@ -1,0 +1,27 @@
+{
+ "lanes": [
+  {
+   "tag": "m7_w_dory4",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 m7_w_dory4 'm7_gen.py --limit 4' 'm7_gen.py'"
+  },
+  {
+   "tag": "m7_w_tml5",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 m7_w_tml5 'm7_gen.py --limit 4' 'm7_gen.py'"
+  }
+ ]
+}
