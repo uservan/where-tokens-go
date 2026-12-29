@@ -1,4 +1,4 @@
-# Phase I status — 2026-12-29 01:19 EST
+# Phase I status — 2026-12-29 01:34 EST
 
 Lanes: 33 completed / 0 running / 1 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
@@ -138,17 +138,17 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 4488676 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488080 wtg_i_h200x1 RUNNING 5:23:28 18:36:32 gres/gpu:1
-4488081 wtg_i_h200x1 RUNNING 5:23:28 18:36:32 gres/gpu:1
-4486146 wtg_i_h200x1 RUNNING 22:25:54 1:34:06 gres/gpu:1
-4486147 wtg_i_h200x1 RUNNING 22:25:54 1:34:06 gres/gpu:1
-4486148 wtg_i_h200x1 RUNNING 22:25:54 1:34:06 gres/gpu:1
-4487919 wtg_i_h200x1 RUNNING 20:19:44 3:40:16 gres/gpu:1
+4488080 wtg_i_h200x1 RUNNING 5:38:46 18:21:14 gres/gpu:1
+4488081 wtg_i_h200x1 RUNNING 5:38:46 18:21:14 gres/gpu:1
+4486146 wtg_i_h200x1 RUNNING 22:41:12 1:18:48 gres/gpu:1
+4486147 wtg_i_h200x1 RUNNING 22:41:12 1:18:48 gres/gpu:1
+4486148 wtg_i_h200x1 RUNNING 22:41:12 1:18:48 gres/gpu:1
+4487919 wtg_i_h200x1 RUNNING 20:35:02 3:24:58 gres/gpu:1
 4488168 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
 4488167 wtgi_disp PENDING 0:00 1-12:00:00 N/A
-4488067 wtgi_disp RUNNING 1-01:12:05 10:47:55 N/A
-4488166 wtgjkl_report RUNNING 20:20:44 15:39:16 N/A
-4484752 cpu-workspace RUNNING 1-14:24:04 8-19:35:56 N/A
+4488067 wtgi_disp RUNNING 1-01:27:23 10:32:37 N/A
+4488166 wtgjkl_report RUNNING 20:36:02 15:23:58 N/A
+4484752 cpu-workspace RUNNING 1-14:39:22 8-19:20:38 N/A
 4488103 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488107 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 ```
