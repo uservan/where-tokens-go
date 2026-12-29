@@ -1,0 +1,136 @@
+model,j0_gate,scope,writer,method,motion,interval,n,estimate,lo,hi,p,q_bh
+dory,pass,main,S,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.0736,0.06938,0.07768,0.0001,0.0001
+dory,pass,main,D,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.0655,0.06165,0.06939,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.06955,0.06607,0.07302,0.0001,0.0001
+dory,pass,main,S,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15412,-0.15783,-0.15043,0.0001,0.0001
+dory,pass,main,D,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15495,-0.15862,-0.15126,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15453,-0.1577,-0.1514,0.0001,0.0001
+dory,pass,main,S,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.16117,-0.16504,-0.15733,0.0001,0.0001
+dory,pass,main,D,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.16456,-0.16825,-0.16091,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.16286,-0.16611,-0.15962,0.0001,0.0001
+dory,pass,main,S,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.14736,-0.15109,-0.14367,0.0001,0.0001
+dory,pass,main,D,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.14683,-0.15034,-0.14332,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.1471,-0.15018,-0.14401,0.0001,0.0001
+dory,pass,main,S,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.15119,-0.15495,-0.14748,0.0001,0.0001
+dory,pass,main,D,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.15579,-0.1594,-0.15222,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.15349,-0.15665,-0.15038,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.46058,0.45775,0.46332,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.44257,0.43962,0.44553,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.45158,0.4492,0.45393,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32522,0.32171,0.3287,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32626,0.32264,0.32995,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32574,0.32287,0.32867,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.35828,0.35505,0.36147,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.35366,0.35044,0.35693,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.35597,0.35326,0.35864,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.3476,0.34442,0.35076,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.33863,0.33538,0.3419,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.34311,0.34045,0.34578,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,0.33362,0.33028,0.33695,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,0.33741,0.33406,0.34081,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,0.33551,0.33275,0.3383,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.04076,0.03646,0.04496,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.025,0.02109,0.02893,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.03288,0.02943,0.03629,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13426,-0.13831,-0.13023,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13719,-0.14126,-0.13311,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13573,-0.13909,-0.13234,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.14962,-0.15372,-0.14562,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.15726,-0.16133,-0.15313,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.15344,-0.15679,-0.14999,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.14101,-0.145,-0.13705,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.14701,-0.15085,-0.14306,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.14401,-0.14726,-0.14071,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.1495,-0.15349,-0.14562,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.15501,-0.15898,-0.151,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.15225,-0.15556,-0.14895,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.31652,0.30506,0.32758,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.25026,0.24261,0.25802,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.28339,0.27643,0.29036,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12132,-0.13738,-0.1048,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.29496,-0.30156,-0.28835,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.20814,-0.21733,-0.19893,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.31652,0.30506,0.32758,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.25026,0.24261,0.25802,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.28339,0.27643,0.29036,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,net_rel,matched (JS and motion both span S -> D),670,0.45797,0.44415,0.47136,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,net_rel,matched (JS and motion both span S -> D),670,0.46186,0.45428,0.46942,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,net_rel,matched (JS and motion both span S -> D),670,0.45991,0.45198,0.46766,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,path_rel,matched (JS and motion both span S -> D),670,0.39834,0.38399,0.41238,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,path_rel,matched (JS and motion both span S -> D),670,0.33189,0.32331,0.34037,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,path_rel,matched (JS and motion both span S -> D),670,0.36512,0.35671,0.37328,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.32881,0.31954,0.33829,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.32074,0.31415,0.3273,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.32477,0.31875,0.33087,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.13149,-0.14149,-0.12171,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.1284,-0.13459,-0.12222,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12994,-0.13624,-0.12364,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.32881,0.31954,0.33829,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.32074,0.31415,0.3273,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.32477,0.31875,0.33087,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),670,0.55087,0.5406,0.56129,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),670,0.56762,0.56107,0.57411,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),670,0.55925,0.55289,0.56545,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),670,0.52318,0.51248,0.53346,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),670,0.52349,0.51683,0.53004,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),670,0.52334,0.51698,0.52958,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.31624,0.30477,0.3273,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.25001,0.24237,0.25781,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),670,0.28312,0.27616,0.29008,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12165,-0.13774,-0.10511,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.2953,-0.3019,-0.28868,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.20847,-0.21768,-0.19925,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.31624,0.30477,0.3273,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.25001,0.24237,0.25781,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),670,0.28312,0.27616,0.29008,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),670,0.45775,0.44392,0.47114,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),670,0.46165,0.45406,0.46922,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),670,0.4597,0.45176,0.46745,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),670,0.39811,0.38376,0.41216,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),670,0.33166,0.32307,0.34016,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),670,0.36489,0.35647,0.37305,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.26955,0.26368,0.27513,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.27978,0.27469,0.2848,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.27467,0.2705,0.27873,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.34552,-0.34981,-0.34128,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.32212,-0.32614,-0.31822,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.33382,-0.33719,-0.33051,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.24902,-0.25431,-0.24391,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.23692,-0.24155,-0.23226,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.24297,-0.24691,-0.23919,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.25595,-0.26117,-0.25091,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.24392,-0.24847,-0.23931,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,net_rel,matched (JS and motion both span S -> D),1769,-0.24993,-0.25384,-0.24619,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.40668,-0.41078,-0.40261,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.38513,-0.38895,-0.38143,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,path_rel,matched (JS and motion both span S -> D),1769,-0.39591,-0.39911,-0.39272,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.44219,0.43687,0.44729,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.41097,0.40615,0.41581,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.42658,0.42266,0.43046,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06108,-0.06637,-0.05571,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06888,-0.07373,-0.06394,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06498,-0.06894,-0.0609,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.08861,0.08276,0.09431,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.07005,0.06479,0.07525,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,0.07933,0.075,0.08356,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.08106,0.07522,0.08674,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.06293,0.05764,0.06812,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,net_rel,matched (JS and motion both span S -> D),1769,0.072,0.06766,0.07624,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,-0.0905,-0.09593,-0.08508,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,-0.0991,-0.1039,-0.09421,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,path_rel,matched (JS and motion both span S -> D),1769,-0.0948,-0.09887,-0.09066,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.21237,0.20602,0.21854,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.21343,0.20774,0.2191,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,final_cosdist_SD,matched (JS and motion both span S -> D),1769,0.2129,0.2083,0.21749,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.39789,-0.4023,-0.39354,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.38264,-0.38685,-0.37847,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,lastpass_cosdist,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.39027,-0.39377,-0.38681,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.28422,-0.2898,-0.27883,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.27978,-0.28495,-0.27469,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,loopend_cosdist_1D,matched (JS and motion both span S -> D),1769,-0.282,-0.2863,-0.27786,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.29026,-0.29574,-0.28498,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.28577,-0.29088,-0.28073,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,net_rel,matched (JS and motion both span S -> D),1769,-0.28802,-0.29226,-0.28397,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.44845,-0.4527,-0.44419,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.43558,-0.4396,-0.43155,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,path_rel,matched (JS and motion both span S -> D),1769,-0.44202,-0.44536,-0.43869,0.0001,0.0001

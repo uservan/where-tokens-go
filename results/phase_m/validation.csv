@@ -1,0 +1,2 @@
+lane,phase,model,check,dtype,n,mid_layer,max_identity_abs_logit,max_oneshot_vs_chunked,max_batch_vs_single,median_rollback_abs_logit,prior_positions_identical,upstream_unchanged,downstream_changed,decode_native_eq_identity,gate_pass
+m7,M7,dory,determinism_integrity_gate,fp32,8,17,0.0,5.638599395751953e-05,3.0517578125e-05,1.4023250341415405,True,True,True,True,True

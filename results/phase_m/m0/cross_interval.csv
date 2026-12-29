@@ -1,0 +1,91 @@
+model,j0_gate,scope,writer,method,motion,interval,n,estimate,lo,hi,p,q_bh
+dory,pass,main,S,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.16488,-0.16859,-0.16114,0.0001,0.0001
+dory,pass,main,D,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.1682,-0.17186,-0.16466,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.16654,-0.16974,-0.16339,0.0001,0.0001
+dory,pass,main,S,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.14339,-0.14729,-0.13953,0.0001,0.0001
+dory,pass,main,D,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.14852,-0.15226,-0.14477,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.14596,-0.14924,-0.14268,0.0001,0.0001
+dory,pass,main,S,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15412,-0.15783,-0.15043,0.0001,0.0001
+dory,pass,main,D,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15495,-0.15862,-0.15126,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15453,-0.1577,-0.1514,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.33008,0.32675,0.33339,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32903,0.32571,0.33239,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32956,0.32681,0.33231,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.35023,0.34688,0.35359,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.34925,0.34586,0.35271,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.34974,0.34694,0.35255,0.0001,0.0001
+dory,pass,main,S,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32522,0.32171,0.3287,0.0001,0.0001
+dory,pass,main,D,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32626,0.32264,0.32995,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,0.32574,0.32287,0.32867,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.15887,-0.16285,-0.155,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.16538,-0.1693,-0.16136,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.16213,-0.16536,-0.15879,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13396,-0.13815,-0.12989,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.14064,-0.14469,-0.13655,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.1373,-0.14073,-0.1339,0.0001,0.0001
+dory,pass,main,S,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13426,-0.13831,-0.13023,0.0001,0.0001
+dory,pass,main,D,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13719,-0.14126,-0.13311,0.0001,0.0001
+dory,pass,main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.13573,-0.13909,-0.13234,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.37453,0.36148,0.38718,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.35107,0.34333,0.35875,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.3628,0.35518,0.37025,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.12043,0.10791,0.13308,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.05703,-0.06447,-0.04956,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.0317,0.02408,0.03919,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12132,-0.13738,-0.1048,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.29496,-0.30156,-0.28835,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.20814,-0.21733,-0.19893,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.50489,0.49453,0.51462,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.55003,0.54472,0.55529,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.52746,0.5217,0.53304,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.08345,0.07353,0.09353,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.05305,0.04668,0.05942,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.06825,0.06189,0.07456,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.13149,-0.14149,-0.12171,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.1284,-0.13459,-0.12222,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12994,-0.13624,-0.12364,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.37432,0.36124,0.38698,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.35094,0.34321,0.35861,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.36263,0.35501,0.37009,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.12013,0.10763,0.13276,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.05736,-0.06481,-0.0499,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,0.03138,0.02374,0.03888,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.12165,-0.13774,-0.10511,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.2953,-0.3019,-0.28868,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",670,-0.20847,-0.21768,-0.19925,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.43639,-0.44047,-0.43242,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.41955,-0.42317,-0.41598,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.42797,-0.43105,-0.42491,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.34507,-0.34911,-0.34107,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.32522,-0.3289,-0.32155,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.33514,-0.33826,-0.33199,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.35562,-0.35987,-0.35138,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.33392,-0.33784,-0.33005,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.34477,-0.34808,-0.34147,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.34552,-0.34981,-0.34128,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.32212,-0.32614,-0.31822,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.33382,-0.33719,-0.33051,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.07435,-0.07976,-0.06893,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.08536,-0.09027,-0.08038,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.07985,-0.08387,-0.07576,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.05404,-0.05949,-0.04859,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06342,-0.06821,-0.05862,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.05873,-0.06276,-0.05465,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.07151,-0.07678,-0.06621,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.08164,-0.08646,-0.07671,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.07657,-0.08051,-0.07254,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_no_low_entropy,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06108,-0.06637,-0.05571,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_no_low_entropy,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06888,-0.07373,-0.06394,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_no_low_entropy,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.06498,-0.06894,-0.0609,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.46526,-0.4696,-0.46104,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.45605,-0.46015,-0.45206,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p12,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.46066,-0.46406,-0.45738,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.38971,-0.39403,-0.3854,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.3784,-0.38231,-0.37442,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p23,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.38405,-0.38739,-0.38076,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.40863,-0.41304,-0.40427,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.39533,-0.39945,-0.39119,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p34,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.40198,-0.40542,-0.39853,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,tie_aware_js_ge_1e-7,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.39789,-0.4023,-0.39354,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,tie_aware_js_ge_1e-7,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.38264,-0.38685,-0.37847,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,tie_aware_js_ge_1e-7,adj_cosdist_p45,"cross-interval (JS spans S -> D, motion one adjacent pass)",1769,-0.39027,-0.39377,-0.38681,0.0001,0.0001

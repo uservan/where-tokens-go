@@ -1,0 +1,28 @@
+model,j0_gate,scope,writer,measure,n,estimate,lo,hi,p,q_bh
+dory,pass,main,S,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,D,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,equal_writer,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,S,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,D,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,equal_writer,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+dory,pass,main,S,sqrt_d_from_path_median,1769,50.59644,50.59644,50.59644,0.0001,0.0001
+dory,pass,main,D,sqrt_d_from_path_median,1769,50.59644,50.59644,50.59644,0.0001,0.0001
+dory,pass,main,equal_writer,sqrt_d_from_path_median,1769,50.59644,50.59644,50.59644,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,adj_recovery_abs_err_max,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,adj_recovery_abs_err_max,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,adj_recovery_abs_err_max,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,adj_recovery_abs_err_median,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,adj_recovery_abs_err_median,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,adj_recovery_abs_err_median,670,0.0,0.0,0.0,0.0001,0.0001
+ouro,pass,exploratory (Ouro),S,sqrt_d_from_path_median,670,45.25483,45.25483,45.25483,0.0001,0.0001
+ouro,pass,exploratory (Ouro),D,sqrt_d_from_path_median,670,45.25483,45.25483,45.25483,0.0001,0.0001
+ouro,pass,exploratory (Ouro),equal_writer,sqrt_d_from_path_median,670,45.25483,45.25483,45.25483,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,adj_recovery_abs_err_max,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,adj_recovery_abs_err_median,1769,0.0,0.0,0.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,S,sqrt_d_from_path_median,1769,48.0,48.0,48.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,D,sqrt_d_from_path_median,1769,48.0,48.0,48.0,0.0001,0.0001
+tml,fail (diagnostic: TML HF runtime failed J0),main,equal_writer,sqrt_d_from_path_median,1769,48.0,48.0,48.0,0.0001,0.0001
