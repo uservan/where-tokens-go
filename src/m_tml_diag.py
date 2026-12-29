@@ -146,6 +146,11 @@ def task_determinism(a):
     T = [T[int(i * (len(T) - 1) / max(1, n - 1))] for i in range(n)]
     S, D = SD["tml"]
     out = []
+    srv_index = {}
+    for P_ in (S, D):
+        for l in open(f"{OUT}/j1s/tml_r{P_}/index.jsonl"):
+            r_ = json.loads(l)
+            srv_index[(P_, r_["qid"], r_["writer"], r_["seed"], r_["role"])] = f"{OUT}/j1s/tml_r{P_}/{r_['file']}"
 
     def run(ids, P, chunk):
         rec.clear()
@@ -174,6 +179,32 @@ def task_determinism(a):
             Hd, Ld, rd = run(alt, P, len(alt))
             la, lb, lc = R.logp(Ha[n0 - 1:-1]), R.logp(Hb[n0 - 1:-1]), R.logp(Hc[n0 - 1:-1])
             tgt = torch.as_tensor(ids[n0:], device=la.device)[:, None]
+            # serving reference (j1s) for this trace: which HF path matches it better?
+            sv = {}
+            sp = srv_index.get((P, t["qid"], t["writer"], t["seed"], t["role"]))
+            if sp:
+                z = np.load(sp)
+                for nm, lx in (("oneshot", la), ("chunk", lc)):
+                    st = margin_stats(lx.gather(1, tgt)[:, 0].cpu().numpy(), lx.argmax(1).cpu().numpy(),
+                                      np.zeros(len(tgt), np.float32), z["lp"], z["top_ids"], z["top_lp"])
+                    sv[f"srv_top1_agree_{nm}"] = float(st["agree"].mean())
+                    sv[f"srv_lp_err_median_{nm}"] = float(np.median(st["err"]))
+                    sv[f"srv_lp_err_p95_{nm}"] = float(np.percentile(st["err"], 95))
+            # one-shot vs chunked error by offset after the last chunk boundary (prediction position q = n0-1+i)
+            dl = (la.gather(1, tgt) - lc.gather(1, tgt)).abs()[:, 0].cpu().numpy()
+            dtop = (la.argmax(1) != lc.argmax(1)).cpu().numpy()
+            q = np.arange(n0 - 1, n0 - 1 + len(dl))
+            off = q % J.CHUNK
+            chunk_i = q // J.CHUNK
+            by_off = {}
+            for lo, hi in ((0, 16), (16, 128), (128, 512), (512, 2048)):
+                mm = (chunk_i >= 1) & (off >= lo) & (off < hi)
+                if mm.any():
+                    by_off[f"{lo}-{hi}"] = dict(n=int(mm.sum()), lp_diff_mean=float(dl[mm].mean()),
+                                                top1_flip=float(dtop[mm].mean()))
+            mm = chunk_i == 0
+            by_off["first_chunk"] = dict(n=int(mm.sum()), lp_diff_mean=float(dl[mm].mean()) if mm.any() else None,
+                                         top1_flip=float(dtop[mm].mean()) if mm.any() else None)
             f_rep, n_rep, m_rep = route_cmp(ra, rb)
             f_fut, n_fut, m_fut = route_cmp(ra, rd, upto=len(ids) - 8)
             nrm = Ha.norm(dim=-1).mean()
@@ -191,8 +222,8 @@ def task_determinism(a):
                             if len(rc) == len(ra) else None, route_calls=len(ra), route_tokens=n_rep,
                             route_flip_margin_median_repeat=float(np.median(m_rep)) if m_rep else None,
                             route_flip_margin_median_future=float(np.median(m_fut)) if m_fut else None,
-                            loop_end=per_pass))
-            print(json.dumps({k: v for k, v in out[-1].items() if k != "loop_end"}), flush=True)
+                            loop_end=per_pass, chunk_err_by_offset=by_off, **sv))
+            print(json.dumps({k: v for k, v in out[-1].items() if k not in ("loop_end",)}), flush=True)
             del Ha, Hb, Hc, Hd, La, Lb, Lc, Ld
             torch.cuda.empty_cache()
     os.makedirs(MOUT, exist_ok=True)

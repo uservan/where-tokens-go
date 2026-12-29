@@ -17,8 +17,7 @@
    "ngpu": 1,
    "group": "m_tml",
    "types": [
-    "h200",
-    "h100"
+    "h200"
    ],
    "after": [],
    "prio": 2,
@@ -43,8 +42,7 @@
    "ngpu": 1,
    "group": "m_tml",
    "types": [
-    "h200",
-    "h100"
+    "h200"
    ],
    "after": [],
    "prio": 2,
@@ -80,8 +78,7 @@
    "ngpu": 1,
    "group": "m_tml",
    "types": [
-    "h200",
-    "h100"
+    "h200"
    ],
    "after": [],
    "prio": 2,
@@ -99,6 +96,19 @@
    "prio": 2,
    "scope": "Phase M lane B: TML J0 fp32 with Hub kernels disabled -> outputs/phase_jkl/j0/tml_fp32_nokernels.json",
    "cmd": "USE_HUB_KERNELS=NO JKL_J0_TAG=_nokernels JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_j0_tml_fp32_nok 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'"
+  },
+  {
+   "tag": "m_tml_det_bf16b",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: bf16 one-shot vs chunked vs serving reference; chunk error by boundary offset",
+   "cmd": "bash script/run_hf.sh {gpu} m_tml_det_bf16b 'm_tml_diag.py --task determinism --n 2 --max_len 12000' 'm_tml_diag.py --task determinism --n 12 --max_len 12000'"
   }
  ]
 }
