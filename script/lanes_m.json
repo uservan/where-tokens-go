@@ -1,0 +1,120 @@
+{
+ "lanes": [
+  {
+   "tag": "m_gate_dory",
+   "ngpu": 1,
+   "group": "m_dory",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_gate_dory 'm1_capture.py --model dory --task gate --n_gate 8' 'm1_capture.py --model dory --task gate'"
+  },
+  {
+   "tag": "m_gate_ouro",
+   "ngpu": 1,
+   "group": "m_ouro",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m_gate_ouro 'm1_capture.py --model ouro --task gate --n_gate 8' 'm1_capture.py --model ouro --task gate'"
+  },
+  {
+   "tag": "m1_dory_s0",
+   "ngpu": 1,
+   "group": "m_dory",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_dory"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m1_dory_s0 'm1_capture.py --model dory --task capture --shard 0/2 --limit 8' 'm1_capture.py --model dory --task capture --shard 0/2'"
+  },
+  {
+   "tag": "m1_dory_s1",
+   "ngpu": 1,
+   "group": "m_dory",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_dory"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m1_dory_s1 'm1_capture.py --model dory --task capture --shard 1/2 --limit 8' 'm1_capture.py --model dory --task capture --shard 1/2'"
+  },
+  {
+   "tag": "m6_dory",
+   "ngpu": 1,
+   "group": "m_dory",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_dory"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m6_dory 'm1_capture.py --model dory --task m6 --limit 4' 'm1_capture.py --model dory --task m6'"
+  },
+  {
+   "tag": "m1_ouro_s0",
+   "ngpu": 1,
+   "group": "m_ouro",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_ouro"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m1_ouro_s0 'm1_capture.py --model ouro --task capture --shard 0/2 --limit 8' 'm1_capture.py --model ouro --task capture --shard 0/2'"
+  },
+  {
+   "tag": "m1_ouro_s1",
+   "ngpu": 1,
+   "group": "m_ouro",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_ouro"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m1_ouro_s1 'm1_capture.py --model ouro --task capture --shard 1/2 --limit 8' 'm1_capture.py --model ouro --task capture --shard 1/2'"
+  },
+  {
+   "tag": "m6_ouro",
+   "ngpu": 1,
+   "group": "m_ouro",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_ouro"
+   ],
+   "prio": 3,
+   "scope": "Phase M lane C (hooks, M1 capture, M6)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m6_ouro 'm1_capture.py --model ouro --task m6 --limit 4' 'm1_capture.py --model ouro --task m6'"
+  }
+ ]
+}
