@@ -240,9 +240,36 @@ def writer_rows(m):
     return {r["qid"]: r for r in load_jsonl(f"{GEN}/m7w_{m}_p{D}.jsonl")}
 
 
-def _answer_visible(text):
-    t = text.lower()
-    return "\\boxed" in text or "answer is" in t or "final answer" in t
+_ANS_RX = None
+_HEDGE = ("likely", "maybe", "probably", "perhaps", "?", " just ", "put ", "format", "e.g", "example", "or include",
+          "or with", "should be", "need produce", "need provide", "something like")
+
+
+def _answer_hits(text):
+    import re
+    global _ANS_RX
+    if _ANS_RX is None:
+        _ANS_RX = re.compile(r"\\boxed\{\s*(\\text\{)?\s*\(?[A-J]\)?|(?i:answer is|final answer)\s*[:=]?\s*(?i:option\s*)?\(?[A-J]\b")
+    return list(_ANS_RX.finditer(text))
+
+
+def _answer_visible(text, raw=False):
+    """an explicit (committed) answer: an option letter inside \\boxed{...} or after 'answer is' / 'final answer'.
+    Restating the instruction ('put the letter in \\boxed{}') has no letter and never matches. Unless raw, a match
+    in the opening paragraph (before the first blank line) or inside a hedged format-planning sentence ('final likely just \\boxed{B}?', 'maybe with ...') is not an answer:
+    the sentence around the match (from the previous sentence break to the next) is checked for hedge words."""
+    para = text.find("\n\n")  # Dory plans the output format in its opening paragraph, before solving anything
+    for mt in _answer_hits(text):
+        if raw:
+            return True
+        if para < 0 or mt.start() < para:
+            continue
+        a = max(text.rfind(c, 0, mt.start()) for c in ".\n!") + 1
+        bs = [k for k in (text.find(c, mt.end()) for c in ".\n!") if k >= 0]
+        sent = " " + text[a:min(bs) + 1 if bs else len(text)].lower() + " "
+        if not any(h in sent for h in _HEDGE):
+            return True
+    return False
 
 
 def site_synth(m, tok, r, q):
@@ -301,7 +328,7 @@ def site_synth(m, tok, r, q):
             cands.append((dist, sp))
     ordinary = min(cands)[1][1] if cands else None
     return dict(j=j, prefix_end=pend, nh=nh, anchor=list(an), ordinary_end=ordinary, next_update_tok=nxt_tok,
-                remaining_steps=Lc - j)
+                remaining_steps=Lc - j, answer_visible_raw=_answer_visible(tok.decode(rids[:pend], skip_special_tokens=False), raw=True))
 
 
 def site_natural(m, tok, r):
@@ -310,7 +337,8 @@ def site_natural(m, tok, r):
         return dict(reason="closed_before_cut")
     if _answer_visible(tok.decode(r["ids"][nh:nh + NAT_CUT], skip_special_tokens=False)):
         return dict(reason="answer_visible")
-    return dict(prefix_end=NAT_CUT, nh=nh)
+    return dict(prefix_end=NAT_CUT, nh=nh,
+                answer_visible_raw=_answer_visible(tok.decode(r["ids"][nh:nh + NAT_CUT], skip_special_tokens=False), raw=True))
 
 
 def build_sites(m, tok):

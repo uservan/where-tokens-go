@@ -54,10 +54,11 @@
   }
  },
  "eligibility": {
-  "synthetic": "end of the first solver-verified non-final update (H1 parser) of step j <= L//2 with L-j >= 2 in the D-writer trace; prefix free of \\boxed / 'answer is' / 'final answer'; decided once from the writer trace before any suffix generation (outputs/phase_m/manifest/m7_sites_{m}.jsonl); never conditioned on final success",
+  "synthetic": "end of the first solver-verified non-final update (H1 parser) of step j <= L//2 with L-j >= 2 in the D-writer trace; prefix without an explicit answer (explicit_answer_rule); decided once from the writer trace before any suffix generation (outputs/phase_m/manifest/m7_sites_{m}.jsonl); never conditioned on final success",
   "natural": "256 reasoning tokens, writer still live (no end-of-reasoning before), no visible answer in those tokens",
   "ordinary_site": "end of the matched non-update segment of the same trace (L2 calipers: length ratio [0.5, 2], same digit type, <= 512 tokens away, before the next update)",
-  "donor": "hash-chosen eligible prefix of the same family, different base and length"
+  "donor": "hash-chosen eligible prefix of the same family, different base and length",
+  "explicit_answer_rule": "explicit (committed) answer = an option letter inside \\boxed{...} or after 'answer is' / 'final answer'; matches in the opening paragraph (before the first blank line) or inside a hedged format-planning sentence (likely / maybe / probably / perhaps / ? / just / put / format / e.g. / example / should be / need produce / need provide / something like) are ignored (Dory plans its output format, e.g. 'final likely just \\boxed{B}?', before solving). The raw flag (any match) is stored per site for a sensitivity analysis."
  },
  "intervention": {
   "site": "last prefix position",
@@ -180,5 +181,6 @@
  "budget": {
   "first_wave_gpu_hours_m7_dory_forecast": 30,
   "share": "M7 lanes prio 2 (B) / 3 (C, N, L) to hold >= 40% of the Phase M envelope"
- }
+ },
+ "amended": "2026-12-29 13:40 EST: explicit-answer rule refined on writer text only (no suffix generated, no outcome seen)"
 }
