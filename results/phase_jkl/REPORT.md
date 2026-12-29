@@ -1,8 +1,8 @@
-# Phases J-L report — 2026-12-29 16:16 EST
+# Phases J-L report — 2026-12-29 17:08 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (71: Phase I repair + J-L): 68 completed, 2 queued, 1 running.
+**Run state.** Lanes (71: Phase I repair + J-L): 69 completed, 2 queued.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 

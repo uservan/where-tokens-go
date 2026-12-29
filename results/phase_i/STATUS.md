@@ -1,4 +1,4 @@
-# Phase I status — 2026-12-29 13:52 EST
+# Phase I status — 2026-12-29 17:08 EST
 
 Lanes: 33 completed / 0 running / 1 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
@@ -130,7 +130,6 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 ## Allocations
 
 ```
-4488084 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488088 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488428 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488430 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
@@ -139,19 +138,20 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4
-4488080 wtg_i_h200x1 RUNNING 17:56:50 6:03:10 gres/gpu:1
-4488081 wtg_i_h200x1 RUNNING 17:56:50 6:03:10 gres/gpu:1
+4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488084 wtg_i_h200x1 RUNNING 2:37:19 21:22:41 gres/gpu:1
+4488080 wtg_i_h200x1 RUNNING 21:12:46 2:47:14 gres/gpu:1
+4488081 wtg_i_h200x1 RUNNING 21:12:46 2:47:14 gres/gpu:1
 4496363 wtgm_report PENDING 0:00 1-12:00:00 N/A
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
 4495575 wtgi_disp PENDING 0:00 1-12:00:00 N/A
-4488168 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
-4488166 wtgjkl_report RUNNING 1-08:54:06 3:05:54 N/A
-4496339 wtgm_report RUNNING 3:25 1-11:56:35 N/A
-4488167 wtgi_disp RUNNING 1:44:31 1-10:15:29 N/A
-4484752 cpu-workspace RUNNING 2-02:57:26 8-07:02:34 N/A
+4488168 wtgjkl_report RUNNING 9:09 1-11:50:51 N/A
+4496339 wtgm_report RUNNING 3:19:21 1-08:40:39 N/A
+4488167 wtgi_disp RUNNING 5:00:27 1-06:59:33 N/A
+4484752 cpu-workspace RUNNING 2-06:13:22 8-03:46:38 N/A
 4488107 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488103 wtg_i_h100x1 RUNNING 11:12:07 12:47:53 gres/gpu:1
+4488103 wtg_i_h100x1 RUNNING 14:28:03 9:31:57 gres/gpu:1
 ```
 
 ## Resume
