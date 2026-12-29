@@ -1,0 +1,184 @@
+{
+ "phase": "M7",
+ "frozen": "2026-12-29 13:31 EST",
+ "base_code_revision": "ae96bbe35f4b14587cb100a68758eb3b04dad9b1",
+ "code": [
+  "src/m7_common.py",
+  "src/m7_panel.py",
+  "src/m7_gen.py",
+  "src/m7_run.py",
+  "src/m7_stats.py",
+  "tests/test_m7.py",
+  "script/lanes_m7.json"
+ ],
+ "panel": {
+  "synthetic": {
+   "n": 800,
+   "per_cell": 50,
+   "blind": 641,
+   "dev": 159,
+   "generator": "h_tasks.make (unchanged Phase H generator), seeds 800001.., solver-verified worlds A/B",
+   "exclusions": "normalized problem or state trajectory in G2 / Phase H / JKL fresh synthetic; within-M7 duplicates",
+   "split": "20% dev / 80% blind by base-instance hash (m7syn_split)",
+   "sha": "bec994b5f7c4e02d"
+  },
+  "natural": {
+   "n": 299,
+   "target": {
+    "logiqa2": 100,
+    "reclor": 100,
+    "arlsat": 100,
+    "bbh_ld": 100
+   },
+   "shortfall": {
+    "arlsat": 1,
+    "bbh_ld": 100
+   },
+   "split": "20/80 by passage group (m7nat_split)",
+   "sha": "fae66e3d4495726b",
+   "note": "BBH logical deduction has no unused item left after Phases G-JKL; not replaced from other sets"
+  }
+ },
+ "writers": {
+  "depth": {
+   "dory": 4,
+   "tml": 5
+  },
+  "runtime": "serving runtime (vLLM Dory / SGLang TML), native template and effort",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "writer_seed": 13100,
+  "caps": {
+   "synthetic": 8192,
+   "natural": 1024
+  }
+ },
+ "eligibility": {
+  "synthetic": "end of the first solver-verified non-final update (H1 parser) of step j <= L//2 with L-j >= 2 in the D-writer trace; prefix free of \\boxed / 'answer is' / 'final answer'; decided once from the writer trace before any suffix generation (outputs/phase_m/manifest/m7_sites_{m}.jsonl); never conditioned on final success",
+  "natural": "256 reasoning tokens, writer still live (no end-of-reasoning before), no visible answer in those tokens",
+  "ordinary_site": "end of the matched non-update segment of the same trace (L2 calipers: length ratio [0.5, 2], same digit type, <= 512 tokens away, before the next update)",
+  "donor": "hash-chosen eligible prefix of the same family, different base and length"
+ },
+ "intervention": {
+  "site": "last prefix position",
+  "layer": {
+   "dory": {
+    "index": 17,
+    "core": [
+     8,
+     28
+    ],
+    "rule": "core start + (n_core - 1) // 2"
+   },
+   "tml": {
+    "index": 11,
+    "core": [
+     6,
+     18
+    ],
+    "rule": "core start + (n_core - 1) // 2"
+   }
+  },
+  "u": "h_last - h_first: residual output of that layer at the site on pass D and pass 1 of the same D forward",
+  "rollback": "h_last - alpha u at pass D, same forward; downstream layers, coda, head and their cache entries recomputed and kept for decoding; earlier layers / passes and positions < site unchanged by design (checked)",
+  "random": "h_last - alpha ||u|| r, r a fixed unit Gaussian direction per (item, row seed) from seeds 417001 / 417002",
+  "reverse": "native S run, pass-1 output at the same layer + alpha (h_D - h_S), h_D from a D forward of the identical prefix; norm-matched random injection",
+  "fixed_next": "rollback cache, first suffix token taken from the native row with the same seed"
+ },
+ "decoding": {
+  "T": 0.6,
+  "top_p": 0.95,
+  "stop": "EOS only (the boxed answer follows end-of-reasoning)",
+  "row_seeds": [
+   13101,
+   13102
+  ],
+  "common_random_numbers": "one generator per (item, row seed), shared across arms and caps",
+  "cap": 2048,
+  "cap_long": 4096
+ },
+ "backends": {
+  "dory": {
+   "runtime": "HF fp32",
+   "gate": "JKL J0 fp32 PASS on 100 traces (greedy .992/.991, median lp err .0022)",
+   "m7_gate": "m7_run --task det: identity max |dlogit| == 0, positions < site and upstream cache identical, downstream changed, native == identity decode; must pass before any block"
+  },
+  "tml": {
+   "runtime": "pending lane B",
+   "gate": "TML HF failed J0 in bf16 (greedy .979/.984) and fake-quant; M7 TML lanes held until lane B validates a backend; otherwise TML primaries unavailable (p = 1 in Holm)"
+  },
+  "ouro": "exploratory; no serving-runtime writer, not run in this wave"
+ },
+ "ordered_blocks": [
+  "dev pilot (4 items/shard)",
+  "B dev",
+  "B blind (primary)",
+  "C (frozen 25% subset m7_sub25, dev then blind)",
+  "N natural transfer",
+  "L cap 4096 on fixed 10% (m7_sub10)"
+ ],
+ "arms": {
+  "B": [
+   "native",
+   "identity",
+   "rollback (alpha 1)",
+   "random (norm-matched)",
+   "dev only: rollback_np, random_np (norm preserving)"
+  ],
+  "C": [
+   "native",
+   "rollback alpha .25/.5/.75/1",
+   "fixed_next",
+   "donor",
+   "ord_native",
+   "ord_rollback",
+   "S_native",
+   "S_inject alpha .5/1",
+   "S_random"
+  ],
+  "N": [
+   "native",
+   "identity",
+   "rollback",
+   "random"
+  ],
+  "L": [
+   "native",
+   "identity",
+   "rollback",
+   "random"
+  ]
+ },
+ "primaries": [
+  "M7-TML rollback - native",
+  "M7-TML rollback - random",
+  "M7-Dory rollback - native",
+  "M7-Dory rollback - random"
+ ],
+ "outcome": "failure-penalized suffix tokens: correct and finished within cap -> actual suffix length, else cap (2048); positive = more tokens under rollback",
+ "analysis": {
+  "unit": "item (seeds averaged)",
+  "weights": "equal across family x length cells (natural: datasets), items equal within cell",
+  "bootstrap": "cluster over base instances / passage groups jointly across arms, 10,000 draws, seed 417, centered two-sided plus-one p, 95% CI",
+  "multiplicity": "Holm over the four primaries (unavailable = p 1 for adjustment only); secondary BH within block",
+  "secondary": [
+   "success by 512/1024/2048",
+   "uncapped wrong",
+   "parse failure",
+   "capped",
+   "actual length",
+   "restatements",
+   "wrong steps",
+   "next update present",
+   "correct-pair lengths",
+   "norm change",
+   "first-token JS"
+  ],
+  "missing": "ineligible items reported with reasons (selection.csv); no replacement; no effect-dependent expansion",
+  "interpretation": "a rollback effect alone may be off-distribution damage: require direction specificity (rollback vs random), dose response and reverse evidence before asserting the update helps; nonsignificance is not equivalence"
+ },
+ "budget": {
+  "first_wave_gpu_hours_m7_dory_forecast": 30,
+  "share": "M7 lanes prio 2 (B) / 3 (C, N, L) to hold >= 40% of the Phase M envelope"
+ }
+}

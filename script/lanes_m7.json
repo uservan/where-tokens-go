@@ -22,6 +22,174 @@
    "prio": 2,
    "after": [],
    "cmd": "bash script/run_i.sh {gpu} {port} tml 5 m7_w_tml5 'm7_gen.py --limit 4' 'm7_gen.py'"
+  },
+  {
+   "tag": "m7_det_dory",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_w_dory4"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_det_dory 'm7_run.py --model dory --task sites' 'm7_run.py --model dory --task det'"
+  },
+  {
+   "tag": "m7_B_dory_s0",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_det_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'"
+  },
+  {
+   "tag": "m7_B_dory_s1",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_det_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'"
+  },
+  {
+   "tag": "m7_C_dory",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'"
+  },
+  {
+   "tag": "m7_N_dory",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_N_dory 'm7_run.py --model dory --task run --block N --split dev' 'm7_run.py --model dory --task run --block N --split blind'"
+  },
+  {
+   "tag": "m7_L_dory",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_L_dory 'm7_run.py --model dory --task run --block L --split dev' 'm7_run.py --model dory --task run --block L --split blind'"
+  },
+  {
+   "tag": "m7_det_tml",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_w_tml5"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_det_tml 'm7_run.py --model tml --task sites' 'm7_run.py --model tml --task det'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+  },
+  {
+   "tag": "m7_B_tml_s0",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_det_tml"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+  },
+  {
+   "tag": "m7_B_tml_s1",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "m7_det_tml"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+  },
+  {
+   "tag": "m7_C_tml",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_tml"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+  },
+  {
+   "tag": "m7_N_tml",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_tml"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+  },
+  {
+   "tag": "m7_L_tml",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "m7_det_tml"
+   ],
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev' 'm7_run.py --model tml --task run --block L --split blind'",
+   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
   }
  ]
 }
