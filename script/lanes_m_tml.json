@@ -102,13 +102,37 @@
    "ngpu": 1,
    "group": "m_tml",
    "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: bf16 one-shot vs chunked vs serving reference; chunk error by boundary offset",
+   "cmd": "bash script/run_hf.sh {gpu} m_tml_det_bf16b 'm_tml_diag.py --task determinism --n 2 --max_len 8000' 'm_tml_diag.py --task determinism --n 12 --max_len 8000'"
+  },
+  {
+   "tag": "m_tml_dump_bf16",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
     "h200",
     "h100"
    ],
    "after": [],
    "prio": 2,
-   "scope": "Phase M lane B: bf16 one-shot vs chunked vs serving reference; chunk error by boundary offset",
-   "cmd": "bash script/run_hf.sh {gpu} m_tml_det_bf16b 'm_tml_diag.py --task determinism --n 2 --max_len 12000' 'm_tml_diag.py --task determinism --n 12 --max_len 12000'"
+   "scope": "Phase M lane B: per-position HF outputs on 40 J0 traces for the precision cross-check",
+   "cmd": "bash script/run_hf.sh {gpu} m_tml_dump_bf16 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'"
+  },
+  {
+   "tag": "m_tml_dump_fp32",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: per-position HF outputs on 40 J0 traces for the precision cross-check",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_dump_fp32 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'"
   }
  ]
 }

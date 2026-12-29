@@ -311,6 +311,96 @@ def task_serve(a, rest):
     return 0
 
 
+def task_dump(a):
+    """GPU. Per-position HF outputs on the J0 traces (default chunked path, as every HF lane uses): emitted-token lp,
+    top-1, top-1 - top-2 margin. One file per dtype; compare dtypes / to serving with --task xcmp."""
+    import torch
+    sys.path.insert(0, "src")
+    import jkl_hf as J
+    from jkl_common import MAN, SD, load_jsonl
+    torch.set_grad_enabled(False)
+    dt = torch.float32 if os.environ.get("JKL_DTYPE") == "fp32" else torch.bfloat16
+    R = J.Runner("tml", dtype=dt)
+    T = [t for t in load_jsonl(f"{MAN}/discovery_traces_tml.jsonl") if J.j0_subset(t["qid"]) and t["role"] == "main"]
+    T.sort(key=lambda t: len(t["prompt_ids"]) + len(t["ids"]))
+    n = min(a.n, len(T))
+    T = [T[int(i * (len(T) - 1) / max(1, n - 1))] for i in range(n)]
+    tag = f"{'fp32' if dt == torch.float32 else 'bf16'}"
+    od = f"{MOUT}/dump_{tag}"
+    os.makedirs(od, exist_ok=True)
+    for t in T:
+        ids = t["prompt_ids"] + t["ids"]
+        n0 = len(t["prompt_ids"])
+        for P in SD["tml"]:
+            fn = f"{od}/{J.h256('m_tml_dump', t['qid'], t['writer'], t['seed'], t['role'], P)[:16]}.npz"
+            if os.path.exists(fn):
+                continue
+            H, _, _ = R.forward(ids, P)
+            L = R.logp(H[n0 - 1:-1].float())
+            tg = torch.as_tensor(ids[n0:], device=L.device)[:, None]
+            t2 = L.topk(2, dim=-1)
+            np.savez_compressed(fn, lp=L.gather(1, tg)[:, 0].cpu().numpy(), top1=t2.indices[:, 0].cpu().numpy(),
+                                gap=(t2.values[:, 0] - t2.values[:, 1]).cpu().numpy(),
+                                key=np.asarray([t["qid"], str(t["writer"]), str(t["seed"]), t["role"], str(P)]))
+            del H, L
+            torch.cuda.empty_cache()
+    print(f"[m_tml dump {tag}] {len(T)} traces", flush=True)
+    return 0
+
+
+def task_xcmp(a):
+    """CPU. HF bf16 vs HF fp32 (same implementation, precision only) and each vs serving, on identical positions."""
+    import glob
+    os.makedirs(RES, exist_ok=True)
+    srv = {}
+    for P in (1, 5):
+        for l in open(f"{OUT}/j1s/tml_r{P}/index.jsonl"):
+            r = json.loads(l)
+            srv[(r["qid"], str(r["writer"]), str(r["seed"]), r["role"], str(P))] = f"{OUT}/j1s/tml_r{P}/{r['file']}"
+    out = {}
+    for P in ("1", "5"):
+        acc = collections.defaultdict(list)
+        for fa in glob.glob(f"{MOUT}/dump_bf16/*.npz"):
+            fb = fa.replace("dump_bf16", "dump_fp32")
+            if not os.path.exists(fb):
+                continue
+            za, zb = np.load(fa), np.load(fb)
+            k = tuple(za["key"].tolist())
+            if k[4] != P or k not in srv:
+                continue
+            zs = np.load(srv[k])
+            n = min(len(za["lp"]), len(zb["lp"]), len(zs["lp"]))
+            sa = margin_stats(za["lp"], za["top1"], za["gap"], zs["lp"], zs["top_ids"], zs["top_lp"])
+            sb = margin_stats(zb["lp"], zb["top1"], zb["gap"], zs["lp"], zs["top_ids"], zs["top_lp"])
+            acc["bf16_fp32_agree"].append(za["top1"][:n] == zb["top1"][:n])
+            acc["bf16_fp32_err"].append(np.abs(za["lp"][:n] - zb["lp"][:n]))
+            acc["gap"].append(np.minimum(za["gap"][:n], zb["gap"][:n]))
+            acc["bf16_srv_agree"].append(sa["agree"])
+            acc["fp32_srv_agree"].append(sb["agree"])
+            acc["bf16_srv_err"].append(sa["err"])
+            acc["fp32_srv_err"].append(sb["err"])
+            # do the two precisions disagree with serving at the same positions?
+            acc["both_wrong"].append((~sa["agree"][:n]) & (~sb["agree"][:n]))
+            acc["any_wrong"].append((~sa["agree"][:n]) | (~sb["agree"][:n]))
+        if not acc:
+            continue
+        d = {k: np.concatenate(v) for k, v in acc.items()}
+        g = d["gap"]
+        out[f"P{P}"] = dict(n_positions=int(len(d["bf16_fp32_agree"])),
+                            hf_bf16_vs_hf_fp32_greedy=float(d["bf16_fp32_agree"].mean()),
+                            hf_bf16_vs_hf_fp32_lp_err_median=float(np.median(d["bf16_fp32_err"])),
+                            hf_bf16_vs_hf_fp32_lp_err_p95=float(np.percentile(d["bf16_fp32_err"], 95)),
+                            hf_bf16_vs_hf_fp32_greedy_margin_ge_0p1=float(d["bf16_fp32_agree"][g >= .1].mean()),
+                            hf_bf16_vs_serving_greedy=float(d["bf16_srv_agree"].mean()),
+                            hf_fp32_vs_serving_greedy=float(d["fp32_srv_agree"].mean()),
+                            hf_bf16_vs_serving_lp_err_median=float(np.median(d["bf16_srv_err"])),
+                            hf_fp32_vs_serving_lp_err_median=float(np.median(d["fp32_srv_err"])),
+                            serving_flip_shared_by_both_precisions=float(d["both_wrong"].sum() / max(d["any_wrong"].sum(), 1)))
+    json.dump(out, open(f"{RES}/precision_xcmp.json", "w"), indent=1)
+    print(json.dumps(out, indent=1))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True)
@@ -323,6 +413,10 @@ def main():
     a, rest = ap.parse_known_args()
     if a.task == "margin":
         return task_margin(a)
+    if a.task == "dump":
+        return task_dump(a)
+    if a.task == "xcmp":
+        return task_xcmp(a)
     if a.task == "serve":
         return task_serve(a, rest)
     if a.task == "determinism":

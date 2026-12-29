@@ -1,0 +1,32 @@
+{
+ "c1_vs_c32": {
+  "n_traces": 100,
+  "n_positions": 392864,
+  "greedy_agreement": 0.9989818359534088,
+  "lp_err_median": 2.2920314222574234e-05,
+  "lp_err_p95": 0.007904447615146637,
+  "lp_err_max": 0.39995574951171875,
+  "agreement_margin_ge_0p1": 0.9999973975953781,
+  "exact_lp_equal_frac": 0.2041826179033966
+ },
+ "c1_vs_j1s": {
+  "n_traces": 100,
+  "n_positions": 392864,
+  "greedy_agreement": 0.9989792905432924,
+  "lp_err_median": 2.3907865397632122e-05,
+  "lp_err_p95": 0.008096575736999512,
+  "lp_err_max": 0.43695640563964844,
+  "agreement_margin_ge_0p1": 0.9999973977849946,
+  "exact_lp_equal_frac": 0.20163466237680214
+ },
+ "c32_vs_j1s": {
+  "n_traces": 100,
+  "n_positions": 392864,
+  "greedy_agreement": 0.9989996538242242,
+  "lp_err_median": 2.0528677850961685e-05,
+  "lp_err_p95": 0.007920315489172935,
+  "lp_err_max": 0.3292865753173828,
+  "agreement_margin_ge_0p1": 1.0,
+  "exact_lp_equal_frac": 0.21192066465748963
+ }
+}
