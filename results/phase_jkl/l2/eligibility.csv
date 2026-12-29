@@ -1,8 +1,8 @@
 model,split,eligible,reason,n
-tml,blind,False,next_update_before_prefix_end,27
-tml,blind,False,no_eligible_update,27
-tml,blind,False,no_matched_control,201
-tml,blind,True,ok,500
+tml,blind,False,next_update_before_prefix_end,30
+tml,blind,False,no_eligible_update,31
+tml,blind,False,no_matched_control,213
+tml,blind,True,ok,526
 tml,dev,False,no_eligible_update,1
 tml,dev,False,no_matched_control,4
 tml,dev,True,ok,11
