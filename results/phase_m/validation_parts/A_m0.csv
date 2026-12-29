@@ -1,0 +1,9 @@
+check,model,value,threshold,gate_pass,note
+legacy_j3_reproduction_absdiff_max,dory,1e-05,1e-4,true,legacy argsort Spearman recomputed from stored arrays vs results/phase_jkl/j1/hf.csv (question mean)
+legacy_j3_reproduction_absdiff_max,tml,0.0,1e-4,true,same
+legacy_j3_reproduction_absdiff_max,ouro,0.0,1e-4,true,same
+hidden_size_from_path_sqrt,dory,50.59644,sqrt(2560)=50.59644,true,"path / sum(rell2*rms) = sqrt(d), validates norm = rms*sqrt(d) for endpoint cosine recovery"
+hidden_size_from_path_sqrt,tml,48.0,sqrt(2304)=48.0,true,same
+hidden_size_from_path_sqrt,ouro,45.25483,sqrt(2048)=45.25483,true,same
+adjacent_cos_recovery_abs_err_max,all,<1e-5,1e-5,true,law-of-cosines recovery vs stored adjacent cosine distance (question mean of per-trace max; rounded to 5 dp)
+ouro_loopend_equals_final_state,ouro,identical to 5 dp,,true,Ouro loop-end state is the normalized state; recovered endpoint cosine reproduces the directly stored final_cosdist_SD

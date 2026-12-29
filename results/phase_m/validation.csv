@@ -1,2 +1,10 @@
-lane,phase,model,check,dtype,n,mid_layer,max_identity_abs_logit,max_oneshot_vs_chunked,max_batch_vs_single,median_rollback_abs_logit,prior_positions_identical,upstream_unchanged,downstream_changed,decode_native_eq_identity,gate_pass
-m7,M7,dory,determinism_integrity_gate,fp32,8,17,0.0,5.638599395751953e-05,3.0517578125e-05,1.4023250341415405,True,True,True,True,True
+lane,check,model,value,threshold,gate_pass,note,phase,dtype,n,mid_layer,max_identity_abs_logit,max_oneshot_vs_chunked,max_batch_vs_single,median_rollback_abs_logit,prior_positions_identical,upstream_unchanged,downstream_changed,decode_native_eq_identity
+A_m0,legacy_j3_reproduction_absdiff_max,dory,1e-05,1e-4,true,legacy argsort Spearman recomputed from stored arrays vs results/phase_jkl/j1/hf.csv (question mean),,,,,,,,,,,,
+A_m0,legacy_j3_reproduction_absdiff_max,tml,0.0,1e-4,true,same,,,,,,,,,,,,
+A_m0,legacy_j3_reproduction_absdiff_max,ouro,0.0,1e-4,true,same,,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,dory,50.59644,sqrt(2560)=50.59644,true,"path / sum(rell2*rms) = sqrt(d), validates norm = rms*sqrt(d) for endpoint cosine recovery",,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,tml,48.0,sqrt(2304)=48.0,true,same,,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,ouro,45.25483,sqrt(2048)=45.25483,true,same,,,,,,,,,,,,
+A_m0,adjacent_cos_recovery_abs_err_max,all,<1e-5,1e-5,true,law-of-cosines recovery vs stored adjacent cosine distance (question mean of per-trace max; rounded to 5 dp),,,,,,,,,,,,
+A_m0,ouro_loopend_equals_final_state,ouro,identical to 5 dp,,true,Ouro loop-end state is the normalized state; recovered endpoint cosine reproduces the directly stored final_cosdist_SD,,,,,,,,,,,,
+m7,determinism_integrity_gate,dory,,,True,,M7,fp32,8,17,0.0,5.638599395751953e-05,3.0517578125e-05,1.4023250341415405,True,True,True,True

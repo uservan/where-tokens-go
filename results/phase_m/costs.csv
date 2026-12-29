@@ -29,11 +29,11 @@ m_tml_serve1,lanes_m_tml.json,,1,0.0,,,,
 m_tml_serve5,lanes_m_tml.json,,1,0.0,,,,
 m_tml_det_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
 m_j0_tml_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
-ALLOCATION wtg_i_h200x1,,4488080,1,,17.807,213.68,RUNNING,aisciit03
-ALLOCATION wtg_i_h200x1,,4488081,1,,17.807,213.68,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488080,1,,17.841,214.09,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488081,1,,17.841,214.09,RUNNING,aisciit03
 ALLOCATION wtg_i_h200x1,,4488084,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488088,0,,0.0,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h100x1,,4488103,1,,11.062,88.49,RUNNING,gput073
+ALLOCATION wtg_i_h100x1,,4488103,1,,11.096,88.76,RUNNING,gput073
 ALLOCATION wtg_i_h100x1,,4488107,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488428,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488429,0,,0.0,0.0,PENDING,None assigned
@@ -47,4 +47,4 @@ ALLOCATION wtgm_m0,,4496225,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496234,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496235,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496236,0,,0.0,1.34,COMPLETED,compt271
-ALLOCATION wtgm_report,,4496246,0,,0.0,0.0,RUNNING,compt377
+ALLOCATION wtgm_report,,4496246,0,,0.0,0.07,RUNNING,compt377
