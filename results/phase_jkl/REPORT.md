@@ -1,8 +1,8 @@
-# Phases J-L report — 2026-12-28 17:20 EST
+# Phases J-L report — 2026-12-28 21:28 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
-**Run state.** Lanes (64: Phase I repair + J-L): 51 completed, 6 queued, 7 running.
+**Run state.** Lanes (68: Phase I repair + J-L): 57 completed, 3 queued, 8 running.
 
 ## Primary tests (Holm over four; unavailable or untestable = p 1 for the adjustment only)
 
@@ -10,8 +10,8 @@ Question: do extra loops reduce the explicit cost of reaching a correct answer? 
 |---|---|---|---|---|---|---|---|---|
 | L1-TML | available | 713 | 0.12816 | 0.10313 | 0.15375 | 0.0001 | 0.0004 | serving runtime (validated) |
 | L1-Dory | available | 713 | 0.01407 | 0.00386 | 0.02472 | 0.0086 | 0.0258 | serving runtime (validated) |
-| L2-TML | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate fail) |
-| L2-Dory | unavailable (not yet run) | 0 |  |  |  |  | 1.0 | HF local (J0 gate pass) |
+| L2-TML | diagnostic (J0 gate failed on the HF intervention runtime) | 79 | -30.18891 | -64.8816 | -0.88932 | 0.06489 | 1.0 | HF local (J0 gate fail) |
+| L2-Dory | interim (L2 blind lanes still running; not a final result) | 136 | -48.17009 | -82.58878 | -12.23763 | 0.0053 | 1.0 | HF local (J0 gate pass) |
 
 ## J0 validation (per model x depth; reference = serving runtime)
 
@@ -99,48 +99,158 @@ Figure: [l1/success_vs_budget.png](l1/success_vs_budget.png)
 
 ## L2 historical-state intervention (fresh synthetic)
 
-_no rows yet_
+| model | split | measure | contrast | n | estimate | lo | hi | p | q_bh |
+|---|---|---|---|---|---|---|---|---|---|
+| tml | blind | fp_tokens | anchor_minus_control | 79 | -30.18891 | -64.8816 | -0.88932 | 0.06489 | 0.09535 |
+| tml | blind | fp_tokens | anchor_minus_identity | 79 | -3.68543 | -19.91621 | 11.75952 | 0.65163 | 0.79521 |
+| tml | blind | fp_tokens | control_minus_identity | 79 | 26.50348 | -3.38185 | 61.71623 | 0.10919 | 0.15882 |
+| tml | blind | correct | anchor_minus_control | 79 | 0.00769 | 0.0 | 0.02308 | 0.59114 | 0.76176 |
+| tml | blind | correct | anchor_minus_identity | 79 | 0.00385 | 0.0 | 0.01154 | 0.61364 | 0.76176 |
+| tml | blind | correct | control_minus_identity | 79 | -0.00385 | -0.01923 | 0.00769 | 0.83042 | 0.98827 |
+| tml | blind | next_update_present | anchor_minus_control | 79 | 0.02172 | -0.02543 | 0.07585 | 0.41576 | 0.57567 |
+| tml | blind | next_update_present | anchor_minus_identity | 79 | 0.03739 | -0.01836 | 0.09971 | 0.22368 | 0.31891 |
+| tml | blind | next_update_present | control_minus_identity | 79 | 0.01568 | -0.02407 | 0.06078 | 0.49015 | 0.66586 |
+| tml | blind | capped | anchor_minus_control | 79 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | blind | capped | anchor_minus_identity | 79 | -0.00385 | -0.01154 | 0.0 | 0.61364 | 0.76176 |
+| tml | blind | capped | control_minus_identity | 79 | -0.00385 | -0.01154 | 0.0 | 0.61364 | 0.76176 |
+| tml | blind | n_wrong | anchor_minus_control | 79 | -0.08741 | -0.41144 | 0.20892 | 0.61004 | 0.76176 |
+| tml | blind | n_wrong | anchor_minus_identity | 79 | 0.06449 | -0.08357 | 0.26079 | 0.50495 | 0.67956 |
+| tml | blind | n_wrong | control_minus_identity | 79 | 0.1519 | -0.06354 | 0.46996 | 0.37786 | 0.52827 |
+| tml | blind | n_suffix | anchor_minus_control | 79 | -16.28891 | -38.4421 | 3.75023 | 0.13539 | 0.19496 |
+| tml | blind | n_suffix | anchor_minus_identity | 79 | -3.68543 | -19.91621 | 11.75952 | 0.65163 | 0.79521 |
+| tml | blind | n_suffix | control_minus_identity | 79 | 12.60348 | -8.41582 | 34.87256 | 0.26567 | 0.37506 |
+| tml | dev | fp_tokens | anchor_minus_control | 11 | -39.31818 | -39.31818 | -39.31818 | 0.0001 | 0.00017 |
+| tml | dev | fp_tokens | anchor_minus_identity | 11 | -37.45455 | -37.45455 | -37.45455 | 0.0001 | 0.00017 |
+| tml | dev | fp_tokens | control_minus_identity | 11 | 1.86364 | 1.86364 | 1.86364 | 0.0001 | 0.00017 |
+| tml | dev | correct | anchor_minus_control | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | correct | anchor_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | correct | control_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | next_update_present | anchor_minus_control | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | next_update_present | anchor_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | next_update_present | control_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | capped | anchor_minus_control | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | capped | anchor_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | capped | control_minus_identity | 11 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+| tml | dev | n_wrong | anchor_minus_control | 11 | -0.04545 | -0.04545 | -0.04545 | 0.0001 | 0.00017 |
+| tml | dev | n_wrong | anchor_minus_identity | 11 | 0.04545 | 0.04545 | 0.04545 | 0.0001 | 0.00017 |
+| tml | dev | n_wrong | control_minus_identity | 11 | 0.09091 | 0.09091 | 0.09091 | 0.0001 | 0.00017 |
+| tml | dev | n_suffix | anchor_minus_control | 11 | -39.31818 | -39.31818 | -39.31818 | 0.0001 | 0.00017 |
+| tml | dev | n_suffix | anchor_minus_identity | 11 | -37.45455 | -37.45455 | -37.45455 | 0.0001 | 0.00017 |
+| tml | dev | n_suffix | control_minus_identity | 11 | 1.86364 | 1.86364 | 1.86364 | 0.0001 | 0.00017 |
+| dory | blind | fp_tokens | anchor_minus_control | 136 | -48.17009 | -82.58878 | -12.23763 | 0.0053 | 0.00812 |
+| dory | blind | fp_tokens | anchor_minus_identity | 136 | 2.39218 | -26.25316 | 31.23971 | 0.87191 | 1.0 |
+| dory | blind | fp_tokens | control_minus_identity | 136 | 50.56227 | 19.54389 | 82.60758 | 0.001 | 0.0016 |
+| dory | blind | correct | anchor_minus_control | 136 | 0.07638 | 0.03047 | 0.1207 | 0.0005 | 0.00082 |
+| dory | blind | correct | anchor_minus_identity | 136 | 0.00534 | -0.03357 | 0.04397 | 0.79252 | 0.95102 |
+| dory | blind | correct | control_minus_identity | 136 | -0.07103 | -0.12214 | -0.02628 | 0.0033 | 0.00511 |
+| dory | blind | next_update_present | anchor_minus_control | 136 | 0.00202 | -0.01889 | 0.02285 | 0.84692 | 0.99964 |
+| dory | blind | next_update_present | anchor_minus_identity | 136 | 0.00596 | -0.01187 | 0.02543 | 0.52985 | 0.70647 |
+| dory | blind | next_update_present | control_minus_identity | 136 | 0.00395 | -0.01042 | 0.02091 | 0.60734 | 0.76176 |
+| dory | blind | capped | anchor_minus_control | 136 | -0.07922 | -0.12504 | -0.03295 | 0.0004 | 0.00066 |
+| dory | blind | capped | anchor_minus_identity | 136 | -0.0025 | -0.04126 | 0.03665 | 0.90061 | 1.0 |
+| dory | blind | capped | control_minus_identity | 136 | 0.07672 | 0.03118 | 0.12838 | 0.0015 | 0.00237 |
+| dory | blind | n_wrong | anchor_minus_control | 136 | 0.10949 | -0.1503 | 0.39855 | 0.43786 | 0.60049 |
+| dory | blind | n_wrong | anchor_minus_identity | 136 | 0.02834 | -0.27058 | 0.33968 | 0.86081 | 1.0 |
+| dory | blind | n_wrong | control_minus_identity | 136 | -0.08115 | -0.36489 | 0.17291 | 0.56204 | 0.74251 |
+| dory | blind | n_suffix | anchor_minus_control | 136 | -47.0593 | -81.38128 | -10.89387 | 0.0091 | 0.01379 |
+| dory | blind | n_suffix | anchor_minus_identity | 136 | 5.74161 | -23.81716 | 35.44883 | 0.70973 | 0.85883 |
+| dory | blind | n_suffix | control_minus_identity | 136 | 52.80091 | 21.4038 | 85.35017 | 0.0009 | 0.00146 |
+| dory | dev | fp_tokens | anchor_minus_control | 13 | -76.69231 | -76.69231 | -76.69231 | 0.0001 | 0.00017 |
+| dory | dev | fp_tokens | anchor_minus_identity | 13 | -117.61538 | -117.61538 | -117.61538 | 0.0001 | 0.00017 |
+| dory | dev | fp_tokens | control_minus_identity | 13 | -40.92308 | -40.92308 | -40.92308 | 0.0001 | 0.00017 |
+| dory | dev | correct | anchor_minus_control | 13 | -0.03846 | -0.03846 | -0.03846 | 0.0001 | 0.00017 |
+| dory | dev | correct | anchor_minus_identity | 13 | -0.03846 | -0.03846 | -0.03846 | 0.0001 | 0.00017 |
+| dory | dev | correct | control_minus_identity | 13 | 0.0 | 0.0 | 0.0 | 1.0 | 1.0 |
+
+(12 more rows in `l2/effects.csv`)
 
 
 Eligibility:
 
 
-_no rows yet_
+| model | split | eligible | reason | n |
+|---|---|---|---|---|
+| tml | blind | False | next_update_before_prefix_end | 2 |
+| tml | blind | False | no_eligible_update | 5 |
+| tml | blind | False | no_matched_control | 35 |
+| tml | blind | True | ok | 79 |
+| tml | dev | False | no_eligible_update | 1 |
+| tml | dev | False | no_matched_control | 4 |
+| tml | dev | True | ok | 11 |
+| dory | blind | False | next_update_before_prefix_end | 19 |
+| dory | blind | False | no_eligible_update | 1 |
+| dory | blind | False | no_matched_control | 33 |
+| dory | blind | True | ok | 136 |
+| dory | dev | False | next_update_before_prefix_end | 1 |
+| dory | dev | False | no_matched_control | 2 |
+| dory | dev | True | ok | 13 |
 
 ## K1 historical KV replacement (discovery, exploratory)
 
 | model | kind | arm | measure | n | estimate | lo | hi | q_bh |
 |---|---|---|---|---|---|---|---|---|
-| dory | all | adjacent | js_next | 399 | 0.00025 | 0.00017 | 0.00034 | 0.00029 |
-| dory | all | adjacent | delta_gold_margin_vs_D | 400 | -0.01905 | -0.03563 | -0.00256 | 0.0396 |
-| dory | all | all_past | js_next | 399 | 0.00871 | 0.00671 | 0.01096 | 0.00029 |
-| dory | all | all_past | delta_gold_margin_vs_D | 400 | -0.27812 | -0.38336 | -0.18097 | 0.00029 |
-| dory | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00029 |
+| tml | all | adjacent | js_next | 400 | 0.0004 | 0.00029 | 0.00053 | 0.00028 |
+| tml | all | adjacent | delta_gold_margin_vs_D | 400 | 0.00862 | -0.05675 | 0.07428 | 0.9134 |
+| tml | all | all_past | js_next | 400 | 0.00635 | 0.00491 | 0.00792 | 0.00028 |
+| tml | all | all_past | delta_gold_margin_vs_D | 400 | -0.46209 | -0.64635 | -0.27941 | 0.00028 |
+| tml | all | all_past+conv | js_next | 400 | 0.00678 | 0.00527 | 0.00837 | 0.00028 |
+| tml | all | all_past+conv | delta_gold_margin_vs_D | 400 | -0.4499 | -0.63561 | -0.26468 | 0.00028 |
+| tml | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00028 |
+| tml | all | identity | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| tml | all | last32 | js_next | 400 | 0.00416 | 0.00303 | 0.00546 | 0.00028 |
+| tml | all | last32 | delta_gold_margin_vs_D | 400 | -0.10157 | -0.18887 | -0.01797 | 0.03771 |
+| tml | all | last32+conv | js_next | 400 | 0.00463 | 0.00353 | 0.00586 | 0.00028 |
+| tml | all | last32+conv | delta_gold_margin_vs_D | 400 | -0.1165 | -0.20121 | -0.03511 | 0.01113 |
+| tml | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00028 |
+| tml | all | native_D | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
+| tml | all | native_S | js_next | 400 | 0.01017 | 0.00787 | 0.01273 | 0.00028 |
+| tml | all | native_S | delta_gold_margin_vs_D | 400 | -0.77744 | -1.00699 | -0.54593 | 0.00028 |
+| tml | all | norm_matched | js_next | 400 | 0.00821 | 0.00611 | 0.01052 | 0.00028 |
+| tml | all | norm_matched | delta_gold_margin_vs_D | 400 | -0.45451 | -0.67336 | -0.24417 | 0.00028 |
+| tml | all | question_only | js_next | 400 | 0.00026 | 0.00018 | 0.00035 | 0.00028 |
+| tml | all | question_only | delta_gold_margin_vs_D | 400 | -0.22291 | -0.34523 | -0.10222 | 0.00098 |
+| tml | all | random32 | js_next | 400 | 7e-05 | 4e-05 | 0.00011 | 0.00098 |
+| tml | all | random32 | delta_gold_margin_vs_D | 400 | -0.04073 | -0.09403 | 0.01029 | 0.18535 |
+| tml | all | reasoning_only | js_next | 400 | 0.00614 | 0.00467 | 0.00778 | 0.00028 |
+| tml | all | reasoning_only | delta_gold_margin_vs_D | 400 | -0.29718 | -0.44017 | -0.15815 | 0.00028 |
+| tml | all | single_p2 | js_next | 400 | 0.00019 | 0.00013 | 0.00025 | 0.00028 |
+| tml | all | single_p2 | delta_gold_margin_vs_D | 400 | -0.02298 | -0.09304 | 0.04177 | 0.62583 |
+| tml | all | single_p3 | js_next | 400 | 0.00038 | 0.00029 | 0.00049 | 0.00028 |
+| tml | all | single_p3 | delta_gold_margin_vs_D | 400 | -0.09157 | -0.1658 | -0.02401 | 0.02266 |
+| tml | all | single_p4 | js_next | 400 | 0.00056 | 0.00044 | 0.00068 | 0.00028 |
+| tml | all | single_p4 | delta_gold_margin_vs_D | 400 | -0.10418 | -0.19566 | -0.01803 | 0.03748 |
+| tml | all | single_p5 | js_next | 400 | 0.00178 | 0.0013 | 0.00238 | 0.00028 |
+| tml | all | single_p5 | delta_gold_margin_vs_D | 400 | -0.25482 | -0.34925 | -0.16113 | 0.00028 |
+| tml | all | last32-random32 | js_next | 400 | 0.00409 | 0.00297 | 0.00538 | 0.00028 |
+| tml | all | all_past-norm_matched | js_next | 400 | -0.00185 | -0.00403 | 0.00027 | 0.13283 |
+| tml | all | all_past-adjacent | js_next | 400 | 0.00595 | 0.00459 | 0.00744 | 0.00028 |
+| tml | all | all_past-identity | js_next | 400 | 0.00635 | 0.00491 | 0.00792 | 0.00028 |
+| dory | all | adjacent | js_next | 399 | 0.00025 | 0.00017 | 0.00034 | 0.00028 |
+| dory | all | adjacent | delta_gold_margin_vs_D | 400 | -0.01905 | -0.03563 | -0.00256 | 0.04052 |
+| dory | all | all_past | js_next | 399 | 0.00871 | 0.00671 | 0.01096 | 0.00028 |
+| dory | all | all_past | delta_gold_margin_vs_D | 400 | -0.27812 | -0.38336 | -0.18097 | 0.00028 |
+| dory | all | identity | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00028 |
 | dory | all | identity | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | last32 | js_next | 399 | 0.00665 | 0.00478 | 0.00889 | 0.00029 |
-| dory | all | last32 | delta_gold_margin_vs_D | 400 | 0.08061 | 0.03351 | 0.12281 | 0.00178 |
-| dory | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00029 |
+| dory | all | last32 | js_next | 399 | 0.00665 | 0.00478 | 0.00889 | 0.00028 |
+| dory | all | last32 | delta_gold_margin_vs_D | 400 | 0.08061 | 0.03351 | 0.12281 | 0.00185 |
+| dory | all | native_D | js_next | 400 | 0.0 | 0.0 | 0.0 | 0.00028 |
 | dory | all | native_D | delta_gold_margin_vs_D | 400 | 0.0 | 0.0 | 0.0 | 1.0 |
-| dory | all | native_S | js_next | 399 | 0.01076 | 0.0085 | 0.01326 | 0.00029 |
-| dory | all | native_S | delta_gold_margin_vs_D | 400 | -0.48514 | -0.60951 | -0.36818 | 0.00029 |
-| dory | all | norm_matched | js_next | 399 | 0.01481 | 0.01143 | 0.01862 | 0.00029 |
-| dory | all | norm_matched | delta_gold_margin_vs_D | 400 | 0.01762 | -0.21954 | 0.25467 | 0.99269 |
-| dory | all | question_only | js_next | 399 | 0.00015 | 8e-05 | 0.00024 | 0.00198 |
-| dory | all | question_only | delta_gold_margin_vs_D | 400 | -0.01027 | -0.05103 | 0.02969 | 0.73239 |
-| dory | all | random32 | js_next | 399 | 2e-05 | 2e-05 | 4e-05 | 0.00051 |
-| dory | all | random32 | delta_gold_margin_vs_D | 400 | -0.00786 | -0.01935 | 0.00404 | 0.26031 |
-| dory | all | reasoning_only | js_next | 399 | 0.0086 | 0.0065 | 0.01102 | 0.00029 |
-| dory | all | reasoning_only | delta_gold_margin_vs_D | 400 | -0.30729 | -0.40416 | -0.21907 | 0.00029 |
-| dory | all | single_p2 | js_next | 399 | 1e-05 | 0.0 | 1e-05 | 0.00485 |
-| dory | all | single_p2 | delta_gold_margin_vs_D | 400 | 0.00121 | -0.00088 | 0.00307 | 0.30106 |
-| dory | all | single_p3 | js_next | 399 | 0.00018 | 0.00011 | 0.00028 | 0.00051 |
-| dory | all | single_p3 | delta_gold_margin_vs_D | 400 | 0.02459 | 0.01606 | 0.03331 | 0.00029 |
-| dory | all | single_p4 | js_next | 399 | 0.00748 | 0.00582 | 0.00931 | 0.00029 |
-| dory | all | single_p4 | delta_gold_margin_vs_D | 400 | -0.29792 | -0.4031 | -0.20136 | 0.00029 |
-| dory | all | last32-random32 | js_next | 399 | 0.00662 | 0.00476 | 0.00886 | 0.00029 |
-| dory | all | all_past-norm_matched | js_next | 399 | -0.0061 | -0.01 | -0.00241 | 0.00456 |
-| dory | all | all_past-adjacent | js_next | 399 | 0.00847 | 0.0065 | 0.01068 | 0.00029 |
-| dory | all | all_past-identity | js_next | 399 | 0.00871 | 0.00671 | 0.01096 | 0.00029 |
+| dory | all | native_S | js_next | 399 | 0.01076 | 0.0085 | 0.01326 | 0.00028 |
+| dory | all | native_S | delta_gold_margin_vs_D | 400 | -0.48514 | -0.60951 | -0.36818 | 0.00028 |
+| dory | all | norm_matched | js_next | 399 | 0.01481 | 0.01143 | 0.01862 | 0.00028 |
+| dory | all | norm_matched | delta_gold_margin_vs_D | 400 | 0.01762 | -0.21954 | 0.25467 | 0.99452 |
+| dory | all | question_only | js_next | 399 | 0.00015 | 8e-05 | 0.00024 | 0.00207 |
+| dory | all | question_only | delta_gold_margin_vs_D | 400 | -0.01027 | -0.05103 | 0.02969 | 0.73795 |
+| dory | all | random32 | js_next | 399 | 2e-05 | 2e-05 | 4e-05 | 0.00052 |
+| dory | all | random32 | delta_gold_margin_vs_D | 400 | -0.00786 | -0.01935 | 0.00404 | 0.26776 |
+| dory | all | reasoning_only | js_next | 399 | 0.0086 | 0.0065 | 0.01102 | 0.00028 |
+| dory | all | reasoning_only | delta_gold_margin_vs_D | 400 | -0.30729 | -0.40416 | -0.21907 | 0.00028 |
+| dory | all | single_p2 | js_next | 399 | 1e-05 | 0.0 | 1e-05 | 0.00528 |
+| dory | all | single_p2 | delta_gold_margin_vs_D | 400 | 0.00121 | -0.00088 | 0.00307 | 0.3132 |
+| dory | all | single_p3 | js_next | 399 | 0.00018 | 0.00011 | 0.00028 | 0.00052 |
+| dory | all | single_p3 | delta_gold_margin_vs_D | 400 | 0.02459 | 0.01606 | 0.03331 | 0.00028 |
+
+(6 more rows in `k1/effects.csv`)
 
 ## J1 token scoring (serving runtime; discovery panel)
 
@@ -165,26 +275,26 @@ HF full-vocabulary metrics and J2 motion (diagnostic where the J0 gate failed):
 
 | model | measure | writer | n | estimate | lo | hi | j0_gate |
 |---|---|---|---|---|---|---|---|
-| tml | final_cosdist_SD | equal_writer | 1443 | 0.03557 | 0.03531 | 0.03584 | fail_or_pending (diagnostic) |
-| tml | flip_rate_hf | equal_writer | 1443 | 0.0617 | 0.06082 | 0.06257 | fail_or_pending (diagnostic) |
-| tml | js_share_top10 | equal_writer | 1443 | 0.7182 | 0.71527 | 0.72117 | fail_or_pending (diagnostic) |
-| tml | mean_abs_dlp_hf | equal_writer | 1443 | 0.10803 | 0.10655 | 0.10948 | fail_or_pending (diagnostic) |
-| tml | mean_cosdist_p12 | equal_writer | 1443 | 0.06843 | 0.06806 | 0.0688 | fail_or_pending (diagnostic) |
-| tml | mean_cosdist_p23 | equal_writer | 1443 | 0.05616 | 0.05582 | 0.05651 | fail_or_pending (diagnostic) |
-| tml | mean_cosdist_p34 | equal_writer | 1443 | 0.01872 | 0.01854 | 0.01891 | fail_or_pending (diagnostic) |
-| tml | mean_cosdist_p45 | equal_writer | 1443 | 0.01186 | 0.01172 | 0.01201 | fail_or_pending (diagnostic) |
-| tml | mean_dent | equal_writer | 1443 | -0.03769 | -0.03833 | -0.03705 | fail_or_pending (diagnostic) |
-| tml | mean_dstop | equal_writer | 1443 | 0.00037 | 0.00035 | 0.00039 | fail_or_pending (diagnostic) |
-| tml | mean_js | equal_writer | 1443 | 0.0133 | 0.0131 | 0.0135 | fail_or_pending (diagnostic) |
-| tml | mean_net_over_path | equal_writer | 1443 | 0.34716 | 0.34682 | 0.34751 | fail_or_pending (diagnostic) |
-| tml | mean_path | equal_writer | 1443 | 265.19527 | 264.59153 | 265.79269 | fail_or_pending (diagnostic) |
-| tml | mean_rell2_p12 | equal_writer | 1443 | 0.36662 | 0.36583 | 0.36743 | fail_or_pending (diagnostic) |
-| tml | mean_rell2_p23 | equal_writer | 1443 | 0.3928 | 0.39166 | 0.39396 | fail_or_pending (diagnostic) |
-| tml | mean_rell2_p34 | equal_writer | 1443 | 0.17011 | 0.16937 | 0.17085 | fail_or_pending (diagnostic) |
-| tml | mean_rell2_p45 | equal_writer | 1443 | 0.12914 | 0.12843 | 0.12985 | fail_or_pending (diagnostic) |
-| tml | spearman_js_motion | equal_writer | 1443 | -0.33335 | -0.33698 | -0.32965 | fail_or_pending (diagnostic) |
-| tml | top10_overlap | equal_writer | 1443 | 0.00749 | 0.0068 | 0.0082 | fail_or_pending (diagnostic) |
-| tml | top10_overlap_expected | equal_writer | 1443 | 0.09897 | 0.09893 | 0.09902 | fail_or_pending (diagnostic) |
+| tml | final_cosdist_SD | equal_writer | 1769 | 0.03548 | 0.03525 | 0.03571 | fail_or_pending (diagnostic) |
+| tml | flip_rate_hf | equal_writer | 1769 | 0.06168 | 0.06091 | 0.06245 | fail_or_pending (diagnostic) |
+| tml | js_share_top10 | equal_writer | 1769 | 0.71823 | 0.71558 | 0.72093 | fail_or_pending (diagnostic) |
+| tml | mean_abs_dlp_hf | equal_writer | 1769 | 0.10791 | 0.10659 | 0.10921 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p12 | equal_writer | 1769 | 0.06838 | 0.06805 | 0.06872 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p23 | equal_writer | 1769 | 0.05609 | 0.05578 | 0.05641 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p34 | equal_writer | 1769 | 0.0187 | 0.01852 | 0.01887 | fail_or_pending (diagnostic) |
+| tml | mean_cosdist_p45 | equal_writer | 1769 | 0.01186 | 0.01173 | 0.012 | fail_or_pending (diagnostic) |
+| tml | mean_dent | equal_writer | 1769 | -0.03754 | -0.0381 | -0.03696 | fail_or_pending (diagnostic) |
+| tml | mean_dstop | equal_writer | 1769 | 0.00037 | 0.00035 | 0.00039 | fail_or_pending (diagnostic) |
+| tml | mean_js | equal_writer | 1769 | 0.01326 | 0.01308 | 0.01344 | fail_or_pending (diagnostic) |
+| tml | mean_net_over_path | equal_writer | 1769 | 0.3472 | 0.34687 | 0.34752 | fail_or_pending (diagnostic) |
+| tml | mean_path | equal_writer | 1769 | 265.04081 | 264.49588 | 265.60539 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p12 | equal_writer | 1769 | 0.36649 | 0.36576 | 0.36722 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p23 | equal_writer | 1769 | 0.39254 | 0.3915 | 0.39359 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p34 | equal_writer | 1769 | 0.17001 | 0.16933 | 0.1707 | fail_or_pending (diagnostic) |
+| tml | mean_rell2_p45 | equal_writer | 1769 | 0.1291 | 0.12844 | 0.12977 | fail_or_pending (diagnostic) |
+| tml | spearman_js_motion | equal_writer | 1769 | -0.33382 | -0.33719 | -0.33051 | fail_or_pending (diagnostic) |
+| tml | top10_overlap | equal_writer | 1769 | 0.00761 | 0.00699 | 0.00824 | fail_or_pending (diagnostic) |
+| tml | top10_overlap_expected | equal_writer | 1769 | 0.09897 | 0.09893 | 0.09901 | fail_or_pending (diagnostic) |
 | dory | final_cosdist_SD | equal_writer | 1769 | 0.02619 | 0.02603 | 0.02635 | fail_or_pending (diagnostic) |
 | dory | flip_rate_hf | equal_writer | 1769 | 0.06457 | 0.06398 | 0.06515 | fail_or_pending (diagnostic) |
 | dory | js_share_top10 | equal_writer | 1769 | 0.70378 | 0.70147 | 0.70604 | fail_or_pending (diagnostic) |
@@ -210,11 +320,11 @@ J3 motion x JS quadrants (dev-frozen quartiles, blind positions):
 
 | model | quadrant | n_positions | frac_positions | mean_abs_dlp | n_questions |
 |---|---|---|---|---|---|
-| tml | highMotion_highJS | 31926 | 0.0044 | 0.5689 | 1076 |
-| tml | highMotion_lowJS | 788389 | 0.1085 | 0.0 | 1416 |
-| tml | lowMotion_highJS | 778202 | 0.1071 | 0.4198 | 1416 |
-| tml | lowMotion_lowJS | 215926 | 0.0297 | 0.0 | 1416 |
-| tml | middle | 5449348 | 0.7502 | 0.1154 | 1416 |
+| tml | highMotion_highJS | 34597 | 0.0042 | 0.5696 | 1111 |
+| tml | highMotion_lowJS | 892388 | 0.1073 | 0.0 | 1432 |
+| tml | lowMotion_highJS | 910016 | 0.1094 | 0.4188 | 1432 |
+| tml | lowMotion_lowJS | 241822 | 0.0291 | 0.0 | 1432 |
+| tml | middle | 6239572 | 0.7501 | 0.1155 | 1432 |
 | dory | highMotion_highJS | 848490 | 0.0542 | 0.5697 | 1420 |
 | dory | highMotion_lowJS | 1833872 | 0.1172 | 0.0 | 1431 |
 | dory | lowMotion_highJS | 504568 | 0.0323 | 0.3748 | 1431 |
