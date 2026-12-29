@@ -8,6 +8,7 @@ are kept PENDING at all times, even while we hold GPUs, so queue age keeps accru
 that would push us over cap and has had no lane for 10 min is released (scancel of our own job only). Never cancels or kills anything it did not start.
   nohup .venv/bin/python script/dispatch_i.py >> outputs/phase_i/logs/dispatch_i.out 2>&1 &
 """
+import glob
 import hashlib
 import json
 import os
@@ -38,7 +39,7 @@ while True:
         json.dump(state, open(STATE, "w"), indent=1)
         os.execv(sys.executable, [sys.executable] + sys.argv)
     cfg = json.load(open(LANES))  # re-read: lanes can be appended while running
-    for extra in LANE_FILES[1:]:
+    for extra in LANE_FILES[1:] + sorted(glob.glob("script/lanes_m*.json")):  # Phase M lane files join the same cap
         if os.path.exists(extra):
             x = json.load(open(extra))
             cfg["lanes"] = cfg["lanes"] + x.get("lanes", [])
