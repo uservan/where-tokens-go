@@ -12,6 +12,12 @@
    "name": "wtg_i_h100x1",
    "type": "h100",
    "standing": 2
+  },
+  {
+   "script": "script/h200_4gpu_i.sh",
+   "name": "wtg_i_h200x4",
+   "type": "h200",
+   "standing": 1
   }
  ],
  "lanes": [
