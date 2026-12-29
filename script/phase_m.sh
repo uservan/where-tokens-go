@@ -87,7 +87,7 @@ EOF
     $PY src/m_status.py || echo "[analyze] m_status FAILED"
     if m0_stale; then timeout 6h $PY src/m0_stats.py --workers ${SLURM_CPUS_PER_TASK:-4} || echo "[analyze] m0 FAILED"; fi
     $PY -c "import jkl_stats_j45 as J; J.RES='results/phase_m/m0/j45_v2'; J.main()" || echo "[analyze] j45_v2 FAILED"
-    for s in src/m[1-7]*_stats*.py; do  # per-lane CPU statistics owned by the lane authors
+    for s in src/m_stats_c.py src/m[1-7]*_stats*.py; do  # per-lane CPU statistics owned by the lane authors
       [ -f "$s" ] && { echo "[analyze] $s"; timeout 3h $PY $s || echo "[analyze] $s FAILED"; }
     done ;;
   report)
