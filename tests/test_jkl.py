@@ -316,6 +316,87 @@ def test_k2_kv_copy_k_only_v_only_and_identity():
     _with_toy(body)
 
 
+def _tiny_ouro():
+    """tiny random Ouro (official remote code from the local HF cache) or None when unavailable (main env)."""
+    try:
+        from transformers import AutoConfig, AutoModelForCausalLM
+        from ouro_hf import REPO, REVISION
+        cfg = AutoConfig.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
+    except Exception:
+        return None
+    cfg.update(dict(num_hidden_layers=2, hidden_size=64, intermediate_size=128, num_attention_heads=4,
+                    num_key_value_heads=4, head_dim=16, vocab_size=97, total_ut_steps=3))
+    if hasattr(cfg, "layer_types"):
+        cfg.layer_types = ["full_attention"] * 2
+    torch.manual_seed(0)
+    try:
+        m = AutoModelForCausalLM.from_config(cfg, trust_remote_code=True, dtype=torch.float32).eval()
+    except Exception:
+        return None
+    with torch.no_grad():  # random gates so early exit actually varies across positions
+        m.model.early_exit_gate.weight.normal_(0, 2.0)
+        m.model.early_exit_gate.bias.fill_(3.0)
+    m.early_exit_threshold = 0.9
+    try:  # the remote code needs the transformers pinned in envs/ouro (mask API); skip elsewhere
+        with torch.no_grad():
+            m(input_ids=torch.zeros(1, 3, dtype=torch.long), use_cache=False)
+    except Exception:
+        return None
+    return m
+
+
+def test_ouro_runner_readout_cache_and_identity():
+    """Ouro Runner (envs/ouro only): exit-rule readout == official logits; chunked cache == one-shot; native shallow
+    == early tap of the deep run; identity late-pass KV edit exact; pass-1 replacement changes the output."""
+    import copy
+    m = _tiny_ouro()
+    if m is None:
+        print("skip test_ouro_runner_readout_cache_and_identity (no Ouro remote code in this env)")
+        return
+    from jkl_hf import Runner
+    from jkl_kv import edit
+    R = Runner.__new__(Runner)
+    R.m, R.model, R.tok = "ouro", m, None
+    R.loc = A.locate(m, "ouro")
+    R.text = R.loc["text"]
+    R._h, R._loop, R._steps, R._gates, R.exit_hist, R.capture_loop = None, [], [], [], {}, False
+    R.loc["final_norm"].register_forward_hook(R._hook_step)
+    R.loc["extra"]["early_exit_gate"].register_forward_hook(R._hook_gate)
+    A.ARCH["ouro"] = dict(A.ARCH["ouro"], n_layers=2, core=(0, 2))
+    try:
+        ids = torch.randint(0, 97, (40,)).tolist()
+        with torch.no_grad():
+            for P in (1, 3):
+                H, cache, loops = R.forward(ids, P, chunk=len(ids), loop=True)
+                off = m(input_ids=torch.tensor([ids]), use_cache=False).logits[0]
+                assert (A.readout(m, "ouro", H) - off.float()).abs().max() < 1e-4
+                Hc, _, _ = R.forward(ids, P, chunk=7)
+                assert (Hc - H).abs().max() < 1e-4
+            assert len({e for (P, e) in R.exit_hist if P == 3}) > 1, R.exit_hist  # exits vary: the rule is exercised
+            H1, _, l1 = R.forward(ids, 1, loop=True)
+            H3, c3, l3 = R.forward(ids[:-1], 3, loop=True)
+            _, _, l3f = R.forward(ids, 3, loop=True)
+            assert (l1[0] - l3f[0]).abs().max() < 1e-6  # native depth 1 == step 1 of the depth-3 run
+            base, _, _ = R.forward(ids[-1:], 3, cache=copy.deepcopy(c3))
+            c = copy.deepcopy(c3)
+            edit(c, "ouro", 3, list(range(len(ids) - 1)), len(ids) - 1, mode="identity")
+            same, _, _ = R.forward(ids[-1:], 3, cache=c)
+            assert (same - base).abs().max() == 0
+            m.early_exit_threshold = None  # read the last step so a late-pass edit must be visible
+            base, _, _ = R.forward(ids[-1:], 3, cache=copy.deepcopy(c3))
+            c = copy.deepcopy(c3)
+            edit(c, "ouro", 3, list(range(len(ids) - 1)), len(ids) - 1)
+            diff, _, _ = R.forward(ids[-1:], 3, cache=c)
+            assert (diff - base).abs().max() > 1e-6
+            K1, _ = A.pass_kv(c, "ouro", 1, 1)
+            K3, _ = A.pass_kv(c, "ouro", 1, 3)
+            n = len(ids) - 1
+            assert torch.equal(K1[..., :n, :], K3[..., :n, :])  # pass-3 history holds pass-1 entries (current slot recomputed)
+            assert not torch.equal(K1[..., n:, :], K3[..., n:, :])
+    finally:
+        A.ARCH["ouro"] = dict(A.ARCH["ouro"], n_layers=48, core=(0, 48))
+
+
 if __name__ == "__main__":
     n = 0
     for name, f in sorted(globals().items()):

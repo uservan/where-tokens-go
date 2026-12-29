@@ -32,11 +32,11 @@ DEV = os.environ.get("OURO_DEV", "cuda")
 BYTES_PER_TOKEN_STEP = NL * 2 * 16 * 128 * 2  # 48 layers x (k, v) x 16 heads x 128 dims x bf16
 
 
-def load(depth, attn="sdpa"):
+def load(depth, attn="sdpa", dtype=torch.bfloat16):
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
     cfg = AutoConfig.from_pretrained(REPO, revision=REVISION, trust_remote_code=True)
     cfg.total_ut_steps = depth  # before construction (OuroModel reads it in __init__)
-    model = AutoModelForCausalLM.from_pretrained(REPO, revision=REVISION, config=cfg, torch_dtype=torch.bfloat16,
+    model = AutoModelForCausalLM.from_pretrained(REPO, revision=REVISION, config=cfg, torch_dtype=dtype,
                                                  trust_remote_code=True, attn_implementation=attn).to(DEV).eval()
     assert model.model.total_ut_steps == depth
     tok = AutoTokenizer.from_pretrained(REPO, revision=REVISION)

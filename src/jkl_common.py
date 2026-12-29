@@ -30,6 +30,10 @@ HEADER = {"tml": "<|message_model|><|content_thinking|>", "dory": "", "ouro": ""
 CLOSE = {"tml": "<|end_message|><|message_model|><|content_text|>", "dory": "</think>", "ouro": "</think>"}
 END = {"tml": "<|end_message|>", "dory": "</think>", "ouro": "</think>"}
 CUE = "\\boxed{"
+# J0 file of the runtime the J1-HF / K / L2 lanes actually use (Dory fp32: bf16 failed narrowly; TML bf16: fake-quant
+# did not help; Ouro fp32: exploratory replication, never pooled, never in the Holm family)
+J0_RUNTIME = {"tml": "tml", "dory": "dory_fp32", "ouro": "ouro_fp32"}
+EXPLORATORY = {"ouro"}
 L1_CUTS = (128, 512, 2048)
 L1_MAIN_CUT = 512
 L1_SUFFIX = 4096

@@ -22,14 +22,14 @@ import os
 import numpy as np
 
 from i_boot import Joint, add_bh, row
-from jkl_common import MAN, OUT, RES, SD, key, load_jsonl, wcsv
+from jkl_common import EXPLORATORY, J0_RUNTIME, MAN, OUT, RES, SD, key, load_jsonl, wcsv
 
 ABS_BINS = (0, 128, 512, 2048, 8192, 10 ** 9)
 
 
 def validation():
     rows = []
-    for m in ("tml", "tml_fq", "dory", "dory_fp32", "ouro"):
+    for m in ("tml", "tml_fq", "dory", "dory_fp32", "ouro", "ouro_fp32"):
         p = f"{OUT}/j0/{m}.json"
         if not os.path.exists(p):
             continue
@@ -146,7 +146,7 @@ def main():
     os.makedirs(f"{RES}/j3", exist_ok=True)
     gates = validation()
     res = collections.defaultdict(list)
-    for m in ("tml", "dory"):
+    for m in ("tml", "dory", "ouro"):
         per, items, prel, pabs = j1_server(m)
         if per:
             J = Joint(sorted(per), lambda u: items[u]["dataset"], lambda u: (items[u]["dataset"], items[u].get("group", u)))
@@ -161,10 +161,12 @@ def main():
                     res["position"].append(row(dict(model=m, writer=w, axis="absolute_tokens", bin=b, measure="mean_dlp"), pt, bs, n, nds))
         per, items, pooled = j1_hf(m)
         if per:
-            g = all(gates.get((m, str(P))) for P in SD[m])
+            g = all(gates.get((J0_RUNTIME[m], str(P))) for P in SD[m])
             J = Joint(sorted(per), lambda u: items[u]["dataset"], lambda u: (items[u]["dataset"], items[u].get("group", u)))
             for r in stat_rows(per, items, m, "hf_local", J):
+                r["j0_runtime"] = J0_RUNTIME[m]
                 r["j0_gate"] = "pass" if g else "fail_or_pending (diagnostic)"
+                r["scope"] = "exploratory replication (not pooled, not in Holm)" if m in EXPLORATORY else "main"
                 res["hf"].append(r)
             if pooled.get("js"):
                 js, mot, ad = (np.concatenate(pooled[k]) for k in ("js", "mot", "absdlp"))

@@ -11,6 +11,23 @@ import time
 from jkl_common import RES
 
 DEVIATIONS = [
+    "Ouro J/K is an exploratory replication only (never pooled with TML/Dory, never in the Holm family). No serving-runtime "
+    "discovery traces exist for Ouro, so the cohort reuses the Phase I Ouro generations (seed 9101 instead of 12101; "
+    "S = depth 1, D = depth 4): the 300-item logic subset and the 400 fresh synthetic items, 700 items / 1,400 traces, "
+    "no outcome filtering (depth-1 writers are capped on 417 of 700). Split by the panel's hash rule, not the H2 split.",
+    "Ouro J0 reference = the official forward itself (bf16, uncached, shipped early-exit threshold readout), because Ouro "
+    "has no serving runtime; Phase I showed the Ouro writer runtime (static cache) equals the official cache exactly. "
+    "The J0 pool is 100 natural-set traces (Phase I nat lanes), disjoint from the cohort items. Copy-based checks "
+    "(incremental decode, snapshot restore, identity patch) run only on traces <= 4,096 tokens: Ouro per-pass KV is "
+    "~1.6 MB/token at depth 4 in bf16 (3.1 MB in fp32), and the deep copies of 16k-token caches do not fit; this covers "
+    "every K1 prefix (<= 4,096). Longer traces keep the reference, one-shot (<= 8,192) and causality checks. Ouro "
+    "lanes run in fp32: bf16 also passed the gate in the pilot, but its incremental-vs-chunked JS (up to 4.5e-4) is of "
+    "the order of the K1 effects.",
+    "Ouro readout follows the official early-exit rule per position (threshold 1.0, every position exited at the last "
+    "step in the pilot). Ouro applies the final norm after every step and feeds the normalized state to the next step, "
+    "so its J2 loop-end state is that normalized state (TML/Dory: raw loop-end residual).",
+    "Ouro: no L1/L2 (they need the writer-budget and l2w trace lanes, which were generated for TML/Dory only), and no "
+    "K2/K3, J2 sites, J4 or J5 (not scheduled within the budget); J0, J1 and K1 only.",
     "Bootstrap p for an effect with |estimate| < 1e-8 is set to 1: identity arms gave JS ~1e-11 (float round-off), and the centered bootstrap then reported p = .0001 for a null effect. Affects only identity / native controls.",
     "Fresh natural cohort short of the 250 targets: AR-LSAT 247 (passage groups), BBH logical deduction 172 (Phase I used "
     "300 of 750 and exact/near-duplicate exclusions removed more). ReClor items come from the train split (validation was "

@@ -473,6 +473,49 @@
    "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_k3_tml 'jkl_kv.py --model tml --task k3 --limit 4' 'jkl_kv.py --model tml --task k3'",
    "prio": 3,
    "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
+  },
+  {
+   "tag": "jkl_j0_ouro_fp32",
+   "ngpu": 1,
+   "group": "ouro",
+   "types": [
+    "h100",
+    "h200"
+   ],
+   "after": [],
+   "prio": 4,
+   "scope": "Ouro exploratory replication (envs/ouro, fp32 HF; never pooled, not in Holm)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} jkl_j0_ouro_fp32 'jkl_hf.py --model ouro --task j0 --n_j0 4' 'jkl_hf.py --model ouro --task j0'"
+  },
+  {
+   "tag": "jkl_j1hf_ouro",
+   "ngpu": 1,
+   "group": "ouro",
+   "types": [
+    "h100",
+    "h200"
+   ],
+   "after": [
+    "jkl_j0_ouro_fp32"
+   ],
+   "prio": 4,
+   "scope": "Ouro exploratory replication (envs/ouro, fp32 HF; never pooled, not in Holm)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} jkl_j1hf_ouro 'jkl_hf.py --model ouro --task j1 --limit 4' 'jkl_hf.py --model ouro --task j1'"
+  },
+  {
+   "tag": "jkl_k1_ouro",
+   "ngpu": 1,
+   "group": "ouro",
+   "types": [
+    "h100",
+    "h200"
+   ],
+   "after": [
+    "jkl_j0_ouro_fp32"
+   ],
+   "prio": 4,
+   "scope": "Ouro exploratory replication (envs/ouro, fp32 HF; never pooled, not in Holm)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} jkl_k1_ouro 'jkl_kv.py --model ouro --task k1 --limit 4' 'jkl_kv.py --model ouro --task k1'"
   }
  ],
  "group_caps": {

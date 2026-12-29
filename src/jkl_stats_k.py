@@ -23,12 +23,12 @@ import os
 import numpy as np
 
 from i_boot import Joint, add_bh, holm, row
-from jkl_common import L2_CAP, OUT, RES, SD, load_jsonl, wcsv
+from jkl_common import EXPLORATORY, J0_RUNTIME, L2_CAP, OUT, RES, SD, load_jsonl, wcsv
 
 
 def k1():
     res = []
-    for m in ("tml", "dory"):
+    for m in ("tml", "dory", "ouro"):
         R = load_jsonl(f"{OUT}/k1/{m}.jsonl")
         if not R:
             continue
@@ -62,7 +62,11 @@ def k1():
                     pt, bs, n, nds = Jk.stat({u: dv(u) for u in us})
                     res.append(row(dict(model=m, kind=kind, arm=f"{a1}-{a2}", measure=meas), pt, bs, n, nds))
     os.makedirs(f"{RES}/k1", exist_ok=True)
-    wcsv(f"{RES}/k1/effects.csv", add_bh(res))
+    # BH: TML/Dory rows as before; the Ouro exploratory replication is its own family (never mixed in)
+    main = add_bh([r for r in res if r["model"] not in EXPLORATORY])
+    expl = add_bh([dict(r, scope="exploratory replication (not pooled, not in Holm)") for r in res if r["model"] in EXPLORATORY])
+    res = main + expl
+    wcsv(f"{RES}/k1/effects.csv", res)
     return res
 
 
@@ -251,7 +255,7 @@ def l2():
 def gates():
     g = {}
     # the runtime the K/L2 lanes use: Dory = fp32 HF (bf16 failed the gate narrowly), TML = bf16 HF (fake-quant did not help)
-    for m, var in (("tml", "tml"), ("dory", "dory_fp32")):
+    for m, var in J0_RUNTIME.items():
         p = f"{OUT}/j0/{var}.json"
         if os.path.exists(p):
             j = json.load(open(p))

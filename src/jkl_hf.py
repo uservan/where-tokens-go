@@ -46,18 +46,28 @@ def j0_subset(qid):
 
 class Runner:
     def __init__(self, m, dtype=torch.bfloat16):
-        from loops import load, load_tokenizer
         self.m = m
         S, D = SD[m]
-        self.model = load(m, D, attn="sdpa" if m == "dory" else "eager", dtype=dtype)
-        self.tok = load_tokenizer(m)
+        if m == "ouro":  # envs/ouro: official remote code; depth = OuroModel.total_ut_steps, switched per call
+            import ouro_hf
+            self.model, self.tok = ouro_hf.load(D, attn="sdpa", dtype=dtype)
+        else:
+            from loops import load, load_tokenizer
+            self.model = load(m, D, attn="sdpa" if m == "dory" else "eager", dtype=dtype)
+            self.tok = load_tokenizer(m)
         self.loc = A.locate(self.model, m)
         self.text = self.loc["text"]
         self._h = None
         self._loop = []
+        self._steps, self._gates = [], []  # Ouro: normalized state and exit-gate logit after every UT step
+        self.exit_hist = {}  # Ouro: {(depth, exit step): n positions} under the shipped threshold rule
         self.capture_loop = False
-        self.loc["final_norm"].register_forward_hook(self._hook_final)
-        self.loc["core"][-1].register_forward_hook(self._hook_loop)
+        if m == "ouro":
+            self.loc["final_norm"].register_forward_hook(self._hook_step)
+            self.loc["extra"]["early_exit_gate"].register_forward_hook(self._hook_gate)
+        else:
+            self.loc["final_norm"].register_forward_hook(self._hook_final)
+            self.loc["core"][-1].register_forward_hook(self._hook_loop)
         end = self.tok(END[m], add_special_tokens=False)["input_ids"][0]
         eos = self.tok.eos_token_id
         self.stop_ids = sorted({end, eos} - {None})
@@ -65,13 +75,47 @@ class Runner:
     def _hook_final(self, mod, inp, out):
         self._h = out[0] if isinstance(out, tuple) else out
 
+    def _hook_step(self, mod, inp, out):
+        self._steps.append(out[0] if isinstance(out, tuple) else out)
+
+    def _hook_gate(self, mod, inp, out):
+        self._gates.append(out)
+
+    def _ouro_select(self):
+        """Official OuroForCausalLM readout (early_exit_threshold, modeling_ouro.py 805-835), replicated in the model
+        dtype: exit pdf from the per-step gates, first step whose cumulative prob >= threshold (else the last), and
+        the normalized state of that step. -> (H [T, d] of batch row 0, exit steps [T])."""
+        thr = self.model.early_exit_threshold
+        rem = torch.ones_like(self._gates[0].squeeze(-1))
+        pdf = []
+        for i, g in enumerate(self._gates):
+            lam = torch.sigmoid(g.squeeze(-1))
+            if i < len(self._gates) - 1:
+                pdf.append(lam * rem)
+                rem = rem * (1.0 - lam)
+            else:
+                pdf.append(rem)
+        pdf = torch.stack(pdf, dim=2)
+        if thr is None:
+            st = torch.full(pdf.shape[:2], len(self._steps) - 1, device=pdf.device, dtype=torch.long)
+        else:
+            hit = torch.cumsum(pdf, dim=2) >= thr
+            st = torch.argmax(hit.float(), dim=2)
+            st[~hit.any(dim=2)] = pdf.shape[2] - 1
+        Hs = torch.stack(self._steps, dim=2)
+        H = torch.gather(Hs, 2, st[..., None, None].expand(-1, -1, 1, Hs.size(-1))).squeeze(2)
+        return H[0], st[0]
+
     def _hook_loop(self, mod, inp, out):
         if self.capture_loop:
             self._loop.append((out[0] if isinstance(out, tuple) else out).detach())
 
     def set_depth(self, P):
         c = self.text.config
-        if self.m == "tml":
+        if self.m == "ouro":
+            self.text.total_ut_steps = P
+            c.total_ut_steps = P  # official cache size = 48 x total_ut_steps
+        elif self.m == "tml":
             c.loop_num_passes = P
         else:
             c.n_recurrent_loops = P
@@ -88,6 +132,20 @@ class Runner:
         for s in range(0, x.shape[1], chunk):
             self._loop = []
             self.capture_loop = loop
+            if self.m == "ouro":
+                self._steps, self._gates = [], []
+                out = self.model(input_ids=x[:, s:s + chunk], use_cache=True, past_key_values=cache, logits_to_keep=1)
+                cache = out.past_key_values
+                assert len(self._steps) == P and len(self._gates) == P, (len(self._steps), P)
+                Hc, st = self._ouro_select()
+                hs.append(Hc)
+                for e, n in zip(*torch.unique(st, return_counts=True)):
+                    self.exit_hist[(P, int(e))] = self.exit_hist.get((P, int(e)), 0) + int(n)
+                if loop:  # Ouro loop-end state = the normalized state that feeds the next step (and the readout)
+                    for k in range(P):
+                        loops[k].append(self._steps[k][0])
+                self._steps, self._gates = [], []
+                continue
             kw = dict(input_ids=x[:, s:s + chunk], use_cache=True, cache=cache)
             try:
                 out = self.model(**kw, logits_to_keep=1)
@@ -238,14 +296,23 @@ def run_j0(R, a):
     m = R.m
     S, D = SD[m]
     os.makedirs(f"{OUT}/j0", exist_ok=True)
-    T = [t for t in load_jsonl(f"{MAN}/discovery_traces_{m}.jsonl") if j0_subset(t["qid"]) and t["role"] == "main"]
+    if m == "ouro":  # held-out pool: natural-set traces (Phase I nat lanes), disjoint from the J1/K1 cohort items
+        T = [t for t in load_jsonl(f"{MAN}/j0_traces_ouro.jsonl") if t["role"] == "main"]
+    else:
+        T = [t for t in load_jsonl(f"{MAN}/discovery_traces_{m}.jsonl") if j0_subset(t["qid"]) and t["role"] == "main"]
     T.sort(key=lambda t: len(t["prompt_ids"]) + len(t["ids"]))
     # span length bins: take evenly over the sorted lengths
     n = min(a.n_j0, len(T))
     T = [T[int(i * (len(T) - 1) / max(1, n - 1))] for i in range(n)] if n else []
     srv = {}
+    ref = None
+    if m == "ouro":
+        # trusted reference = the official forward itself (bf16, uncached, shipped early-exit readout): the Phase I
+        # Ouro writer runtime equals the official cache exactly (I1 v2), and Ouro has no serving runtime
+        import ouro_hf
+        ref, _ = ouro_hf.load(D, attn="sdpa", dtype=torch.bfloat16)
     for P in (S, D):
-        for r in load_jsonl(f"{OUT}/j1s/{m}_r{P}/index.jsonl"):
+        for r in load_jsonl(f"{OUT}/j1s/{m}_r{P}/index.jsonl") if m != "ouro" else []:
             srv[(P, r["qid"], r["writer"], r["seed"], r["role"])] = f"{OUT}/j1s/{m}_r{P}/{r['file']}"
     res = {P: dict(err=[], greedy=[], first=[], last=[], oneshot_vs_chunk=[], incr_vs_oneshot=[], hook=[], future=[],
                    identity=[], restore=[], tap=[], incr_js=[], incr_lp=[], incr_top1=[], oneshot_js=[], restore_js=[], identity_js=[], restore_top1=[], identity_top1=[]) for P in (S, D)}
@@ -257,6 +324,14 @@ def run_j0(R, a):
             # (a) one-shot (if it fits) vs chunked
             H1, cache, loops = R.forward(ids, P, chunk=CHUNK, loop=True)
             lp1, am1 = R.lp_tokens(H1, ids, n0)
+            # Ouro per-pass KV is ~1.6 MB/token at depth 4 (bf16): copy-based checks (incremental / restore /
+            # identity) only up to ouro_full_max tokens (covers every K1 prefix, <= 4096); longer traces keep the
+            # chunked-vs-reference, one-shot and causality checks
+            long_ouro = m == "ouro" and len(ids) > a.ouro_full_max
+            if m == "ouro":
+                del cache
+                cache = None
+                torch.cuda.empty_cache()
             if len(ids) <= a.oneshot_max:
                 H0, _, _ = R.forward(ids, P, chunk=len(ids))
                 lp0, _ = R.lp_tokens(H0, ids, n0)
@@ -266,41 +341,46 @@ def run_j0(R, a):
                     r["oneshot_js"].append(float(_js(a0, a1).max()))
                 del H0
             # incremental decode of the last k positions vs chunked; snapshot / identity / restore on the same cache
-            k = min(16, len(ids) - n0)
-            Hp, cache2, _ = R.forward(ids[:-k], P)
-            snap = copy.deepcopy(cache2)  # full object copy: K/V, TML conv states, sliding counters
-            inc = []
-            for j in range(len(ids) - k, len(ids)):
-                Hj, cache2, _ = R.forward(ids[j:j + 1], P, cache=cache2)
-                inc.append(Hj[-1])
-            Hi = torch.stack(inc)
-            Li, Lc = R.logp(Hi.float()), R.logp(H1[-k:].float())
-            r["incr_vs_oneshot"].append(float((Li - Lc).abs().max()))
-            r["incr_js"].append(float(_js(Li, Lc).max()))
-            nx = torch.as_tensor(ids[len(ids) - k + 1:] , device=Li.device)
-            if len(nx):
-                r["incr_lp"].append(float((Li[:-1].gather(1, nx[:, None]) - Lc[:-1].gather(1, nx[:, None])).abs().max()))
-            r["incr_top1"] += (Li.argmax(1) == Lc.argmax(1)).float().cpu().tolist()
-            cache3 = copy.deepcopy(snap)
-            Hr, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
-            La, Lb = R.logp(Hr[-1:].float()), R.logp(Hi[:1].float())
-            r["restore"].append(float((La - Lb).abs().max()))
-            r["restore_js"].append(float(_js(La, Lb).max()))
-            r["restore_top1"].append(float(La.argmax() == Lb.argmax()))
-            if P > 1:
+            cache2 = None
+            if not long_ouro:
+                k = min(16, len(ids) - n0)
+                Hp, cache2, _ = R.forward(ids[:-k], P)
+                snap = copy.deepcopy(cache2)  # full object copy: K/V, TML conv states, sliding counters
+                inc = []
+                for j in range(len(ids) - k, len(ids)):
+                    Hj, cache2, _ = R.forward(ids[j:j + 1], P, cache=cache2)
+                    inc.append(Hj[-1])
+                Hi = torch.stack(inc)
+                del cache2  # (memory: Ouro per-pass KV)
+                cache2 = None
+                Li, Lc = R.logp(Hi.float()), R.logp(H1[-k:].float())
+                r["incr_vs_oneshot"].append(float((Li - Lc).abs().max()))
+                r["incr_js"].append(float(_js(Li, Lc).max()))
+                nx = torch.as_tensor(ids[len(ids) - k + 1:] , device=Li.device)
+                if len(nx):
+                    r["incr_lp"].append(float((Li[:-1].gather(1, nx[:, None]) - Lc[:-1].gather(1, nx[:, None])).abs().max()))
+                r["incr_top1"] += (Li.argmax(1) == Lc.argmax(1)).float().cpu().tolist()
                 cache3 = copy.deepcopy(snap)
-                s_, e_ = A.ARCH[m]["core"]
-                for P2 in range(2, P + 1):
-                    for lay in range(s_, e_):
-                        Kp, Vp = A.pass_kv(cache3, m, lay, P2)
-                        Kp.copy_(Kp.clone())
-                        Vp.copy_(Vp.clone())
-                Hid, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
-                La = R.logp(Hid[-1:].float())
-                r["identity"].append(float((La - Lb).abs().max()))
-                r["identity_js"].append(float(_js(La, Lb).max()))
-                r["identity_top1"].append(float(La.argmax() == Lb.argmax()))
-            del snap, cache3
+                Hr, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
+                La, Lb = R.logp(Hr[-1:].float()), R.logp(Hi[:1].float())
+                r["restore"].append(float((La - Lb).abs().max()))
+                r["restore_js"].append(float(_js(La, Lb).max()))
+                r["restore_top1"].append(float(La.argmax() == Lb.argmax()))
+                if P > 1:
+                    del cache3
+                    cache3 = copy.deepcopy(snap)
+                    s_, e_ = A.ARCH[m]["core"]
+                    for P2 in range(2, P + 1):
+                        for lay in range(s_, e_):
+                            Kp, Vp = A.pass_kv(cache3, m, lay, P2)
+                            Kp.copy_(Kp.clone())
+                            Vp.copy_(Vp.clone())
+                    Hid, _, _ = R.forward(ids[len(ids) - k:len(ids) - k + 1], P, cache=cache3)
+                    La = R.logp(Hid[-1:].float())
+                    r["identity"].append(float((La - Lb).abs().max()))
+                    r["identity_js"].append(float(_js(La, Lb).max()))
+                    r["identity_top1"].append(float(La.argmax() == Lb.argmax()))
+                del snap, cache3
             # (b) hooked vs unhooked: final-norm hook only captures; compare against model logits path
             # (d) causality: change the last 8 tokens, positions before them unchanged
             if len(ids) - n0 > 16:
@@ -308,9 +388,9 @@ def run_j0(R, a):
                 Ha, _, _ = R.forward(alt, P)
                 r["future"].append(float((Ha[:-8].float() - H1[:-8].float()).abs().max()))
             # (c) vs server
-            sp = srv.get((P, t["qid"], t["writer"], t["seed"], t["role"]))
+            sp = srv.get((P, t["qid"], t["writer"], t["seed"], t["role"])) if ref is None else "ref"
             if sp:
-                z = np.load(sp)
+                z = ouro_reference(ref, ids, n0, P) if ref is not None else np.load(sp)
                 lps = torch.as_tensor(z["lp"].astype(np.float32), device=lp1.device)
                 e = (lp1.float() - lps.float()).abs()
                 r["err"] += e.cpu().tolist()
@@ -352,12 +432,33 @@ def run_j0(R, a):
                       identity_top1_agreement=float(np.mean(r["identity_top1"])) if r["identity_top1"] else None, early_tap=r["tap"][:12])
         out[P]["gate_pass"] = bool(out[P]["greedy_agreement"] is not None and out[P]["greedy_agreement"] >= .99
                                    and out[P]["lp_err_median"] is not None and out[P]["lp_err_median"] <= .02)
-    out["reference"] = "serving runtime teacher-forced log-probs (j1s lane, the runtime that wrote the traces)"
+    out["reference"] = ("official Ouro forward (bf16, uncached, shipped early-exit threshold readout)" if m == "ouro" else
+                        "serving runtime teacher-forced log-probs (j1s lane, the runtime that wrote the traces)")
+    if m == "ouro":
+        out["exit_step_hist"] = {f"P{P}_step{e + 1}": n for (P, e), n in sorted(R.exit_hist.items())}
     out["gpu"] = torch.cuda.get_device_name()
     json.dump(dict(out, dtype=os.environ.get("JKL_DTYPE", "bf16"), fakequant=os.environ.get("TML_FAKEQUANT") == "1"),
               open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}{'_fp32' if os.environ.get('JKL_DTYPE') == 'fp32' else ''}.json", "w"), indent=1)
     print(json.dumps(out, indent=1)[:3000])
     return 0
+
+
+@torch.no_grad()
+def ouro_reference(ref, ids, n0, P, bs=2048):
+    """Official uncached forward at depth P: log p of the emitted ids[n0:] (fp32 log-softmax of the official logits)
+    and the official top-1, in the j1s npz layout (lp [n], top_ids [n, 1])."""
+    ref.model.total_ut_steps = P
+    ref.model.config.total_ut_steps = P
+    x = torch.as_tensor(ids, device=ref.device)[None]
+    lg = ref(input_ids=x, use_cache=False).logits[0]  # [T, V], official dtype
+    nxt = torch.as_tensor(ids[n0:], device=lg.device)
+    lp, top = [], []
+    for s in range(0, len(nxt), bs):
+        L = F.log_softmax(lg[n0 - 1 + s:n0 - 1 + s + min(bs, len(nxt) - s)].float(), dim=-1)
+        lp.append(L.gather(1, nxt[s:s + bs, None])[:, 0])
+        top.append(L.argmax(1))
+    del lg
+    return dict(lp=torch.cat(lp).cpu().numpy(), top_ids=torch.cat(top).cpu().numpy()[:, None])
 
 
 SITE_KINDS = ("random", "step_onset", "interior", "number", "operator", "logical_switch", "recheck", "ending")
@@ -498,6 +599,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n_j0", type=int, default=100)
     ap.add_argument("--oneshot_max", type=int, default=8192)
+    ap.add_argument("--ouro_full_max", type=int, default=4096, help="Ouro J0: copy-based checks up to this length")
     a = ap.parse_args()
     ledger("start", f"hf_{a.task}", model=a.model)
     R = Runner(a.model, dtype=torch.float32 if os.environ.get("JKL_DTYPE") == "fp32" else torch.bfloat16)
