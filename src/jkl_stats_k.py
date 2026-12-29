@@ -259,6 +259,13 @@ def gates():
     return g
 
 
+def l2_lanes_done(m):
+    """Both blind shards finished: the dispatcher log carries '[i] TAG all done' only after every task exited 0."""
+    log = "outputs/phase_i/logs/i.log"
+    txt = open(log).read() if os.path.exists(log) else ""
+    return all(f"[i] jkl2_l2_{m}_s{k} all done" in txt for k in (0, 1))
+
+
 def primary(prim_l2):
     rows = []
     l1 = {}
@@ -278,6 +285,8 @@ def primary(prim_l2):
         r = prim_l2.get(m)
         gate = G.get(m)
         st = "available" if r else "unavailable (not yet run)"
+        if r and not l2_lanes_done(m):
+            st = "interim (L2 blind lanes still running; not a final result)"
         if r and gate is False:
             st = "diagnostic (J0 gate failed on the HF intervention runtime)"
         rows.append(dict(test=f"L2-{m.upper() if m == 'tml' else 'Dory'}", model=m, contrast="anchor swap - control swap, failure-penalized suffix tokens",

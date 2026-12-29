@@ -1,0 +1,15 @@
+model,split,eligible,reason,n
+tml,blind,False,next_update_before_prefix_end,1
+tml,blind,False,no_eligible_update,1
+tml,blind,False,no_matched_control,25
+tml,blind,True,ok,55
+tml,dev,False,no_eligible_update,1
+tml,dev,False,no_matched_control,4
+tml,dev,True,ok,11
+dory,blind,False,next_update_before_prefix_end,17
+dory,blind,False,no_eligible_update,1
+dory,blind,False,no_matched_control,26
+dory,blind,True,ok,113
+dory,dev,False,next_update_before_prefix_end,1
+dory,dev,False,no_matched_control,2
+dory,dev,True,ok,13
