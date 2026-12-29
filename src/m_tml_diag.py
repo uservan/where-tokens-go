@@ -196,7 +196,8 @@ def task_determinism(a):
             del Ha, Hb, Hc, Hd, La, Lb, Lc, Ld
             torch.cuda.empty_cache()
     os.makedirs(MOUT, exist_ok=True)
-    tag = f"{'fp32' if dt == torch.float32 else 'bf16'}{'_det' if a.deterministic else ''}"
+    tag = (f"{'fp32' if dt == torch.float32 else 'bf16'}{'_det' if a.deterministic else ''}"
+           f"{'_nokernels' if os.environ.get('USE_HUB_KERNELS', 'YES').upper() in ('NO', '0', 'FALSE') else ''}")
     json.dump(dict(dtype=str(dt), deterministic=bool(a.deterministic), rows=out, gpu=torch.cuda.get_device_name()),
               open(f"{MOUT}/determinism_{tag}.json", "w"), indent=1)
 

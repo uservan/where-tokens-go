@@ -74,6 +74,31 @@
    "prio": 2,
    "scope": "Phase M lane B: serving-runtime same-path noise (J0 traces re-scored at concurrency 1 and 32)",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 5 m_tml_serve5 'm_tml_diag.py --task serve --n 100'"
+  },
+  {
+   "tag": "m_tml_det_fp32_nok",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: determinism/future/chunk with Hub kernels disabled (pure torch path)",
+   "cmd": "USE_HUB_KERNELS=NO JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_det_fp32_nok 'm_tml_diag.py --task determinism --n 2' 'm_tml_diag.py --task determinism --n 8'"
+  },
+  {
+   "tag": "m_j0_tml_fp32_nok",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: TML J0 fp32 with Hub kernels disabled -> outputs/phase_jkl/j0/tml_fp32_nokernels.json",
+   "cmd": "USE_HUB_KERNELS=NO JKL_J0_TAG=_nokernels JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_j0_tml_fp32_nok 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'"
   }
  ]
 }

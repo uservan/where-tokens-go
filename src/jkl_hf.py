@@ -438,7 +438,7 @@ def run_j0(R, a):
         out["exit_step_hist"] = {f"P{P}_step{e + 1}": n for (P, e), n in sorted(R.exit_hist.items())}
     out["gpu"] = torch.cuda.get_device_name()
     json.dump(dict(out, dtype=os.environ.get("JKL_DTYPE", "bf16"), fakequant=os.environ.get("TML_FAKEQUANT") == "1"),
-              open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}{'_fp32' if os.environ.get('JKL_DTYPE') == 'fp32' else ''}.json", "w"), indent=1)
+              open(f"{OUT}/j0/{m}{'_fq' if m == 'tml' and os.environ.get('TML_FAKEQUANT') == '1' else ''}{'_fp32' if os.environ.get('JKL_DTYPE') == 'fp32' else ''}{os.environ.get('JKL_J0_TAG', '')}.json", "w"), indent=1)
     print(json.dumps(out, indent=1)[:3000])
     return 0
 
