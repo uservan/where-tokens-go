@@ -210,6 +210,111 @@ def test_adjacent_edit_uses_original_previous_pass():
     assert [float(kv[p][0][0, 0, 0, 0]) for p in range(1, 5)] == [1.0, 1.0, 2.0, 3.0]
     assert float(kv[4][0][0, 0, 3, 0]) == 4.0  # untouched slot
 
+class _ToyLayer:
+    def __init__(self, d):
+        self.keys = torch.zeros(1, 1, 0, d, dtype=torch.float64)
+        self.values = torch.zeros(1, 1, 0, d, dtype=torch.float64)
+
+
+class _ToyCache:
+    def __init__(self, P, d):
+        self.layers = [_ToyLayer(d) for _ in range(P)]
+
+
+def _toy_loop(P=3, V=13, d=8, seed=0):
+    """tiny looped attention model with one shared layer and a per-pass KV cache laid out like Dory/TML (jkl_arch)."""
+    g = torch.Generator().manual_seed(seed)
+    W = {k: torch.randn(*sh, generator=g, dtype=torch.float64) * .5 for k, sh in
+         dict(E=(V, d), q=(d, d), k=(d, d), v=(d, d), o=(d, d), out=(d, V)).items()}
+
+    def fwd(chunk, cache, scores=True):
+        cache = cache or _ToyCache(P, d)
+        h = W["E"][torch.as_tensor(list(chunk))]
+        T = h.shape[0]
+        for p in range(1, P + 1):
+            lay = cache.layers[A.cache_index("toy", 0, p)]
+            off = lay.keys.shape[-2]
+            lay.keys = torch.cat([lay.keys, (h @ W["k"])[None, None]], -2)
+            lay.values = torch.cat([lay.values, (h @ W["v"])[None, None]], -2)
+            sc = (h @ W["q"]) @ lay.keys[0, 0].T / math.sqrt(d)
+            qpos = torch.arange(off, off + T)[:, None]
+            sc = sc.masked_fill(torch.arange(off + T)[None, :] > qpos, float("-inf"))
+            h = h + torch.softmax(sc, -1) @ lay.values[0, 0] @ W["o"]
+        return torch.log_softmax(h @ W["out"], -1), cache
+    return fwd
+
+
+def _with_toy(f):
+    A.ARCH["toy"] = dict(n_layers=1, core=(0, 1))
+    try:
+        return f()
+    finally:
+        A.ARCH.pop("toy", None)
+
+
+def test_k3_identity_zero_and_y1_bit_identical():
+    import copy as _copy
+    import jkl_kv
+
+    def body():
+        P = 3
+        fwd = _toy_loop(P)
+        ids = [1, 5, 2, 7, 3, 3, 9, 4, 6, 0, 2, 8, 11, 12]
+        j, H = 5, 6
+        arms = jkl_kv.k3_arms("toy", P)
+        arms = dict(list(arms.items()) + [("identity_after", arms["identity"])])  # runs after destructive arms
+        lpj, out = jkl_kv.k3_site(fwd, ids, j, H, arms)
+        # y_(j+1): same path without any edit is bit-identical (scored before the edit)
+        _, c = fwd(ids[:j], None)
+        ref, _ = fwd(ids[j:j + 1], c)
+        assert torch.equal(lpj, ref[-1])
+        # and matches the one-shot unedited forward
+        one, _ = fwd(ids, None)
+        assert torch.allclose(lpj, one[j], atol=1e-12)
+        # identity (before and after destructive arms: no aliasing) is exactly zero
+        assert torch.equal(out["identity"], out["base"]) and torch.equal(out["identity_after"], out["base"])
+        # base continuation equals the one-shot forward rows j+1 .. j+H
+        assert torch.allclose(out["base"], one[j + 1:j + 1 + H], atol=1e-12)
+        # positive control: editing site j changes later predictions (y_(j+2) on)
+        for a in ("late_pass1_KV", "mean_all_KV", "mean_late_K", "mean_late_V"):
+            assert (out[a] - out["base"]).abs().max() > 1e-9, a
+        # an edit of K/V at j cannot be seen by the query at j: recompute j after editing the copied cache of < j
+        _, c2 = fwd(ids[:j + 1], None)
+        c3 = _copy.deepcopy(c2)
+        jkl_kv.kv_mean_ablate(c3, "toy", [0], [1, 2, 3], j, j + 1)
+        assert not torch.equal(c3.layers[1].keys[..., j, :], c2.layers[1].keys[..., j, :])
+        assert torch.equal(c3.layers[1].keys[..., :j, :], c2.layers[1].keys[..., :j, :])
+    _with_toy(body)
+
+
+def test_k2_kv_copy_k_only_v_only_and_identity():
+    import copy as _copy
+    import jkl_kv
+
+    def body():
+        P = 3
+        fwd = _toy_loop(P)
+        ids = [1, 5, 2, 7, 3, 3, 9, 4]
+        _, cA = fwd(ids, None)
+        _, cB = fwd([2] + ids[1:], None)
+        n = len(ids)
+        c = _copy.deepcopy(cA)
+        jkl_kv.kv_copy(c, c, "toy", [0], [1, 2, 3], list(range(n)), n)
+        for i in range(P):
+            assert torch.equal(c.layers[i].keys, cA.layers[i].keys) and torch.equal(c.layers[i].values, cA.layers[i].values)
+        c = _copy.deepcopy(cA)
+        jkl_kv.kv_copy(c, cB, "toy", [0], [2, 3], [0, 1], n, k=True, v=False)
+        L1, L2 = c.layers[0], c.layers[A.cache_index("toy", 0, 2)]
+        assert torch.equal(L1.keys, cA.layers[0].keys)                          # pass 1 untouched
+        assert torch.equal(L2.keys[..., :2, :], cB.layers[1].keys[..., :2, :])  # K copied at the positions
+        assert torch.equal(L2.keys[..., 2:, :], cA.layers[1].keys[..., 2:, :])  # other positions untouched
+        assert torch.equal(L2.values, cA.layers[1].values)                      # V untouched in K-only
+        # cross-depth donor: pass-1 of a shallow (P=1) run equals pass 1 of the deep run
+        fwd1 = _toy_loop(1)
+        _, cS = fwd1(ids, None)
+        assert torch.equal(cS.layers[0].keys, cA.layers[0].keys)
+    _with_toy(body)
+
 
 if __name__ == "__main__":
     n = 0

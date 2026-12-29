@@ -12,7 +12,8 @@ L2 (primary per model): failure-penalized suffix tokens (correct = actual tokens
 Primary table: L1-TML, L1-Dory (results/phase_jkl/l1/contrasts.csv, blind, budget 1024) and L2-TML, L2-Dory; Holm over
   the four, an unavailable / untestable test counted as p = 1 for the adjustment only. Gate status from J0 is attached;
   a test whose model failed J0 on the intervention runtime is labelled diagnostic.
-  python src/jkl_stats_k.py -> results/phase_jkl/{k1,l2}/*.csv, results/phase_jkl/primary.csv
+K2 / K3 (exploratory): see k2() / k3().
+  python src/jkl_stats_k.py -> results/phase_jkl/{k1,k2,k3,l2}/*.csv, results/phase_jkl/primary.csv
 """
 import collections
 import csv
@@ -62,6 +63,146 @@ def k1():
                     res.append(row(dict(model=m, kind=kind, arm=f"{a1}-{a2}", measure=meas), pt, bs, n, nds))
     os.makedirs(f"{RES}/k1", exist_ok=True)
     wcsv(f"{RES}/k1/effects.csv", add_bh(res))
+    return res
+
+
+def _late_mean(d, layers, late_idx):
+    vals = [float(np.mean([d[str(l)][i] for i in late_idx if i < len(d[str(l)])])) for l in layers if str(l) in d]
+    return float(np.mean(vals)) if vals else None
+
+
+def k2():
+    """K2 effects (exploratory). Depth block: shallow-donor K-only / V-only / both, all core layers and single layers,
+    each minus native D at the same prefix; interaction = both - K - V (additive measures); attention-output relative
+    norm change / cosine distance at the patched layer(s), late passes. World block: same-depth donors from world B
+    and the alternate wording; agreement of the K-vs-V pattern between blocks."""
+    res, agree = [], []
+    for m in ("tml", "dory"):
+        R = load_jsonl(f"{OUT}/k2/{m}.jsonl")
+        if not R:
+            continue
+        S, D = SD[m]
+        late_idx = list(range(1, D))  # attention records are per pass in call order: index p-1
+        for block in ("depth", "world"):
+            B_ = [r for r in R if r["block"] == block]
+            if not B_:
+                continue
+            by = {r["qid"]: r for r in B_}
+            units = sorted(by)
+            J = Joint(units, lambda u: by[u]["dataset"], lambda u: (by[u]["dataset"], u))
+            arms = sorted({a for r in B_ for a in r["arms"]})
+            add_meas = ("nll_y", "fut_nll", "margin_gold", "lp_gold", "margin_goldA", "lp_goldA", "margin_goldB", "lp_goldB")
+
+            def val(u, arm, meas):
+                a = by[u]["arms"].get(arm, {})
+                d = by[u]["arms"]["native_D"]
+                if meas == "attn_rel_norm" or meas == "attn_cosdist":
+                    if meas not in a:
+                        return None
+                    lay = [int(arm.split("_")[0][1:])] if arm.startswith("L") and arm[1].isdigit() else [int(x) for x in a[meas]]
+                    return _late_mean(a[meas], lay, late_idx)
+                if a.get(meas) is None:
+                    return None
+                if meas in add_meas:
+                    return None if d.get(meas) is None else a[meas] - d[meas]
+                return float(a[meas])
+            meas_list = ("js_next", "flip", "label_js", "attn_rel_norm", "attn_cosdist") + add_meas
+            for arm in arms:
+                for meas in meas_list:
+                    vals = {u: val(u, arm, meas) for u in units}
+                    if all(v is None for v in vals.values()):
+                        continue
+                    pt, bs, n, nds = J.stat(vals)
+                    res.append(row(dict(model=m, block=block, arm=arm, measure=meas if meas not in add_meas else f"delta_{meas}_vs_D"), pt, bs, n, nds))
+            # interactions and K-vs-V contrasts
+            pref = [("all", "all")] if block == "depth" else [("B_all", "B_all"), ("B_late", "B_late"), ("alt_all", "alt_all")]
+            if block == "depth":
+                pref += [(f"L{l}", f"L{l}") for l in sorted({int(a.split("_")[0][1:]) for a in arms if a.startswith("L") and a[1].isdigit()})]
+            for p_, _ in pref:
+                for meas in ("nll_y", "fut_nll", "margin_gold", "margin_goldA", "lp_goldB"):
+                    f = lambda u, arm: val(u, arm, meas)
+                    inter = {u: (None if None in (f(u, f"{p_}_KV"), f(u, f"{p_}_K"), f(u, f"{p_}_V")) else f(u, f"{p_}_KV") - f(u, f"{p_}_K") - f(u, f"{p_}_V")) for u in units}
+                    kv = {u: (None if None in (f(u, f"{p_}_K"), f(u, f"{p_}_V")) else f(u, f"{p_}_K") - f(u, f"{p_}_V")) for u in units}
+                    for nm, vals in (("interaction_KV_minus_K_minus_V", inter), ("K_minus_V", kv)):
+                        if all(v is None for v in vals.values()):
+                            continue
+                        pt, bs, n, nds = J.stat(vals)
+                        r_ = row(dict(model=m, block=block, arm=f"{p_}:{nm}", measure=f"delta_{meas}_vs_D"), pt, bs, n, nds)
+                        res.append(r_)
+                        if nm == "K_minus_V" and p_ in ("all", "B_all"):
+                            agree.append(dict(model=m, block=block, arm=p_, measure=meas, estimate=r_["estimate"], lo=r_["lo"], hi=r_["hi"]))
+    os.makedirs(f"{RES}/k2", exist_ok=True)
+    wcsv(f"{RES}/k2/effects.csv", add_bh(res))
+    # agreement: sign of K - V (on the gold-margin family) in the depth block vs the world block (B donor)
+    ag = []
+    for m in ("tml", "dory"):
+        d = [a for a in agree if a["model"] == m and a["block"] == "depth" and a["measure"] == "margin_gold"]
+        w = [a for a in agree if a["model"] == m and a["block"] == "world" and a["measure"] == "margin_goldA"]
+        if d and w:
+            sd, sw = np.sign(d[0]["estimate"] or 0), np.sign(w[0]["estimate"] or 0)
+            ag.append(dict(model=m, depth_K_minus_V=d[0]["estimate"], world_K_minus_V=w[0]["estimate"], same_sign=bool(sd == sw),
+                           note="interpret the depth K/V split only where it agrees with the matched-world split"))
+    wcsv(f"{RES}/k2/kv_agreement.csv", ag)
+    return res
+
+
+K3_OFFS = ("1", "2", "4", "8", "16", "32", "64", "128")
+
+
+def k3():
+    """K3 effects by J3 quadrant (exploratory). Unit = quadrant x question (one site each); one joint bootstrap over
+    all quadrants, clusters = question within dataset, so quadrant-minus-random contrasts use the same draws.
+    Also: balance of the matching variables, censoring per offset, localization (offset of the largest JS)."""
+    res, bal, cen = [], [], []
+    for m in ("tml", "dory"):
+        R = load_jsonl(f"{OUT}/k3/{m}.jsonl")
+        if not R:
+            continue
+        by = {f"{r['quadrant']}|{r['qid']}": r for r in R}
+        units = sorted(by)
+        J = Joint(units, lambda u: by[u]["dataset"], lambda u: (by[u]["dataset"], by[u]["qid"]))
+        quads = sorted({r["quadrant"] for r in R})
+        arms = sorted({a for r in R for a in r["arms"]})
+        for qd in quads:
+            rs = [r for r in R if r["quadrant"] == qd]
+            bal.append(dict(model=m, quadrant=qd, n=len(rs), mean_entS=round(float(np.mean([r["entS"] for r in rs])), 4),
+                            mean_rel_pos=round(float(np.mean([r["rel_pos"] for r in rs])), 4),
+                            digit_share=round(float(np.mean([r["digit"] for r in rs])), 4),
+                            synthetic_share=round(float(np.mean([r["source"] == "synthetic" for r in rs])), 4),
+                            writer_D_share=round(float(np.mean([r["writer"] == SD[m][1] for r in rs])), 4),
+                            mean_H=round(float(np.mean([r["H"] for r in rs])), 2), censored_share=round(float(np.mean([r["censored"] for r in rs])), 4),
+                            mean_js_site=float(np.mean([r["js"] for r in rs])), mean_motion_site=float(np.mean([r["motion"] for r in rs])),
+                            n_identity_nonzero=int(sum(r["arms"]["identity"]["max_abs"] != 0 for r in rs))))
+            for o in K3_OFFS:
+                cen.append(dict(model=m, quadrant=qd, offset=int(o), n_at_risk=sum(o in r["arms"]["identity"]["dnll"] for r in rs), n_sites=len(rs)))
+
+        def get(u, arm, meas):
+            a = by[u]["arms"].get(arm)
+            if a is None:
+                return None
+            if meas.startswith("dnll@") or meas.startswith("js@"):
+                k_, o = meas.split("@")
+                return a[k_].get(o)
+            return a.get(meas)
+        meas_list = ["mean_dnll", "mean_js", "max_js", "argmax_js_offset", "delta_gold_margin", "label_js"] + \
+            [f"dnll@{o}" for o in K3_OFFS] + [f"js@{o}" for o in K3_OFFS]
+        for arm in arms:
+            for meas in meas_list:
+                for qd in quads:
+                    vals = {u: get(u, arm, meas) for u in units if by[u]["quadrant"] == qd}
+                    if all(v is None for v in vals.values()):
+                        continue
+                    pt, bs, n, nds = J.stat(vals)
+                    res.append(row(dict(model=m, quadrant=qd, arm=arm, measure=meas, contrast="level"), pt, bs, n, None))
+                    if qd != "random" and "random" in quads:
+                        vr = {u: get(u, arm, meas) for u in units if by[u]["quadrant"] == "random"}
+                        pr, br, nr, _ = J.stat(vr)
+                        if pt is not None and pr is not None:
+                            res.append(row(dict(model=m, quadrant=qd, arm=arm, measure=meas, contrast="minus_random"), pt - pr, bs - br, n + nr, None))
+    os.makedirs(f"{RES}/k3", exist_ok=True)
+    wcsv(f"{RES}/k3/effects.csv", add_bh(res))
+    wcsv(f"{RES}/k3/balance.csv", bal)
+    wcsv(f"{RES}/k3/censoring.csv", cen)
     return res
 
 
@@ -152,6 +293,8 @@ def primary(prim_l2):
 
 def main():
     k1()
+    k2()
+    k3()
     prim = l2()
     rows = primary(prim)
     for r in rows:

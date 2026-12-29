@@ -413,6 +413,66 @@
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl2_j0_dory_fp32 'jkl_hf.py --model dory --task j0 --n_j0 8' 'jkl_hf.py --model dory --task j0'",
    "prio": 1
+  },
+  {
+   "tag": "jkl_k2_dory",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl2_j0_dory_fp32",
+    "jkl2_j1hf_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl_k2_dory 'jkl_kv.py --model dory --task k2 --limit 4' 'jkl_kv.py --model dory --task k2'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_k3_dory",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "jkl2_j0_dory_fp32",
+    "jkl2_j1hf_dory"
+   ],
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} jkl_k3_dory 'jkl_kv.py --model dory --task k3 --limit 4' 'jkl_kv.py --model dory --task k3'",
+   "prio": 3
+  },
+  {
+   "tag": "jkl_k2_tml",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl2_j0_tml",
+    "jkl2_j1hf_tml"
+   ],
+   "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_k2_tml 'jkl_kv.py --model tml --task k2 --limit 4' 'jkl_kv.py --model tml --task k2'",
+   "prio": 3,
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
+  },
+  {
+   "tag": "jkl_k3_tml",
+   "ngpu": 1,
+   "group": "interv",
+   "types": [
+    "h200"
+   ],
+   "after": [
+    "jkl2_j0_tml",
+    "jkl2_j1hf_tml"
+   ],
+   "cmd": "TML_FAKEQUANT=0 bash script/run_hf.sh {gpu} jkl_k3_tml 'jkl_kv.py --model tml --task k3 --limit 4' 'jkl_kv.py --model tml --task k3'",
+   "prio": 3,
+   "diagnostic": "TML HF runtime failed J0 (greedy .979/.984 < .99); results labelled diagnostic"
   }
  ],
  "group_caps": {

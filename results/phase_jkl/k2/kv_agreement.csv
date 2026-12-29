@@ -1,0 +1,2 @@
+model,depth_K_minus_V,world_K_minus_V,same_sign,note
+dory,-0.5242,-2.20467,True,interpret the depth K/V split only where it agrees with the matched-world split

@@ -1,0 +1,9 @@
+model,quadrant,offset,n_at_risk,n_sites
+dory,highMotion_highJS,1,41,41
+dory,highMotion_highJS,2,41,41
+dory,highMotion_highJS,4,41,41
+dory,highMotion_highJS,8,41,41
+dory,highMotion_highJS,16,41,41
+dory,highMotion_highJS,32,41,41
+dory,highMotion_highJS,64,41,41
+dory,highMotion_highJS,128,41,41

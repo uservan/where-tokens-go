@@ -1,0 +1,2 @@
+model,quadrant,n,mean_entS,mean_rel_pos,digit_share,synthetic_share,writer_D_share,mean_H,censored_share,mean_js_site,mean_motion_site,n_identity_nonzero
+dory,highMotion_highJS,41,0.5116,0.4319,0.5366,0.6341,0.2927,128.0,0.0,0.08313579843720285,0.00017481606181074934,0
