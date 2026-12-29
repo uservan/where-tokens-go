@@ -19,6 +19,49 @@ Merged from results/phase_m/deviations_parts/<lane>.md (one section per lane).
 - **The overlap permutation control is coarse.** It uses 20 within-stratum (entropy tertile × position third) permutations per trace, seeded by trace key.
 - **J4/J5 re-aggregation coverage.** It was run into results/phase_m/m0/j45_v2 (results/phase_jkl was not modified). The J-L sites cover TML and Dory only, 240 items each, D-written texts only (32 sites per item, 8 kinds). There is no Ouro arm and no S-written arm, so both are listed for M1. Lens depths: Dory 1/2/4, TML 1–5. results/phase_jkl/j4 and j5 had never been written in J-L; this is their first aggregation.
 
+## m1_m6
+
+# Phase M lane C (hooks, M1–M6): deviations and limits
+
+- **Backends.** Dory and Ouro are hooked in fp32, the runtimes that passed J0. TML has no hook map. Its M1–M6 runs are refused until lane B writes a passing `outputs/phase_m/manifest/tml_backend.json`. Until then TML M1–M6 is missing, not diagnostic.
+- **Gate reference per depth.**
+  - Dory: the serving-runtime reference exists only for depths S = 1 and D = 4 (j1s lanes). Depth 2 gets every internal check (hooked vs unhooked, causality, identity, chunk/incremental, restore, reconstruction) but no external agreement test.
+  - Ouro: the reference is the official uncached bf16 forward at every depth, as in the JKL J0.
+- **Ouro copy-based checks.** Incremental decode and cache restore run only for gate traces of at most 4096 tokens, because of per-pass KV memory.
+- **Gate prefixes.** The gate uses the 100 J0 excluded traces: the Dory hash subset, and for Ouro the held-out natural-set pool. They are whole traces scored at every position, not new prefixes cut at random.
+- **Residual algebra differs by model, so branch "updates" are defined per architecture.**
+  - Dory uses nGPT interpolation on the unit sphere, not addition. The actual residual updates are attn_update = h_mid − resid_in and mlp_update = out − h_mid; these include the L2 normalization.
+  - The raw branch outputs (post-attention-norm and post-feedforward-norm) are reported separately.
+  - Reconstruction is checked against the interpolation formula with the layer's learned rates.
+  - Ouro is additive (sandwich norms), so out = resid_in + attn_branch + mlp_branch.
+- **Matched coordinates for M2.** The coordinates are the residual leaving the same physical core layer at successive passes inside one D run.
+  - Dory: "pass k inside depth 4" is used only as a pass inside the deep forward. It is never called a native depth k; Dory pass 3 has no native depth.
+  - Native depths enter only through the readouts at the final normalized state.
+- **Sites.**
+  - Up to 32 positions per trace: 16 uniform and 16 stratified by the class of the next token, from a token-class parser over ordinary / step_start / digit_op / logical / check_revision / ending. That parser is weak and exploratory.
+  - "Verified update" and "revision" tags from the H2 solver parser are not used for site selection.
+  - Statistics are Horvitz–Thompson weighted by inclusion probability.
+- **Full vectors.** Kept only for the frozen 120 problems × 2 writers × 16 sites. The layers kept are the first core layer, the core quartiles and the last core layer (whose output is the loop exit), at every pass, plus the final normalized state per native depth. Everything else is fp32 scalar reductions computed on the GPU.
+- **Trace length.** Traces longer than 12,288 tokens are omitted, not truncated, and logged in the index.
+- **M3.**
+  - The fixed contrast is the shallow (S) top-1 vs runner-up. A retrospective gold-vs-foil analysis is not computed in M1.
+  - The frequency-matched subspace uses token frequency ranks from the panel's emitted tokens as a proxy, shifting each top-K token by K+1 ranks.
+  - Logit replay is run for K = 20 only.
+  - TML softcap does not apply, because TML is not hooked.
+- **M4.**
+  - The raw logit lens is final norm + head on the residual after quartile core layers. It skips the Dory output layers (no coda).
+  - The "true readout" is the native depth run with every layer recomputed over the whole prefix.
+  - Solver-state readability and natural-MC answer readouts at 0/128/512/1024 tokens are not implemented in this lane. They are not available (see the lane C report).
+- **M5.**
+  - CKA, effective rank and PCA are computed on full-vector-subset sites. PCA is fit on dev only and projected onto replication sites.
+  - SVCCA, t-SNE and UMAP were skipped, so they would not displace intervention work.
+- **M6.**
+  - The event is the first step-start next token after 64 reasoning tokens. The ordinary match is the nearest ordinary-next-token position at least 16 tokens away.
+  - The layer is the middle core layer (round down) at the last pass, fixed and never selected.
+  - The random control replaces each branch output by late + a random direction scaled to |first − late|, so it has the same displacement norm.
+  - Teacher forcing uses the stored trace continuation (next 32 tokens).
+  - Routing is not applicable: Dory and Ouro are dense, so there is no MoE routing to map.
+
 ## m7
 
 ## M7 deviations (lane D)
@@ -33,4 +76,5 @@ Merged from results/phase_m/deviations_parts/<lane>.md (one section per lane).
 - TML M7 lanes are held: the TML HF backend failed J0 (bf16 and fake-quant). Unless lane B validates a backend, the two TML primaries are unavailable (p = 1 in Holm) and no TML causal claim is made.
 - Ouro is not run in M7 this wave (no validated serving writer for fresh traces; exploratory only).
 - "No explicit final answer" is operationalized as an option letter in \boxed{} or after "answer is" / "final answer", ignoring the opening paragraph and hedged format-planning sentences: Dory restates the output format with a placeholder letter ("final likely just \boxed{B}?") in most traces before solving, so a literal \boxed check would have excluded about half of the Dory items. The rule was fixed on writer text only, before any suffix; the raw flag is kept for a sensitivity analysis. Residual exclusions under the rule are about 3% (Dory) and under 1% (TML) of synthetic items in the first 400 traces.
+- The Dory sites file was first frozen (13:38, by the det lane) with an intermediate version of the explicit-answer rule; it was set aside as outputs/phase_m/manifest/m7_sites_dory.v0_intermediate_rule.jsonl and rebuilt once with the committed rule before any suffix was generated (746 synthetic / 297 natural eligible instead of 718 / 296). The determinism gate (dev items only, no outcomes) ran against the v0 file; it tests mechanics, not eligibility.
 

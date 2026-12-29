@@ -8,7 +8,7 @@ m1_ouro_s0,lanes_m.json,,1,0.0,,,,
 m1_ouro_s1,lanes_m.json,,1,0.0,,,,
 m6_ouro,lanes_m.json,,1,0.0,,,,
 m7_w_dory4,lanes_m7.json,4488103,1,0.21,,,,
-m7_w_tml5,lanes_m7.json,4488080,1,0.03,,,,
+m7_w_tml5,lanes_m7.json,4488080,1,0.33,,,,
 m7_det_dory,lanes_m7.json,4488103,1,0,,,,
 m7_B_dory_s0,lanes_m7.json,,1,0.0,,,,
 m7_B_dory_s1,lanes_m7.json,,1,0.0,,,,
@@ -23,17 +23,17 @@ m7_N_tml,lanes_m7.json,,1,0.0,,,,
 m7_L_tml,lanes_m7.json,,1,0.0,,,,
 m_j0_tml_fp32,lanes_m_tml.json,4488081,1,0,,,,
 m_tml_det_fp32,lanes_m_tml.json,4488103,1,0,,,,
-m_tml_det_bf16,lanes_m_tml.json,,1,0.0,,,,
+m_tml_det_bf16,lanes_m_tml.json,4488080,1,0,,,,
 m_tml_det_fp32_det,lanes_m_tml.json,,1,0.0,,,,
 m_tml_serve1,lanes_m_tml.json,,1,0.0,,,,
 m_tml_serve5,lanes_m_tml.json,,1,0.0,,,,
 m_tml_det_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
 m_j0_tml_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
-ALLOCATION wtg_i_h200x1,,4488080,1,,17.841,214.09,RUNNING,aisciit03
-ALLOCATION wtg_i_h200x1,,4488081,1,,17.841,214.09,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488080,1,,17.89,214.68,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488081,1,,17.89,214.68,RUNNING,aisciit03
 ALLOCATION wtg_i_h200x1,,4488084,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488088,0,,0.0,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h100x1,,4488103,1,,11.096,88.76,RUNNING,gput073
+ALLOCATION wtg_i_h100x1,,4488103,1,,11.145,89.16,RUNNING,gput073
 ALLOCATION wtg_i_h100x1,,4488107,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488428,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488429,0,,0.0,0.0,PENDING,None assigned
@@ -47,4 +47,5 @@ ALLOCATION wtgm_m0,,4496225,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496234,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496235,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496236,0,,0.0,1.34,COMPLETED,compt271
-ALLOCATION wtgm_report,,4496246,0,,0.0,0.07,RUNNING,compt377
+ALLOCATION wtgm_report,,4496246,0,,0.0,0.16,CANCELLED by 1311709,compt377
+ALLOCATION wtgm_report,,4496339,0,,0.0,0.0,RUNNING,compt377
