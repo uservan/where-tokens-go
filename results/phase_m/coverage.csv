@@ -4,6 +4,11 @@ gen/m7w_tml_p5.jsonl,1099
 m0/per_trace_dory.jsonl,3538
 m0/per_trace_ouro.jsonl,1340
 m0/per_trace_tml.jsonl,3538
+m1/dory/index.jsonl,1521
+m1/ouro/index.jsonl,1004
+m6/dory.jsonl,200
+m6/ouro.jsonl,81
+m7/B_dory.jsonl,105
 manifest/m1_panel_dory.jsonl,0
 manifest/m1_panel_ouro.jsonl,0
 manifest/m1_panel_tml.jsonl,0
@@ -11,4 +16,9 @@ manifest/m7_natural.jsonl,0
 manifest/m7_natural_overlap.jsonl,0
 manifest/m7_sites_dory.jsonl,0
 manifest/m7_sites_dory.v0_intermediate_rule.jsonl,0
+manifest/m7_sites_tml.jsonl,0
 manifest/m7_synth.jsonl,0
+tml_diag/serve_r1_c1/index.jsonl,100
+tml_diag/serve_r1_c32/index.jsonl,100
+tml_diag/serve_r5_c1/index.jsonl,100
+tml_diag/serve_r5_c32/index.jsonl,100

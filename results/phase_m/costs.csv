@@ -1,17 +1,20 @@
 lane,file,job,ngpu,active_gpu_hours,allocated_gpu_hours,cpu_hours,state,node
-m_gate_dory,lanes_m.json,,1,0.0,,,,
-m_gate_ouro,lanes_m.json,,1,0.0,,,,
-m1_dory_s0,lanes_m.json,,1,0.0,,,,
-m1_dory_s1,lanes_m.json,,1,0.0,,,,
-m6_dory,lanes_m.json,,1,0.0,,,,
-m1_ouro_s0,lanes_m.json,,1,0.0,,,,
-m1_ouro_s1,lanes_m.json,,1,0.0,,,,
-m6_ouro,lanes_m.json,,1,0.0,,,,
+m_gate_dory,lanes_m.json,4488103,1,0,,,,
+m_gate_ouro,lanes_m.json,4488081,1,0,,,,
+m1_dory_s0,lanes_m.json,4488103,1,1.2,,,,
+m1_dory_s1,lanes_m.json,4488081,1,0.92,,,,
+m6_dory,lanes_m.json,4488103,1,0,,,,
+m1_ouro_s0,lanes_m.json,4488103,1,0.01,,,,
+m1_ouro_s1,lanes_m.json,4488081,1,0.77,,,,
+m6_ouro,lanes_m.json,4488081,1,0,,,,
+m4mc_dory,lanes_m.json,,1,0.0,,,,
+m4mc_ouro,lanes_m.json,,1,0.0,,,,
 m7_w_dory4,lanes_m7.json,4488103,1,0.21,,,,
 m7_w_tml5,lanes_m7.json,4488080,1,0.33,,,,
 m7_det_dory,lanes_m7.json,4488103,1,0,,,,
-m7_B_dory_s0,lanes_m7.json,,1,0.0,,,,
-m7_B_dory_s1,lanes_m7.json,,1,0.0,,,,
+m7_det2_dory,lanes_m7.json,4488080,1,0,,,,
+m7_B_dory_s0,lanes_m7.json,4488080,1,6.54,,,,
+m7_B_dory_s1,lanes_m7.json,4488084,1,5.7,,,,
 m7_C_dory,lanes_m7.json,,1,0.0,,,,
 m7_N_dory,lanes_m7.json,,1,0.0,,,,
 m7_L_dory,lanes_m7.json,,1,0.0,,,,
@@ -22,18 +25,21 @@ m7_C_tml,lanes_m7.json,,1,0.0,,,,
 m7_N_tml,lanes_m7.json,,1,0.0,,,,
 m7_L_tml,lanes_m7.json,,1,0.0,,,,
 m_j0_tml_fp32,lanes_m_tml.json,4488081,1,0,,,,
-m_tml_det_fp32,lanes_m_tml.json,4488103,1,0,,,,
+m_tml_det_fp32,lanes_m_tml.json,4488081,1,0,,,,
 m_tml_det_bf16,lanes_m_tml.json,4488080,1,0,,,,
-m_tml_det_fp32_det,lanes_m_tml.json,,1,0.0,,,,
-m_tml_serve1,lanes_m_tml.json,,1,0.0,,,,
-m_tml_serve5,lanes_m_tml.json,,1,0.0,,,,
-m_tml_det_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
-m_j0_tml_fp32_nok,lanes_m_tml.json,,1,0.0,,,,
-ALLOCATION wtg_i_h200x1,,4488080,1,,17.89,214.68,RUNNING,aisciit03
-ALLOCATION wtg_i_h200x1,,4488081,1,,17.89,214.68,RUNNING,aisciit03
-ALLOCATION wtg_i_h200x1,,4488084,0,,0.0,0.0,PENDING,None assigned
+m_tml_det_fp32_det,lanes_m_tml.json,4488081,1,0,,,,
+m_tml_serve1,lanes_m_tml.json,4488081,1,0.01,,,,
+m_tml_serve5,lanes_m_tml.json,4488081,1,0.03,,,,
+m_tml_det_fp32_nok,lanes_m_tml.json,4488081,1,0,,,,
+m_j0_tml_fp32_nok,lanes_m_tml.json,4488081,1,0,,,,
+m_tml_det_bf16b,lanes_m_tml.json,4488081,1,0,,,,
+m_tml_dump_bf16,lanes_m_tml.json,4488081,1,0,,,,
+m_tml_dump_fp32,lanes_m_tml.json,4488081,1,0,,,,
+ALLOCATION wtg_i_h200x1,,4488080,1,,21.899,262.79,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488081,1,,21.899,262.79,RUNNING,aisciit03
+ALLOCATION wtg_i_h200x1,,4488084,2,,6.617,39.7,RUNNING,aisciit[04-05]
 ALLOCATION wtg_i_h200x1,,4488088,0,,0.0,0.0,PENDING,None assigned
-ALLOCATION wtg_i_h100x1,,4488103,1,,11.145,89.16,RUNNING,gput073
+ALLOCATION wtg_i_h100x1,,4488103,1,,15.154,121.23,RUNNING,gput073
 ALLOCATION wtg_i_h100x1,,4488107,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488428,0,,0.0,0.0,PENDING,None assigned
 ALLOCATION wtg_i_h200x1,,4488429,0,,0.0,0.0,PENDING,None assigned
@@ -48,4 +54,5 @@ ALLOCATION wtgm_m0,,4496234,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496235,0,,0.0,0.0,CANCELLED by 1311709,None assigned
 ALLOCATION wtgm_m0,,4496236,0,,0.0,1.34,COMPLETED,compt271
 ALLOCATION wtgm_report,,4496246,0,,0.0,0.16,CANCELLED by 1311709,compt377
-ALLOCATION wtgm_report,,4496339,0,,0.0,0.0,RUNNING,compt377
+ALLOCATION wtgm_report,,4496339,0,,0.0,8.02,RUNNING,compt377
+ALLOCATION wtg_i_h200x1,,4496750,0,,0.0,0.0,PENDING,None assigned

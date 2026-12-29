@@ -1,10 +1,78 @@
-lane,check,model,value,threshold,gate_pass,note,phase,dtype,n,mid_layer,max_identity_abs_logit,max_oneshot_vs_chunked,max_batch_vs_single,median_rollback_abs_logit,prior_positions_identical,upstream_unchanged,downstream_changed,decode_native_eq_identity
-A_m0,legacy_j3_reproduction_absdiff_max,dory,1e-05,1e-4,true,legacy argsort Spearman recomputed from stored arrays vs results/phase_jkl/j1/hf.csv (question mean),,,,,,,,,,,,
-A_m0,legacy_j3_reproduction_absdiff_max,tml,0.0,1e-4,true,same,,,,,,,,,,,,
-A_m0,legacy_j3_reproduction_absdiff_max,ouro,0.0,1e-4,true,same,,,,,,,,,,,,
-A_m0,hidden_size_from_path_sqrt,dory,50.59644,sqrt(2560)=50.59644,true,"path / sum(rell2*rms) = sqrt(d), validates norm = rms*sqrt(d) for endpoint cosine recovery",,,,,,,,,,,,
-A_m0,hidden_size_from_path_sqrt,tml,48.0,sqrt(2304)=48.0,true,same,,,,,,,,,,,,
-A_m0,hidden_size_from_path_sqrt,ouro,45.25483,sqrt(2048)=45.25483,true,same,,,,,,,,,,,,
-A_m0,adjacent_cos_recovery_abs_err_max,all,<1e-5,1e-5,true,law-of-cosines recovery vs stored adjacent cosine distance (question mean of per-trace max; rounded to 5 dp),,,,,,,,,,,,
-A_m0,ouro_loopend_equals_final_state,ouro,identical to 5 dp,,true,Ouro loop-end state is the normalized state; recovered endpoint cosine reproduces the directly stored final_cosdist_SD,,,,,,,,,,,,
-m7,determinism_integrity_gate,dory,,,True,,M7,fp32,8,17,0.0,5.638599395751953e-05,3.0517578125e-05,1.4023250341415405,True,True,True,True
+lane,check,model,value,threshold,gate_pass,note,depth,dtype,n_traces,reference,n_positions,greedy_agreement,lp_err_median,lp_err_p95,lp_err_p99,lp_err_max,hook_vs_unhooked_max,rerun_max,recon_rel_max,future_state_max,future_out_max,identity_patch_max,oneshot_lp_max,oneshot_js_max,incremental_js_max,incremental_state_rel_max,restore_max,reference_available,overall_gate_pass,phase,n,mid_layer,max_identity_abs_logit,max_oneshot_vs_chunked,max_batch_vs_single,median_rollback_abs_logit,prior_positions_identical,upstream_unchanged,downstream_changed,decode_native_eq_identity,variant,metric,passes,source
+A_m0,legacy_j3_reproduction_absdiff_max,dory,1e-05,1e-4,true,legacy argsort Spearman recomputed from stored arrays vs results/phase_jkl/j1/hf.csv (question mean),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,legacy_j3_reproduction_absdiff_max,tml,0.0,1e-4,true,same,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,legacy_j3_reproduction_absdiff_max,ouro,0.0,1e-4,true,same,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,dory,50.59644,sqrt(2560)=50.59644,true,"path / sum(rell2*rms) = sqrt(d), validates norm = rms*sqrt(d) for endpoint cosine recovery",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,tml,48.0,sqrt(2304)=48.0,true,same,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,hidden_size_from_path_sqrt,ouro,45.25483,sqrt(2048)=45.25483,true,same,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,adjacent_cos_recovery_abs_err_max,all,<1e-5,1e-5,true,law-of-cosines recovery vs stored adjacent cosine distance (question mean of per-trace max; rounded to 5 dp),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A_m0,ouro_loopend_equals_final_state,ouro,identical to 5 dp,,true,Ouro loop-end state is the normalized state; recovered endpoint cosine reproduces the directly stored final_cosdist_SD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,dory,,,True,,1,torch.float32,100,serving runtime teacher-forced log-probs (j1s),340251,0.9926289709655519,0.00155552476644516,0.0438980758190155,0.07414394617080688,1.7349095344543457,0.0,0.0,0.0,0.0,0.0,0.0,0.00023412704467773438,1.0476765055500437e-07,6.821588272032386e-08,1.65382371051237e-05,4.57763671875e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,dory,,,True,,2,torch.float32,100,serving runtime teacher-forced log-probs (j1s),0,,,,,,0.0,0.0,0.0,0.0,0.0,0.0,0.008039295673370361,9.869002326468035e-08,5.960858118214674e-08,1.3592508366855327e-05,4.38690185546875e-05,False,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,dory,,,True,,4,torch.float32,100,serving runtime teacher-forced log-probs (j1s),340251,0.9918942192675407,0.0015172362327575684,0.050003230571746826,0.09061199426651001,1.2125020027160645,0.0,0.0,0.0,0.0,0.0,0.0,0.08139872550964355,1.1927801324418397e-07,8.177305232948129e-08,1.056640121532837e-05,5.054473876953125e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,dory,,,True,,1,torch.float32,8,serving runtime teacher-forced log-probs (j1s),30282,0.9935275080906149,0.001299999188631773,0.04326877146959299,0.07219833672046662,0.3802882432937622,0.0,0.0,0.0,0.0,0.0,0.0,0.00013756752014160156,8.344272117710716e-08,5.960739457577802e-08,7.603956419188762e-06,4.57763671875e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,dory,,,True,,2,torch.float32,8,serving runtime teacher-forced log-probs (j1s),0,,,,,,0.0,0.0,0.0,0.0,0.0,0.0,0.0005342960357666016,9.871526174265455e-08,5.960720983466672e-08,8.385139153688215e-06,3.4332275390625e-05,False,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,dory,,,True,,4,torch.float32,8,serving runtime teacher-forced log-probs (j1s),30282,0.9928340268146093,0.001274854876101017,0.04877418875694272,0.0895090943574903,0.9298102855682373,0.0,0.0,0.0,0.0,0.0,0.0,0.0007515549659729004,9.51303462670694e-08,5.960889382095047e-08,8.675718163431156e-06,5.054473876953125e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,ouro,,,True,,1,torch.float32,100,"official Ouro forward (bf16, uncached)",180209,0.9936018733803528,0.0008074035868048668,0.038027858734130865,0.06772356033325218,0.4935131072998047,0.0,0.0,0.0,0.0,0.0,0.0,6.651878356933594e-05,9.808519507714664e-08,8.308280285973524e-08,5.612130280496785e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,ouro,,,True,,2,torch.float32,100,"official Ouro forward (bf16, uncached)",180209,0.9929914710142113,0.00034296372905373573,0.043999814987182626,0.0817564582824708,0.5535115003585815,0.0,0.0,0.0,0.0,0.0,0.0,0.00010251998901367188,9.838852577104262e-08,7.977822491511688e-08,6.3035799939825665e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,ouro,,,True,,3,torch.float32,100,"official Ouro forward (bf16, uncached)",180209,0.9931412970495369,0.0003472566604614258,0.0439738512039185,0.08263580560684204,0.7673455476760864,0.0,0.0,0.0,0.0,0.0,0.0,0.00011658668518066406,9.210140916593446e-08,6.119918793956458e-08,6.3035799939825665e-06,1.9073486328125e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate,ouro,,,True,,4,torch.float32,100,"official Ouro forward (bf16, uncached)",180209,0.9929803727893723,0.00034786760807037354,0.04676755666732789,0.08874171257019063,0.5745500922203064,0.0,0.0,0.0,0.0,0.0,0.0,0.0001856088638305664,1.0361344493503566e-07,8.152532871008589e-08,6.3035799939825665e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,ouro,,,True,,1,torch.float32,8,"official Ouro forward (bf16, uncached)",18696,0.9944908001711597,0.0003652586601674557,0.034857213497161865,0.06472687721252418,0.5202450752258301,0.0,0.0,0.0,0.0,0.0,0.0,4.0531158447265625e-05,6.980502575970604e-08,5.960877302868539e-08,4.200546300126007e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,ouro,,,True,,2,torch.float32,8,"official Ouro forward (bf16, uncached)",18696,0.9947047496790757,0.00011272076517343521,0.03970818221569061,0.0763933956623076,0.27127575874328613,0.0,0.0,0.0,0.0,0.0,0.0,4.100799560546875e-05,7.056904394175945e-08,5.960775695257325e-08,4.46937019660254e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,ouro,,,True,,3,torch.float32,8,"official Ouro forward (bf16, uncached)",18696,0.9942233632862645,9.140977635979652e-05,0.04093146324157715,0.07902355194091785,0.23331880569458008,0.0,0.0,0.0,0.0,0.0,0.0,5.14984130859375e-05,7.21076318654923e-08,5.960853144415523e-08,4.681881819124101e-06,1.52587890625e-05,True,True,,,,,,,,,,,,,,,
+hooks,phase_m_hook_gate_pilot8,ouro,,,True,,4,torch.float32,8,"official Ouro forward (bf16, uncached)",18696,0.9931536157466838,9.85502265393734e-05,0.04207703471183777,0.08625627756118769,0.7657036781311035,0.0,0.0,0.0,0.0,0.0,0.0,5.0902366638183594e-05,6.232551186258206e-08,5.960775695257325e-08,4.681881819124101e-06,1.9073486328125e-05,True,True,,,,,,,,,,,,,,,
+m7,determinism_integrity_gate,dory,,,True,,,fp32,,,,,,,,,,,,,,,,,,,,,,M7,8,17,0.0,5.638599395751953e-05,4.7087669372558594e-05,1.4023250341415405,True,True,True,True,,,,
+tml,,tml,0.979209,0.99,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,greedy_agreement_vs_serving,False,j0/tml.json n=100
+tml,,tml,0.00103,0.02,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,lp_err_median_vs_serving,True,j0/tml.json
+tml,,tml,0.15697,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,lp_err_p95_vs_serving,,j0/tml.json
+tml,,tml,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,restore_js_max,,j0/tml.json
+tml,,tml,0.995,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,incremental_top1_agreement,,j0/tml.json
+tml,,tml,0.983587,0.99,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,greedy_agreement_vs_serving,False,j0/tml.json n=100
+tml,,tml,0.000543,0.02,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,lp_err_median_vs_serving,True,j0/tml.json
+tml,,tml,0.132584,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,lp_err_p95_vs_serving,,j0/tml.json
+tml,,tml,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,restore_js_max,,j0/tml.json
+tml,,tml,0.990625,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16,incremental_top1_agreement,,j0/tml.json
+tml,,tml,0.979522,0.99,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,greedy_agreement_vs_serving,False,j0/tml_fp32.json n=100
+tml,,tml,0.00102,0.02,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,lp_err_median_vs_serving,True,j0/tml_fp32.json
+tml,,tml,0.156012,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,lp_err_p95_vs_serving,,j0/tml_fp32.json
+tml,,tml,0.0,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,restore_js_max,,j0/tml_fp32.json
+tml,,tml,1.0,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,incremental_top1_agreement,,j0/tml_fp32.json
+tml,,tml,0.983916,0.99,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,greedy_agreement_vs_serving,False,j0/tml_fp32.json n=100
+tml,,tml,0.000541,0.02,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,lp_err_median_vs_serving,True,j0/tml_fp32.json
+tml,,tml,0.131589,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,lp_err_p95_vs_serving,,j0/tml_fp32.json
+tml,,tml,0.0,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,restore_js_max,,j0/tml_fp32.json
+tml,,tml,1.0,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32,incremental_top1_agreement,,j0/tml_fp32.json
+tml,,tml,0.979543,0.99,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,greedy_agreement_vs_serving,False,j0/tml_fp32_nokernels.json n=100
+tml,,tml,0.00102,0.02,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,lp_err_median_vs_serving,True,j0/tml_fp32_nokernels.json
+tml,,tml,0.155994,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,lp_err_p95_vs_serving,,j0/tml_fp32_nokernels.json
+tml,,tml,0.0,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,restore_js_max,,j0/tml_fp32_nokernels.json
+tml,,tml,1.0,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,incremental_top1_agreement,,j0/tml_fp32_nokernels.json
+tml,,tml,0.983791,0.99,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,greedy_agreement_vs_serving,False,j0/tml_fp32_nokernels.json n=100
+tml,,tml,0.000538,0.02,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,lp_err_median_vs_serving,True,j0/tml_fp32_nokernels.json
+tml,,tml,0.131856,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,lp_err_p95_vs_serving,,j0/tml_fp32_nokernels.json
+tml,,tml,0.0,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,restore_js_max,,j0/tml_fp32_nokernels.json
+tml,,tml,1.0,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_fp32_no_hub_kernels,incremental_top1_agreement,,j0/tml_fp32_nokernels.json
+tml,,tml,0.980251,0.99,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,greedy_agreement_vs_serving,False,j0/tml_fq.json n=8
+tml,,tml,3.4e-05,0.02,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,lp_err_median_vs_serving,True,j0/tml_fq.json
+tml,,tml,0.15923,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,lp_err_p95_vs_serving,,j0/tml_fq.json
+tml,,tml,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,restore_js_max,,j0/tml_fq.json
+tml,,tml,0.976562,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,incremental_top1_agreement,,j0/tml_fq.json
+tml,,tml,0.98507,0.99,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,greedy_agreement_vs_serving,False,j0/tml_fq.json n=8
+tml,,tml,2.3e-05,0.02,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,lp_err_median_vs_serving,True,j0/tml_fq.json
+tml,,tml,0.139982,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,lp_err_p95_vs_serving,,j0/tml_fq.json
+tml,,tml,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,restore_js_max,,j0/tml_fq.json
+tml,,tml,0.984375,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_nvfp4_fakequant_pilot8,incremental_top1_agreement,,j0/tml_fq.json
+tml,,tml,0.998995,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,serving_c1_vs_serving_c32,greedy_agreement_same_path,,serve_noise
+tml,,tml,0.008275,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,serving_c1_vs_serving_c32,lp_err_p95_same_path,,serve_noise
+tml,,tml,0.998982,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,serving_c1_vs_serving_c32,greedy_agreement_same_path,,serve_noise
+tml,,tml,0.007904,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,serving_c1_vs_serving_c32,lp_err_p95_same_path,,serve_noise
+tml,,tml,0.9878,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_vs_hf_fp32,greedy_agreement_precision_only,,precision_xcmp (36-40 J0 traces)
+tml,,tml,0.083124,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_vs_hf_fp32,lp_err_p95_precision_only,,precision_xcmp
+tml,,tml,0.986526,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_vs_hf_fp32,greedy_agreement_precision_only,,precision_xcmp (36-40 J0 traces)
+tml,,tml,0.105045,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_vs_hf_fp32,lp_err_p95_precision_only,,precision_xcmp
+tml,,tml,0.978349,0.99,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,greedy_agreement_vs_serving,False,"margin (13.3M positions, 4470 traces)"
+tml,,tml,0.709371,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,share_of_flips_at_margin_lt_0.1,,margin
+tml,,tml,0.993465,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,greedy_agreement_margin_ge_0.1,,margin (diagnostic only; not the gate)
+tml,,tml,0.982288,0.99,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,greedy_agreement_vs_serving,False,"margin (13.3M positions, 4470 traces)"
+tml,,tml,0.760621,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,share_of_flips_at_margin_lt_0.1,,margin
+tml,,tml,0.995609,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,hf_bf16_J1_panel,greedy_agreement_margin_ge_0.1,,margin (diagnostic only; not the gate)
