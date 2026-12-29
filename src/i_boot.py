@@ -63,12 +63,17 @@ class Joint:
         return float(np.mean(pts)), bs, int(sum(nds.values())), nds
 
 
+NUM_FLOOR = 1e-8
+
+
 def summarize(point, bs, level=.95):
     if point is None:
         return None, None, None
     a = (1 - level) / 2
     lo, hi = np.nanpercentile(bs, [100 * a, 100 * (1 - a)])
     p = (1 + np.sum(np.abs(bs - point) >= abs(point))) / (np.sum(np.isfinite(bs)) + 1)
+    if abs(point) < NUM_FLOOR:  # float round-off (e.g. JS ~1e-11 for an exact identity patch) is not an effect
+        p = 1.0
     return float(lo), float(hi), float(p)
 
 

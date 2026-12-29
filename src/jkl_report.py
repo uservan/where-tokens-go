@@ -11,6 +11,7 @@ import time
 from jkl_common import RES
 
 DEVIATIONS = [
+    "Bootstrap p for an effect with |estimate| < 1e-8 is set to 1: identity arms gave JS ~1e-11 (float round-off), and the centered bootstrap then reported p = .0001 for a null effect. Affects only identity / native controls.",
     "Fresh natural cohort short of the 250 targets: AR-LSAT 247 (passage groups), BBH logical deduction 172 (Phase I used "
     "300 of 750 and exact/near-duplicate exclusions removed more). ReClor items come from the train split (validation was "
     "used in Phase G); licence: research use. Replication is not limited (4 sets, 713 blind).",
