@@ -27,6 +27,11 @@ class ToyCache:
     def __init__(self, n):
         self.layers = [_Lay() for _ in range(n)]
 
+    def batch_select_indices(self, ix):
+        for l in self.layers:
+            if l.keys is not None:
+                l.keys, l.values = l.keys[ix], l.values[ix]
+
     def batch_repeat_interleave(self, B):
         for l in self.layers:
             if l.keys is not None:
@@ -173,6 +178,59 @@ def test_failure_penalized_scoring_and_resume():
             fh.write('{"key": "trunc')  # walltime-killed partial line is ignored
         assert done_keys(p) == {k}
         assert key(lane="m7", block="B", model="dory", qid="q1", cap=4096) != k
+
+
+class _Out:
+    def __init__(self, cache):
+        self.cache = cache
+
+
+class _HFish(torch.nn.Module):
+    """wrap Toy with the HF call convention used by m7_run.Engine (input_ids / cache kwargs, final state via R._h)."""
+
+    def __init__(self, toy, R):
+        super().__init__()
+        self.toy, self.R = toy, R
+        self.lm_head = torch.nn.Linear(toy.W.shape[0], toy.W.shape[1], bias=False, dtype=torch.float64)
+        self.lm_head.weight.data = toy.W.data.T.clone()
+        self.device = torch.device("cpu")
+
+    def forward(self, input_ids, cache=None, use_cache=True, logits_to_keep=1):
+        cache = cache or ToyCache(self.toy.n * self.toy.P)
+        h = self.toy.E[input_ids]
+        for p in range(1, self.toy.P + 1):
+            for l, blk in enumerate(self.toy.layers):
+                h = blk(h, cache.layers[(p - 1) * self.toy.n + l])
+        self.R._h = h
+        return _Out(cache)
+
+
+class _R:
+    def __init__(self, toy):
+        self.m, self._h = "toy", None
+        self.model = _HFish(toy, self)
+        self.loc = dict(layers=list(toy.layers), lm_head=self.model.lm_head)
+
+    def set_depth(self, P):
+        pass
+
+
+def test_decode_pruning_matches_full_batch():
+    toy = Toy(P=3, V=11)
+    R = _R(toy)
+    E = M.Engine.__new__(M.Engine)
+    E.R, E.m, E.S, E.D, E.mid, E.eos = R, "toy", 1, 3, 1, 10
+    E.patch = M.SitePatch(toy.layers[1])
+    ids = [1, 4, 2, 7, 3]
+    rows = [dict(kind="native", alpha=0.), dict(kind="identity", alpha=0.), dict(kind="rollback", alpha=1.),
+            dict(kind="rollback", alpha=.5)]
+    outs = []
+    for prune in (True, False):
+        g = [torch.Generator().manual_seed(b) for b in range(4)]
+        lg, c, _, _ = E.last(E.prefill(ids[:-1], 3), ids[-1], 3, 4, M.rollback_spec(rows, 3))
+        outs.append(E.decode(c, M.top_p_sample(lg, g), g, 40, 3, prune=prune, stop={3, 5})[0])
+    assert outs[0] == outs[1]
+    assert len({len(x) for x in outs[0]}) > 1  # rows really left the batch at different steps
 
 
 if __name__ == "__main__":

@@ -38,6 +38,21 @@
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_det_dory 'm7_run.py --model dory --task sites' 'm7_run.py --model dory --task det'"
   },
   {
+   "tag": "m7_det2_dory",
+   "ngpu": 1,
+   "group": "m7",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [
+    "m7_det_dory"
+   ],
+   "scope": "re-run the determinism gate after decode row pruning + per-GPU workers",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_det2_dory 'm7_run.py --model dory --task det'"
+  },
+  {
    "tag": "m7_B_dory_s0",
    "ngpu": 1,
    "group": "m7",
@@ -47,7 +62,7 @@
    ],
    "prio": 2,
    "after": [
-    "m7_det_dory"
+    "m7_det2_dory"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'"
   },
@@ -61,7 +76,7 @@
    ],
    "prio": 2,
    "after": [
-    "m7_det_dory"
+    "m7_det2_dory"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'"
   },
@@ -75,7 +90,7 @@
    ],
    "prio": 3,
    "after": [
-    "m7_det_dory"
+    "m7_det2_dory"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'"
   },
@@ -89,7 +104,7 @@
    ],
    "prio": 3,
    "after": [
-    "m7_det_dory"
+    "m7_det2_dory"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_N_dory 'm7_run.py --model dory --task run --block N --split dev' 'm7_run.py --model dory --task run --block N --split blind'"
   },
@@ -103,7 +118,7 @@
    ],
    "prio": 3,
    "after": [
-    "m7_det_dory"
+    "m7_det2_dory"
    ],
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_L_dory 'm7_run.py --model dory --task run --block L --split dev' 'm7_run.py --model dory --task run --block L --split blind'"
   },

@@ -209,23 +209,38 @@ class Engine:
         return lg, cache, dict(self.patch.cap), dict(self.patch.new)
 
     @torch.no_grad()
-    def decode(self, cache, first, gens, cap, P):
+    def decode(self, cache, first, gens, cap, P, prune=True, stop=None):
+        """joint decode; finished rows leave the batch (cache.batch_select_indices), each row keeps its own generator.
+        stop: extra stop ids (det only, to exercise pruning)."""
         self.R.set_depth(P)
         B = len(first)
         seqs = [[t] for t in first]
-        fin = [t == self.eos for t in first]
-        cur = torch.as_tensor(first, device=self.R.model.device)[:, None]
+        eos = {self.eos} | set(stop or ())
+        fin = [t in eos for t in first]
+        act = [b for b in range(B) if not fin[b]]
+        if len(act) < B and act and prune:
+            cache.batch_select_indices(torch.as_tensor(act, device=self.R.model.device))
         for _ in range(1, cap):
-            if all(fin):
+            if not act:
                 break
+            cur = torch.as_tensor([seqs[b][-1] for b in act], device=self.R.model.device)[:, None]
             cache = self._fwd(cur, cache)
             lg = A.readout(self.R.model, self.m, self.R._h[:, -1], fp32=True)
-            nxt = top_p_sample(lg, gens)
-            for b in range(B):
-                if not fin[b]:
-                    seqs[b].append(nxt[b])
-                    fin[b] = nxt[b] == self.eos
-            cur = torch.as_tensor([s[-1] for s in seqs], device=cur.device)[:, None]
+            nxt = top_p_sample(lg, [gens[b] for b in act])
+            keep = []
+            for i, b in enumerate(act):
+                if fin[b]:
+                    continue
+                seqs[b].append(nxt[i])
+                fin[b] = nxt[i] in eos
+                if not fin[b] or not prune:
+                    keep.append(i)
+            if not prune and all(fin[b] for b in act):
+                break
+            if len(keep) < len(act):
+                act = [act[i] for i in keep]
+                if act:
+                    cache.batch_select_indices(torch.as_tensor(keep, device=self.R.model.device))
         return seqs, fin
 
 
@@ -572,10 +587,19 @@ def run_det(E, R, a):
         lg2, cache2, _, _ = E.last(E.prefill(ids[:-1], D), ids[-1], D, 2, rollback_spec(rows[:2], D))
         first = top_p_sample(lg2, gens)
         seqs, _ = E.decode(cache2, first, gens, 64, D)
+        # pruning: 4 rows with artificial stop ids (frequent tokens) decoded with and without leaving the batch
+        st = set(int(t) for t in torch.as_tensor(r["ids"][s["nh"]:s["nh"] + 400]).bincount().topk(3).indices.tolist())
+        outs = []
+        for prune in (True, False):
+            g4 = [torch.Generator().manual_seed(gen_seed("m7det4", s["qid"], b)) for b in range(4)]
+            lg4, c4, _, _ = E.last(E.prefill(ids[:-1], D), ids[-1], D, 4, rollback_spec(rows, D))
+            outs.append(E.decode(c4, top_p_sample(lg4, g4), g4, 96, D, prune=prune, stop=st)[0])
+        prune_eq = outs[0] == outs[1]
         res.append(dict(qid=s["qid"], n_prefix=len(ids), oneshot_vs_chunked=base_noise, batch_vs_single=batch_noise,
                         identity_max_abs=ident, rollback_max_abs=roll, prior_positions_identical=prior_ok,
                         upstream_unchanged=unchanged_ok, downstream_changed=changed_any, n_downstream_layers_changed=n_changed,
-                        decode_native_eq_identity=seqs[0] == seqs[1],
+                        decode_native_eq_identity=seqs[0] == seqs[1], prune_eq_noprune=prune_eq,
+                        prune_lengths=[len(x) for x in outs[0]],
                         norm_u=float((cap_st[D][0] - cap_st[1][0]).double().norm()), norm_h=float(cap_st[D][0].double().norm())))
         torch.cuda.empty_cache()
     gate = bool(res) and all(x["identity_max_abs"] == 0.0 and x["prior_positions_identical"] and x["upstream_unchanged"]
@@ -632,6 +656,9 @@ def run_blocks(E, R, a):
     if a.shard:
         i, n = map(int, a.shard.split("/"))
         order = order[i::n]
+    if a.subshard:
+        i, n = map(int, a.subshard.split("/"))
+        order = order[i::n]
     cap = CAP_LONG if blk == "L" else CAP
     path = f"{M7}/{blk}_{m}.jsonl"
     done = done_keys(path)
@@ -666,8 +693,19 @@ def main():
     ap.add_argument("--split", default="")
     ap.add_argument("--shard", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--subshard", default="", help="internal: worker c/k of this shard")
+    ap.add_argument("--procs", type=int, default=0, help="worker processes on this GPU (0 = auto: 3 on >120 GB, else 2)")
     a = ap.parse_args()
     torch.set_grad_enabled(False)
+    if a.task == "run" and not a.subshard:
+        k = a.procs or (3 if torch.cuda.get_device_properties(0).total_memory > 120e9 else 2)
+        if k > 1:  # decode is launch-bound: k independent workers per GPU, deterministic partition of this shard
+            import subprocess
+            import sys
+            ps = [subprocess.Popen([sys.executable] + sys.argv + ["--subshard", f"{c}/{k}"]) for c in range(k)]
+            rc = [p.wait() for p in ps]
+            print(f"[m7 {a.model} {a.block}] workers exit {rc}", flush=True)
+            return max(rc)
     if a.task == "sites":
         from loops import load_tokenizer
         tok = load_tokenizer(a.model)
