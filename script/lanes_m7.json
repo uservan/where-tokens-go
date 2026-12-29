@@ -64,7 +64,7 @@
    "after": [
     "m7_det2_dory"
    ],
-   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'"
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'"
   },
   {
    "tag": "m7_B_dory_s1",
@@ -78,7 +78,7 @@
    "after": [
     "m7_det2_dory"
    ],
-   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'"
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'"
   },
   {
    "tag": "m7_C_dory",
@@ -147,7 +147,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'",
    "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
   },
   {
@@ -161,7 +161,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'",
    "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
   },
   {
