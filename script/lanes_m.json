@@ -115,6 +115,36 @@
    "prio": 3,
    "scope": "Phase M lane C (hooks, M1 capture, M6)",
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m6_ouro 'm1_capture.py --model ouro --task m6 --limit 4' 'm1_capture.py --model ouro --task m6'"
+  },
+  {
+   "tag": "m4mc_dory",
+   "ngpu": 1,
+   "group": "m_dory",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_dory"
+   ],
+   "prio": 4,
+   "scope": "Phase M lane C (M4 natural MC readout at cuts)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m4mc_dory 'm1_capture.py --model dory --task m4mc --limit 4' 'm1_capture.py --model dory --task m4mc'"
+  },
+  {
+   "tag": "m4mc_ouro",
+   "ngpu": 1,
+   "group": "m_ouro",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [
+    "m_gate_ouro"
+   ],
+   "prio": 4,
+   "scope": "Phase M lane C (M4 natural MC readout at cuts)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m4mc_ouro 'm1_capture.py --model ouro --task m4mc --limit 4' 'm1_capture.py --model ouro --task m4mc'"
   }
  ]
 }

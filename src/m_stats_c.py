@@ -249,6 +249,43 @@ def m4(m):
     return rows
 
 
+def m4mc(m):
+    """natural MC answer readout at reasoning cuts 0/128/512/1024: accuracy per cut and native depth (all / visible
+    answers excluded), first stable correct cut, wrong-stable rate, reversals, censoring, remaining tokens."""
+    R = load_jsonl(f"{OUTM}/m4/{m}_mc.jsonl")
+    if not R:
+        return []
+    pan = groups(m)
+    from jkl_common import DEPTHS_ALL
+    per = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in R:
+        cuts = [c for c in r["cuts"] if not c["censored"]]
+        per["censored_cuts"][r["qid"]].append(sum(c["censored"] for c in r["cuts"]))
+        for P in DEPTHS_ALL[m]:
+            seq = [c[f"pred_d{P}"] == r["gold"] for c in cuts]
+            for c in cuts:
+                per[f"acc_cut{c['cut']}_d{P}"][r["qid"]].append(float(c[f"pred_d{P}"] == r["gold"]))
+                if c.get("visible") is None:
+                    per[f"acc_cut{c['cut']}_d{P}_novisible"][r["qid"]].append(float(c[f"pred_d{P}"] == r["gold"]))
+            if not seq:
+                continue
+            fs = next((i for i in range(len(seq)) if all(seq[i:])), None)
+            per[f"stable_correct_d{P}"][r["qid"]].append(float(fs is not None))
+            if fs is not None:
+                per[f"first_stable_correct_cut_d{P}"][r["qid"]].append(cuts[fs]["cut"])
+                per[f"remaining_at_stable_d{P}"][r["qid"]].append(cuts[fs]["remaining"])
+            preds = [c[f"pred_d{P}"] for c in cuts]
+            per[f"wrong_stable_d{P}"][r["qid"]].append(float(len(set(preds)) == 1 and not seq[0]))
+            per[f"reversals_d{P}"][r["qid"]].append(sum(a != b for a, b in zip(preds[:-1], preds[1:])))
+    rows = []
+    for nm, d in per.items():
+        rows += boot_rows({q: np.nanmean(v) for q, v in d.items()}, pan, dict(model=m, measure=nm), kinds=("natural",))
+    add_bh(rows)
+    os.makedirs(f"{RESM}/m4", exist_ok=True)
+    wcsv(f"{RESM}/m4/mc_readout_{m}.csv", rows)
+    return rows
+
+
 # ------------------------------------------------------------------------------------------------------------ M5
 def lin_cka(X, Y):
     X = X - X.mean(0)
@@ -427,12 +464,12 @@ def coverage():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", default="m1,m2,m3,m4,m5,m6")
+    ap.add_argument("--part", default="m1,m2,m3,m4,m4mc,m5,m6")
     ap.add_argument("--model", default="")
     a = ap.parse_args()
     gate_rows()
     coverage()
-    fn = dict(m1=m1, m2=m2, m3=m3, m4=m4, m5=m5, m6=m6)
+    fn = dict(m1=m1, m2=m2, m3=m3, m4=m4, m4mc=m4mc, m5=m5, m6=m6)
     for m in ([a.model] if a.model else MODELS):
         for p in a.part.split(","):
             try:

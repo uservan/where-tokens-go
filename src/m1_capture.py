@@ -643,11 +643,84 @@ def run_m6(M, a):
     return 0
 
 
+# ------------------------------------------------------------------------------------------------------- M4 (MC)
+M4_CUTS = (0, 128, 512, 1024)
+_MENTION = None
+
+
+def visible_answer(text, letters):
+    """an explicit answer letter already written in the reasoning prefix (literal mention), else None."""
+    import re
+    global _MENTION
+    if _MENTION is None:
+        _MENTION = re.compile(r"(?:answer|option|choice)\s*(?:is|:|would be|should be)?\s*\(?([A-J])\)?\b|\\boxed\{\s*([A-J])", re.I)
+    hits = [a or b for a, b in _MENTION.findall(text)]
+    hits = [h.upper() for h in hits if h.upper() in letters]
+    return hits[-1] if hits else None
+
+
+@torch.no_grad()
+def run_m4mc(M, a):
+    """natural MC panel traces (both writers): at 0/128/512/1024 reasoning tokens append the native close + answer cue
+    and read the label distribution at every validated native depth (true readout, whole prefix recomputed) and with
+    the raw lens at core-layer quartiles of the D run. Censored when the trace has fewer reasoning tokens."""
+    from jkl_kv import label_ids
+    m, R = M.m, M.R
+    S, D = SD[m]
+    L = label_ids(R.tok, m)
+    path = f"{OUTM}/m4/{m}_mc.jsonl"
+    os.makedirs(f"{OUTM}/m4", exist_ok=True)
+    done = done_keys(path)
+    items = {r["qid"]: r for r in load_jsonl(f"{OUTJ}/manifest/discovery_{m}.jsonl")}
+    trs = {(t["qid"], t["writer"]): t for t in load_jsonl(f"{MAN}/discovery_traces_{m}.jsonl") if t["role"] == "main"}
+    panel = [r for r in load_jsonl(f"{OUTM}/manifest/m1_panel_{m}.jsonl") if r["kind"] == "natural"]
+    if a.limit:
+        panel = panel[:a.limit]
+    lays = sel_layers(M.core)
+    for r in panel:
+        k = mkey(task="m4mc", model=m, dataset=r["dataset"], qid=r["qid"], writer=r["writer"], seed=r["seed"])
+        if k in done:
+            continue
+        t, it = trs[(r["qid"], r["writer"])], items[r["qid"]]
+        nopt = int(it.get("n_options") or 4)
+        letters = list(LETTERS[:nopt])
+        lab = torch.as_tensor([L["ids"][x] for x in letters], device=R.model.device)
+        nh = t["n_header"]
+        cuts = []
+        for c in M4_CUTS:
+            if c > t["n_reason"]:
+                cuts.append(dict(cut=c, censored=True))
+                continue
+            pre = t["prompt_ids"] + t["ids"][:nh + c]
+            txt = R.tok.decode(t["ids"][nh:nh + c], skip_special_tokens=False) if c else ""
+            x = pre + L["prefix"]
+            j = len(x) - 1
+            rec = dict(cut=c, censored=False, visible=visible_answer(txt, letters), remaining=int(t["n_reason"] - c))
+            for P in DEPTHS_ALL[m]:
+                H, _, _ = M.fwd(x, P, [j] if P == D else [])
+                lp = F.log_softmax(M.z(H[j:j + 1])[0, lab], -1)
+                rec[f"p_gold_d{P}"] = float(lp[letters.index(it["gold"])].exp()) if it["gold"] in letters else None
+                rec[f"pred_d{P}"] = letters[int(lp.argmax())]
+                if P == D:
+                    for li in lays:
+                        for p in range(1, D + 1):
+                            if (li, p, "out") in M.cap.buf:
+                                ll = F.log_softmax(M.z(M.final_norm(M.cap.buf[(li, p, "out")]))[0, lab], -1)
+                                rec[f"lens_pred_L{li}_p{p}"] = letters[int(ll.argmax())]
+            cuts.append(rec)
+        append(path, dict(key=k, cfg=CFGM, model=m, qid=r["qid"], dataset=r["dataset"], split=r["split"], writer=r["writer"],
+                          gold=it["gold"], n_options=nopt, n_reason=t["n_reason"], correct=t.get("correct"), cuts=cuts))
+    return 0
+
+
+LETTERS = "ABCDEFGHIJ"
+
+
 def main():
     torch.set_grad_enabled(False)
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--task", required=True, choices=("gate", "capture", "m6"))
+    ap.add_argument("--task", required=True, choices=("gate", "capture", "m6", "m4mc"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n_gate", type=int, default=100)
     ap.add_argument("--shard", default="")
@@ -658,13 +731,13 @@ def main():
         if not ok:
             print("[m] TML backend not validated (lane B): TML runs are diagnostic only; hook map not implemented", flush=True)
             raise SystemExit(4)
-    if a.task in ("capture", "m6") and not os.environ.get("M_ALLOW_UNGATED"):
+    if a.task in ("capture", "m6", "m4mc") and not os.environ.get("M_ALLOW_UNGATED"):
         g = f"{OUTM}/gate/{a.model}.json"
         if not (os.path.exists(g) and json.load(open(g)).get("gate_pass")):
             print(f"[m] {a.model}: Phase M hook gate missing or failed ({g}); capture refused (diagnostic only)", flush=True)
             raise SystemExit(5)
     M = MRunner(a.model)
-    rc = {"gate": run_gate, "capture": run_capture, "m6": run_m6}[a.task](M, a)
+    rc = {"gate": run_gate, "capture": run_capture, "m6": run_m6, "m4mc": run_m4mc}[a.task](M, a)
     raise SystemExit(3 if rc else 0)
 
 
