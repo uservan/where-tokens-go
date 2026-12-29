@@ -1,0 +1,14 @@
+- **Tie-aware Spearman without scipy.** The project venv has no scipy, so `src/m0_lib.rankdata_avg` implements average ranks (scipy `rankdata(method="average")` semantics). It is unit-tested against a brute-force average rank (tests/test_m0.py).
+- **No FP64 recomputation.** J1 saved only fp32 scalar summaries per position (JS, entropies, log-probs of the emitted token), not full logits, so the 1 % FP64 check is not possible from stored arrays. It is listed for M1 in outputs/phase_m/manifest/m0_needs_m1.json. Distributions are never reconstructed from top-k records.
+- **No adjacent-depth JS.** J1 scored only the S and D readers, so JS(a, b) for adjacent native depths does not exist. Adjacent passes enter M0 only as a cross-interval matrix (JS spans S → D, motion one pass), reported separately in cross_interval.csv. Adjacent JS is listed for M1.
+- **Loop-end endpoint cosine is recovered, not stored.** Pass 1 → pass D loop-end cosine distance is recovered exactly (law of cosines) from the stored RMS norms (norm = RMS·√d with the config hidden size), the net displacement and the path. On adjacent pairs, where the cosine was stored, recovery matches within float32 precision (recovery.csv). Cosines are never summed to estimate endpoint distance.
+- **The matched interval assumes S = 1 is pass 1 of the D run.** For Dory and Ouro this was verified on GPU in J-L (pass-1 K/V and readout identical). For TML it was not separately verified. TML rows also use the HF runtime that failed J0 (diagnostic).
+- **Strata definitions.**
+  - Entropy tertiles use dev-split cutpoints of the shallow reader's entropy (first 400 dev traces per model).
+  - Position = relative third of the trace.
+  - Token classes use the J2 site tagger (step onset, number, operator, logical switch, recheck, interior) on the next token y_(j+1) and on the current token y_j separately.
+  - Step boundary = the next token starts a line.
+  - "Ending" is not a separate class here. Parser classes are weak and exploratory.
+- **Low-entropy and numerical-zero sensitivity.** "Low entropy" means both readers are below 0.01 nats. The JS ≥ 1e-7 sensitivity removes positions whose JS is at float noise.
+- **The overlap permutation control is coarse.** It uses 20 within-stratum (entropy tertile × position third) permutations per trace, seeded by trace key.
+- **J4/J5 re-aggregation coverage.** It was run into results/phase_m/m0/j45_v2 (results/phase_jkl was not modified). The J-L sites cover TML and Dory only, 240 items each, D-written texts only (32 sites per item, 8 kinds). There is no Ouro arm and no S-written arm, so both are listed for M1. Lens depths: Dory 1/2/4, TML 1–5. results/phase_jkl/j4 and j5 had never been written in J-L; this is their first aggregation.
