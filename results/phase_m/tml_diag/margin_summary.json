@@ -1,0 +1,24 @@
+{
+ "P1": {
+  "n_traces": 4470,
+  "n_positions": 13269333,
+  "greedy_agreement": 0.9783487233307054,
+  "lp_err_median": 0.0008566119940951467,
+  "lp_err_p95": 0.16078731417655945,
+  "frac_disagree_margin_lt_0p1": 0.70937145403031,
+  "frac_disagree_margin_ge_0p5": 0.005931123780882568,
+  "agreement_excl_margin_lt_0p1": 0.9934649500547712,
+  "share_positions_margin_lt_0p1": 0.037118444461375716
+ },
+ "P5": {
+  "n_traces": 4470,
+  "n_positions": 13269333,
+  "greedy_agreement": 0.9822875045791676,
+  "lp_err_median": 0.0004508430138230324,
+  "lp_err_p95": 0.14006559550762177,
+  "frac_disagree_margin_lt_0p1": 0.7606208489871635,
+  "frac_disagree_margin_ge_0p5": 0.003961145881642153,
+  "agreement_excl_margin_lt_0p1": 0.9956085117224216,
+  "share_positions_margin_lt_0p1": 0.03449540380062811
+ }
+}

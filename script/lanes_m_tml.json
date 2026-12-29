@@ -1,0 +1,79 @@
+{
+ "lanes": [
+  {
+   "tag": "m_j0_tml_fp32",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: TML J0 in fp32 (precision diagnosis); writes outputs/phase_jkl/j0/tml_fp32.json (new file)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_j0_tml_fp32 'jkl_hf.py --model tml --task j0 --n_j0 8' 'jkl_hf.py --model tml --task j0'"
+  },
+  {
+   "tag": "m_tml_det_fp32",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: TML run-to-run / future / chunk / routing diagnosis",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_det_fp32 'm_tml_diag.py --task determinism --n 2' 'm_tml_diag.py --task determinism --n 8'"
+  },
+  {
+   "tag": "m_tml_det_bf16",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: TML run-to-run / future / chunk / routing diagnosis",
+   "cmd": "bash script/run_hf.sh {gpu} m_tml_det_bf16 'm_tml_diag.py --task determinism --n 2' 'm_tml_diag.py --task determinism --n 8'"
+  },
+  {
+   "tag": "m_tml_det_fp32_det",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: TML run-to-run / future / chunk / routing diagnosis",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_det_fp32_det 'm_tml_diag.py --task determinism --n 2 --deterministic' 'm_tml_diag.py --task determinism --n 8 --deterministic'"
+  },
+  {
+   "tag": "m_tml_serve1",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: serving-runtime same-path noise (J0 traces re-scored at concurrency 1 and 32)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 m_tml_serve1 'm_tml_diag.py --task serve --n 100'"
+  },
+  {
+   "tag": "m_tml_serve5",
+   "ngpu": 1,
+   "group": "m_tml",
+   "types": [
+    "h200"
+   ],
+   "after": [],
+   "prio": 2,
+   "scope": "Phase M lane B: serving-runtime same-path noise (J0 traces re-scored at concurrency 1 and 32)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 m_tml_serve5 'm_tml_diag.py --task serve --n 100'"
+  }
+ ]
+}
