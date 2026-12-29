@@ -1,0 +1,55 @@
+model,variant,depth,metric,value,threshold,passes,source
+tml,hf_bf16,1,greedy_agreement_vs_serving,0.979209,0.99,False,j0/tml.json n=100
+tml,hf_bf16,1,lp_err_median_vs_serving,0.00103,0.02,True,j0/tml.json
+tml,hf_bf16,1,lp_err_p95_vs_serving,0.15697,,,j0/tml.json
+tml,hf_bf16,1,restore_js_max,,,,j0/tml.json
+tml,hf_bf16,1,incremental_top1_agreement,0.995,,,j0/tml.json
+tml,hf_bf16,5,greedy_agreement_vs_serving,0.983587,0.99,False,j0/tml.json n=100
+tml,hf_bf16,5,lp_err_median_vs_serving,0.000543,0.02,True,j0/tml.json
+tml,hf_bf16,5,lp_err_p95_vs_serving,0.132584,,,j0/tml.json
+tml,hf_bf16,5,restore_js_max,,,,j0/tml.json
+tml,hf_bf16,5,incremental_top1_agreement,0.990625,,,j0/tml.json
+tml,hf_fp32,1,greedy_agreement_vs_serving,0.979522,0.99,False,j0/tml_fp32.json n=100
+tml,hf_fp32,1,lp_err_median_vs_serving,0.00102,0.02,True,j0/tml_fp32.json
+tml,hf_fp32,1,lp_err_p95_vs_serving,0.156012,,,j0/tml_fp32.json
+tml,hf_fp32,1,restore_js_max,0.0,,,j0/tml_fp32.json
+tml,hf_fp32,1,incremental_top1_agreement,1.0,,,j0/tml_fp32.json
+tml,hf_fp32,5,greedy_agreement_vs_serving,0.983916,0.99,False,j0/tml_fp32.json n=100
+tml,hf_fp32,5,lp_err_median_vs_serving,0.000541,0.02,True,j0/tml_fp32.json
+tml,hf_fp32,5,lp_err_p95_vs_serving,0.131589,,,j0/tml_fp32.json
+tml,hf_fp32,5,restore_js_max,0.0,,,j0/tml_fp32.json
+tml,hf_fp32,5,incremental_top1_agreement,1.0,,,j0/tml_fp32.json
+tml,hf_fp32_no_hub_kernels,1,greedy_agreement_vs_serving,0.979543,0.99,False,j0/tml_fp32_nokernels.json n=100
+tml,hf_fp32_no_hub_kernels,1,lp_err_median_vs_serving,0.00102,0.02,True,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,1,lp_err_p95_vs_serving,0.155994,,,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,1,restore_js_max,0.0,,,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,1,incremental_top1_agreement,1.0,,,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,5,greedy_agreement_vs_serving,0.983791,0.99,False,j0/tml_fp32_nokernels.json n=100
+tml,hf_fp32_no_hub_kernels,5,lp_err_median_vs_serving,0.000538,0.02,True,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,5,lp_err_p95_vs_serving,0.131856,,,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,5,restore_js_max,0.0,,,j0/tml_fp32_nokernels.json
+tml,hf_fp32_no_hub_kernels,5,incremental_top1_agreement,1.0,,,j0/tml_fp32_nokernels.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,1,greedy_agreement_vs_serving,0.980251,0.99,False,j0/tml_fq.json n=8
+tml,hf_bf16_nvfp4_fakequant_pilot8,1,lp_err_median_vs_serving,3.4e-05,0.02,True,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,1,lp_err_p95_vs_serving,0.15923,,,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,1,restore_js_max,,,,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,1,incremental_top1_agreement,0.976562,,,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,5,greedy_agreement_vs_serving,0.98507,0.99,False,j0/tml_fq.json n=8
+tml,hf_bf16_nvfp4_fakequant_pilot8,5,lp_err_median_vs_serving,2.3e-05,0.02,True,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,5,lp_err_p95_vs_serving,0.139982,,,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,5,restore_js_max,,,,j0/tml_fq.json
+tml,hf_bf16_nvfp4_fakequant_pilot8,5,incremental_top1_agreement,0.984375,,,j0/tml_fq.json
+tml,serving_c1_vs_serving_c32,1,greedy_agreement_same_path,0.998995,,,serve_noise
+tml,serving_c1_vs_serving_c32,1,lp_err_p95_same_path,0.008275,,,serve_noise
+tml,serving_c1_vs_serving_c32,5,greedy_agreement_same_path,0.998982,,,serve_noise
+tml,serving_c1_vs_serving_c32,5,lp_err_p95_same_path,0.007904,,,serve_noise
+tml,hf_bf16_vs_hf_fp32,1,greedy_agreement_precision_only,0.9878,,,precision_xcmp (36-40 J0 traces)
+tml,hf_bf16_vs_hf_fp32,1,lp_err_p95_precision_only,0.083124,,,precision_xcmp
+tml,hf_bf16_vs_hf_fp32,5,greedy_agreement_precision_only,0.986526,,,precision_xcmp (36-40 J0 traces)
+tml,hf_bf16_vs_hf_fp32,5,lp_err_p95_precision_only,0.105045,,,precision_xcmp
+tml,hf_bf16_J1_panel,1,greedy_agreement_vs_serving,0.978349,0.99,False,"margin (13.3M positions, 4470 traces)"
+tml,hf_bf16_J1_panel,1,share_of_flips_at_margin_lt_0.1,0.709371,,,margin
+tml,hf_bf16_J1_panel,1,greedy_agreement_margin_ge_0.1,0.993465,,,margin (diagnostic only; not the gate)
+tml,hf_bf16_J1_panel,5,greedy_agreement_vs_serving,0.982288,0.99,False,"margin (13.3M positions, 4470 traces)"
+tml,hf_bf16_J1_panel,5,share_of_flips_at_margin_lt_0.1,0.760621,,,margin
+tml,hf_bf16_J1_panel,5,greedy_agreement_margin_ge_0.1,0.995609,,,margin (diagnostic only; not the gate)

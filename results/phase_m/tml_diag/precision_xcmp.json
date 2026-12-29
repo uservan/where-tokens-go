@@ -1,0 +1,26 @@
+{
+ "P1": {
+  "n_positions": 48687,
+  "hf_bf16_vs_hf_fp32_greedy": 0.9877996179678353,
+  "hf_bf16_vs_hf_fp32_lp_err_median": 0.0013330904766917229,
+  "hf_bf16_vs_hf_fp32_lp_err_p95": 0.08312413096427917,
+  "hf_bf16_vs_hf_fp32_greedy_margin_ge_0p1": 0.9986553976181329,
+  "hf_bf16_vs_serving_greedy": 0.9731345122928091,
+  "hf_fp32_vs_serving_greedy": 0.9732372091112618,
+  "hf_bf16_vs_serving_lp_err_median": 0.003301367163658142,
+  "hf_fp32_vs_serving_lp_err_median": 0.003272244706749916,
+  "serving_flip_shared_by_both_precisions": 0.6431718061674009
+ },
+ "P5": {
+  "n_positions": 48687,
+  "hf_bf16_vs_hf_fp32_greedy": 0.9865261774190236,
+  "hf_bf16_vs_hf_fp32_lp_err_median": 0.0012176623567938805,
+  "hf_bf16_vs_hf_fp32_lp_err_p95": 0.10504493117332458,
+  "hf_bf16_vs_hf_fp32_greedy_margin_ge_0p1": 0.9981007255655143,
+  "hf_bf16_vs_serving_greedy": 0.9791114671267485,
+  "hf_fp32_vs_serving_greedy": 0.9804670651303222,
+  "hf_bf16_vs_serving_lp_err_median": 0.0020106565207242966,
+  "hf_fp32_vs_serving_lp_err_median": 0.001973092555999756,
+  "serving_flip_shared_by_both_precisions": 0.5196911196911197
+ }
+}
