@@ -9,7 +9,7 @@
     "h100"
    ],
    "after": [],
-   "prio": 3,
+   "prio": 2,
    "scope": "Phase M lane C (hooks, M1 capture, M6)",
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_gate_dory 'm1_capture.py --model dory --task gate --n_gate 8' 'm1_capture.py --model dory --task gate'"
   },
@@ -22,7 +22,7 @@
     "h100"
    ],
    "after": [],
-   "prio": 3,
+   "prio": 2,
    "scope": "Phase M lane C (hooks, M1 capture, M6)",
    "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m_gate_ouro 'm1_capture.py --model ouro --task gate --n_gate 8' 'm1_capture.py --model ouro --task gate'"
   },
