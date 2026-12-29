@@ -568,7 +568,7 @@ i8,all,dory,64,writer_effect_meanR,900,0.00556,-0.0074,0.01897,0.40356,arlsat:30
 i8,all,dory,64,reader_effect_writerS,900,0.03111,0.00901,0.05376,0.0069,arlsat:300;bbh_ld:300;logiqa2:300,0.013
 i8,all,dory,64,reader_effect_writerD,900,0.02,-0.00439,0.04409,0.10589,arlsat:300;bbh_ld:300;logiqa2:300,0.15847
 i8,all,dory,64,writer_effect_readerS,900,0.01111,-0.00571,0.02879,0.20918,arlsat:300;bbh_ld:300;logiqa2:300,0.29596
-i8,all,dory,64,writer_effect_readerD,900,-0.0,-0.01542,0.01546,0.9999,arlsat:300;bbh_ld:300;logiqa2:300,1.0
+i8,all,dory,64,writer_effect_readerD,900,-0.0,-0.01542,0.01546,1.0,arlsat:300;bbh_ld:300;logiqa2:300,1.0
 i8,all,dory,64,interaction,900,-0.01111,-0.03025,0.00773,0.25117,arlsat:300;bbh_ld:300;logiqa2:300,0.33908
 i8,all,dory,64,reader_gap_change_from_cut0,900,0.0,-0.02243,0.02118,1.0,arlsat:300;bbh_ld:300;logiqa2:300,1.0
 i8,all,dory,64,A_w1_r1,900,0.42778,0.39827,0.45799,0.0001,arlsat:300;bbh_ld:300;logiqa2:300,0.00023

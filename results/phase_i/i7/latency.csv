@@ -41,3 +41,9 @@ dory,2,prefill,2,32,1.378,65536,47565.7,2,n_recurrent_loops x recurrent block
 dory,2,decode,0,32,3.759,16384,4358.1,2,n_recurrent_loops x recurrent block
 dory,2,decode,1,32,3.757,16384,4361.2,2,n_recurrent_loops x recurrent block
 dory,2,decode,2,32,3.759,16384,4358.6,2,n_recurrent_loops x recurrent block
+dory,4,prefill,0,32,4.025,65536,16281.0,4,n_recurrent_loops x recurrent block
+dory,4,prefill,1,32,4.021,65536,16299.4,4,n_recurrent_loops x recurrent block
+dory,4,prefill,2,32,4.267,65536,15360.3,4,n_recurrent_loops x recurrent block
+dory,4,decode,0,32,8.207,16384,1996.3,4,n_recurrent_loops x recurrent block
+dory,4,decode,1,32,7.953,16384,2060.1,4,n_recurrent_loops x recurrent block
+dory,4,decode,2,32,8.066,16384,2031.3,4,n_recurrent_loops x recurrent block
