@@ -1,0 +1,224 @@
+model,block,split,measure,contrast,n,estimate,lo,hi,p,cells_lt2,note,n_by_cell,q_bh
+dory,B,dev,fp_cost@512,level_identity,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,level_native,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,level_random,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,level_random_np,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,level_rollback,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,level_rollback_np,9,512.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@512,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,level_identity,9,961.44444,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,level_native,9,961.44444,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,level_random,9,978.72222,978.72222,978.72222,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,level_random_np,9,978.72222,978.72222,978.72222,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,level_rollback,9,968.61111,968.61111,968.61111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,level_rollback_np,9,968.61111,968.61111,968.61111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,rollback_minus_native,9,7.16667,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,rollback_minus_random,9,-10.11111,-10.11111,-10.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,random_minus_native,9,17.27778,17.27778,17.27778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,rollback_np_minus_native,9,7.16667,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@1024,random_np_minus_native,9,17.27778,17.27778,17.27778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@1024,rollback_np_minus_random_np,9,-10.11111,-10.11111,-10.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,fp_cost@2048,level_identity,9,1298.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,level_native,9,1298.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,level_random,9,1327.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,level_random_np,9,1327.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,level_rollback,9,1264.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,level_rollback_np,9,1264.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,rollback_minus_native,9,-34.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,rollback_minus_random,9,-62.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,random_minus_native,9,28.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,rollback_np_minus_native,9,-34.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,random_np_minus_native,9,28.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,fp_cost@2048,rollback_np_minus_random_np,9,-62.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_identity,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_rollback,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,level_rollback_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@512,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@1024,level_identity,9,0.33333,0.33333,0.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,level_native,9,0.33333,0.33333,0.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,level_random,9,0.33333,0.33333,0.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,level_random_np,9,0.33333,0.33333,0.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,level_rollback,9,0.44444,0.44444,0.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,level_rollback_np,9,0.44444,0.44444,0.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,rollback_minus_native,9,0.11111,0.11111,0.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,rollback_minus_random,9,0.11111,0.11111,0.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@1024,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@1024,rollback_np_minus_native,9,0.11111,0.11111,0.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@1024,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@1024,rollback_np_minus_random_np,9,0.11111,0.11111,0.11111,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_identity,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_native,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_random,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_random_np,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_rollback,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,level_rollback_np,9,0.83333,0.83333,0.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,success@2048,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,success@2048,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,level_identity,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,level_native,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,level_random,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,level_random_np,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,level_rollback,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,level_rollback_np,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,capped,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,capped,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,level_identity,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,level_native,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,level_random,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,level_random_np,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,level_rollback,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,level_rollback_np,9,0.16667,0.16667,0.16667,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,parse_fail,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,parse_fail,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_identity,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_rollback,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,level_rollback_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,uncapped_wrong,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_identity,9,1298.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_native,9,1298.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_random,9,1327.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_random_np,9,1327.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_rollback,9,1264.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,level_rollback_np,9,1264.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,rollback_minus_native,9,-34.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,rollback_minus_random,9,-62.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,random_minus_native,9,28.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,rollback_np_minus_native,9,-34.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,random_np_minus_native,9,28.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,length,rollback_np_minus_random_np,9,-62.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,level_identity,9,172.27778,172.27778,172.27778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,level_native,9,172.27778,172.27778,172.27778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,level_random,9,149.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,level_random_np,9,149.88889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,level_rollback,9,164.83333,164.83333,164.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,level_rollback_np,9,164.83333,164.83333,164.83333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,rollback_minus_native,9,-7.44444,-7.44444,-7.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,rollback_minus_random,9,14.94444,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,random_minus_native,9,-22.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,rollback_np_minus_native,9,-7.44444,-7.44444,-7.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,restatements,random_np_minus_native,9,-22.38889,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,restatements,rollback_np_minus_random_np,9,14.94444,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,n_wrong,level_identity,9,1.33333,1.33333,1.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,level_native,9,1.33333,1.33333,1.33333,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,level_random,9,1.77778,1.77778,1.77778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,level_random_np,9,1.77778,1.77778,1.77778,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,level_rollback,9,1.27778,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,n_wrong,level_rollback_np,9,1.27778,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,n_wrong,rollback_minus_native,9,-0.05556,-0.05556,-0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,rollback_minus_random,9,-0.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,n_wrong,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,n_wrong,random_minus_native,9,0.44444,0.44444,0.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,rollback_np_minus_native,9,-0.05556,-0.05556,-0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,random_np_minus_native,9,0.44444,0.44444,0.44444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,n_wrong,rollback_np_minus_random_np,9,-0.5,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,level_identity,9,0.94444,0.94444,0.94444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,level_native,9,0.94444,0.94444,0.94444,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,level_random,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,level_random_np,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,level_rollback,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,level_rollback_np,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,rollback_minus_native,9,0.05556,0.05556,0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,next_update_present,random_minus_native,9,0.05556,0.05556,0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,rollback_np_minus_native,9,0.05556,0.05556,0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,random_np_minus_native,9,0.05556,0.05556,0.05556,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,next_update_present,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,level_identity,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,level_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,level_random,9,0.0021,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,level_random_np,9,0.0021,0.0021,0.0021,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,first_js_vs_native,level_rollback,9,0.01225,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,level_rollback_np,9,0.01225,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,rollback_minus_native,9,0.01225,0.01225,0.01225,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,first_js_vs_native,rollback_minus_random,9,0.01015,0.01015,0.01015,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,first_js_vs_native,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,random_minus_native,9,0.0021,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,first_js_vs_native,rollback_np_minus_native,9,0.01225,0.01225,0.01225,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,first_js_vs_native,random_np_minus_native,9,0.0021,0.0021,0.0021,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,first_js_vs_native,rollback_np_minus_random_np,9,0.01015,0.01015,0.01015,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,level_identity,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_ratio,level_native,9,1.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_ratio,level_random,9,1.01686,1.01686,1.01686,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,level_random_np,9,1.0,1.0,1.0,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,level_rollback,9,1.0128,1.0128,1.0128,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,level_rollback_np,9,1.0,1.0,1.0,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,rollback_minus_native,9,0.0128,0.0128,0.0128,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,rollback_minus_random,9,-0.00406,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_ratio,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_ratio,random_minus_native,9,0.01686,0.01686,0.01686,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_ratio,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_ratio,random_np_minus_native,9,-0.0,-0.0,-0.0,1.0,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,1.0
+dory,B,dev,norm_ratio,rollback_np_minus_random_np,9,0.0,0.0,0.0,1.0,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,1.0
+dory,B,dev,norm_delta,level_identity,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_delta,level_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_delta,level_random,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,level_random_np,9,0.19676,0.19676,0.19676,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,level_rollback,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,level_rollback_np,9,0.19679,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_delta,rollback_minus_native,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,rollback_minus_random,9,-0.0,-0.0,-0.0,1.0,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,1.0
+dory,B,dev,norm_delta,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_delta,random_minus_native,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,rollback_np_minus_native,9,0.19679,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_delta,random_np_minus_native,9,0.19676,0.19676,0.19676,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_delta,rollback_np_minus_random_np,9,3e-05,3e-05,3e-05,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_identity,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_native,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_random,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_random_np,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_rollback,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,level_rollback_np,9,0.1999,0.1999,0.1999,0.0001,9,,bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,0.0001
+dory,B,dev,norm_u,rollback_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,rollback_minus_random,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,identity_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,random_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,rollback_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,random_np_minus_native,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,norm_u,rollback_np_minus_random_np,9,0.0,,,,9,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_12:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,correct_pair_length,rollback_minus_native,8,-29.25,,,,8,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,
+dory,B,dev,correct_pair_length,rollback_minus_random,8,-70.3125,,,,8,degenerate bootstrap (no resampling variation),bool_12:1;bool_16:1;bool_4:1;bool_8:1;modaff_4:1;pointer_12:1;pointer_4:1;swap_4:1,

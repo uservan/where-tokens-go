@@ -80,6 +80,16 @@ CONTRASTS = {
 }
 
 
+def brow(pt, bs, n, nds):
+    """i_boot.row plus degenerate-bootstrap guard: with no resampling variation (e.g. one cluster per cell) the
+    interval and p are not defined -> p None and a flag; cells with < 2 items are counted."""
+    r = row({}, pt, bs, n, nds)
+    r["cells_lt2"] = sum(v < 2 for v in (nds or {}).values())
+    if bs is not None and np.nanstd(bs) == 0:
+        r.update(lo=None, hi=None, p=None, note="degenerate bootstrap (no resampling variation)")
+    return r
+
+
 def analyze(m, blk, split):
     recs = [r for r in load_jsonl(f"{M7}/{blk}_{m}.jsonl") if r["split"] == split]
     if not recs:
@@ -100,14 +110,14 @@ def analyze(m, blk, split):
             pt, bs, n, nds = J.stat(V[a])
             if pt is not None:
                 out.append(dict(model=m, block=blk, split=split, measure=meas, contrast=f"level_{a}",
-                                **row({}, pt, bs, n, nds)))
+                                **brow(pt, bs, n, nds)))
         for a, b in CONTRASTS[blk]:
             if a in V and b in V:
                 d = {q: V[a][q] - V[b][q] for q in V[a] if q in V[b]}
                 pt, bs, n, nds = J.stat(d)
                 if pt is not None:
                     out.append(dict(model=m, block=blk, split=split, measure=meas, contrast=f"{a}_minus_{b}",
-                                    **row({}, pt, bs, n, nds)))
+                                    **brow(pt, bs, n, nds)))
     # correct-pair lengths: seeds where both arms are correct within the cap
     for a, b in CONTRASTS[blk][:2]:
         d = {}
@@ -120,7 +130,7 @@ def analyze(m, blk, split):
         pt, bs, n, nds = J.stat(d)
         if pt is not None:
             out.append(dict(model=m, block=blk, split=split, measure="correct_pair_length", contrast=f"{a}_minus_{b}",
-                            **row({}, pt, bs, n, nds)))
+                            **brow(pt, bs, n, nds)))
     for r in out:
         r["n_by_cell"] = r.pop("n_by_dataset", "")
     add_bh(out)
