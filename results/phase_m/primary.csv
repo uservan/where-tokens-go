@@ -1,5 +1,5 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,source,p_for_holm,p_holm
 M7-tml-rollback_minus_native,tml,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",0,,,,,unavailable (not yet run),,1.0,1.0
 M7-tml-rollback_minus_random,tml,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",0,,,,,unavailable (not yet run),,1.0,1.0
-M7-dory-rollback_minus_native,dory,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",548,-0.03801,-0.26456,0.2072,0.73363,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
-M7-dory-rollback_minus_random,dory,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",548,-0.1303,-0.31034,0.00057,0.10169,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
+M7-dory-rollback_minus_native,dory,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-0.04043,-0.25191,0.18203,0.70483,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
+M7-dory-rollback_minus_random,dory,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-0.12588,-0.29847,7e-05,0.09999,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0

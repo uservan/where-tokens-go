@@ -10,10 +10,12 @@ m4/dory_mc.jsonl,758
 m4/ouro_mc.jsonl,600
 m6/dory.jsonl,200
 m6/ouro.jsonl,198
-m7/B_dory.jsonl,605
-m7/C_dory.jsonl,78
+m7/B_dory.jsonl,660
+m7/B_tml.jsonl,24
+m7/C_dory.jsonl,111
+m7/C_tml.jsonl,4
 m7/L_dory.jsonl,55
-m7/N_dory.jsonl,183
+m7/N_dory.jsonl,251
 manifest/m1_panel_dory.jsonl,0
 manifest/m1_panel_ouro.jsonl,0
 manifest/m1_panel_tml.jsonl,0

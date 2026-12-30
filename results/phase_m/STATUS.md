@@ -1,8 +1,8 @@
-# Phase M status — 2026-12-30 06:21 EST
+# Phase M status — 2026-12-30 10:32 EST
 
-Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 25 completed, 7 held, 4 running.
+Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 28 completed, 1 held, 2 queued, 5 running.
 
-Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **148.0**; active Phase M runner GPU-hours: 42.5.
+Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **181.5**; active Phase M runner GPU-hours: 117.9.
 
 Status meanings: completed = every task exited 0; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -22,17 +22,17 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m7_w_tml5 | lanes_m7.json | m7 | completed | 4488080 | 1 | 12-29 13:25 |  |  | [m7w tml p5] done 1023/1023 failed=0 gpu_hours=0.30 |
 | m7_det_dory | lanes_m7.json | m7 | completed | 4488103 | 1 | 12-29 13:36 | m7_w_dory4 |  |  |
 | m7_det2_dory | lanes_m7.json | m7 | completed | 4488080 | 1 | 12-29 14:03 | m7_det_dory |  |  |
-| m7_B_dory_s0 | lanes_m7.json | m7 | running | 4488088 | 4 | 12-29 21:10 | m7_det2_dory |  | [m7 dory B] 70 items 8.76 h |
-| m7_B_dory_s1 | lanes_m7.json | m7 | running | 4488084 | 1 | 12-29 14:31 | m7_det2_dory |  | [m7 dory B] 90 items 13.54 h |
-| m7_C_dory | lanes_m7.json | m7 | running | 4488428 | 2 | 12-29 22:18 | m7_det2_dory |  | [m7 dory C] 10 items 4.16 h |
-| m7_N_dory | lanes_m7.json | m7 | running | 4488107 | 2 | 12-30 02:41 | m7_det2_dory |  | [m7 dory N] 20 items 2.46 h |
+| m7_B_dory_s0 | lanes_m7.json | m7 | completed | 4488088 | 4 | 12-29 21:10 | m7_det2_dory |  | [m7 dory B] workers exit [0, 0, 0] |
+| m7_B_dory_s1 | lanes_m7.json | m7 | completed | 4488084 | 1 | 12-29 14:31 | m7_det2_dory |  | [m7 dory B] workers exit [0, 0, 0] |
+| m7_C_dory | lanes_m7.json | m7 | running | 4488428 | 2 | 12-29 22:18 | m7_det2_dory |  | [m7 dory C] 20 items 7.80 h |
+| m7_N_dory | lanes_m7.json | m7 | running | 4488107 | 2 | 12-30 02:41 | m7_det2_dory |  | [m7 dory N] 60 items 7.45 h |
 | m7_L_dory | lanes_m7.json | m7 | completed | 4488429 | 1 | 12-29 22:41 | m7_det2_dory |  | [m7 dory L] workers exit [0, 0, 0] |
-| m7_det_tml | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_w_tml5 |  |  |
-| m7_B_tml_s0 | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_det_tml |  |  |
-| m7_B_tml_s1 | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_det_tml |  |  |
-| m7_C_tml | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_det_tml |  |  |
-| m7_N_tml | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_det_tml |  |  |
-| m7_L_tml | lanes_m7.json | m7 | held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)) |  |  |  | m7_det_tml |  |  |
+| m7_det_tml | lanes_m7.json | m7 | completed | 4488084 | 2 | 12-30 10:03 | m7_w_tml5 | m7_run.py:1x4 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
+| m7_B_tml_s0 | lanes_m7.json | m7 | running | 4488084 | 1 | 12-30 10:08 | m7_det_tml | m7_run.py:1x3 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
+| m7_B_tml_s1 | lanes_m7.json | m7 | running | 4488088 | 1 | 12-30 10:08 | m7_det_tml | m7_run.py:1x3 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
+| m7_C_tml | lanes_m7.json | m7 | running | 4488429 | 1 | 12-30 10:08 | m7_det_tml |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
+| m7_N_tml | lanes_m7.json | m7 | queued |  |  |  | m7_det_tml |  |  |
+| m7_L_tml | lanes_m7.json | m7 | queued |  |  |  | m7_det_tml |  |  |
 | m_j0_tml_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 1 | 12-29 13:16 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
 | m_tml_det_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 2 | 12-29 14:44 |  | m_tml_diag.py:1x6 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
 | m_tml_det_bf16 | lanes_m_tml.json | m_tml | completed | 4488080 | 1 | 12-29 13:48 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
@@ -60,10 +60,12 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m4/ouro_mc.jsonl | 600 |  |
 | m6/dory.jsonl | 200 |  |
 | m6/ouro.jsonl | 198 |  |
-| m7/B_dory.jsonl | 605 |  |
-| m7/C_dory.jsonl | 78 |  |
+| m7/B_dory.jsonl | 660 |  |
+| m7/B_tml.jsonl | 24 |  |
+| m7/C_dory.jsonl | 111 |  |
+| m7/C_tml.jsonl | 4 |  |
 | m7/L_dory.jsonl | 55 |  |
-| m7/N_dory.jsonl | 183 |  |
+| m7/N_dory.jsonl | 251 |  |
 | manifest/m1_panel_dory.jsonl | 0 |  |
 | manifest/m1_panel_ouro.jsonl | 0 |  |
 | manifest/m1_panel_tml.jsonl | 0 |  |
@@ -84,12 +86,12 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 |---|---|---|---|---|---|---|
 | 4488080 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 24.002 | 288.02 |
 | 4488081 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 24.002 | 288.02 |
-| 4488084 | wtg_i_h200x1 | RUNNING | aisciit[04-05] | 2 | 31.684 | 190.1 |
-| 4488088 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 9.183 | 110.2 |
+| 4488084 | wtg_i_h200x1 | RUNNING | aisciit[04-05] | 2 | 40.042 | 240.25 |
+| 4488088 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 13.362 | 160.35 |
 | 4488103 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.007 | 192.05 |
-| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 3.675 | 29.4 |
-| 4488428 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 16.131 | 96.78 |
-| 4488429 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 15.363 | 92.18 |
+| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 7.854 | 62.83 |
+| 4488428 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 24.488 | 146.93 |
+| 4488429 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 23.721 | 142.32 |
 | 4488430 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4488676 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4491372 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -101,7 +103,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4496235 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
 | 4496236 | wtgm_m0 | COMPLETED | compt271 | 0 | 0.0 | 1.34 |
 | 4496246 | wtgm_report | CANCELLED by 1311709 | compt377 | 0 | 0.0 | 0.16 |
-| 4496339 | wtgm_report | RUNNING | compt377 | 0 | 0.0 | 33.09 |
+| 4496339 | wtgm_report | RUNNING | compt377 | 0 | 0.0 | 41.44 |
 | 4496750 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498484 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498655 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -112,16 +114,13 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 
 Every runner skips keys already written. `bash script/phase_m.sh resume` re-submits the shared dispatcher if it is not queued, which relaunches the lanes below (holders stay queued):
 
-- `m7_B_dory_s0` (running): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'`
-- `m7_B_dory_s1` (running): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'`
 - `m7_C_dory` (running): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'`
 - `m7_N_dory` (running): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_N_dory 'm7_run.py --model dory --task run --block N --split dev' 'm7_run.py --model dory --task run --block N --split blind'`
-- `m7_det_tml` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_det_tml 'm7_run.py --model tml --task sites' 'm7_run.py --model tml --task det'`
-- `m7_B_tml_s0` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'`
-- `m7_B_tml_s1` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'`
-- `m7_C_tml` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'`
-- `m7_N_tml` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'`
-- `m7_L_tml` (held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here))): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev' 'm7_run.py --model tml --task run --block L --split blind'`
+- `m7_B_tml_s0` (running): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'`
+- `m7_B_tml_s1` (running): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'`
+- `m7_C_tml` (running): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'`
+- `m7_N_tml` (queued): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'`
+- `m7_L_tml` (queued): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev' 'm7_run.py --model tml --task run --block L --split blind'`
 - `m_tml_dump_fp32` (held (36/40 traces dumped; the longest 4 OOM at an 8k fp32 one-shot forward; cross-check done on 36 (see deviations_parts/tml.md))): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_dump_fp32 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'`
 
 ## Live queue
@@ -136,18 +135,18 @@ Every runner skips keys already written. `bash script/phase_m.sh resume` re-subm
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488088 wtg_i_h200x1 RUNNING 9:11:01 14:48:59 gres/gpu:1 aisciit05
-4488429 wtg_i_h200x1 RUNNING 7:40:54 16:19:06 gres/gpu:1 aisciit[03-04]
-4488428 wtg_i_h200x1 RUNNING 8:03:56 15:56:04 gres/gpu:1 aisciit[03-04]
-4488084 wtg_i_h200x1 RUNNING 15:50:32 8:09:28 gres/gpu:1 aisciit[04-05]
+4488088 wtg_i_h200x1 RUNNING 13:21:46 10:38:14 gres/gpu:1 aisciit05
+4488429 wtg_i_h200x1 RUNNING 11:51:39 12:08:21 gres/gpu:1 aisciit[03-04]
+4488428 wtg_i_h200x1 RUNNING 12:14:41 11:45:19 gres/gpu:1 aisciit[03-04]
+4488084 wtg_i_h200x1 RUNNING 20:01:17 3:58:43 gres/gpu:1 aisciit[04-05]
 4496363 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
 4495575 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
-4488168 wtgjkl_report RUNNING 13:22:22 22:37:38 N/A compt336
-4496339 wtgm_report RUNNING 16:32:34 19:27:26 N/A compt377
-4488167 wtgi_disp RUNNING 18:13:40 17:46:20 N/A compt266
-4484752 cpu-workspace RUNNING 2-19:26:35 7-14:33:25 N/A compt369
+4488168 wtgjkl_report RUNNING 17:33:07 18:26:53 N/A compt336
+4496339 wtgm_report RUNNING 20:43:19 15:16:41 N/A compt377
+4488167 wtgi_disp RUNNING 22:24:25 13:35:35 N/A compt266
+4484752 cpu-workspace RUNNING 2-23:37:20 7-10:22:40 N/A compt369
 4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488107 wtg_i_h100x1 RUNNING 3:40:32 20:19:28 gres/gpu:1 gput073
+4488107 wtg_i_h100x1 RUNNING 7:51:17 16:08:43 gres/gpu:1 gput073
 ```
