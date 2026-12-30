@@ -1,8 +1,8 @@
 # Phase M | Which recurrent updates change the cost of solving a problem?
 
-Generated 2026-12-29 22:10 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
+Generated 2026-12-30 02:21 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
 
-Lanes: 22 completed, 7 held, 4 queued, 3 running.
+Lanes: 24 completed, 7 held, 5 running.
 
 ## Primary contrasts (M7, fresh synthetic blind; Holm over four)
 
@@ -10,8 +10,8 @@ Lanes: 22 completed, 7 held, 4 queued, 3 running.
 |---|---|---|---|---|---|---|
 | M7-tml-rollback_minus_native | 0 |  |  |  | 1.0 | unavailable (not yet run) |
 | M7-tml-rollback_minus_random | 0 |  |  |  | 1.0 | unavailable (not yet run) |
-| M7-dory-rollback_minus_native | 183 | 0.33 | [0.0, 0.9] | 0.2196 | 1.0 | interim (M7 lanes still running; not a final result) |
-| M7-dory-rollback_minus_random | 183 | 0.01 | [-0.0, 0.1] | 0.8341 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-dory-rollback_minus_native | 366 | 0.07 | [-0.2, 0.4] | 0.6739 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-dory-rollback_minus_random | 366 | -0.07 | [-0.2, 0.0] | 0.4316 | 1.0 | interim (M7 lanes still running; not a final result) |
 
 Positive = more tokens to a correct finish under rollback (wrong or unfinished counted as 2,048). Unavailable / interim / gate-failed tests enter Holm as p = 1. Non-significance is not equivalence.
 
@@ -117,6 +117,7 @@ Tables: [legacy_repro](m0/legacy_repro.csv), [spearman](m0/spearman.csv), [cross
 - [m4/lens_dory.csv](m4/lens_dory.csv) (124 rows)
 - [m4/lens_ouro.csv](m4/lens_ouro.csv) (124 rows)
 - [m4/lens_tml.csv](m4/lens_tml.csv) (0 rows)
+- [m4/mc_readout_dory.csv](m4/mc_readout_dory.csv) (40 rows)
 
 ### M5 — geometry
 
@@ -136,7 +137,7 @@ Tables: [legacy_repro](m0/legacy_repro.csv), [spearman](m0/spearman.csv), [cross
 
 ### M7 — causal rollback
 
-- [m7/effects.csv](m7/effects.csv) (927 rows)
+- [m7/effects.csv](m7/effects.csv) (1801 rows)
 - [m7/primary_rows.csv](m7/primary_rows.csv) (4 rows)
 - [m7/selection.csv](m7/selection.csv) (76 rows)
 
@@ -161,13 +162,11 @@ Measured facts are labelled by model and runtime; TML results come from a runtim
 
 ## Outstanding work and resume
 
-- `m4mc_dory` — queued; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m4mc_dory 'm1_capture.py --model dory --task m4mc --limit 4' 'm1_capture.py --model dory --task m4mc'`)
-- `m4mc_ouro` — queued; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m4mc_ouro 'm1_capture.py --model ouro --task m4mc --limit 4' 'm1_capture.py --model ouro --task m4mc'`)
+- `m4mc_ouro` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m4mc_ouro 'm1_capture.py --model ouro --task m4mc --limit 4' 'm1_capture.py --model ouro --task m4mc'`)
 - `m7_B_dory_s0` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'`)
 - `m7_B_dory_s1` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'`)
-- `m7_C_dory` — queued (allocation ended, will relaunch); resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'`)
+- `m7_C_dory` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'`)
 - `m7_N_dory` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_N_dory 'm7_run.py --model dory --task run --block N --split dev' 'm7_run.py --model dory --task run --block N --split blind'`)
-- `m7_L_dory` — queued; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_L_dory 'm7_run.py --model dory --task run --block L --split dev' 'm7_run.py --model dory --task run --block L --split blind'`)
 - `m7_det_tml` — held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)); resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_det_tml 'm7_run.py --model tml --task sites' 'm7_run.py --model tml --task det'`)
 - `m7_B_tml_s0` — held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)); resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'`)
 - `m7_B_tml_s1` — held (TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)); resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'`)

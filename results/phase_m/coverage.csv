@@ -6,11 +6,13 @@ m0/per_trace_ouro.jsonl,1340
 m0/per_trace_tml.jsonl,3538
 m1/dory/index.jsonl,1521
 m1/ouro/index.jsonl,1399
+m4/dory_mc.jsonl,595
 m6/dory.jsonl,200
 m6/ouro.jsonl,198
-m7/B_dory.jsonl,237
-m7/C_dory.jsonl,18
-m7/N_dory.jsonl,49
+m7/B_dory.jsonl,421
+m7/C_dory.jsonl,46
+m7/L_dory.jsonl,55
+m7/N_dory.jsonl,117
 manifest/m1_panel_dory.jsonl,0
 manifest/m1_panel_ouro.jsonl,0
 manifest/m1_panel_tml.jsonl,0
