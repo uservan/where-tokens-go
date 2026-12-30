@@ -1,4 +1,4 @@
-# Phase I status — 2026-12-29 21:18 EST
+# Phase I status — 2026-12-30 01:25 EST
 
 Lanes: 33 completed / 0 running / 1 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
@@ -130,27 +130,29 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 ## Allocations
 
 ```
-4488429 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488430 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488428 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4488676 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488088 wtg_i_h200x1 RUNNING 7:45 23:52:15 gres/gpu:1
-4488084 wtg_i_h200x1 RUNNING 6:47:16 17:12:44 gres/gpu:1
+4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488088 wtg_i_h200x1 RUNNING 4:15:11 19:44:49 gres/gpu:1
+4488429 wtg_i_h200x1 RUNNING 2:45:04 21:14:56 gres/gpu:1
+4488428 wtg_i_h200x1 RUNNING 3:08:06 20:51:54 gres/gpu:1
+4488084 wtg_i_h200x1 RUNNING 10:54:42 13:05:18 gres/gpu:1
 4496363 wtgm_report PENDING 0:00 1-12:00:00 N/A
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
 4495575 wtgi_disp PENDING 0:00 1-12:00:00 N/A
-4488168 wtgjkl_report RUNNING 4:19:06 1-07:40:54 N/A
-4496339 wtgm_report RUNNING 7:29:18 1-04:30:42 N/A
-4488167 wtgi_disp RUNNING 9:10:24 1-02:49:36 N/A
-4484752 cpu-workspace RUNNING 2-10:23:19 7-23:36:41 N/A
+4488168 wtgjkl_report RUNNING 8:26:32 1-03:33:28 N/A
+4496339 wtgm_report RUNNING 11:36:44 1-00:23:16 N/A
+4488167 wtgi_disp RUNNING 13:17:50 22:42:10 N/A
+4484752 cpu-workspace RUNNING 2-14:30:45 7-19:29:15 N/A
 4488107 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488103 wtg_i_h100x1 RUNNING 18:38:00 5:22:00 gres/gpu:1
+4488103 wtg_i_h100x1 RUNNING 22:45:26 1:14:34 gres/gpu:1
 ```
 
 ## Resume
