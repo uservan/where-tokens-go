@@ -715,11 +715,13 @@ def main():
     ap.add_argument("--shard", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--subshard", default="", help="internal: worker c/k of this shard")
-    ap.add_argument("--procs", type=int, default=0, help="worker processes on this GPU (0 = auto: 3 on >120 GB, else 2)")
+    ap.add_argument("--procs", type=int, default=0, help="worker processes on this GPU (0 = auto: 3 on >120 GB, else 2; TML 2 / 1)")
     a = ap.parse_args()
     torch.set_grad_enabled(False)
     if a.task == "run" and not a.subshard:
-        k = a.procs or (3 if torch.cuda.get_device_properties(0).total_memory > 120e9 else 2)
+        big = torch.cuda.get_device_properties(0).total_memory > 120e9
+        # TML bf16 replicas are ~50 GB each: 2 fit an H200, 1 an H100 NVL
+        k = a.procs or ((2 if big else 1) if a.model == "tml" else (3 if big else 2))
         if k > 1:  # decode is launch-bound: k independent workers per GPU, deterministic partition of this shard
             import subprocess
             import sys
