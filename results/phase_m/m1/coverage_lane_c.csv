@@ -1,4 +1,4 @@
 model,lane,planned_traces,captured,omitted_long,failed,full_vector_traces,m6_items
 dory,m1,1522,1395,126,0,223,200
-ouro,m1,1400,909,99,0,150,91
+ouro,m1,1400,1208,191,0,202,198
 tml,m1,1522,0,0,0,0,0

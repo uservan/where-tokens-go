@@ -1,5 +1,5 @@
 {
  "gap_recon_abs_err_max": 2.968311309814453e-05,
- "gap_recon_abs_err_median_of_trace_max": 1.531839370727539e-05,
- "n_traces": 936
+ "gap_recon_abs_err_median_of_trace_max": 1.52587890625e-05,
+ "n_traces": 1208
 }
