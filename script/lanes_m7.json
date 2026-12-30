@@ -147,7 +147,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2 --procs 2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2 --procs 2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2 --procs 2'",
    "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
@@ -161,7 +161,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2 --procs 2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2 --procs 2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2 --procs 2'",
    "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
@@ -175,7 +175,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev --procs 2' 'm7_run.py --model tml --task run --block C --split blind --procs 2'",
    "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
@@ -189,7 +189,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev --procs 2' 'm7_run.py --model tml --task run --block N --split blind --procs 2'",
    "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
@@ -203,7 +203,7 @@
    "after": [
     "m7_det_tml"
    ],
-   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev' 'm7_run.py --model tml --task run --block L --split blind'",
+   "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev --procs 2' 'm7_run.py --model tml --task run --block L --split blind --procs 2'",
    "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   }
  ]
