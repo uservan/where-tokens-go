@@ -1,15 +1,15 @@
 # Phase M | Which recurrent updates change the cost of solving a problem?
 
-Generated 2026-12-30 14:51 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
+Generated 2026-12-30 18:59 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
 
-Lanes: 29 completed, 1 held, 1 queued, 5 running.
+Lanes: 31 completed, 1 held, 4 running.
 
 ## Primary contrasts (M7, fresh synthetic blind; Holm over four)
 
 | test | n | estimate | 95% CI | p | Holm p | status |
 |---|---|---|---|---|---|---|
-| M7-tml-rollback_minus_native | 320 | 1.84 | [-0.8, 4.5] | 0.1767 | 1.0 | interim (M7 lanes still running; not a final result) |
-| M7-tml-rollback_minus_random | 320 | -1.19 | [-3.5, 1.1] | 0.3081 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-tml-rollback_minus_native | 591 | 0.82 | [-1.0, 2.7] | 0.3710 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-tml-rollback_minus_random | 591 | -1.09 | [-2.6, 0.5] | 0.1717 | 1.0 | interim (M7 lanes still running; not a final result) |
 | M7-dory-rollback_minus_native | 596 | -0.04 | [-0.3, 0.2] | 0.7048 | 1.0 | interim (M7 lanes still running; not a final result) |
 | M7-dory-rollback_minus_random | 596 | -0.13 | [-0.3, 0.0] | 0.1000 | 1.0 | interim (M7 lanes still running; not a final result) |
 
@@ -138,7 +138,7 @@ Tables: [legacy_repro](m0/legacy_repro.csv), [spearman](m0/spearman.csv), [cross
 
 ### M7 — causal rollback
 
-- [m7/effects.csv](m7/effects.csv) (3488 rows)
+- [m7/effects.csv](m7/effects.csv) (3602 rows)
 - [m7/primary_rows.csv](m7/primary_rows.csv) (4 rows)
 - [m7/selection.csv](m7/selection.csv) (76 rows)
 
@@ -164,11 +164,9 @@ Measured facts are labelled by model and runtime; TML results come from a runtim
 ## Outstanding work and resume
 
 - `m7_C_dory` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'`)
-- `m7_B_tml_s0` — queued (allocation ended, will relaunch); resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2 --procs 2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2 --procs 2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2 --procs 2'`)
 - `m7_B_tml_s1` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2 --procs 2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2 --procs 2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2 --procs 2'`)
-- `m7_C_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev --procs 2' 'm7_run.py --model tml --task run --block C --split blind --procs 2'`)
-- `m7_N_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev --procs 2' 'm7_run.py --model tml --task run --block N --split blind --procs 2'`)
-- `m7_L_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev --procs 2' 'm7_run.py --model tml --task run --block L --split blind --procs 2'`)
+- `m7_C_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'`)
+- `m7_N_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'`)
 - `m_tml_dump_fp32` — held (36/40 traces dumped; the longest 4 OOM at an 8k fp32 one-shot forward; cross-check done on 36 (see deviations_parts/tml.md)); resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_dump_fp32 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'`)
 
 Deviation sections merged: 4.
