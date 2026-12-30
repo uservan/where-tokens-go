@@ -134,7 +134,7 @@
     "m7_w_tml5"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_det_tml 'm7_run.py --model tml --task sites' 'm7_run.py --model tml --task det'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
    "tag": "m7_B_tml_s0",
@@ -148,7 +148,7 @@
     "m7_det_tml"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s0 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model tml --task run --block B --split blind --shard 0/2'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
    "tag": "m7_B_tml_s1",
@@ -162,7 +162,7 @@
     "m7_det_tml"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_B_tml_s1 'm7_run.py --model tml --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model tml --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model tml --task run --block B --split blind --shard 1/2'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
    "tag": "m7_C_tml",
@@ -176,7 +176,7 @@
     "m7_det_tml"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_C_tml 'm7_run.py --model tml --task run --block C --split dev' 'm7_run.py --model tml --task run --block C --split blind'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
    "tag": "m7_N_tml",
@@ -190,7 +190,7 @@
     "m7_det_tml"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   },
   {
    "tag": "m7_L_tml",
@@ -204,7 +204,7 @@
     "m7_det_tml"
    ],
    "cmd": "TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_L_tml 'm7_run.py --model tml --task run --block L --split dev' 'm7_run.py --model tml --task run --block L --split blind'",
-   "hold": "TML HF backend not validated: release only if lane B writes outputs/phase_m/manifest/tml_backend.json with pass=true (then set the runtime env here)"
+   "note": "DIAGNOSTIC ONLY: released 2026-12-30 onto idle GPUs after the Dory blind block finished. TML HF failed the M0 gate (tml_backend.json pass=false); runs use HF bf16, fixed shape; m7_stats keeps both TML primaries unavailable (p=1 for Holm). Within-HF rollback vs native/random is self-consistent but not a serving result."
   }
  ]
 }

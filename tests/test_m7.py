@@ -233,6 +233,27 @@ def test_decode_pruning_matches_full_batch():
     assert len({len(x) for x in outs[0]}) > 1  # rows really left the batch at different steps
 
 
+def test_select_cache_prunes_linear_attention_states():
+    """HF linear-attention cache layers (TML) inherit DynamicLayer.batch_select_indices, which prunes keys/values only;
+    select_cache must also prune conv/recurrent states so every row keeps its own state."""
+    from transformers.cache_utils import DynamicCache, LinearAttentionAndFullAttentionLayer
+    c = DynamicCache()
+    lay = LinearAttentionAndFullAttentionLayer()
+    lay.keys = torch.arange(4.0).view(4, 1, 1, 1).repeat(1, 2, 3, 2)
+    lay.values = lay.keys.clone()
+    lay.is_initialized = True
+    lay.conv_states[0] = torch.arange(4.0).view(4, 1, 1).repeat(1, 5, 3)
+    lay.is_conv_states_initialized[0] = True
+    c.layers = [lay]
+    idx = torch.tensor([0, 2, 3])
+    M.select_cache(c, idx)
+    assert lay.keys.shape[0] == 3 and lay.conv_states[0].shape[0] == 3
+    assert torch.equal(lay.conv_states[0][:, 0, 0], torch.tensor([0.0, 2.0, 3.0]))
+    assert torch.equal(lay.keys[:, 0, 0, 0], torch.tensor([0.0, 2.0, 3.0]))
+    M.select_cache(c, torch.tensor([1]))
+    assert float(lay.conv_states[0][0, 0, 0]) == 2.0 and float(lay.keys[0, 0, 0, 0]) == 2.0
+
+
 if __name__ == "__main__":
     n = 0
     for k, f in list(globals().items()):

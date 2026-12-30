@@ -140,12 +140,33 @@ def repeat_cache(cache, B):
         return c
     c.batch_repeat_interleave(B)
     for lay in getattr(c, "layers", []):
-        cs = getattr(lay, "conv_states", None)
-        if cs:
-            for j, t in list(cs.items()):
-                if t is not None and t.shape[0] == 1:
-                    cs[j] = t.repeat_interleave(B, 0)
+        for attr in ("conv_states", "recurrent_states"):
+            cs = getattr(lay, attr, None)
+            if cs:
+                for j, t in list(cs.items()):
+                    if t is not None and t.shape[0] == 1:
+                        cs[j] = t.repeat_interleave(B, 0)
     return c
+
+
+def select_cache(cache, idx):
+    """cache.batch_select_indices plus the linear-attention conv / recurrent states, which the HF linear-attention
+    cache layers (TML) inherit DynamicLayer.batch_select_indices for and so never prune (keys/values only)."""
+    n0 = None
+    for lay in getattr(cache, "layers", []):
+        k = getattr(lay, "keys", None)
+        if isinstance(k, torch.Tensor) and k.dim() > 0:
+            n0 = k.shape[0]
+            break
+    cache.batch_select_indices(idx)
+    for lay in getattr(cache, "layers", []):
+        for attr in ("conv_states", "recurrent_states"):
+            cs = getattr(lay, attr, None)
+            if cs:
+                for j, t in list(cs.items()):
+                    if t is not None and t.shape[0] != len(idx) and (n0 is None or t.shape[0] == n0):
+                        cs[j] = t.index_select(0, idx.to(t.device))
+    return cache
 
 
 def top_p_sample(logits, gens, T=0.6, p=0.95, k=2048):
@@ -219,7 +240,7 @@ class Engine:
         fin = [t in eos for t in first]
         act = [b for b in range(B) if not fin[b]]
         if len(act) < B and act and prune:
-            cache.batch_select_indices(torch.as_tensor(act, device=self.R.model.device))
+            select_cache(cache, torch.as_tensor(act, device=self.R.model.device))
         for _ in range(1, cap):
             if not act:
                 break
@@ -240,7 +261,7 @@ class Engine:
             if len(keep) < len(act):
                 act = [act[i] for i in keep]
                 if act:
-                    cache.batch_select_indices(torch.as_tensor(keep, device=self.R.model.device))
+                    select_cache(cache, torch.as_tensor(keep, device=self.R.model.device))
         return seqs, fin
 
 
