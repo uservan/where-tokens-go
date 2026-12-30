@@ -1,8 +1,8 @@
-# Phases J-L status — 2026-12-30 09:33 EST
+# Phases J-L status — 2026-12-30 13:41 EST
 
 Lanes (71: Phase I repair + J-L): 69 completed, 2 queued.
 
-GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **293.6** (sacct, idle included); active J-L runner GPU-hours: 56.1.
+GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **326.7** (sacct, idle included); active J-L runner GPU-hours: 56.1.
 
 Status meanings: completed = every task of the lane exited 0; incomplete = a run ended with failed tasks (relaunched, resume by key); quarantined = relaunched too often, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -119,13 +119,13 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | 4487919 | wtg_i_h200x1 | TIMEOUT | aisciit05 | 1 | 24.006 |
 | 4488080 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 24.002 |
 | 4488081 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 24.002 |
-| 4488084 | wtg_i_h200x1 | RUNNING | aisciit[04-05] | 2 | 38.074 |
-| 4488088 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 12.378 |
+| 4488084 | wtg_i_h200x1 | RUNNING | aisciit[04-05] | 2 | 46.351 |
+| 4488088 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 16.517 |
 | 4488102 | wtg_i_h100x1 | TIMEOUT | gput072 | 1 | 24.004 |
 | 4488103 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.007 |
-| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 6.87 |
-| 4488428 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 22.521 |
-| 4488429 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 21.753 |
+| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 11.009 |
+| 4488428 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 30.797 |
+| 4488429 | wtg_i_h200x1 | RUNNING | aisciit[03-04] | 2 | 30.029 |
 | 4488430 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4488676 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4491372 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
@@ -150,20 +150,20 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488088 wtg_i_h200x1 RUNNING 12:22:41 11:37:19 gres/gpu:1 aisciit05
-4488429 wtg_i_h200x1 RUNNING 10:52:34 13:07:26 gres/gpu:1 aisciit[03-04]
-4488428 wtg_i_h200x1 RUNNING 11:15:36 12:44:24 gres/gpu:1 aisciit[03-04]
-4488084 wtg_i_h200x1 RUNNING 19:02:12 4:57:48 gres/gpu:1 aisciit[04-05]
+4488088 wtg_i_h200x1 RUNNING 16:31:00 7:29:00 gres/gpu:1 aisciit05
+4488429 wtg_i_h200x1 RUNNING 15:00:53 8:59:07 gres/gpu:1 aisciit[03-04]
+4488428 wtg_i_h200x1 RUNNING 15:23:55 8:36:05 gres/gpu:1 aisciit[03-04]
+4488084 wtg_i_h200x1 RUNNING 23:10:31 49:29 gres/gpu:1 aisciit[04-05]
 4496363 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
 4495575 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
-4488168 wtgjkl_report RUNNING 16:34:02 19:25:58 N/A compt336
-4496339 wtgm_report RUNNING 19:44:14 16:15:46 N/A compt377
-4488167 wtgi_disp RUNNING 21:25:20 14:34:40 N/A compt266
-4484752 cpu-workspace RUNNING 2-22:38:15 7-11:21:45 N/A compt369
+4488168 wtgjkl_report RUNNING 20:42:21 15:17:39 N/A compt336
+4496339 wtgm_report RUNNING 23:52:33 12:07:27 N/A compt377
+4488167 wtgi_disp RUNNING 1-01:33:39 10:26:21 N/A compt266
+4484752 cpu-workspace RUNNING 3-02:46:34 7-07:13:26 N/A compt369
 4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488107 wtg_i_h100x1 RUNNING 6:52:12 17:07:48 gres/gpu:1 gput073
+4488107 wtg_i_h100x1 RUNNING 11:00:31 12:59:29 gres/gpu:1 gput073
 ```
 
 ## Resume
