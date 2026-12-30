@@ -1,5 +1,5 @@
 test,model,contrast,n,estimate,lo,hi,p,status,runtime,p_for_holm
 M7-TML-rollback-minus-native,tml,"rollback - native, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",0,,,,,unavailable (backend not validated),TML HF not validated (lane B gate missing/failed),1.0
 M7-TML-rollback-minus-random,tml,"rollback - random, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",0,,,,,unavailable (backend not validated),TML HF not validated (lane B gate missing/failed),1.0
-M7-Dory-rollback-minus-native,dory,"rollback - native, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",366,-7.17873,-24.84652,10.23315,0.42536,interim (blind lanes still running),Dory fp32 HF (J0 pass; M7 determinism gate pass),1.0
-M7-Dory-rollback-minus-random,dory,"rollback - random, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",366,-12.19193,-30.86379,5.93909,0.19248,interim (blind lanes still running),Dory fp32 HF (J0 pass; M7 determinism gate pass),1.0
+M7-Dory-rollback-minus-native,dory,"rollback - native, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",548,-3.82202,-17.97191,10.95529,0.60734,interim (blind lanes still running),Dory fp32 HF (J0 pass; M7 determinism gate pass),1.0
+M7-Dory-rollback-minus-random,dory,"rollback - random, failure-penalized suffix tokens (cap 2048), fresh synthetic blind",548,-6.68438,-21.85767,8.74384,0.39416,interim (blind lanes still running),Dory fp32 HF (J0 pass; M7 determinism gate pass),1.0

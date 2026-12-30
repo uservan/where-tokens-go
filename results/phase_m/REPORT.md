@@ -1,8 +1,8 @@
 # Phase M | Which recurrent updates change the cost of solving a problem?
 
-Generated 2026-12-30 02:21 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
+Generated 2026-12-30 06:32 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
 
-Lanes: 24 completed, 7 held, 5 running.
+Lanes: 25 completed, 7 held, 4 running.
 
 ## Primary contrasts (M7, fresh synthetic blind; Holm over four)
 
@@ -10,8 +10,8 @@ Lanes: 24 completed, 7 held, 5 running.
 |---|---|---|---|---|---|---|
 | M7-tml-rollback_minus_native | 0 |  |  |  | 1.0 | unavailable (not yet run) |
 | M7-tml-rollback_minus_random | 0 |  |  |  | 1.0 | unavailable (not yet run) |
-| M7-dory-rollback_minus_native | 366 | 0.07 | [-0.2, 0.4] | 0.6739 | 1.0 | interim (M7 lanes still running; not a final result) |
-| M7-dory-rollback_minus_random | 366 | -0.07 | [-0.2, 0.0] | 0.4316 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-dory-rollback_minus_native | 548 | -0.04 | [-0.3, 0.2] | 0.7336 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-dory-rollback_minus_random | 548 | -0.13 | [-0.3, 0.0] | 0.1017 | 1.0 | interim (M7 lanes still running; not a final result) |
 
 Positive = more tokens to a correct finish under rollback (wrong or unfinished counted as 2,048). Unavailable / interim / gate-failed tests enter Holm as p = 1. Non-significance is not equivalence.
 
@@ -118,6 +118,7 @@ Tables: [legacy_repro](m0/legacy_repro.csv), [spearman](m0/spearman.csv), [cross
 - [m4/lens_ouro.csv](m4/lens_ouro.csv) (124 rows)
 - [m4/lens_tml.csv](m4/lens_tml.csv) (0 rows)
 - [m4/mc_readout_dory.csv](m4/mc_readout_dory.csv) (40 rows)
+- [m4/mc_readout_ouro.csv](m4/mc_readout_ouro.csv) (53 rows)
 
 ### M5 — geometry
 
@@ -162,7 +163,6 @@ Measured facts are labelled by model and runtime; TML results come from a runtim
 
 ## Outstanding work and resume
 
-- `m4mc_ouro` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} m4mc_ouro 'm1_capture.py --model ouro --task m4mc --limit 4' 'm1_capture.py --model ouro --task m4mc'`)
 - `m7_B_dory_s0` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s0 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 0/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 0/2' 'm7_run.py --model dory --task run --block B --split blind --shard 0/2'`)
 - `m7_B_dory_s1` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_B_dory_s1 'm7_run.py --model dory --task run --block B --split dev --limit 4 --shard 1/2' 'm7_run.py --model dory --task run --block B --split dev --limit 64 --shard 1/2' 'm7_run.py --model dory --task run --block B --split blind --shard 1/2'`)
 - `m7_C_dory` — running; resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m7_C_dory 'm7_run.py --model dory --task run --block C --split dev' 'm7_run.py --model dory --task run --block C --split blind'`)
