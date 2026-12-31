@@ -1,0 +1,487 @@
+{
+ "cfg": "phase-n5-v1",
+ "frozen": "2026-12-31T06:29:20-0500",
+ "note": "Dory prefixes: own native HF fp32 D samples (lane C syn D-writers absent at freeze; nat coverage partial -> one source per model)",
+ "design": {
+  "prefix_tokens": 64,
+  "n_sites": 32,
+  "site_convention": "step 0 = forward of the last prefix token (predicts suffix token 1); edits at steps 0-31",
+  "cap": 2048,
+  "cap_long": 4096,
+  "caps_rescored": [
+   512,
+   1024,
+   2048
+  ],
+  "writer_seed": 14101,
+  "row_seeds": [
+   14102,
+   14103
+  ],
+  "sampler": "T .6, top-p .95, one CPU generator per row seeded by (model, qid, seed): common random numbers across arms",
+  "stop": "EOS only; edits stop on finish; early exits never replaced",
+  "edit": "h_last -> h_last - alpha * dir at the pass-D output of the middle physical core block, same forward, downstream recomputed and cached",
+  "random": "isotropic unit direction per (model, qid, seed, site) scaled to ||u|| of that site",
+  "nat_per_set": 40,
+  "subsets": "dose = frozen hash 25% (n5_sub25), long = frozen hash 10% (n5_sub10)"
+ },
+ "arms": {
+  "core": [
+   {
+    "arm": "native",
+    "kind": "native",
+    "alpha": 0.0,
+    "n_sites": 0,
+    "sites": []
+   },
+   {
+    "arm": "identity",
+    "kind": "edit",
+    "alpha": 0.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   }
+  ],
+  "dose": [
+   {
+    "arm": "native",
+    "kind": "native",
+    "alpha": 0.0,
+    "n_sites": 0,
+    "sites": []
+   },
+   {
+    "arm": "rollback1",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 1,
+    "sites": [
+     0
+    ]
+   },
+   {
+    "arm": "random1",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 1,
+    "sites": [
+     0
+    ]
+   },
+   {
+    "arm": "rollback8",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 8,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random8",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 8,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback128",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 128,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random128",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 128,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32disp",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     4,
+     8,
+     12,
+     "..."
+    ]
+   },
+   {
+    "arm": "random32disp",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 32,
+    "sites": [
+     0,
+     4,
+     8,
+     12,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32_half",
+    "kind": "edit",
+    "alpha": 0.5,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32_np",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "normpres": true,
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "donor32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "donor",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "fixed_first32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "fixed": "first",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   }
+  ],
+  "nat": [
+   {
+    "arm": "native",
+    "kind": "native",
+    "alpha": 0.0,
+    "n_sites": 0,
+    "sites": []
+   },
+   {
+    "arm": "identity",
+    "kind": "edit",
+    "alpha": 0.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   }
+  ],
+  "long": [
+   {
+    "arm": "native",
+    "kind": "native",
+    "alpha": 0.0,
+    "n_sites": 0,
+    "sites": []
+   },
+   {
+    "arm": "identity",
+    "kind": "edit",
+    "alpha": 0.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "rollback32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random32",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 32,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   }
+  ],
+  "stress": [
+   {
+    "arm": "native",
+    "kind": "native",
+    "alpha": 0.0,
+    "n_sites": 0,
+    "sites": []
+   },
+   {
+    "arm": "rollback512",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "u",
+    "n_sites": 512,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   },
+   {
+    "arm": "random512",
+    "kind": "edit",
+    "alpha": 1.0,
+    "dir": "random",
+    "n_sites": 512,
+    "sites": [
+     0,
+     1,
+     2,
+     3,
+     "..."
+    ]
+   }
+  ]
+ },
+ "primary": {
+  "test": "N5-<model>",
+  "contrast": "rollback32_minus_random32",
+  "measure": "fp_suffix_tokens@2048",
+  "sample": "synthetic blind, block core",
+  "weighting": "seeds within item, items within family x length cell, cells equal",
+  "inference": "cluster bootstrap over base problems, 10,000 draws, seed 417, centered plus-one two-sided p; Holm over the six Phase N primaries (lane A)",
+  "secondary": "rollback32 - native, random32 - native, identity - native; cost / success at 512 / 1024 / 2048, wrong, capped, parse failure, collapse; early finishes in window counted separately with an exclusion sensitivity; BH within lane"
+ },
+ "hold_rule": "a model is held if identity - native exceeds repeat noise (identity is exactly 0 by construction; checked in det and in every core block)",
+ "code_sha": {
+  "src/n5_common.py": "e07351f051e3df58",
+  "src/n5_engine.py": "bcb3a5aab915e1b2",
+  "src/n5_run.py": "116f0cce98a88d0a",
+  "src/n5_stats.py": "68f604af3a94fe7e",
+  "src/i_boot.py": "1650f46ba637cd6d"
+ },
+ "models": {
+  "dory": {
+   "prefix_manifest": "n5_prefix_dory_n.jsonl",
+   "prefix_sha": "d43e18bdb2b48bb5",
+   "n_items": 1760,
+   "n_eligible": 1748,
+   "src": [
+    "self_hf_fp32"
+   ],
+   "eligible_by_cell": {
+    "natural|blind|arc": 88,
+    "natural|blind|asdiv": 75,
+    "natural|blind|logiqa1": 76,
+    "natural|blind|logiqa2": 82,
+    "natural|blind|mmlupro": 77,
+    "natural|blind|obqa": 87,
+    "natural|blind|sciq": 84,
+    "natural|blind|svamp": 75,
+    "natural|dev|arc": 12,
+    "natural|dev|asdiv": 24,
+    "natural|dev|logiqa1": 24,
+    "natural|dev|logiqa2": 18,
+    "natural|dev|mmlupro": 22,
+    "natural|dev|obqa": 13,
+    "natural|dev|sciq": 16,
+    "natural|dev|svamp": 21,
+    "synth|blind|bool_12": 46,
+    "synth|blind|bool_16": 52,
+    "synth|blind|bool_4": 48,
+    "synth|blind|bool_8": 39,
+    "synth|blind|modaff_12": 48,
+    "synth|blind|modaff_16": 46,
+    "synth|blind|modaff_4": 50,
+    "synth|blind|modaff_8": 51,
+    "synth|blind|pointer_12": 51,
+    "synth|blind|pointer_16": 52,
+    "synth|blind|pointer_4": 50,
+    "synth|blind|pointer_8": 53,
+    "synth|blind|swap_12": 46,
+    "synth|blind|swap_16": 50,
+    "synth|blind|swap_4": 41,
+    "synth|blind|swap_8": 44,
+    "synth|dev|bool_12": 14,
+    "synth|dev|bool_16": 8,
+    "synth|dev|bool_4": 11,
+    "synth|dev|bool_8": 21,
+    "synth|dev|modaff_12": 12,
+    "synth|dev|modaff_16": 14,
+    "synth|dev|modaff_4": 10,
+    "synth|dev|modaff_8": 9,
+    "synth|dev|pointer_12": 9,
+    "synth|dev|pointer_16": 8,
+    "synth|dev|pointer_4": 10,
+    "synth|dev|pointer_8": 7,
+    "synth|dev|swap_12": 13,
+    "synth|dev|swap_16": 9,
+    "synth|dev|swap_4": 17,
+    "synth|dev|swap_8": 15
+   },
+   "ineligible": {
+    "natural|blind|answer_visible": 6,
+    "synth|blind|answer_visible": 6
+   },
+   "blind_synth_eligible": 767,
+   "blind_synth_sub25": 190,
+   "blind_synth_sub10": 79,
+   "det_gate": true,
+   "packed_pass": true,
+   "mid_layer": 17,
+   "D": 4,
+   "plan": {
+    "core": "all eligible blind synthetic",
+    "nat": "first 40 per natural set (blind, frozen hash rank)",
+    "dose": "first 96 of the cell-interleaved frozen 25% subset (6 per cell)",
+    "long": "not in first wave",
+    "stress": "not in first wave"
+   }
+  }
+ }
+}

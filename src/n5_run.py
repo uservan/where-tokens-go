@@ -30,7 +30,7 @@ from n5_common import (CAP, CAP_LONG, CFG, MAN, N_SITES, NAT_PER_SET, OUT, PREFI
                        n_panel_paths, sub10, sub25, wjsonl)
 from n5_engine import Engine, top_p_sample, unit_random
 
-MANIFEST = "results/phase_n/manifest/n5_manifest.json"
+MANIFEST = "results/phase_n/manifest/n5_manifest_{m}.json"  # one dated lock per model
 
 
 # --------------------------------------------------------------------------------------------------- panels
@@ -230,9 +230,10 @@ def run_block(E, R, a):
         return 3
     packed_ok = json.load(open(det)).get("packed_pass", False)
     if a.split != "dev":
-        logged = subprocess.run(["git", "log", "--oneline", "-1", "--", MANIFEST], capture_output=True, text=True).stdout.strip()
-        if not (os.path.exists(MANIFEST) and logged):
-            print(f"[n5 {m}] blind run refused: {MANIFEST} not committed", flush=True)
+        mf = MANIFEST.format(m=m)
+        logged = subprocess.run(["git", "log", "--oneline", "-1", "--", mf], capture_output=True, text=True).stdout.strip()
+        if not (os.path.exists(mf) and logged):
+            print(f"[n5 {m}] blind run refused: {mf} not committed", flush=True)
             return 3
     X = build_prefixes(m, tok, a.panel, a.src, E)
     blk = a.block

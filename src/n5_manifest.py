@@ -13,7 +13,7 @@ import time
 from n5_common import (CAP, CAP_LONG, CAPS, CFG, MAN, N_SITES, NAT_PER_SET, PREFIX_TOK, RES5, ROW_SEEDS, WRITER_SEED,
                        arm_specs, cell_of, load_jsonl, sub10, sub25)
 
-OUTP = "results/phase_n/manifest/n5_manifest.json"
+OUTP = "results/phase_n/manifest/n5_manifest_{m}.json"
 CODE = ("src/n5_common.py", "src/n5_engine.py", "src/n5_run.py", "src/n5_stats.py", "src/i_boot.py")
 
 
@@ -26,9 +26,11 @@ def main():
     ap.add_argument("--plan", required=True)
     ap.add_argument("--note", default="")
     a = ap.parse_args()
-    if os.path.exists(OUTP):
-        raise SystemExit(f"{OUTP} exists (frozen); never overwritten")
     plan = json.loads(a.plan)
+    assert len(plan) == 1, "one model per manifest"
+    OUT = OUTP.format(m=next(iter(plan)))
+    if os.path.exists(OUT):
+        raise SystemExit(f"{OUT} exists (frozen); never overwritten")
     models = {}
     for m, blocks in plan.items():
         p = f"{MAN}/n5_prefix_{m}_n.jsonl"
@@ -71,8 +73,8 @@ def main():
                hold_rule="a model is held if identity - native exceeds repeat noise (identity is exactly 0 by construction; "
                          "checked in det and in every core block)",
                code_sha={c: fsha(c) for c in CODE}, models=models)
-    os.makedirs(os.path.dirname(OUTP), exist_ok=True)
-    json.dump(out, open(OUTP, "w"), indent=1)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(out, open(OUT, "w"), indent=1)
     print(json.dumps({m: dict(n_eligible=v["n_eligible"], blind=v["blind_synth_eligible"], plan=v["plan"])
                       for m, v in models.items()}))
 
