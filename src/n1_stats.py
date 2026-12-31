@@ -301,7 +301,7 @@ def main():
     # backend manifest read by N3/N4/N5
     B = dict(generated=time.strftime("%Y-%m-%dT%H:%M:%S"), rule=__doc__.split("Gate")[1].split("python src")[0].strip(), models={})
     for m, ds in DEPTHS.items():
-        ent = dict(depths={}, validated_depths=[], runtime=None, dtype=None, edit_path=None)
+        ent = dict(depths={}, validated_depths=[], validated_b1_only_depths=[], runtime=None, dtype=None, edit_path=None)
         variants = ("fp32",) if m != "tml" else ("fp32", "bf16")
         for P in ds:
             d = {}
@@ -313,6 +313,11 @@ def main():
             ent["depths"][str(P)] = d
             if m != "tml" and d.get("hf_fp32", {}).get("all"):
                 ent["validated_depths"].append(P)
+            elif m != "tml" and d.get("hf_fp32") and all(v_ is not False for k_, v_ in d["hf_fp32"].items()
+                                                          if k_ not in ("batch", "all")):
+                # every check passes except batched-edit equivalence: usable only with one sequence per forward
+                # (B = 1 edits); NOT counted as validated
+                ent["validated_b1_only_depths"].append(P)
             if m == "tml" and d.get("sglang_native_hooks", {}).get("all"):
                 ent["validated_depths"].append(P)
         if m == "tml":
@@ -325,6 +330,7 @@ def main():
         ent["interventions_testable"] = bool(ent["validated_depths"])
         ent["SD_validated"] = all(P in ent["validated_depths"] for P in {"tml": (1, 5), "dory": (1, 4), "ouro": (1, 4)}[m])
         ent["D_validated"] = {"tml": 5, "dory": 4, "ouro": 4}[m] in ent["validated_depths"]
+        ent["D_validated_b1_only"] = {"tml": 5, "dory": 4, "ouro": 4}[m] in ent["validated_b1_only_depths"]
         ent["complete"] = all(ent["depths"].get(str(P)) for P in ds)
         B["models"][m] = ent
     wjson(BACKENDS, B)
