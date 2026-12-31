@@ -1,8 +1,8 @@
-# Phase M status — 2026-12-31 03:24 EST
+# Phase M status — 2026-12-31 06:01 EST
 
 Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 35 completed, 1 held.
 
-Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **291.5**; active Phase M runner GPU-hours: 261.3.
+Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **301.7**; active Phase M runner GPU-hours: 261.3.
 
 Status meanings: completed = every task exited 0; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -94,11 +94,11 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4488107 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.004 | 192.03 |
 | 4488428 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.004 | 288.03 |
 | 4488429 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.003 | 288.02 |
-| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 13.402 | 160.83 |
-| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 13.402 | 160.83 |
-| 4491372 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
+| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 16.02 | 192.24 |
+| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 16.02 | 192.24 |
+| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 2.336 | 28.03 |
 | 4491374 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
-| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 0.714 | 5.71 |
+| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 3.332 | 26.66 |
 | 4495595 | wtg_i_h200x4 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4496225 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
 | 4496234 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
@@ -106,7 +106,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4496236 | wtgm_m0 | COMPLETED | compt271 | 0 | 0.0 | 1.34 |
 | 4496246 | wtgm_report | CANCELLED by 1311709 | compt377 | 0 | 0.0 | 0.16 |
 | 4496339 | wtgm_report | TIMEOUT | compt377 | 0 | 0.0 | 72.01 |
-| 4496363 | wtgm_report | RUNNING | compt361 | 0 | 0.0 | 3.14 |
+| 4496363 | wtgm_report | RUNNING | compt361 | 0 | 0.0 | 8.38 |
 | 4496750 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498484 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498655 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -115,6 +115,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4501256 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4501259 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4504868 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
+| 4505062 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 
 ## Outstanding lanes and exact resume commands
 
@@ -125,7 +126,6 @@ Every runner skips keys already written. `bash script/phase_m.sh resume` re-subm
 ## Live queue
 
 ```
-4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -134,15 +134,19 @@ Every runner skips keys already written. `bash script/phase_m.sh resume` re-subm
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488430 wtg_i_h200x1 RUNNING 13:24:09 10:35:51 gres/gpu:1 aisciit03
-4488676 wtg_i_h200x1 RUNNING 13:24:09 10:35:51 gres/gpu:1 aisciit03
+4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488430 wtg_i_h200x1 RUNNING 16:01:15 7:58:45 gres/gpu:1 aisciit03
+4488676 wtg_i_h200x1 RUNNING 16:01:15 7:58:45 gres/gpu:1 aisciit03
+4491372 wtg_i_h200x1 RUNNING 2:20:12 21:39:48 gres/gpu:1 aisciit04
+4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
+4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 3:15:24 1-08:44:36 N/A compt266
-4496363 wtgm_report RUNNING 1:34:15 1-10:25:45 N/A compt361
-4488168 wtgjkl_report RUNNING 1-10:25:04 1:34:56 N/A compt336
-4484752 cpu-workspace RUNNING 3-16:29:17 6-17:30:43 N/A compt369
+4495575 wtgi_disp RUNNING 5:52:30 1-06:07:30 N/A compt266
+4496363 wtgm_report RUNNING 4:11:21 1-07:48:39 N/A compt361
+4505076 wtgn_report RUNNING 1:42:09 1-10:17:51 N/A compt312
+4495576 wtgjkl_report RUNNING 1:01:06 1-10:58:54 N/A compt273
+4484752 cpu-workspace RUNNING 3-19:06:23 6-14:53:37 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4493787 wtg_i_h100x1 RUNNING 42:51 23:17:09 gres/gpu:1 gput073
+4493787 wtg_i_h100x1 RUNNING 3:19:57 20:40:03 gres/gpu:1 gput073
 ```
