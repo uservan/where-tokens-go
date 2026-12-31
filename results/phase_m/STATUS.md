@@ -1,8 +1,8 @@
-# Phase M status — 2026-12-31 01:50 EST
+# Phase M status — 2026-12-31 03:24 EST
 
-Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 34 completed, 1 held, 1 running.
+Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 35 completed, 1 held.
 
-Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **286.8**; active Phase M runner GPU-hours: 241.5.
+Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **291.5**; active Phase M runner GPU-hours: 261.3.
 
 Status meanings: completed = every task exited 0; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -31,7 +31,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m7_B_tml_s0 | lanes_m7.json | m7 | completed | 4488676 | 2 | 12-30 15:56 | m7_det_tml | m7_run.py:1x6 | [m7 tml B] workers exit [0, 0] |
 | m7_B_tml_s1 | lanes_m7.json | m7 | completed | 4488088 | 2 | 12-30 20:13 | m7_det_tml | m7_run.py:1x7 | [m7 tml B] workers exit [0, 0] |
 | m7_C_tml | lanes_m7.json | m7 | completed | 4488107 | 2 | 12-30 21:16 | m7_det_tml | m7_run.py:1x5 | [m7 tml C] done 0 gpu_hours=0.00 |
-| m7_N_tml | lanes_m7.json | m7 | running | 4488430 | 1 | 12-30 14:00 | m7_det_tml | m7_run.py:1x2 | [m7 tml N] 100 items 8.06 h |
+| m7_N_tml | lanes_m7.json | m7 | completed | 4488430 | 1 | 12-30 14:00 | m7_det_tml | m7_run.py:1x2 | [m7 tml N] workers exit [0, 0] |
 | m7_L_tml | lanes_m7.json | m7 | completed | 4488107 | 2 | 12-30 16:45 | m7_det_tml | m7_run.py:1x6 | [m7 tml L] done 0 gpu_hours=0.00 |
 | m_j0_tml_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 1 | 12-29 13:16 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
 | m_tml_det_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 2 | 12-29 14:44 |  | m_tml_diag.py:1x6 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
@@ -67,7 +67,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m7/L_dory.jsonl | 55 |  |
 | m7/L_tml.jsonl | 62 |  |
 | m7/N_dory.jsonl | 297 |  |
-| m7/N_tml.jsonl | 255 |  |
+| m7/N_tml.jsonl | 280 |  |
 | manifest/m1_panel_dory.jsonl | 0 |  |
 | manifest/m1_panel_ouro.jsonl | 0 |  |
 | manifest/m1_panel_tml.jsonl | 0 |  |
@@ -91,14 +91,14 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4488084 | wtg_i_h200x1 | TIMEOUT | aisciit[04-05] | 2 | 48.006 | 288.03 |
 | 4488088 | wtg_i_h200x1 | TIMEOUT | aisciit05 | 1 | 24.003 | 288.04 |
 | 4488103 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.007 | 192.05 |
-| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 23.151 | 185.2 |
+| 4488107 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.004 | 192.03 |
 | 4488428 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.004 | 288.03 |
 | 4488429 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.003 | 288.02 |
-| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 11.832 | 141.99 |
-| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 11.832 | 141.99 |
+| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 13.402 | 160.83 |
+| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 13.402 | 160.83 |
 | 4491372 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4491374 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
-| 4493787 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
+| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 0.714 | 5.71 |
 | 4495595 | wtg_i_h200x4 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4496225 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
 | 4496234 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
@@ -106,7 +106,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4496236 | wtgm_m0 | COMPLETED | compt271 | 0 | 0.0 | 1.34 |
 | 4496246 | wtgm_report | CANCELLED by 1311709 | compt377 | 0 | 0.0 | 0.16 |
 | 4496339 | wtgm_report | TIMEOUT | compt377 | 0 | 0.0 | 72.01 |
-| 4496363 | wtgm_report | RUNNING | compt361 | 0 | 0.0 | 0.0 |
+| 4496363 | wtgm_report | RUNNING | compt361 | 0 | 0.0 | 3.14 |
 | 4496750 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498484 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498655 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -114,35 +114,35 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4499350 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4501256 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4501259 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
+| 4504868 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 
 ## Outstanding lanes and exact resume commands
 
 Every runner skips keys already written. `bash script/phase_m.sh resume` re-submits the shared dispatcher if it is not queued, which relaunches the lanes below (holders stay queued):
 
-- `m7_N_tml` (running): `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'`
 - `m_tml_dump_fp32` (held (36/40 traces dumped; the longest 4 OOM at an 8k fp32 one-shot forward; cross-check done on 36 (see deviations_parts/tml.md))): `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_dump_fp32 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'`
 
 ## Live queue
 
 ```
-4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488430 wtg_i_h200x1 RUNNING 11:50:01 12:09:59 gres/gpu:1 aisciit03
-4488676 wtg_i_h200x1 RUNNING 11:50:01 12:09:59 gres/gpu:1 aisciit03
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488430 wtg_i_h200x1 RUNNING 13:24:09 10:35:51 gres/gpu:1 aisciit03
+4488676 wtg_i_h200x1 RUNNING 13:24:09 10:35:51 gres/gpu:1 aisciit03
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 1:41:16 1-10:18:44 N/A compt266
-4496363 wtgm_report RUNNING 0:07 1-11:59:53 N/A compt361
-4488168 wtgjkl_report RUNNING 1-08:50:56 3:09:04 N/A compt336
-4484752 cpu-workspace RUNNING 3-14:55:09 6-19:04:51 N/A compt369
-4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4495575 wtgi_disp RUNNING 3:15:24 1-08:44:36 N/A compt266
+4496363 wtgm_report RUNNING 1:34:15 1-10:25:45 N/A compt361
+4488168 wtgjkl_report RUNNING 1-10:25:04 1:34:56 N/A compt336
+4484752 cpu-workspace RUNNING 3-16:29:17 6-17:30:43 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488107 wtg_i_h100x1 RUNNING 23:09:06 50:54 gres/gpu:1 gput073
+4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4493787 wtg_i_h100x1 RUNNING 42:51 23:17:09 gres/gpu:1 gput073
 ```

@@ -95,6 +95,21 @@ def m7_rows():
     return out
 
 
+def backend_failed(m):
+    """authoritative backend verdicts: the lane-B manifest (TML) and m7_stats' own primary status. A passing M7
+    determinism row must never promote a backend that failed the M0 gate."""
+    if m == "tml":
+        f = "outputs/phase_m/manifest/tml_backend.json"
+        if not os.path.exists(f) or not json.load(open(f)).get("pass"):
+            return True
+    f = f"{RESM}/m7/primary_rows.csv"
+    if os.path.exists(f):
+        for r in csv.DictReader(open(f)):
+            if r.get("model") == m and r.get("status", "").startswith(("diagnostic", "unavailable")):
+                return True
+    return False
+
+
 def primary(val, lanes):
     rows = []
     m7 = m7_rows()
@@ -106,7 +121,7 @@ def primary(val, lanes):
             st = "available"
             if not lanes_complete(f"_{m}", lanes):
                 st = "interim (M7 lanes still running; not a final result)"
-            if g is False:
+            if g is False or backend_failed(m):
                 st = "diagnostic (backend gate failed)"
             elif g is None:
                 st = "pending gate (no validation row for this backend)" if st == "available" else st
@@ -314,20 +329,37 @@ def main():
         w("## Diagnostic runs")
         w()
         diag = [r for r in val if str(r.get("gate_pass", r.get("gate", ""))).lower() in ("false", "fail", "0")]
+        fails = [r for r in val if str(r.get("passes", "")).lower() == "false"]
+        if fails:
+            byv = {}
+            for r in fails:
+                byv.setdefault((r.get("model", ""), r.get("variant", "")), []).append(
+                    f"{r.get('metric', '')} {r.get('value', '')} (threshold {r.get('threshold', '')})")
+            for (m, v), ms in byv.items():
+                w(f"- {m} {v}: failed {'; '.join(ms)}. Every result on this backend is diagnostic.")
+        if any(r["status"].startswith("diagnostic") for r in prim):
+            w("- M7 TML blocks B/C/N/L ran on HF bf16 as diagnostics (lanes released 2026-12-30). bf16 batch-shape "
+              "noise (max |Δlogit| 1.6–2.2) is as large as the median rollback (1.27). Both TML primaries enter "
+              "Holm as p = 1; see m7/effects.csv (model = tml).")
         if diag:
             for r in diag:
                 w(f"- {r.get('lane')}: {r.get('model', '')} depth {r.get('depth', '')} failed its gate "
                   f"(greedy {r.get('greedy_agreement', '')}, lp median {r.get('lp_err_median', '')}); results on this "
                   f"backend are diagnostic only.")
-        else:
+        elif not fails:
             w("- No gate failure recorded in validation_parts yet. Inherited from J-L: the TML HF runtime failed J0 "
               "(greedy .979/.984 < .99); M0 TML rows use it and are diagnostic.")
         w()
         w("## Untested hypotheses")
         w()
         for r in prim:
-            if r["status"] != "available":
+            if r["status"] != "available" and not r["status"].startswith("diagnostic"):
                 w(f"- {r['test']}: {r['status']}.")
+        w("- TML M1–M6: there is no validated hook backend.")
+        w("- M4 solver-state readability on synthetic tasks (next / previous / foil state) was not implemented.")
+        w("- M6: relating branch norms and alignment to JS, verified corrections and future text cost was not computed; "
+          "routing maps do not apply (Dory and Ouro are dense).")
+        w("- M7: multi-site or every-step rollback, other layers, and passes before D were not tested.")
         w()
         w("## Outstanding work and resume")
         w()

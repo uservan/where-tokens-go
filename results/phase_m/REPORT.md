@@ -1,15 +1,15 @@
 # Phase M | Which recurrent updates change the cost of solving a problem?
 
-Generated 2026-12-31 02:01 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
+Generated 2026-12-31 03:25 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
 
-Lanes: 34 completed, 1 held, 1 running.
+Lanes: 35 completed, 1 held.
 
 ## Primary contrasts (M7, fresh synthetic blind; Holm over four)
 
 | test | n | estimate | 95% CI | p | Holm p | status |
 |---|---|---|---|---|---|---|
-| M7-tml-rollback_minus_native | 614 | 6.01 | [-2.4, 14.5] | 0.1613 | 1.0 | interim (M7 lanes still running; not a final result) |
-| M7-tml-rollback_minus_random | 614 | -1.44 | [-8.7, 5.7] | 0.6978 | 1.0 | interim (M7 lanes still running; not a final result) |
+| M7-tml-rollback_minus_native | 614 | 6.01 | [-2.4, 14.5] | 0.1613 | 1.0 | diagnostic (backend gate failed) |
+| M7-tml-rollback_minus_random | 614 | -1.44 | [-8.7, 5.7] | 0.6978 | 1.0 | diagnostic (backend gate failed) |
 | M7-dory-rollback_minus_native | 596 | -2.68 | [-16.3, 11.5] | 0.7068 | 1.0 | available |
 | M7-dory-rollback_minus_random | 596 | -2.32 | [-17.3, 12.6] | 0.7511 | 1.0 | available |
 
@@ -209,20 +209,39 @@ Measured facts are labelled by model and runtime; TML results come from a runtim
   - **M5, does the geometry reorganize across passes?** Not supported. Same-layer CKA across passes is .90–.99 for Dory and ≥ .97 for Ouro after pass 2. Effective rank is flat after pass 1 (Ouro) or throughout (Dory). Geometry changes once, at pass 2, and is then stable.
   - **M6, which branch carries the late-pass effect?** No branch is detectable. Replacing one late-pass attention or MLP output with its first-pass output changes immediate NLL by < .006 nats and next-32 by < .0002, indistinguishable from a norm-matched random swap. This is consistent with M1: late branch outputs already equal pass-1 outputs up to cos ≥ .96. It does not show that branches are unimportant, only that late-vs-first-pass branch differences at one layer are not. The relation to future text cost is untested.
   - **TML (all of M1–M6).** Untested: there is no validated hook backend (lane B gate failed in every variant).
-- **Do state updates change the cost of correct reasoning (M7)?** Untested: no M7 blind result yet.
+- **m7**: ## M7 — causal rollback (final, 2026-12-31)
+  - **M7, do state updates change the cost of correct reasoning?** Not supported, for Dory, the validated primary model.
+    - Undoing the last-pass update at a step start moves the next-token distribution 3.7× more than a random displacement of the same norm.
+    - It still leaves failure-penalized cost unchanged (−2.7 tokens, CI ±14, Holm p 1.0).
+    - There is no dose response. It does not differ from donor, fixed-next-token or ordinary-site controls, and it does not transfer to natural items.
+    - The only reliable downstream effect is a small delay: about 2 pp more traces unfinished at 2,048, most of which finish correctly by 4,096. It is not direction-specific in B.
+    - The benefit of the extra depth (D vs S: −91 tokens, +10 pp) is therefore not carried by the late-pass displacement u at the site, read as a single-site causal handle.
+  - **TML (M7).** Diagnostic only.
+    - The HF backend failed the M0 gate, and bf16 batch noise is as large as the intervention.
+    - Point estimates are null and both TML primaries enter Holm as p = 1.
+  - **Scope.**
+    - One site per item, one layer, pass D only.
+    - Earlier passes and positions are unchanged by design.
+    - A multi-site or every-step rollback was not tested.
 
 ## Diagnostic runs
 
-- No gate failure recorded in validation_parts yet. Inherited from J-L: the TML HF runtime failed J0 (greedy .979/.984 < .99); M0 TML rows use it and are diagnostic.
+- tml hf_bf16: failed greedy_agreement_vs_serving 0.979209 (threshold 0.99); greedy_agreement_vs_serving 0.983587 (threshold 0.99). Every result on this backend is diagnostic.
+- tml hf_fp32: failed greedy_agreement_vs_serving 0.979522 (threshold 0.99); greedy_agreement_vs_serving 0.983916 (threshold 0.99). Every result on this backend is diagnostic.
+- tml hf_fp32_no_hub_kernels: failed greedy_agreement_vs_serving 0.979543 (threshold 0.99); greedy_agreement_vs_serving 0.983791 (threshold 0.99). Every result on this backend is diagnostic.
+- tml hf_bf16_nvfp4_fakequant_pilot8: failed greedy_agreement_vs_serving 0.980251 (threshold 0.99); greedy_agreement_vs_serving 0.98507 (threshold 0.99). Every result on this backend is diagnostic.
+- tml hf_bf16_J1_panel: failed greedy_agreement_vs_serving 0.978349 (threshold 0.99); greedy_agreement_vs_serving 0.982288 (threshold 0.99). Every result on this backend is diagnostic.
+- M7 TML blocks B/C/N/L ran on HF bf16 as diagnostics (lanes released 2026-12-30). bf16 batch-shape noise (max |Δlogit| 1.6–2.2) is as large as the median rollback (1.27). Both TML primaries enter Holm as p = 1; see m7/effects.csv (model = tml).
 
 ## Untested hypotheses
 
-- M7-tml-rollback_minus_native: interim (M7 lanes still running; not a final result).
-- M7-tml-rollback_minus_random: interim (M7 lanes still running; not a final result).
+- TML M1–M6: there is no validated hook backend.
+- M4 solver-state readability on synthetic tasks (next / previous / foil state) was not implemented.
+- M6: relating branch norms and alignment to JS, verified corrections and future text cost was not computed; routing maps do not apply (Dory and Ouro are dense).
+- M7: multi-site or every-step rollback, other layers, and passes before D were not tested.
 
 ## Outstanding work and resume
 
-- `m7_N_tml` — running; resume: `bash script/phase_m.sh resume` (lane cmd `TML_BACKEND_FROM_LANE_B=1 bash script/run_hf.sh {gpu} m7_N_tml 'm7_run.py --model tml --task run --block N --split dev' 'm7_run.py --model tml --task run --block N --split blind'`)
 - `m_tml_dump_fp32` — held (36/40 traces dumped; the longest 4 OOM at an 8k fp32 one-shot forward; cross-check done on 36 (see deviations_parts/tml.md)); resume: `bash script/phase_m.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} m_tml_dump_fp32 'm_tml_diag.py --task dump --n 2' 'm_tml_diag.py --task dump --n 40'`)
 
 Deviation sections merged: 4.
