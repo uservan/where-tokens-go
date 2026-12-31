@@ -129,6 +129,24 @@ def test_select_prefixes_shortfall_carries_down():
     assert short["4096-8192"] == 15 and len(out) == 100
 
 
+def test_gate_logic():
+    import n1_stats as S
+    base = dict(model="dory", n_prefixes=0, greedy_agreement=.995, lp_err_median=.002, repeat_state_maxabs=0.0, noop_state_maxabs=0.0,
+                identity_all_sites_state_maxabs=0.0, edit_identity_vs_native_max=0.0, edit_noop_vs_native_max=0.0,
+                reset_state_maxabs=0.0, causal_prior_state_maxabs=0.0, incr_vs_chunk_js_max=1e-8, incr_top1_min=1.0,
+                batch_vs_single_lp_max=1e-3, batch_top1_min=1.0, edit_batch_identity_row_max=0.0, edit_batch_vs_single_max=1e-3,
+                edit_batch_top1_min=1.0, edit_rollback_incr_vs_oneshot_js_max=1e-7, edit_random_incr_vs_oneshot_js_max=1e-7,
+                edit_downstream_changed_all=True, edit_prior_positions_maxabs=0.0)
+    F = S.gate(dict(base), 4)
+    assert all(v for k, v in F.items() if k not in ("complete", "all"))
+    assert not S.gate(dict(base, greedy_agreement=.989), 4)["reference"]
+    assert not S.gate(dict(base, lp_err_median=.021), 4)["reference"]
+    assert not S.gate(dict(base, edit_identity_vs_native_max=1e-9), 4)["exact_repeat_noop_identity_reset"]
+    assert not S.gate(dict(base, causal_prior_state_maxabs=1e-7), 4)["causal"]
+    assert not S.gate(dict(base, edit_prior_positions_maxabs=1e-7), 4)["persistence"]
+    assert S.gate(dict(base), 1)["persistence"] is None
+
+
 if __name__ == "__main__":
     for k, f in sorted(globals().items()):
         if k.startswith("test_") and callable(f):
