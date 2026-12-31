@@ -2,8 +2,8 @@
 #SBATCH --job-name=wtgn_report
 #SBATCH --partition=batch
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=32G
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=16G
 #SBATCH --time=1-12:00:00
 #SBATCH --output=/home/wxy320/ondemand/program/where-tokens-go/outputs/phase_n/logs/reporter_%j.log
 # Periodic CPU reporting for Phase N (copied from script/m_reporter_job.sh): every 4 h `phase_n.sh report` (status +
