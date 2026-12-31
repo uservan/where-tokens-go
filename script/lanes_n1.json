@@ -315,6 +315,102 @@
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 5: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
    "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'"
+  },
+  {
+   "tag": "n1_trace_tml_p1_bf16",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p1"
+   ],
+   "scope": "Phase N1 lane B: TML HF bf16 vs SGLang per-layer/pass residual and routing divergence trace at depth 1",
+   "cmd": "bash script/run_hf.sh {gpu} n1_trace_tml_p1_bf16 'n1_tml_trace.py --task layers --depth 1'"
+  },
+  {
+   "tag": "n1_trace_tml_p1_fp32",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p1"
+   ],
+   "scope": "Phase N1 lane B: TML HF fp32 vs SGLang per-layer/pass residual and routing divergence trace at depth 1",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} n1_trace_tml_p1_fp32 'n1_tml_trace.py --task layers --depth 1'"
+  },
+  {
+   "tag": "n1_trace_tml_p3_bf16",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p3"
+   ],
+   "scope": "Phase N1 lane B: TML HF bf16 vs SGLang per-layer/pass residual and routing divergence trace at depth 3",
+   "cmd": "bash script/run_hf.sh {gpu} n1_trace_tml_p3_bf16 'n1_tml_trace.py --task layers --depth 3'"
+  },
+  {
+   "tag": "n1_trace_tml_p3_fp32",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p3"
+   ],
+   "scope": "Phase N1 lane B: TML HF fp32 vs SGLang per-layer/pass residual and routing divergence trace at depth 3",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} n1_trace_tml_p3_fp32 'n1_tml_trace.py --task layers --depth 3'"
+  },
+  {
+   "tag": "n1_trace_tml_p5_bf16",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p5"
+   ],
+   "scope": "Phase N1 lane B: TML HF bf16 vs SGLang per-layer/pass residual and routing divergence trace at depth 5",
+   "cmd": "bash script/run_hf.sh {gpu} n1_trace_tml_p5_bf16 'n1_tml_trace.py --task layers --depth 5'"
+  },
+  {
+   "tag": "n1_trace_tml_p5_fp32",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n1_nat_tml_p5"
+   ],
+   "scope": "Phase N1 lane B: TML HF fp32 vs SGLang per-layer/pass residual and routing divergence trace at depth 5",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} n1_trace_tml_p5_fp32 'n1_tml_trace.py --task layers --depth 5'"
+  },
+  {
+   "tag": "n1_tml_oom4",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [],
+   "scope": "Phase N1 lane B: memory-safe 512-chunk fp32 TML forward for the 4 J0 traces whose Phase M fp32 dump OOMed; one-shot overlap comparison",
+   "cmd": "bash script/run_hf.sh {gpu} n1_tml_oom4 'n1_tml_trace.py --task oom4'"
   }
  ]
 }
