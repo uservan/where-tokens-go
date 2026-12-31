@@ -1,5 +1,5 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,source,p_for_holm,p_holm
-M7-tml-rollback_minus_native,tml,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",614,0.73827,-1.014,2.55004,0.40436,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
-M7-tml-rollback_minus_random,tml,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",614,-1.00382,-2.54188,0.56663,0.20308,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
-M7-dory-rollback_minus_native,dory,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-0.04043,-0.25191,0.18203,0.70483,available,effects.csv,0.70483,1.0
-M7-dory-rollback_minus_random,dory,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-0.12588,-0.29847,7e-05,0.09999,available,effects.csv,0.09999,0.39996
+M7-tml-rollback_minus_native,tml,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",614,6.00769,-2.35701,14.52233,0.16128,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
+M7-tml-rollback_minus_random,tml,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",614,-1.44204,-8.69183,5.73276,0.69783,interim (M7 lanes still running; not a final result),effects.csv,1.0,1.0
+M7-dory-rollback_minus_native,dory,rollback minus native,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-2.68139,-16.34513,11.45445,0.70683,available,effects.csv,0.70683,1.0
+M7-dory-rollback_minus_random,dory,rollback minus random,"failure-penalized suffix tokens (wrong/unfinished = 2048), fresh synthetic blind",596,-2.32364,-17.25454,12.57501,0.75112,available,effects.csv,0.75112,1.0

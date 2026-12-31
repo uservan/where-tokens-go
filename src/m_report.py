@@ -85,6 +85,10 @@ def m7_rows():
                 continue
             if r.get("split") and r["split"].lower() != "blind":
                 continue
+            if r.get("block") and r["block"] != "B":  # primary = mandatory matched block B only (not C/N/L)
+                continue
+            if "@" in meas and not meas.endswith("@2048"):  # primary cap: wrong/unfinished = 2048 tokens
+                continue
             if r.get("arm_set") and "main" not in r["arm_set"].lower():
                 continue
             out.append(dict(r, _kind=kind, _file=os.path.basename(f)))
@@ -206,16 +210,36 @@ def m0_section():
     return L, verdicts
 
 
-def dir_section(d):
+def part_sections(path):
+    """split a verdict part into {'_head': text before the first '### ', '<title>': body} by '### ' headings."""
+    try:
+        txt = open(path).read()
+    except OSError:
+        return {}
+    out, cur, buf = {}, "_head", []
+    for line in txt.splitlines():
+        if line.startswith("### "):
+            out[cur] = "\n".join(buf).strip()
+            cur, buf = line[4:].strip(), []
+        else:
+            buf.append(line)
+    out[cur] = "\n".join(buf).strip()
+    return out
+
+
+def dir_section(d, facts=None):
     files = sorted(glob.glob(f"{RESM}/{d}/**/*.csv", recursive=True)) + sorted(glob.glob(f"{RESM}/{d}/**/*.png", recursive=True))
+    L = [facts, ""] if facts else []
     if not files:
-        return [f"No {d.upper()} aggregates yet.", ""]
-    L = []
+        return L + [f"No {d.upper()} aggregates yet.", ""]
+    links = []
     for f in files:
         rel = os.path.relpath(f, RESM)
         n = len(rcsv(f)) if f.endswith(".csv") else None
-        L.append(f"- [{rel}]({rel})" + (f" ({n} rows)" if n is not None else ""))
-    return L + [""]
+        links.append(f"[{os.path.basename(rel)}]({rel})" + (f" ({n} rows)" if n is not None else ""))
+    if facts:
+        return L + ["Tables and figures: " + ", ".join(links) + ".", ""]
+    return L + [f"- {x}" for x in links] + [""]
 
 
 def main():
@@ -225,6 +249,7 @@ def main():
     prim = primary(val, lanes)
     devs = merged_deviations()
     m0, m0_verdicts = m0_section()
+    c_parts = part_sections(f"{RESM}/verdict_parts/m1_m6.md")
     with open(f"{RESM}/REPORT.md.tmp", "w") as fh:
         w = lambda s="": fh.write(s + "\n")
         w("# Phase M | Which recurrent updates change the cost of solving a problem?")
@@ -262,7 +287,7 @@ def main():
                          ("m5", "M5 — geometry"), ("m6", "M6 — attention, MLP, routing"), ("m7", "M7 — causal rollback")):
             w(f"### {title}")
             w()
-            for l in dir_section(d):
+            for l in dir_section(d, c_parts.get(d.upper())):
                 w(l)
         w("## Verdicts per prediction")
         w()
@@ -276,7 +301,13 @@ def main():
             w("- **Does the negative JS–motion Spearman survive tie-aware ranks and matched intervals?** Not yet measured.")
         parts = sorted(glob.glob(f"{RESM}/verdict_parts/*.md"))
         for p in parts:
-            w(f"- **{os.path.basename(p)[:-3]}**: " + open(p).read().strip().replace("\n", " "))
+            sec = part_sections(p)
+            if "Verdicts" in sec:  # facts are rendered under Measured facts; only the verdict list here
+                w(f"- **{os.path.basename(p)[:-3]}**: {sec['_head']}")
+                for l in sec["Verdicts"].splitlines():
+                    w("  " + l if l.strip() else "")
+            else:
+                w(f"- **{os.path.basename(p)[:-3]}**: " + open(p).read().strip().replace("\n", " "))
         if not any("m7" in os.path.basename(p).lower() for p in parts):
             w("- **Do state updates change the cost of correct reasoning (M7)?** Untested: no M7 blind result yet.")
         w()

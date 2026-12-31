@@ -1,8 +1,8 @@
-# Phase M status — 2026-12-30 22:59 EST
+# Phase M status — 2026-12-31 00:14 EST
 
 Lane files: script/lanes_m.json, script/lanes_m7.json, script/lanes_m_tml.json. Lanes (36): 34 completed, 1 held, 1 running.
 
-Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **278.3**; active Phase M runner GPU-hours: 241.5.
+Allocated GPU-hours since 2026-12-29T12:00 (sacct, every wtg_i_* holder incl. idle; shared with I/J-L lanes): **282.1**; active Phase M runner GPU-hours: 241.5.
 
 Status meanings: completed = every task exited 0; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -31,7 +31,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m7_B_tml_s0 | lanes_m7.json | m7 | completed | 4488676 | 2 | 12-30 15:56 | m7_det_tml | m7_run.py:1x6 | [m7 tml B] workers exit [0, 0] |
 | m7_B_tml_s1 | lanes_m7.json | m7 | completed | 4488088 | 2 | 12-30 20:13 | m7_det_tml | m7_run.py:1x7 | [m7 tml B] workers exit [0, 0] |
 | m7_C_tml | lanes_m7.json | m7 | completed | 4488107 | 2 | 12-30 21:16 | m7_det_tml | m7_run.py:1x5 | [m7 tml C] done 0 gpu_hours=0.00 |
-| m7_N_tml | lanes_m7.json | m7 | running | 4488430 | 1 | 12-30 14:00 | m7_det_tml | m7_run.py:1x2 | [m7 tml N] 70 items 5.80 h |
+| m7_N_tml | lanes_m7.json | m7 | running | 4488430 | 1 | 12-30 14:00 | m7_det_tml | m7_run.py:1x2 | [m7 tml N] 80 items 6.62 h |
 | m7_L_tml | lanes_m7.json | m7 | completed | 4488107 | 2 | 12-30 16:45 | m7_det_tml | m7_run.py:1x6 | [m7 tml L] done 0 gpu_hours=0.00 |
 | m_j0_tml_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 1 | 12-29 13:16 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
 | m_tml_det_fp32 | lanes_m_tml.json | m_tml | completed | 4488081 | 2 | 12-29 14:44 |  | m_tml_diag.py:1x6 | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
@@ -67,7 +67,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | m7/L_dory.jsonl | 55 |  |
 | m7/L_tml.jsonl | 62 |  |
 | m7/N_dory.jsonl | 297 |  |
-| m7/N_tml.jsonl | 188 |  |
+| m7/N_tml.jsonl | 220 |  |
 | manifest/m1_panel_dory.jsonl | 0 |  |
 | manifest/m1_panel_ouro.jsonl | 0 |  |
 | manifest/m1_panel_tml.jsonl | 0 |  |
@@ -91,11 +91,11 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4488084 | wtg_i_h200x1 | TIMEOUT | aisciit[04-05] | 2 | 48.006 | 288.03 |
 | 4488088 | wtg_i_h200x1 | TIMEOUT | aisciit05 | 1 | 24.003 | 288.04 |
 | 4488103 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.007 | 192.05 |
-| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 20.308 | 162.47 |
+| 4488107 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 21.562 | 172.5 |
 | 4488428 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.004 | 288.03 |
 | 4488429 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.003 | 288.02 |
-| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 8.99 | 107.88 |
-| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 8.99 | 107.88 |
+| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 10.244 | 122.93 |
+| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 10.244 | 122.93 |
 | 4491372 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4491374 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4493787 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -105,7 +105,7 @@ Status meanings: completed = every task exited 0; incomplete = failed tasks, rel
 | 4496235 | wtgm_m0 | CANCELLED by 1311709 | None assigned | 0 | 0.0 | 0.0 |
 | 4496236 | wtgm_m0 | COMPLETED | compt271 | 0 | 0.0 | 1.34 |
 | 4496246 | wtgm_report | CANCELLED by 1311709 | compt377 | 0 | 0.0 | 0.16 |
-| 4496339 | wtgm_report | RUNNING | compt377 | 0 | 0.0 | 66.35 |
+| 4496339 | wtgm_report | RUNNING | compt377 | 0 | 0.0 | 68.86 |
 | 4496750 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498484 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
 | 4498655 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 | 0.0 |
@@ -124,25 +124,24 @@ Every runner skips keys already written. `bash script/phase_m.sh resume` re-subm
 ## Live queue
 
 ```
-4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488430 wtg_i_h200x1 RUNNING 8:59:26 15:00:34 gres/gpu:1 aisciit03
-4488676 wtg_i_h200x1 RUNNING 8:59:26 15:00:34 gres/gpu:1 aisciit03
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4488430 wtg_i_h200x1 RUNNING 10:14:44 13:45:16 gres/gpu:1 aisciit03
+4488676 wtg_i_h200x1 RUNNING 10:14:44 13:45:16 gres/gpu:1 aisciit03
 4496363 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
-4488168 wtgjkl_report RUNNING 1-06:00:21 5:59:39 N/A compt336
-4496339 wtgm_report RUNNING 1-09:10:33 2:49:27 N/A compt377
-4488167 wtgi_disp RUNNING 1-10:51:39 1:08:21 N/A compt266
-4484752 cpu-workspace RUNNING 3-12:04:34 6-21:55:26 N/A compt369
+4495575 wtgi_disp RUNNING 5:59 1-11:54:01 N/A compt266
+4488168 wtgjkl_report RUNNING 1-07:15:39 4:44:21 N/A compt336
+4496339 wtgm_report RUNNING 1-10:25:51 1:34:09 N/A compt377
+4484752 cpu-workspace RUNNING 3-13:19:52 6-20:40:08 N/A compt369
 4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488107 wtg_i_h100x1 RUNNING 20:18:31 3:41:29 gres/gpu:1 gput073
+4488107 wtg_i_h100x1 RUNNING 21:33:49 2:26:11 gres/gpu:1 gput073
 ```
