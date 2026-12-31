@@ -106,7 +106,9 @@ def writer_texts():
     one with the smallest frozen hash of (qid, source); text availability, never outcomes, decides."""
     from jkl_common import END, SD
     out = {}
-    for m, (_, D) in SD.items():
+    # frozen 2026-12-31 04:55 from availability only: the Dory depth-4 writer set was the only complete deep-writer
+    # set (800 / 800); TML depth 5 and Ouro depth 4 were still generating. One source for every model.
+    for m, (_, D) in [("dory", SD["dory"])]:
         for r in load_jsonl(f"{OUTN}/n2/gen/w_nat_{m}_p{D}.jsonl"):
             if r.get("seed", 14101) != 14101 or not r.get("out"):
                 continue

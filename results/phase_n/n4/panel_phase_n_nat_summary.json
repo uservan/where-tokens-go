@@ -1,0 +1,31 @@
+{
+ "source": "phase_n_nat",
+ "n_items": 320,
+ "cells": {
+  "natural|arc": 40,
+  "natural|asdiv": 40,
+  "natural|logiqa1": 40,
+  "natural|logiqa2": 40,
+  "natural|mmlupro": 40,
+  "natural|obqa": 40,
+  "natural|sciq": 40,
+  "natural|svamp": 40
+ },
+ "boundary_exclusions": {
+  "all|candidates": 231989,
+  "all|common": 231669,
+  "dory|boundary_without_token_start": 319,
+  "olmo2|boundary_without_token_start": 319,
+  "ouro|boundary_without_token_start": 319,
+  "phi4m|boundary_without_token_start": 320,
+  "qwen3|boundary_without_token_start": 319
+ },
+ "models": {
+  "dory": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "ouro": "ByteDance/Ouro-2.6B-Thinking",
+  "qwen3": "Qwen/Qwen3-4B",
+  "olmo2": "allenai/OLMo-2-1124-7B-Instruct",
+  "phi4m": "microsoft/Phi-4-mini-instruct"
+ },
+ "n_sites": 10240
+}
