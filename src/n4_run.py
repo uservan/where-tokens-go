@@ -108,6 +108,7 @@ class Model:
             self.depths = list(DEPTHS_ALL[m])
             self.A = A
         else:
+            os.environ["USE_HUB_KERNELS"] = "NO"  # plain PyTorch modules for dense models (no hub kernel swaps)
             from transformers import AutoModelForCausalLM
             c = MODELS[m]
             self.model = AutoModelForCausalLM.from_pretrained(c["repo"], revision=c["rev"], dtype=dt,
@@ -338,10 +339,19 @@ def score_text(M, row, vocab, pool, gen):
     return res
 
 
-def load_vocab(source, m, dev):
+def load_vocab(source, m, dev, V):
+    """frequency ranks restricted to the head's V rows (tokenizer length can exceed or fall short of V)."""
     z = np.load(f"{OUT}/vocab_{source}_{m}.npz")
-    rk = torch.as_tensor(z["freq_rank"], device=dev)
-    return dict(freq_rank=rk, by_rank=torch.argsort(rk), fixed=torch.as_tensor(z["fixed"], device=dev))
+    fr = np.asarray(z["freq_rank"], np.int64)
+    if len(fr) < V:
+        fr = np.concatenate([fr, fr.max() + 1 + np.arange(V - len(fr))])
+    by = np.argsort(fr[:V], kind="stable")
+    rk = np.empty(V, np.int64)
+    rk[by] = np.arange(V)
+    fixed = np.asarray([t for t in z["fixed"] if t < V], np.int64)
+    assert len(fixed) >= max(KS)
+    return dict(freq_rank=torch.as_tensor(rk, device=dev), by_rank=torch.as_tensor(by, device=dev),
+                fixed=torch.as_tensor(fixed, device=dev))
 
 
 # ------------------------------------------------------------------------------------------------------ gate
@@ -439,7 +449,7 @@ def run(M, a):
     os.makedirs(od, exist_ok=True)
     idx = f"{od}/index.jsonl"
     done = {r["key"] for r in load_jsonl(idx)}
-    vocab = load_vocab(a.source, M.m, M.Weff.device)
+    vocab = load_vocab(a.source, M.m, M.Weff.device, M.V)
     pool = EntPool()
     t0, nd = time.time(), 0
     for r in rows:
