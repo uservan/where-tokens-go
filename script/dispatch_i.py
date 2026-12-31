@@ -39,13 +39,19 @@ while True:
         json.dump(state, open(STATE, "w"), indent=1)
         os.execv(sys.executable, [sys.executable] + sys.argv)
     cfg = json.load(open(LANES))  # re-read: lanes can be appended while running
-    for extra in LANE_FILES[1:] + sorted(glob.glob("script/lanes_m*.json")):  # Phase M lane files join the same cap
-        if os.path.exists(extra):
-            x = json.load(open(extra))
+    for extra in LANE_FILES[1:] + sorted(glob.glob("script/lanes_m*.json")) + sorted(glob.glob("script/lanes_n*.json")):
+        if os.path.exists(extra):  # Phase M and N lane files join the same cap
+            try:
+                x = json.load(open(extra))
+            except ValueError:  # a lane file being rewritten: skip it this round rather than crash
+                log("unreadable lane file", extra)
+                continue
             cfg["lanes"] = cfg["lanes"] + x.get("lanes", [])
-            for k in ("cap", "holders", "group_caps", "max_launch"):
+            for k in ("cap", "holders", "max_launch"):
                 if k in x:
                     cfg[k] = x[k]
+            if "group_caps" in x:  # merged, so a phase file adds its groups without dropping others
+                cfg["group_caps"] = {**cfg.get("group_caps", {}), **x["group_caps"]}
     cap = cfg.get("cap", 4)
     holders = cfg.get("holders") or [{"script": "script/h200_1gpu_i.sh", "name": "wtg_i_h200x1", "type": "h200",
                                        "standing": cfg.get("standing", cap)}]

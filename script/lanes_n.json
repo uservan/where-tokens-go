@@ -1,0 +1,5 @@
+{
+ "_comment": "Phase N shared group caps (merged into the dispatcher config); lanes live in script/lanes_n<lane>.json. Total GPU cap stays 8 (lanes_jkl.json).",
+ "group_caps": {"n1": 2, "n2": 4, "n3": 1, "n4": 1, "n5": 3},
+ "lanes": []
+}
