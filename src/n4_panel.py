@@ -7,8 +7,8 @@
 Sources (--source):
   phase_m_dev  development / pilot only: Phase M dev items (natural: m1 panel dev, Dory depth-4 writer text;
                synthetic: m7_synth dev, neutral solver trace). Never used for N4 statistics.
-  phase_n      lane C frozen Phase N panels (outputs/phase_n/manifest/), natural writer texts from N2 when present,
-               synthetic neutral solver traces (and N2 synthetic writer texts when present, as a separate text source).
+  phase_n_syn  lane C frozen synthetic panel, 25 per cell, neutral solver traces (world A)
+  phase_n_nat  lane C frozen natural panel, 40 per set, N2 writer texts (built once the N2 writers exist)
 Text sources: 'neutral' = canonical solver trace (h_gen.step_line for every update, then the answer sentence);
 'writer:<model>:<depth>' = a stored native generation, reasoning part only, first MAXC characters.
   PYTHONPATH=src python src/n4_panel.py --source phase_m_dev
@@ -67,26 +67,27 @@ def src_phase_m_dev(n_nat=10, n_syn=3):
     return items
 
 
-def src_phase_n():
-    """lane C frozen panels. Natural: outputs/phase_n/manifest/natural_panel*.jsonl (fields qid, set/dataset, group,
-    split, prompt_text); writer texts from outputs/phase_n/n2/ (first stored D-writer generation by frozen model order).
-    Synthetic: outputs/phase_n/manifest/synth_panel*.jsonl (h_tasks schema with worlds A/B)."""
+def src_phase_n(part):
+    """lane C frozen panels (outputs/phase_n/manifest/n_natural.jsonl, n_synth.jsonl; stress sets never used).
+    part 'syn': 25 per family x length cell by frozen hash order, neutral solver trace of world A.
+    part 'nat': 40 per actual natural set by frozen hash order among items with an N2 writer text (D writer; when
+    several models wrote one, the text source is chosen by a frozen hash of (qid, source))."""
     man = f"{OUTN}/manifest"
-    nat = [r for p in sorted(glob.glob(f"{man}/natural*.jsonl")) for r in load_jsonl(p)]
-    syn = [r for p in sorted(glob.glob(f"{man}/synth*.jsonl")) for r in load_jsonl(p)]
-    if not nat and not syn:
-        raise SystemExit("lane C panels not found in outputs/phase_n/manifest/")
     items = []
-    by = collections.defaultdict(list)
-    for r in nat:
-        by[r.get("set", r.get("dataset"))].append(r)
-    texts = writer_texts()
-    for ds, rs in sorted(by.items()):
-        rs = [r for r in sorted(rs, key=lambda r: hrank("n4_order", r["qid"])) if r["qid"] in texts][:N_NAT]
-        for r in rs:
-            src, R = texts[r["qid"]]
-            items.append(dict(qid=r["qid"], kind="natural", set=ds, cell=ds, group=r.get("group", r["qid"]),
-                              split=r.get("split", "blind"), text_src=src, prompt_text=r["prompt_text"], reasoning=truncate(R)))
+    if part == "nat":
+        nat = load_jsonl(f"{man}/n_natural.jsonl")
+        texts = writer_texts()
+        by = collections.defaultdict(list)
+        for r in nat:
+            by[r["dataset"]].append(r)
+        for ds, rs in sorted(by.items()):
+            rs = [r for r in sorted(rs, key=lambda r: hrank("n4_order", r["qid"])) if r["qid"] in texts][:N_NAT]
+            for r in rs:
+                src, R = texts[r["qid"]]
+                items.append(dict(qid=r["qid"], kind="natural", set=ds, cell=ds, group=r.get("group", r["qid"]),
+                                  split=r.get("split", "blind"), text_src=src, prompt_text=r["prompt_text"], reasoning=truncate(R)))
+        return items
+    syn = load_jsonl(f"{man}/n_synth.jsonl")
     cells = collections.defaultdict(list)
     for r in syn:
         cells[(r["family"], r["length"])].append(r)
@@ -171,10 +172,10 @@ def build(items, models, source):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="phase_m_dev", choices=("phase_m_dev", "phase_n"))
+    ap.add_argument("--source", default="phase_m_dev", choices=("phase_m_dev", "phase_n_syn", "phase_n_nat"))
     ap.add_argument("--models", default="dory,ouro,qwen3,olmo2,phi4m")
     a = ap.parse_args()
-    items = src_phase_m_dev() if a.source == "phase_m_dev" else src_phase_n()
+    items = src_phase_m_dev() if a.source == "phase_m_dev" else src_phase_n(a.source[-3:])
     build(items, a.models.split(","), a.source)
 
 

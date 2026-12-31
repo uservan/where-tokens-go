@@ -1,0 +1,39 @@
+{
+ "source": "phase_n_syn",
+ "n_items": 400,
+ "cells": {
+  "synthetic|bool_12": 25,
+  "synthetic|bool_16": 25,
+  "synthetic|bool_4": 25,
+  "synthetic|bool_8": 25,
+  "synthetic|modaff_12": 25,
+  "synthetic|modaff_16": 25,
+  "synthetic|modaff_4": 25,
+  "synthetic|modaff_8": 25,
+  "synthetic|pointer_12": 25,
+  "synthetic|pointer_16": 25,
+  "synthetic|pointer_4": 25,
+  "synthetic|pointer_8": 25,
+  "synthetic|swap_12": 25,
+  "synthetic|swap_16": 25,
+  "synthetic|swap_4": 25,
+  "synthetic|swap_8": 25
+ },
+ "boundary_exclusions": {
+  "all|candidates": 58600,
+  "all|common": 58200,
+  "dory|boundary_without_token_start": 400,
+  "olmo2|boundary_without_token_start": 400,
+  "ouro|boundary_without_token_start": 400,
+  "phi4m|boundary_without_token_start": 400,
+  "qwen3|boundary_without_token_start": 400
+ },
+ "models": {
+  "dory": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "ouro": "ByteDance/Ouro-2.6B-Thinking",
+  "qwen3": "Qwen/Qwen3-4B",
+  "olmo2": "allenai/OLMo-2-1124-7B-Instruct",
+  "phi4m": "microsoft/Phi-4-mini-instruct"
+ },
+ "n_sites": 12800
+}

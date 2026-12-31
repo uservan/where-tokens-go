@@ -4,7 +4,10 @@
    "tag": "n4_dev_main",
    "ngpu": 1,
    "group": "n4",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 2,
    "after": [],
    "scope": "Phase N4 lane D: hook/edit-path gates (hooked==unhooked, zero-noise, future invariance, head identity) and development run on Phase M dev texts (88 texts) for dense Qwen3-4B / OLMo-2-7B / Phi-4-mini and recurrent Dory fp32",
@@ -14,11 +17,46 @@
    "tag": "n4_dev_ouro",
    "ngpu": 1,
    "group": "n4",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 3,
    "after": [],
    "scope": "Phase N4 lane D: Ouro fp32 (envs/ouro) gate and development run on Phase M dev texts",
    "cmd": "bash script/run_hf_ouro.sh {gpu} n4_dev_ouro 'n4_run.py --model ouro --task gate --n_gate 6' 'n4_run.py --model ouro --task run'"
+  },
+  {
+   "tag": "n4_syn_main",
+   "ngpu": 1,
+   "group": "n4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "n4_dev_main"
+   ],
+   "hold": "released after the dev gates pass",
+   "scope": "Phase N4 lane D: frozen synthetic panel (25 per cell x 16 cells, neutral solver traces) for qwen3, olmo2, dory, phi4m",
+   "cmd": "bash script/run_hf.sh {gpu} n4_syn_main 'n4_run.py --model qwen3 --task run --source phase_n_syn' 'n4_run.py --model olmo2 --task run --source phase_n_syn' 'n4_run.py --model dory --task run --source phase_n_syn' 'n4_run.py --model phi4m --task run --source phase_n_syn'"
+  },
+  {
+   "tag": "n4_syn_ouro",
+   "ngpu": 1,
+   "group": "n4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "n4_dev_ouro"
+   ],
+   "hold": "released after the dev gates pass",
+   "scope": "Phase N4 lane D: frozen synthetic panel for Ouro fp32",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n4_syn_ouro 'n4_run.py --model ouro --task run --source phase_n_syn'"
   }
  ]
 }
