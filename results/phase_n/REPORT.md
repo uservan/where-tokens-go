@@ -1,19 +1,19 @@
 # Phase N | Can a recurrent update change the cost of correct reasoning?
 
-Generated 2026-12-31 08:53 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
+Generated 2026-12-31 13:25 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
 
-Lanes: 27 completed, 6 held, 38 queued, 4 running. Budget: 17.9 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 16.8; N5 reserve 38.4 h.
+Lanes: 32 completed, 3 held, 35 queued, 5 running. Budget: 36.0 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 35.0; N5 reserve 38.4 h.
 
 ## Primary contrasts (six; two-sided Holm)
 
 | test | contrast | measure | n | estimate | 95% CI | p | Holm p | status | runtime |
 |---|---|---|---|---|---|---|---|---|---|
 | N2-tml | D_writer_minus_S_writer | p_correct@1024 | 0 |  |  |  | 1.0 | unavailable (no continuations yet) | tml_sglang_bf16_native |
-| N2-dory | D_writer_minus_S_writer | p_correct@1024 | 424 | 0.042 | [0.017, 0.070] | 0.0021 | 1.0 | interim (N2 lanes running) | dory_vllm_bf16_native |
+| N2-dory | D_writer_minus_S_writer | p_correct@1024 | 650 | 0.037 | [0.016, 0.057] | 0.0009 | 1.0 | interim (N2 lanes running) | dory_vllm_bf16_native |
 | N2-ouro | D_writer_minus_S_writer | p_correct@1024 | 0 |  |  |  | 1.0 | unavailable (no continuations yet) | ouro_hf_bf16_static_cache |
 | N5-tml | rollback32_minus_random32 | fp_suffix_tokens@2048 | 0 |  |  |  | 1.0 | unavailable (not yet run) | TML HF (not validated) |
-| N5-dory | rollback32_minus_random32 | fp_suffix_tokens@2048 | 132 | 15.776 | [-22.715, 54.316] | 0.4151 | 1.0 | interim (blind core lanes running) | dory_fp32_hf_packed |
-| N5-ouro | rollback32_minus_random32 | fp_suffix_tokens@2048 | 43 | 12.377 | [-69.915, 87.661] | 0.7738 | 1.0 | interim (blind core lanes running) | ouro_fp32_hf_packed_static |
+| N5-dory | rollback32_minus_random32 | fp_suffix_tokens@2048 | 656 | 19.582 | [4.095, 35.189] | 0.0145 | 1.0 | interim (blind core lanes running) | dory_fp32_hf_packed |
+| N5-ouro | rollback32_minus_random32 | fp_suffix_tokens@2048 | 172 | 29.794 | [5.718, 54.009] | 0.0145 | 1.0 | interim (blind core lanes running) | ouro_fp32_hf_packed_static |
 
 Rows are matched by exact test and measure (N2: P(correct by 1,024 total tokens), D writer minus S writer; N5: suffix tokens to a correct finish with wrong or unfinished charged 2,048, 32-site rollback minus matched random). Unavailable, interim, diagnostic, pending-gate and ambiguous tests enter Holm as p = 1. Non-significance is not equivalence. A negative N5 contrast is not a benefit without the native comparison.
 
@@ -22,11 +22,11 @@ Rows are matched by exact test and measure (N2: P(correct by 1,024 total tokens)
 | claim | model | dataset | n | estimate [95% CI] | status | limitation | source |
 |---|---|---|---|---|---|---|---|
 | N2-tml: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | tml | natural panel (equal dataset then domain weight) | 0 |  | untested: unavailable (no continuations yet) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
-| N2-dory: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | dory | natural panel (equal dataset then domain weight) | 424 | 0.042 [0.017, 0.070] | untested: interim (N2 lanes running) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
+| N2-dory: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | dory | natural panel (equal dataset then domain weight) | 650 | 0.037 [0.016, 0.057] | untested: interim (N2 lanes running) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
 | N2-ouro: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | ouro | natural panel (equal dataset then domain weight) | 0 |  | untested: unavailable (no continuations yet) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
 | N5-tml: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | tml | synthetic blind (equal family x length) | 0 |  | untested: unavailable (not yet run) | single layer; 32 consecutive sites; TML HF (not validated) | primary.csv (primary_parts/n5.csv) |
-| N5-dory: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | dory | synthetic blind (equal family x length) | 132 | 15.776 [-22.715, 54.316] | untested: interim (blind core lanes running) | single layer; 32 consecutive sites; dory_fp32_hf_packed | primary.csv (primary_parts/n5.csv) |
-| N5-ouro: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | ouro | synthetic blind (equal family x length) | 43 | 12.377 [-69.915, 87.661] | untested: interim (blind core lanes running) | single layer; 32 consecutive sites; ouro_fp32_hf_packed_static | primary.csv (primary_parts/n5.csv) |
+| N5-dory: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | dory | synthetic blind (equal family x length) | 656 | 19.582 [4.095, 35.189] | untested: interim (blind core lanes running) | single layer; 32 consecutive sites; dory_fp32_hf_packed | primary.csv (primary_parts/n5.csv) |
+| N5-ouro: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | ouro | synthetic blind (equal family x length) | 172 | 29.794 [5.718, 54.009] | untested: interim (blind core lanes running) | single layer; 32 consecutive sites; ouro_fp32_hf_packed_static | primary.csv (primary_parts/n5.csv) |
 
 ## Measured facts by experiment
 
@@ -102,7 +102,7 @@ Completion-strata decomposition of the 1,024 writer gain (components sum to the 
 
 **Declaration audit (200 blinded prefixes, frozen rules, automatic).** Flag rates: J-L v2 0.44, M4 visible-answer 0.575, M7 raw 0.445, M7 hedged 0.195; any rule 0.575, all rules 0.195. Agreement kappa J-L vs M7-hedged 0.4713, J-L vs M4 0.7348. The stored J-L flag is reproduced in 0.94 of prefixes; the mismatches arise because the private sample stores only the last 1,500 characters of each prefix, so an early declaration can fall outside the audited text. Implicit leakage (an answer implied without a declaration) is unresolved: no human or external judge was used.
 
-**Availability.** 1480 model x set x endpoint cells across 7 model labels (availability.csv, availability_wide.csv). Reused questions keep their identity (unit_overlap_prior counts units already seen in an earlier phase for the same model); they are never counted as new confirmations.
+**Availability.** 1510 model x set x endpoint cells across 7 model labels (availability.csv, availability_wide.csv). Reused questions keep their identity (unit_overlap_prior counts units already seen in an earlier phase for the same model); they are never counted as new confirmations.
 
 Tables and figures: [audit_prefixes.csv](n0/audit_prefixes.csv), [availability.csv](n0/availability.csv), [availability_wide.csv](n0/availability_wide.csv), [l1_breakdown.csv](n0/l1_breakdown.csv), [l1_decomposition.csv](n0/l1_decomposition.csv), [l1_difficulty_matched.csv](n0/l1_difficulty_matched.csv), [l1_lodo.csv](n0/l1_lodo.csv), [l1_outcome_mix.csv](n0/l1_outcome_mix.csv), [m0_by_set.csv](n0/m0_by_set.csv), [m0_lodo.csv](n0/m0_lodo.csv), [m0_matched.csv](n0/m0_matched.csv), [m3_by_set.csv](n0/m3_by_set.csv), [m3_lodo.csv](n0/m3_lodo.csv), [m7_by_cell_seed_cap.csv](n0/m7_by_cell_seed_cap.csv), [m7_leave_one_family_out.csv](n0/m7_leave_one_family_out.csv), [m7_null_random_dose_verbatim.csv](n0/m7_null_random_dose_verbatim.csv), [n0_l1_decomposition.png](n0/n0_l1_decomposition.png), [n0_l1_lodo.png](n0/n0_l1_lodo.png), [n0_m0_lodo.png](n0/n0_m0_lodo.png), [n0_m7_cells.png](n0/n0_m7_cells.png).
 
@@ -114,13 +114,13 @@ Tables and figures: [tails.csv](n1/tails.csv).
 
 *(from verdict_parts/n2.md)*
 
-Run 2026-12-31T08:24. Primary (blind natural IDs, cut 512, readers S/D x 2 seeds):
+Run 2026-12-31T12:56. Primary (blind natural IDs, cut 512, readers S/D x 2 seeds):
 
-- dory: D-S writer p_correct@1024 = 0.04228 [0.01668, 0.07001], p=0.0021, n=424 blind IDs (interim (N2 lanes running)); by dataset arc:60;asdiv:54;logiqa1:43;logiqa2:51;mmlupro:50;obqa:55;sciq:60;svamp:51
+- dory: D-S writer p_correct@1024 = 0.03668 [0.01613, 0.05724], p=0.0009, n=650 blind IDs (interim (N2 lanes running)); by dataset arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79
 
 Secondary tables: results/phase_n/n2/{contrasts,decomposition,lodo,arms,arm_length,native_writer,outcomes,coverage}.csv
 
-Tables and figures: [arms.csv](n2/arms.csv), [contrasts.csv](n2/contrasts.csv), [coverage.csv](n2/coverage.csv), [decomposition.csv](n2/decomposition.csv), [lodo.csv](n2/lodo.csv), [native_writer.csv](n2/native_writer.csv), [outcomes.csv](n2/outcomes.csv), [progress.csv](n2/progress.csv), [success_vs_budget.png](n2/success_vs_budget.png).
+Tables and figures: [arm_length.csv](n2/arm_length.csv), [arms.csv](n2/arms.csv), [contrasts.csv](n2/contrasts.csv), [coverage.csv](n2/coverage.csv), [decomposition.csv](n2/decomposition.csv), [lodo.csv](n2/lodo.csv), [native_writer.csv](n2/native_writer.csv), [outcomes.csv](n2/outcomes.csv), [progress.csv](n2/progress.csv), [success_vs_budget.png](n2/success_vs_budget.png).
 
 ### N3 — intermediate states
 
@@ -132,7 +132,7 @@ Tables and figures: [arms.csv](n2/arms.csv), [contrasts.csv](n2/contrasts.csv), 
   - `n3_serve_dory4` is a serving cross-check.
 - **Writer-trace accounting** (`src/n3_writer.py`: H1 parser, H2 ±3 pp rule) waits for lane C's N2 synthetic writers (`w_syn_*`).
 
-Tables and figures: [canon_readout.csv](n3/canon_readout.csv).
+Tables and figures: [canon_readout.csv](n3/canon_readout.csv), [fig_canon_readout.png](n3/fig_canon_readout.png).
 
 ### N4 — top-K concentration in dense models
 
@@ -221,7 +221,7 @@ No N6 results yet.
 ## Diagnostic runs and failed gates
 
 - n1: dory hf_fp32 failed edit_batch_vs_single_max 0.04000091552734375 (threshold 0.01); gate_batch  (threshold ); gate_all  (threshold ). Results on this backend are diagnostic.
-- n1: ouro hf_fp32 failed gate_complete  (threshold ); gate_all  (threshold ). Results on this backend are diagnostic.
+- n1: ouro hf_fp32 failed batch_vs_single_lp_max 0.014234542846679688 (threshold 0.01); gate_batch  (threshold ); gate_all  (threshold ). Results on this backend are diagnostic.
 - n1: tml sglang_native_hooks failed gate_persistence  (threshold ); gate_complete  (threshold ); gate_all  (threshold ). Results on this backend are diagnostic.
 - TML: the Phase M backend manifest (outputs/phase_m/manifest/tml_backend.json) records pass = false (every HF variant below the .99 greedy gate). TML intervention results stay diagnostic unless lane B's N1 validation rows for the runtime used all pass (no passing N1 TML rows yet).
 
@@ -237,16 +237,14 @@ No N6 results yet.
 
 ## Outstanding keys and resume commands
 
-- n2/gen/c_dory_r4.jsonl: 1500 of 2652 keys (1152 pending)
 - `n1_srv_tml_p1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 1 n1_srv_tml_p1 'n1_serve.py --task gen --limit 8' 'n1_serve.py --task gen' 'n1_serve.py --task select' 'n1_serve.py --task score --rep a' 'n1_serve.py --task score --rep b'`)
 - `n1_srv_tml_p3` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 3 n1_srv_tml_p3 'n1_serve.py --task gen --limit 8' 'n1_serve.py --task gen' 'n1_serve.py --task select' 'n1_serve.py --task score --rep a' 'n1_serve.py --task score --rep b'`)
-- `n1_hf_ouro_p4` — running; resume: `bash script/phase_n.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} n1_hf_ouro_p4 'n1_hf.py --model ouro --depth 4 --limit 4' 'n1_hf.py --model ouro --depth 4'`)
 - `n1_hf_tml_p1_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_hf_tml_p1_bf16 'n1_hf.py --model tml --depth 1 --limit 4' 'n1_hf.py --model tml --depth 1'`)
 - `n1_hf_tml_p3_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_hf_tml_p3_bf16 'n1_hf.py --model tml --depth 3 --limit 4' 'n1_hf.py --model tml --depth 3'`)
 - `n1_hf_tml_p5_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_hf_tml_p5_bf16 'n1_hf.py --model tml --depth 5 --limit 4' 'n1_hf.py --model tml --depth 5'`)
-- `n1_nat_tml_p1` — held (paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'`)
-- `n1_nat_tml_p3` — held (paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'`)
-- `n1_nat_tml_p5` — held (paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'`)
+- `n1_nat_tml_p1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'`)
+- `n1_nat_tml_p3` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'`)
+- `n1_nat_tml_p5` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'`)
 - `n1_trace_tml_p1_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_trace_tml_p1_bf16 'n1_tml_trace.py --task layers --depth 1'`)
 - `n1_trace_tml_p1_fp32` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} n1_trace_tml_p1_fp32 'n1_tml_trace.py --task layers --depth 1'`)
 - `n1_trace_tml_p3_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_trace_tml_p3_bf16 'n1_tml_trace.py --task layers --depth 3'`)
@@ -254,7 +252,6 @@ No N6 results yet.
 - `n1_trace_tml_p5_bf16` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_trace_tml_p5_bf16 'n1_tml_trace.py --task layers --depth 5'`)
 - `n1_trace_tml_p5_fp32` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} n1_trace_tml_p5_fp32 'n1_tml_trace.py --task layers --depth 5'`)
 - `n1_tml_oom4` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n1_tml_oom4 'n1_tml_trace.py --task oom4'`)
-- `n2c_dory4` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} dory 4 n2c_dory4 'n2_gen.py --task c --cuts 512' 'n2_gen.py --task c --cuts 128,2048' 'n2_gen.py --task c --cuts 512 --arms mask,shuffle,replay'`)
 - `n2m_dory2` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} dory 2 n2m_dory2 'n2_gen.py --task w --set nat --sub20'`)
 - `n2s_dory1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} dory 1 n2s_dory1 'n2_gen.py --task w --set syn'`)
 - `n2s_dory4` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} dory 4 n2s_dory4 'n2_gen.py --task w --set syn'`)
@@ -263,13 +260,11 @@ No N6 results yet.
 - `n2m_tml3` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 3 n2m_tml3 'n2_gen.py --task w --set nat --sub20'`)
 - `n2s_tml1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 1 n2s_tml1 'n2_gen.py --task w --set syn'`)
 - `n2s_tml5` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 5 n2s_tml5 'n2_gen.py --task w --set syn'`)
-- `n2w_ouro1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2w_ouro1 'n2_ouro.py --task w --depth 1 --set pilot' 'n2_ouro.py --task w --depth 1 --set nat --per 10'`)
-- `n2w_ouro4` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2w_ouro4 'n2_ouro.py --task w --depth 4 --set pilot' 'n2_ouro.py --task w --depth 4 --set nat --per 10'`)
 - `n2c_ouro1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2c_ouro1 'n2_ouro.py --task c --depth 1 --per 10'`)
 - `n2c_ouro4` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2c_ouro4 'n2_ouro.py --task c --depth 4 --per 10'`)
 - `n2w2_ouro1` — held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2w2_ouro1 'n2_ouro.py --task w --depth 1 --set nat --per 25' 'n2_ouro.py --task c --depth 1 --per 25'`)
 - `n2w2_ouro4` — held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n2w2_ouro4 'n2_ouro.py --task w --depth 4 --set nat --per 25' 'n2_ouro.py --task c --depth 4 --per 25'`)
-- `n3_canon_dory` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n3_canon_dory 'n3_run.py --model dory --task gate --depths 1,4' 'n3_run.py --model dory --task run --depths 1,4 --limit 4' 'n3_run.py --model dory --task run --depths 1,4'`)
+- `n3_canon_dory` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n3_canon_dory 'n3_run.py --model dory --task gate --depths 1,4' 'n3_run.py --model dory --task run --depths 1,4 --limit 4' 'n3_run.py --model dory --task run --depths 1,4'`)
 - `n3_canon_ouro` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n3_canon_ouro 'n3_run.py --model ouro --task gate --depths 1,4' 'n3_run.py --model ouro --task run --depths 1,4 --limit 4' 'n3_run.py --model ouro --task run --depths 1,4'`)
 - `n3_serve_tml1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 1 n3_serve_tml1 'n3_serve.py --limit 4' 'n3_serve.py'`)
 - `n3_serve_tml5` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_i.sh {gpu} {port} tml 5 n3_serve_tml5 'n3_serve.py --limit 4' 'n3_serve.py'`)
@@ -279,10 +274,9 @@ No N6 results yet.
 - `n5_bench_ouro` — held (superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now)); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'`)
 - `n5_dev_dory` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_dev_dory 'n5_run.py --model dory --task run --block core --split dev --limit 32' 'n5_run.py --model dory --task run --block dose --split dev --limit 16'`)
 - `n5_dev_ouro` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_dev_ouro 'n5_run.py --model ouro --task run --block core --split dev --limit 16'`)
-- `n5_core_dory_s0` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_core_dory_s0 'n5_run.py --model dory --task run --block core --split blind --shard 0/2'`)
 - `n5_core_ouro_s0` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s0 'n5_run.py --model ouro --task run --block core --split blind --shard 0/2 --limit 400'`)
-- `n5_core_dory_s1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_core_dory_s1 'n5_run.py --model dory --task run --block core --split blind --shard 1/2'`)
-- `n5_core_ouro_s1` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s1 'n5_run.py --model ouro --task run --block core --split blind --shard 1/2 --limit 400'`)
+- `n5_core_dory_s1` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_core_dory_s1 'n5_run.py --model dory --task run --block core --split blind --shard 1/2'`)
+- `n5_core_ouro_s1` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s1 'n5_run.py --model ouro --task run --block core --split blind --shard 1/2 --limit 400'`)
 - `n5_nat_dory` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_nat_dory 'n5_run.py --model dory --task run --block nat --split blind'`)
 - `n5_dose_dory` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'`)
 - `n5_bgate_ouro` — queued; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_bgate_ouro 'n5_run.py --model ouro --task bgate --limit 50'`)

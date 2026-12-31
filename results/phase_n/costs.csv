@@ -1,10 +1,10 @@
 kind,lane,allocated_gpu_hours,active_gpu_hours,remaining,group,file,job,ngpu,source,cpu_hours,state,node
-summary,ALLOCATED wtg_i_* holders since phase_n_start (incl. idle holders and non-N lanes),29.072,,,,,,,,,,
-summary,ACTIVE Phase N runner GPU-hours (all n* lanes),,28.015,,,,,,,,,
-summary,ACTIVE N5 runner GPU-hours,,13.234,,,,,,,,,
-budget,first-wave ceiling (allocated basis),96.0,,66.928,,,,,,,,
+summary,ALLOCATED wtg_i_* holders since phase_n_start (incl. idle holders and non-N lanes),35.992,,,,,,,,,,
+summary,ACTIVE Phase N runner GPU-hours (all n* lanes),,34.964,,,,,,,,,
+summary,ACTIVE N5 runner GPU-hours,,18.3,,,,,,,,,
+budget,first-wave ceiling (allocated basis),96.0,,60.008,,,,,,,,
 budget,N5 reserve (40% of ceiling),38.4,,,,,,,,,,
-budget,non-N5 share (60% of ceiling) vs active non-N5,57.6,14.781,,,,,,,,,
+budget,non-N5 share (60% of ceiling) vs active non-N5,57.6,16.664,,,,,,,,,
 active,n1_srv_dory_p1,,0.1,,n1,lanes_n1.json,4488430,1,gpu_samples,,,
 active,n1_srv_dory_p2,,0.117,,n1,lanes_n1.json,4491372,1,gpu_samples,,,
 active,n1_srv_dory_p4,,0.233,,n1,lanes_n1.json,4493787,1,gpu_samples,,,
@@ -27,7 +27,7 @@ active,n1_hf_tml_p3_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
 active,n1_hf_tml_p5_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
 active,n1_nat_tml_p1,,0.0,,n1,lanes_n1.json,,1,none,,,
 active,n1_nat_tml_p3,,0.0,,n1,lanes_n1.json,,1,none,,,
-active,n1_nat_tml_p5,,0.6,,n1,lanes_n1.json,4488676,1,gpu_samples,,,
+active,n1_nat_tml_p5,,0.75,,n1,lanes_n1.json,4488430,1,gpu_samples,,,
 active,n1_trace_tml_p1_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
 active,n1_trace_tml_p1_fp32,,0.0,,n1,lanes_n1.json,,1,none,,,
 active,n1_trace_tml_p3_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
@@ -55,7 +55,7 @@ active,n2c_ouro1,,0.0,,n2,lanes_n2.json,,1,none,,,
 active,n2c_ouro4,,0.0,,n2,lanes_n2.json,,1,none,,,
 active,n2w2_ouro1,,0.0,,n2,lanes_n2.json,,1,none,,,
 active,n2w2_ouro4,,0.0,,n2,lanes_n2.json,,1,none,,,
-active,n3_canon_dory,,0.867,,n3,lanes_n3.json,4493787,1,gpu_samples,,,
+active,n3_canon_dory,,2.6,,n3,lanes_n3.json,4493787,1,gpu_samples,,,
 active,n3_canon_ouro,,0.0,,n3,lanes_n3.json,,1,none,,,
 active,n3_serve_tml1,,0.0,,n3,lanes_n3.json,,1,none,,,
 active,n3_serve_tml5,,0.0,,n3,lanes_n3.json,,1,none,,,
@@ -72,16 +72,16 @@ active,n5_prefix_dory,,0.2,,n5,lanes_n5.json,4488430,1,gpu_samples,,,
 active,n5_prefix_ouro,,0.317,,n5,lanes_n5.json,4488430,1,gpu_samples,,,
 active,n5_dev_dory,,0.0,,n5,lanes_n5.json,,1,none,,,
 active,n5_dev_ouro,,0.0,,n5,lanes_n5.json,,1,none,,,
-active,n5_core_dory_s0,,4.35,,n5,lanes_n5.json,4488430,1,gpu_samples,,,
-active,n5_core_ouro_s0,,3.9,,n5,lanes_n5.json,4491372,1,gpu_samples,,,
-active,n5_core_dory_s1,,2.1,,n5,lanes_n5.json,4488676,1,gpu_samples,,,
+active,n5_core_dory_s0,,5.95,,n5,lanes_n5.json,4488430,1,gpu_samples,,,
+active,n5_core_ouro_s0,,5.633,,n5,lanes_n5.json,4491372,1,gpu_samples,,,
+active,n5_core_dory_s1,,3.833,,n5,lanes_n5.json,4488676,1,gpu_samples,,,
 active,n5_core_ouro_s1,,0.0,,n5,lanes_n5.json,,1,none,,,
 active,n5_nat_dory,,0.0,,n5,lanes_n5.json,,1,none,,,
 active,n5_dose_dory,,0.0,,n5,lanes_n5.json,,1,none,,,
 active,n5_bgate_dory,,0.9,,n5,lanes_n5.json,4493787,1,gpu_samples,,,
 active,n5_bgate_ouro,,0.0,,n5,lanes_n5.json,,1,none,,,
-allocation,wtg_i_h200x1,7.268,,,,,4488430,1,sacct 2026-12-30T14:00:07..Unknown,87.215,RUNNING,aisciit03
-allocation,wtg_i_h200x1,7.268,,,,,4488676,1,sacct 2026-12-30T14:00:07..Unknown,87.215,RUNNING,aisciit03
-allocation,wtg_i_h200x1,7.268,,,,,4491372,1,sacct 2026-12-31T03:41:10..Unknown,87.215,RUNNING,aisciit04
-allocation,wtg_i_h100x1,7.268,,,,,4493787,1,sacct 2026-12-31T02:41:25..Unknown,58.143,RUNNING,gput073
-allocation,wtgn_report,0.0,,,,,4505076,0,sacct 2026-12-31T04:19:13..Unknown,27.374,RUNNING,compt312
+allocation,wtg_i_h200x1,8.998,,,,,4488430,1,sacct 2026-12-30T14:00:07..Unknown,107.971,RUNNING,aisciit03
+allocation,wtg_i_h200x1,8.998,,,,,4488676,1,sacct 2026-12-30T14:00:07..Unknown,107.971,RUNNING,aisciit03
+allocation,wtg_i_h200x1,8.998,,,,,4491372,1,sacct 2026-12-31T03:41:10..Unknown,107.971,RUNNING,aisciit04
+allocation,wtg_i_h100x1,8.998,,,,,4493787,1,sacct 2026-12-31T02:41:25..Unknown,71.981,RUNNING,gput073
+allocation,wtgn_report,0.0,,,,,4505076,0,sacct 2026-12-31T04:19:13..Unknown,34.293,RUNNING,compt312
