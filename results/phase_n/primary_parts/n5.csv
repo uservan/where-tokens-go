@@ -1,4 +1,4 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
-N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,4,-47.5,,,,interim (blind core lanes running),dory_fp32_hf_packed
-N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),ouro_fp32_hf_packed_static
+N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,132,15.77551,-22.71526,54.31592,0.41506,interim (blind core lanes running),dory_fp32_hf_packed
+N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,43,12.37708,-69.91484,87.66125,0.77382,interim (blind core lanes running),ouro_fp32_hf_packed_static
 N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),TML HF (not validated)

@@ -1,0 +1,11 @@
+model,split,cut,arm,budget,contrast,n,estimate,lo,hi,p,n_by_dataset,q_bh
+dory,blind,2048,clean,cut+512,writer_D_minus_S_p_correct,61,0.0,0.0,0.0,1.0,arc:7;asdiv:11;logiqa2:1;mmlupro:2;obqa:14;sciq:16;svamp:10,1.0
+dory,blind,512,mask,cut+512,writer_D_minus_S_p_correct,12,0.0,0.0,0.0,1.0,asdiv:2;obqa:2;sciq:6;svamp:2,1.0
+dory,blind,512,shuffle,cut+512,writer_D_minus_S_p_correct,12,0.0,0.0,0.0,1.0,asdiv:2;obqa:2;sciq:6;svamp:2,1.0
+dory,blind,512,replay,cut+512,writer_D_minus_S_p_correct,12,0.0,0.0,0.0,1.0,asdiv:2;obqa:2;sciq:6;svamp:2,1.0
+dory,blind,512,clean_sub20,cut+512,writer_D_minus_S_p_correct,84,-0.00952,-0.05945,0.03592,0.69243,arc:11;asdiv:9;logiqa1:10;logiqa2:10;mmlupro:11;obqa:10;sciq:16;svamp:7,1.0
+dory,dev,2048,clean,cut+512,writer_D_minus_S_p_correct,15,0.0,0.0,0.0,1.0,arc:1;asdiv:5;mmlupro:1;obqa:3;sciq:3;svamp:2,1.0
+dory,dev,512,mask,cut+512,writer_D_minus_S_p_correct,4,0.0,0.0,0.0,1.0,asdiv:2;sciq:1;svamp:1,1.0
+dory,dev,512,shuffle,cut+512,writer_D_minus_S_p_correct,4,0.0,0.0,0.0,1.0,asdiv:2;sciq:1;svamp:1,1.0
+dory,dev,512,replay,cut+512,writer_D_minus_S_p_correct,4,0.0,0.0,0.0,1.0,asdiv:2;sciq:1;svamp:1,1.0
+dory,dev,512,clean_sub20,cut+512,writer_D_minus_S_p_correct,14,-0.02083,-0.14583,0.08333,0.80042,asdiv:4;logiqa1:1;logiqa2:1;mmlupro:3;sciq:3;svamp:2,1.0

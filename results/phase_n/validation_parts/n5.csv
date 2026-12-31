@@ -10,7 +10,8 @@ dory,dory_fp32_hf_packed,4,n5_packed_vs_unpacked_max_abs_logit,0.000240087509155
 dory,dory_fp32_hf_packed,4,n5_oneshot_vs_chunked_max_abs_logit,8.58306884765625e-05,info,,results/phase_n/n5/det_dory.json
 dory,dory_fp32_hf_packed,4,n5_median_rollback_abs_logit_window,1.2211853861808777,info,,results/phase_n/n5/det_dory.json
 dory,dory_fp32_hf_packed,4,n5_repeat_native_equal_rate_128,1.0,info,,results/phase_n/n5/det_dory.json
-dory,dory_fp32_hf_packed,4,n5_batched_vs_b1,pending,,,lane n5_bgate_dory
+dory,dory_fp32_hf_packed,4,"n5_batched_vs_b1_laneB_rule (top1 1.0, max|dlogp|<=1e-2)",0/700 rows fail; worst 0.00476,0 rows fail,True,results/phase_n/n5/det_dory_bgate.json
+dory,dory_fp32_hf_packed,4,n5_batched_vs_b1_decision_rule (info),"top1 1.00000, sampled 1.00000, max JS 3.77e-09","edit rows: mean top-1 agreement >= .999, mean sampled-token agreement (same generator state) >= .999, max full-vocabulary JS <= 1e-5 (prespecified 2026-12-31 07:00 before this gate ran)",,results/phase_n/n5/det_dory_bgate.json
 ouro,ouro_fp32_hf_packed_static,4,n5_identity_max_abs_logit,0.0,== 0,True,results/phase_n/n5/det_ouro.json
 ouro,ouro_fp32_hf_packed_static,4,n5_gate_all_integrity_checks,True,all true,True,results/phase_n/n5/det_ouro.json
 ouro,ouro_fp32_hf_packed_static,4,n5_timing_edits_at_intended_steps,True,all,True,results/phase_n/n5/det_ouro.json
