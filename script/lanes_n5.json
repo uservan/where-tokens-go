@@ -120,7 +120,7 @@
     "n5_prefix_dory"
    ],
    "cmd": "bash script/run_hf.sh {gpu} n5_core_dory_s0 'n5_run.py --model dory --task run --block core --split blind --shard 0/2'",
-   "hold": "blind: waits for the committed results/phase_n/manifest/n5_manifest.json"
+   "note": "blind; manifest results/phase_n/manifest/n5_manifest_dory.json committed 2026-12-31"
   },
   {
    "tag": "n5_core_ouro_s0",
@@ -148,7 +148,7 @@
     "n5_prefix_dory"
    ],
    "cmd": "bash script/run_hf.sh {gpu} n5_core_dory_s1 'n5_run.py --model dory --task run --block core --split blind --shard 1/2'",
-   "hold": "blind: waits for the committed results/phase_n/manifest/n5_manifest.json"
+   "note": "blind; manifest results/phase_n/manifest/n5_manifest_dory.json committed 2026-12-31"
   },
   {
    "tag": "n5_core_ouro_s1",
@@ -176,7 +176,7 @@
     "n5_prefix_dory"
    ],
    "cmd": "bash script/run_hf.sh {gpu} n5_nat_dory 'n5_run.py --model dory --task run --block nat --split blind'",
-   "hold": "blind: waits for the committed manifest"
+   "note": "blind; manifest results/phase_n/manifest/n5_manifest_dory.json committed 2026-12-31"
   },
   {
    "tag": "n5_dose_dory",
@@ -190,7 +190,7 @@
     "n5_prefix_dory"
    ],
    "cmd": "bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'",
-   "hold": "blind: waits for the committed manifest"
+   "note": "blind; manifest results/phase_n/manifest/n5_manifest_dory.json committed 2026-12-31"
   }
  ]
 }
