@@ -61,7 +61,10 @@ def state_metrics(rec):
 
 
 def load(model, depth):
+    """model 'x_serve' = native serving-runtime readout of model x (n3_serve.py)."""
     from n4_common import load_jsonl
+    if model.endswith("_serve"):
+        return load_jsonl(f"{OUT}/canon/{model[:-6]}_d{depth}_serve.jsonl")
     return load_jsonl(f"{OUT}/canon/{model}_d{depth}.jsonl")
 
 
@@ -187,7 +190,7 @@ def main():
         add_bh(wr)
         wcsv(f"{RES}/writer_accounting.csv", wr)
     rows_out = []
-    cfg = {"dory": (1, 4), "ouro": (1, 4)}
+    cfg = {"dory": (1, 4), "ouro": (1, 4), "tml_serve": (1, 5), "dory_serve": (1, 4)}
     for m, (S, D) in cfg.items():
         per, cells = {}, {}
         for P in (S, D):

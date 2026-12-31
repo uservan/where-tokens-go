@@ -4,7 +4,10 @@
    "tag": "n3_canon_dory",
    "ngpu": 1,
    "group": "n3",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 2,
    "after": [],
    "scope": "Phase N3 lane D: Dory fp32 canonical-prefix state readout (25 bases per cell x 2 worlds, depths 1 and 4): branch-cache gate, 4-text pilot, full run",
@@ -14,11 +17,53 @@
    "tag": "n3_canon_ouro",
    "ngpu": 1,
    "group": "n3",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 3,
    "after": [],
    "scope": "Phase N3 lane D: Ouro fp32 (envs/ouro) canonical-prefix state readout, depths 1 and 4",
    "cmd": "bash script/run_hf_ouro.sh {gpu} n3_canon_ouro 'n3_run.py --model ouro --task gate --depths 1,4' 'n3_run.py --model ouro --task run --depths 1,4 --limit 4' 'n3_run.py --model ouro --task run --depths 1,4'"
+  },
+  {
+   "tag": "n3_serve_tml1",
+   "ngpu": 1,
+   "group": "n3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "Phase N3 lane D: TML depth 1 canonical-prefix state readout on the native SGLang server (teacher-forced raw log-probs; readout only, no hooks)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 n3_serve_tml1 'n3_serve.py --limit 4' 'n3_serve.py'"
+  },
+  {
+   "tag": "n3_serve_tml5",
+   "ngpu": 1,
+   "group": "n3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "Phase N3 lane D: TML depth 5 canonical-prefix state readout on the native SGLang server (teacher-forced raw log-probs; readout only, no hooks)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 n3_serve_tml5 'n3_serve.py --limit 4' 'n3_serve.py'"
+  },
+  {
+   "tag": "n3_serve_dory4",
+   "ngpu": 1,
+   "group": "n3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "n3_canon_dory"
+   ],
+   "scope": "Phase N3 lane D: Dory depth 4 serving-runtime cross-check of the HF fp32 cache readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 n3_serve_dory4 'n3_serve.py --limit 4' 'n3_serve.py'"
   }
  ]
 }
