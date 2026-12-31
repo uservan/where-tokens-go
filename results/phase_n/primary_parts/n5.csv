@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),dory_fp32_hf (Phase M hook gate; N5 det gate missing/fail)
+N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),ouro_fp32_hf (Phase M hook gate; N5 det gate missing/fail)
+N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),TML HF (not validated)

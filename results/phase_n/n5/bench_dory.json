@@ -1,0 +1,68 @@
+{
+ "model": "dory",
+ "gpu": "NVIDIA H200",
+ "D": 4,
+ "mid": 17,
+ "rows": {
+  "ctx300_B8": {
+   "ms_step": 93.6,
+   "row_steps_per_s": 85.5,
+   "mem_gb": 18.5
+  },
+  "ctx300_B16": {
+   "ms_step": 100.68,
+   "row_steps_per_s": 158.9,
+   "mem_gb": 20.8
+  },
+  "ctx300_B32": {
+   "ms_step": 102.02,
+   "row_steps_per_s": 313.7,
+   "mem_gb": 25.5
+  },
+  "ctx300_B64": {
+   "ms_step": 150.86,
+   "row_steps_per_s": 424.2,
+   "mem_gb": 34.8
+  },
+  "ctx1300_B8": {
+   "ms_step": 89.65,
+   "row_steps_per_s": 89.2,
+   "mem_gb": 24.4
+  },
+  "ctx1300_B16": {
+   "ms_step": 115.71,
+   "row_steps_per_s": 138.3,
+   "mem_gb": 31.9
+  },
+  "ctx1300_B32": {
+   "ms_step": 141.85,
+   "row_steps_per_s": 225.6,
+   "mem_gb": 46.9
+  },
+  "ctx1300_B64": {
+   "ms_step": 227.28,
+   "row_steps_per_s": 281.6,
+   "mem_gb": 76.8
+  },
+  "ctx2300_B8": {
+   "ms_step": 95.34,
+   "row_steps_per_s": 83.9,
+   "mem_gb": 26.6
+  },
+  "ctx2300_B16": {
+   "ms_step": 131.17,
+   "row_steps_per_s": 122.0,
+   "mem_gb": 36.0
+  },
+  "ctx2300_B32": {
+   "ms_step": 172.67,
+   "row_steps_per_s": 185.3,
+   "mem_gb": 54.9
+  },
+  "ctx2300_B64": {
+   "ms_step": 288.96,
+   "row_steps_per_s": 221.5,
+   "mem_gb": 92.8
+  }
+ }
+}
