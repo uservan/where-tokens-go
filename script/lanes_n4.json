@@ -8,7 +8,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [],
    "scope": "Phase N4 lane D: hook/edit-path gates (hooked==unhooked, zero-noise, future invariance, head identity) and development run on Phase M dev texts (88 texts) for dense Qwen3-4B / OLMo-2-7B / Phi-4-mini and recurrent Dory fp32",
    "cmd": "bash script/run_hf.sh {gpu} n4_dev_main 'n4_run.py --model qwen3 --task gate --n_gate 6' 'n4_run.py --model qwen3 --task run --limit 6' 'n4_run.py --model qwen3 --task run' 'n4_run.py --model olmo2 --task gate --n_gate 6' 'n4_run.py --model olmo2 --task run' 'n4_run.py --model dory --task gate --n_gate 6' 'n4_run.py --model dory --task run' 'n4_run.py --model phi4m --task gate --n_gate 6' 'n4_run.py --model phi4m --task run'"
@@ -34,7 +34,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n4_dev_main"
    ],
