@@ -35,19 +35,23 @@ MANIFEST = "results/phase_n/manifest/n5_manifest.json"
 
 # --------------------------------------------------------------------------------------------------- panels
 def load_panel(name):
-    """-> list of item dicts (qid, kind, family/length or dataset, split, group, prompt_text, gold, n_options, grader)."""
+    """-> list of item dicts (qid = common ledger id, kind synth|natural, family/length or dataset, split, group,
+    prompt_text, gold, n_options, grader mc|num). 'n' = lane C's frozen Phase N panel (n_panel.py)."""
     if name == "m7dev":
-        return [x for x in m7_dev_panel() if x["split"] == "dev"]
+        dev = [x for x in m7_dev_panel() if x["split"] == "dev"]
+        return sorted(dev, key=lambda x: h256("n5_m7dev", x["qid"]))[:24]  # mechanics / throughput only
     ps, pn = n_panel_paths()
     out = []
-    for p, kind in ((ps, "synth"), (pn, "natural")):
-        if not p:
-            continue
-        for r in load_jsonl(p):
-            x = dict(r)
-            x.setdefault("kind", kind)
-            x.setdefault("grader", "mc" if x.get("n_options") else "num")
-            out.append(x)
+    if ps:
+        for r in load_jsonl(ps):
+            out.append(dict(qid=r["qid"], kind="synth", family=r["family"], length=r["length"], dataset=r.get("dataset"),
+                            split=r["split"], group=r.get("group") or r.get("base"), prompt_text=r["worlds"]["A"]["prompt_text"],
+                            gold=r["worlds"]["A"]["gold"], n_options=4, grader="mc"))
+    if pn:
+        for r in load_jsonl(pn):
+            out.append(dict(qid=r["qid"], kind="natural", dataset=r["dataset"], split=r["split"], group=r["group"],
+                            prompt_text=r["prompt_text"], gold=r["gold"], n_options=r.get("n_options"),
+                            grader="mc" if r.get("n_options") else "num"))
     return out
 
 
@@ -61,11 +65,12 @@ def writer_traces(m, panel):
     if panel == "m7dev":
         p = f"outputs/phase_m/gen/m7w_{m}_p4.jsonl"
         return {r["qid"]: r for r in load_jsonl(p)} if os.path.exists(p) else {}
-    import glob
+    from jkl_common import SD
     W = {}
-    for p in sorted(glob.glob(f"outputs/phase_n/n2/gen/*{m}*D*.jsonl") + glob.glob(f"outputs/phase_n/gen/*{m}*_p4*.jsonl")):
-        for r in load_jsonl(p):
-            if r.get("prompt_ids") and r.get("ids") is not None and r.get("seed", WRITER_SEED) == WRITER_SEED:
+    for which in ("syn", "nat"):  # lane C D-writers (outputs/phase_n/n2/gen/w_<set>_<m>_p<D>.jsonl, seed 14101)
+        p = f"outputs/phase_n/n2/gen/w_{which}_{m}_p{SD[m][1]}.jsonl"
+        for r in (load_jsonl(p) if os.path.exists(p) else []):
+            if r.get("seed") == WRITER_SEED and r.get("prompt_ids"):
                 W.setdefault(r["qid"], r)
     return W
 
@@ -94,6 +99,30 @@ def build_prefixes(m, tok, panel, src, E=None):
     nh = header_len(m, tok)
     items = load_panel(panel)
     W = writer_traces(m, panel) if src != "self" else {}
+    cover = sum(q["qid"] in W for q in items) / max(1, len(items))
+    if src == "auto":  # one source per model: lane C's writers if they cover the panel, else own native prefixes
+        src = "writer" if cover >= .99 else "self"
+        if src == "self":
+            W = {}
+    print(f"[n5 prefix {m} {panel}] writer coverage {cover:.3f} -> source {src}", flush=True)
+    selfgen = {}
+    if src == "self":  # own native D prefixes, generated in packed batches (det validates packing before 'n' freezes)
+        todo = sorted(items, key=lambda q: q["qid"])
+        bs = 1 if panel == "m7dev" else (16 if m == "ouro" else 32)
+        for p0 in range(0, len(todo), bs):
+            part = todo[p0:p0 + bs]
+            units = []
+            for q in part:
+                pids = prompt_ids(m, tok, q["prompt_text"])
+                units.append(dict(cache1=E.prefill(pids[:-1]), last=pids[-1], pids=pids,
+                                  rows=[dict(kind="native", seed=0, sites=frozenset())],
+                                  gens=[torch.Generator().manual_seed(gen_seed("n5w", m, q["qid"], WRITER_SEED))]))
+            out = E.run(units, nh + PREFIX_TOK + 1, packed=(m == "ouro" or len(units) > 1))
+            for q, u, o in zip(part, units, out):
+                selfgen[q["qid"]] = (u["pids"], o[0]["seq"])
+            print(f"[n5 prefix {m}] {min(p0 + bs, len(todo))}/{len(todo)}", flush=True)
+            del units
+            torch.cuda.empty_cache()
     rows = []
     for q in sorted(items, key=lambda q: q["qid"]):
         base = {k: q.get(k) for k in ("qid", "kind", "family", "length", "dataset", "split", "group", "gold",
@@ -103,13 +132,8 @@ def build_prefixes(m, tok, panel, src, E=None):
             gen = r["ids"]
             pids = r["prompt_ids"]
             source = "writer"
-        elif src == "self" or (src == "auto" and E is not None):
-            pids = prompt_ids(m, tok, q["prompt_text"])
-            g = torch.Generator().manual_seed(gen_seed("n5w", m, q["qid"], WRITER_SEED))
-            cache = E.prefill(pids[:-1])
-            res = E.run([dict(cache1=cache, last=pids[-1], rows=[dict(kind="native", seed=0, sites=frozenset())],
-                              gens=[g])], nh + PREFIX_TOK + 1, packed=(m == "ouro"))[0][0]
-            gen = res["seq"]
+        elif src == "self":
+            pids, gen = selfgen[q["qid"]]
             source = "self_hf_fp32"
         else:
             rows.append(dict(base, eligible=False, reason="no_writer_trace"))
