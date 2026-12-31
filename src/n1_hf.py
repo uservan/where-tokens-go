@@ -203,7 +203,11 @@ def edit_tests(E, R, ids, cont, P, qid, res):
     # batch: all arms as rows of one batch over a repeated cache vs their B=1 runs
     names = list(arms)
     try:
-        cache = repeat_cache(snap, len(names))
+        try:
+            cache = repeat_cache(snap, len(names))
+        except Exception as ex:  # noqa: BLE001
+            res["edit_batch_repeat_cache"] = repr(ex)[:120]
+            _, cache = E.run(ids[:-1], P, B=len(names))
         rows = [arms[n] or dict(kind="native", alpha=0.0) for n in names]
         out = []
         for i, t in enumerate(feed):
@@ -328,8 +332,9 @@ def main():
             _, c1 = E.run(ids[:-k], P)
             try:
                 cB = repeat_cache(c1, 3)
-            except Exception as ex:  # noqa: BLE001
-                cB, res["batch_error"] = None, repr(ex)[:200]
+            except Exception as ex:  # noqa: BLE001  (Ouro's official cache: build the batch by a B=3 prefill)
+                res["batch_repeat_cache"] = repr(ex)[:120]
+                _, cB = E.run(ids[:-k], P, B=3)
             inc, incB = [], []
             for j in range(len(ids) - k, len(ids)):
                 Hj, c1 = E.run(ids[j:j + 1], P, cache=c1, offset=j)

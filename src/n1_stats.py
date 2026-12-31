@@ -312,6 +312,7 @@ def main():
         ent["complete"] = all(ent["depths"].get(str(P)) for P in ds)
         B["models"][m] = ent
     wjson(BACKENDS, B)
+    wjson(f"{RES}/backends.json", B)  # committed copy
     print(json.dumps({m: dict(validated=e["validated_depths"], complete=e["complete"]) for m, e in B["models"].items()}, indent=1))
 
 
