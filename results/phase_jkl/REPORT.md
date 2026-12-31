@@ -1,4 +1,4 @@
-# Phases J-L report — 2026-12-31 02:12 EST
+# Phases J-L report — 2026-12-31 05:25 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
@@ -314,8 +314,8 @@ HF full-vocabulary metrics and J2 motion (diagnostic where the J0 gate failed):
 | dory | mean_rell2_p12 | equal_writer | 1769 | 0.02963 | 0.02952 | 0.02974 | pass |
 | dory | mean_rell2_p23 | equal_writer | 1769 | 0.01112 | 0.01106 | 0.01118 | pass |
 | dory | mean_rell2_p34 | equal_writer | 1769 | 0.00669 | 0.00664 | 0.00673 | pass |
-| dory | spearman_js_motion | equal_writer | 1769 | -0.15454 | -0.15771 | -0.1514 | pass |
-| dory | top10_overlap | equal_writer | 1769 | 0.03663 | 0.03559 | 0.03765 | pass |
+| dory | spearman_js_motion | equal_writer | 1769 | -0.15455 | -0.15772 | -0.15141 | pass |
+| dory | top10_overlap | equal_writer | 1769 | 0.03662 | 0.03559 | 0.03765 | pass |
 | dory | top10_overlap_expected | equal_writer | 1769 | 0.09979 | 0.09978 | 0.0998 | pass |
 | ouro | final_cosdist_SD | equal_writer | 670 | 0.27789 | 0.27599 | 0.27974 | pass |
 | ouro | flip_rate_hf | equal_writer | 670 | 0.08858 | 0.08635 | 0.0908 | pass |

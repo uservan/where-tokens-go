@@ -1,4 +1,4 @@
-# Phase I status — 2026-12-31 02:12 EST
+# Phase I status — 2026-12-31 05:25 EST
 
 Lanes: 33 completed / 0 running / 1 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
@@ -130,7 +130,6 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 ## Allocations
 
 ```
-4491372 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
@@ -139,17 +138,21 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488430 wtg_i_h200x1 RUNNING 12:12:30 11:47:30 gres/gpu:1
-4488676 wtg_i_h200x1 RUNNING 12:12:30 11:47:30 gres/gpu:1
+4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4488430 wtg_i_h200x1 RUNNING 15:24:17 8:35:43 gres/gpu:1
+4488676 wtg_i_h200x1 RUNNING 15:24:17 8:35:43 gres/gpu:1
+4491372 wtg_i_h200x1 RUNNING 1:43:14 22:16:46 gres/gpu:1
+4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A
+4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A
-4495576 wtgjkl_report PENDING 0:00 1-12:00:00 N/A
-4495575 wtgi_disp RUNNING 2:03:45 1-09:56:15 N/A
-4496363 wtgm_report RUNNING 22:36 1-11:37:24 N/A
-4488168 wtgjkl_report RUNNING 1-09:13:25 2:46:35 N/A
-4484752 cpu-workspace RUNNING 3-15:17:38 6-18:42:22 N/A
-4493787 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4495575 wtgi_disp RUNNING 5:15:32 1-06:44:28 N/A
+4496363 wtgm_report RUNNING 3:34:23 1-08:25:37 N/A
+4505076 wtgn_report RUNNING 1:05:11 1-10:54:49 N/A
+4495576 wtgjkl_report RUNNING 24:08 1-11:35:52 N/A
+4484752 cpu-workspace RUNNING 3-18:29:25 6-15:30:35 N/A
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
-4488107 wtg_i_h100x1 RUNNING 23:31:35 28:25 gres/gpu:1
+4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
+4493787 wtg_i_h100x1 RUNNING 2:42:59 21:17:01 gres/gpu:1
 ```
 
 ## Resume
