@@ -286,8 +286,7 @@
     "n1_srv_tml_p1"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 1: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'",
-   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'"
   },
   {
    "tag": "n1_nat_tml_p3",
@@ -301,8 +300,7 @@
     "n1_srv_tml_p3"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 3: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'",
-   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'"
   },
   {
    "tag": "n1_nat_tml_p5",
@@ -316,8 +314,7 @@
     "n1_srv_tml_p5"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 5: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'",
-   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'"
   },
   {
    "tag": "n1_trace_tml_p1_bf16",
