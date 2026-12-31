@@ -133,7 +133,7 @@
    "after": [
     "n5_prefix_ouro"
    ],
-   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s0 'n5_run.py --model ouro --task run --block core --split blind --shard 0/2 --limit OURO_N'",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s0 'n5_run.py --model ouro --task run --block core --split blind --shard 0/2 --limit 400'",
    "hold": "blind: waits for the committed manifest and the frozen Ouro sample size"
   },
   {
@@ -161,8 +161,36 @@
    "after": [
     "n5_prefix_ouro"
    ],
-   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s1 'n5_run.py --model ouro --task run --block core --split blind --shard 1/2 --limit OURO_N'",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s1 'n5_run.py --model ouro --task run --block core --split blind --shard 1/2 --limit 400'",
    "hold": "blind: waits for the committed manifest and the frozen Ouro sample size"
+  },
+  {
+   "tag": "n5_nat_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_nat_dory 'n5_run.py --model dory --task run --block nat --split blind'",
+   "hold": "blind: waits for the committed manifest"
+  },
+  {
+   "tag": "n5_dose_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'",
+   "hold": "blind: waits for the committed manifest"
   }
  ]
 }
