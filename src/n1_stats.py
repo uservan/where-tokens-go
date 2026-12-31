@@ -177,22 +177,22 @@ def native_summary(P):
         S[f"re_{arm}_lp_absdiff_median_mean"] = mean(f"re_{arm}_lp_absdiff_median")
         S[f"dec_{arm}_tokens_changed_mean"] = mean(f"dec_{arm}_tokens_changed_frac")
         S[f"dec_{arm}_n_edits_logged_min"] = mn(f"dec_{arm}_n_edits_logged")
-    # hooked server (no directive) vs default server reference
-    A, B = f"{OUT}/ref/tml_p{P}_a", f"{OUT}/ref/tml_p{P}_h"
-    ag, er = [], []
-    for r in load_jsonl(f"{B}/index.jsonl"):
-        fa = f"{A}/{r['key']}.npz"
-        if not os.path.exists(fa):
-            continue
-        za, zh = np.load(fa), np.load(f"{B}/{r['key']}.npz")
-        n_ = min(len(za["lp"]), len(zh["lp"]))
-        ag.append(_srv_top1(za)[:n_] == _srv_top1(zh)[:n_])
-        er.append(np.abs(za["lp"][:n_] - zh["lp"][:n_]))
-    if ag:
-        g, e = np.concatenate(ag), np.concatenate(er)
-        S.update(hooked_vs_default_greedy=float(g.mean()), hooked_vs_default_lp_median=float(np.median(e)),
-                 hooked_vs_default_lp_p95=float(np.percentile(e, 95)), hooked_vs_default_lp_max=float(e.max()),
-                 hooked_vs_default_n_prefixes=len(ag))
+    # hooked server (no directive) vs default server reference; and the default server against itself (rep b)
+    for nm, B in (("hooked_vs_default", f"{OUT}/ref/tml_p{P}_h"), ("default_c1_vs_c32", f"{OUT}/ref/tml_p{P}_b")):
+        A = f"{OUT}/ref/tml_p{P}_a"
+        ag, er = [], []
+        for r in load_jsonl(f"{B}/index.jsonl"):
+            fa = f"{A}/{r['key']}.npz"
+            if not os.path.exists(fa):
+                continue
+            za, zh = np.load(fa), np.load(f"{B}/{r['key']}.npz")
+            n_ = min(len(za["lp"]), len(zh["lp"]))
+            ag.append(_srv_top1(za)[:n_] == _srv_top1(zh)[:n_])
+            er.append(np.abs(za["lp"][:n_] - zh["lp"][:n_]))
+        if ag:
+            g, e = np.concatenate(ag), np.concatenate(er)
+            S.update({f"{nm}_greedy": float(g.mean()), f"{nm}_lp_median": float(np.median(e)),
+                      f"{nm}_lp_p95": float(np.percentile(e, 95)), f"{nm}_lp_max": float(e.max()), f"{nm}_n_prefixes": len(ag)})
     return S
 
 

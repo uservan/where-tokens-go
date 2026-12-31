@@ -84,3 +84,50 @@ dory,hf_fp32,2,gate_batch,,,True,n1_stats gate
 dory,hf_fp32,2,gate_persistence,,,True,n1_stats gate
 dory,hf_fp32,2,gate_complete,,,True,n1_stats gate
 dory,hf_fp32,2,gate_all,,,True,n1_stats gate
+tml,sglang_native_hooks,5,n_prefixes,1,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_identity_vs_none_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_identity_top_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_identity_tokens_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_identity_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_none_argmax_agree_mean,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_none_argmax_agree_min,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_none_lp_absdiff_max,0.148569468408823,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,batch_tokens_equal_frac_min,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,batch_lp_max,0.13230842351913452,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,batch_identity_vs_none_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,batch_identity_vs_none_lp_max,0.027872025966644287,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_rollback_prior_lp_max,0.00558018684387207,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_rollback_first_lp_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_rollback_after_top1_change_mean,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_rollback_argmax_agree_mean,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_rollback_argmax_agree_min,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_rollback_lp_absdiff_max,0.08853411674499512,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_rollback_lp_absdiff_median_mean,0.0024018781259655952,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_rollback_tokens_changed_mean,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_rollback_n_edits_logged_min,32,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_random_prior_lp_max,0.00558018684387207,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_random_first_lp_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,tf_random_after_top1_change_mean,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_random_argmax_agree_mean,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_random_argmax_agree_min,1.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_random_lp_absdiff_max,0.19096404314041138,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,re_random_lp_absdiff_median_mean,0.001750737545080483,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_random_tokens_changed_mean,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,dec_random_n_edits_logged_min,32,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,hooked_vs_default_greedy,0.9975604221037104,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,hooked_vs_default_lp_median,2.7750938897952437e-05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,hooked_vs_default_lp_p95,0.012260538525879383,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,hooked_vs_default_lp_max,0.6145780086517334,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,hooked_vs_default_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,default_c1_vs_c32_greedy,0.9974696471122206,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,default_c1_vs_c32_lp_median,1.1201613233424723e-05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,default_c1_vs_c32_lp_p95,0.011774728074669838,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,default_c1_vs_c32_lp_max,0.6963024139404297,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,default_c1_vs_c32_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,5,gate_reference,,,True,n1_stats native gate
+tml,sglang_native_hooks,5,gate_identity,,,True,n1_stats native gate
+tml,sglang_native_hooks,5,gate_causal_decode,,,True,n1_stats native gate
+tml,sglang_native_hooks,5,gate_persistence,,,True,n1_stats native gate
+tml,sglang_native_hooks,5,gate_batch_identity_in_batch,,,True,n1_stats native gate
+tml,sglang_native_hooks,5,gate_complete,,,False,n1_stats native gate
+tml,sglang_native_hooks,5,gate_all,,,False,n1_stats native gate
