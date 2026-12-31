@@ -1,15 +1,168 @@
 {
  "lanes": [
-  {"tag": "n5_bench_dory", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [],
+  {
+   "tag": "n5_bench_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
    "cmd": "bash script/run_hf.sh {gpu} n5_bench_dory 'n5_bench.py --model dory'",
-   "note": "throughput pilot, no outcomes"},
-  {"tag": "n5_bench_ouro", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [], "hold": "superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now)",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'"},
-  {"tag": "n5_det_dory", "ngpu": 1, "group": "n5", "types": ["h200", "h100"], "prio": 1, "after": [],
+   "note": "throughput pilot, no outcomes"
+  },
+  {
+   "tag": "n5_bench_ouro",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "hold": "superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'"
+  },
+  {
+   "tag": "n5_det_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
    "cmd": "bash script/run_hf.sh {gpu} n5_det_dory 'n5_run.py --model dory --task det --panel m7dev' 'n5_run.py --model dory --task run --block core --split dev --panel m7dev --limit 16'",
-   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items (no blind outcome)"},
-  {"tag": "n5_det_ouro", "ngpu": 1, "group": "n5", "types": ["h200", "h100"], "prio": 1, "after": [],
+   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items (no blind outcome)"
+  },
+  {
+   "tag": "n5_det_ouro",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
    "cmd": "bash script/run_hf_ouro.sh {gpu} n5_det_ouro 'n5_run.py --model ouro --task det --panel m7dev' 'n5_run.py --model ouro --task run --block core --split dev --panel m7dev --limit 8'",
-   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items, own native 64-token prefixes"}
+   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items, own native 64-token prefixes"
+  },
+  {
+   "tag": "n5_prefix_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_det_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_prefix_dory 'n5_run.py --model dory --task prefix --panel n'",
+   "note": "freeze 64-token prefixes / eligibility (writer text only)"
+  },
+  {
+   "tag": "n5_prefix_ouro",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_det_ouro"
+   ],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_prefix_ouro 'n5_run.py --model ouro --task prefix --panel n'",
+   "note": "freeze 64-token prefixes / eligibility (writer text only)"
+  },
+  {
+   "tag": "n5_dev_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_dev_dory 'n5_run.py --model dory --task run --block core --split dev --limit 32' 'n5_run.py --model dory --task run --block dose --split dev --limit 16'",
+   "note": "Phase N dev split only (throughput, JS-matched random multipliers, dose pilot)"
+  },
+  {
+   "tag": "n5_dev_ouro",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_ouro"
+   ],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_dev_ouro 'n5_run.py --model ouro --task run --block core --split dev --limit 16'",
+   "note": "Phase N dev split only"
+  },
+  {
+   "tag": "n5_core_dory_s0",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_core_dory_s0 'n5_run.py --model dory --task run --block core --split blind --shard 0/2'",
+   "hold": "blind: waits for the committed results/phase_n/manifest/n5_manifest.json"
+  },
+  {
+   "tag": "n5_core_ouro_s0",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_ouro"
+   ],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s0 'n5_run.py --model ouro --task run --block core --split blind --shard 0/2 --limit OURO_N'",
+   "hold": "blind: waits for the committed manifest and the frozen Ouro sample size"
+  },
+  {
+   "tag": "n5_core_dory_s1",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_core_dory_s1 'n5_run.py --model dory --task run --block core --split blind --shard 1/2'",
+   "hold": "blind: waits for the committed results/phase_n/manifest/n5_manifest.json"
+  },
+  {
+   "tag": "n5_core_ouro_s1",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_ouro"
+   ],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_core_ouro_s1 'n5_run.py --model ouro --task run --block core --split blind --shard 1/2 --limit OURO_N'",
+   "hold": "blind: waits for the committed manifest and the frozen Ouro sample size"
+  }
  ]
 }

@@ -66,7 +66,7 @@ DISPERSED = frozenset(range(0, 128, 4))  # 32 sites spread over 128 steps
 
 def arm_specs(block, split):
     """-> list of (arm name, spec). spec: kind native|edit, alpha, dir u|random|donor, sites, normpres, fixed, rscale."""
-    E = lambda **k: dict(kind="edit", alpha=1.0, dir="u", **k)
+    E = lambda **k: {**dict(kind="edit", alpha=1.0, dir="u"), **k}
     core = [("native", dict(kind="native", alpha=0.0, sites=frozenset())),
             ("identity", E(alpha=0.0, sites=consec(N_SITES))),
             ("rollback32", E(sites=consec(N_SITES))),
