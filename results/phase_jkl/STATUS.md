@@ -1,8 +1,8 @@
-# Phases J-L status — 2026-12-31 09:26 EST
+# Phases J-L status — 2026-12-31 13:46 EST
 
 Lanes (71: Phase I repair + J-L): 69 completed, 2 queued.
 
-GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **435.4** (sacct, idle included); active J-L runner GPU-hours: 56.1.
+GPU cap 8 (soft group caps {'tml': 2, 'dory': 2, 'ouro': 1, 'phase_i': 1, 'interv': 2}). Allocated GPU-hours since 2026-12-28: **453.6** (sacct, idle included); active J-L runner GPU-hours: 56.1.
 
 Status meanings: completed = every task of the lane exited 0; incomplete = a run ended with failed tasks (relaunched, resume by key); quarantined = relaunched too often, needs inspection; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -126,11 +126,11 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | 4488107 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 24.004 |
 | 4488428 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.004 |
 | 4488429 | wtg_i_h200x1 | TIMEOUT | aisciit[03-04] | 2 | 48.003 |
-| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 19.436 |
-| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 19.436 |
-| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 5.752 |
-| 4491374 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
-| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 6.748 |
+| 4488430 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 23.775 |
+| 4488676 | wtg_i_h200x1 | RUNNING | aisciit03 | 1 | 23.775 |
+| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 10.091 |
+| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 0.796 |
+| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 11.087 |
 | 4495595 | wtg_i_h200x4 | PENDING | None assigned | 0 | 0.0 |
 | 4496750 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4498484 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
@@ -141,33 +141,35 @@ Status meanings: completed = every task of the lane exited 0; incomplete = a run
 | 4501259 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 | 4504868 | wtg_i_h100x1 | PENDING | None assigned | 0 | 0.0 |
 | 4505062 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
+| 4506811 | wtg_i_h200x1 | PENDING | None assigned | 0 | 0.0 |
 
 ## Live queue
 
 ```
-4491374 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4496750 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4488430 wtg_i_h200x1 RUNNING 19:26:07 4:33:53 gres/gpu:1 aisciit03
-4488676 wtg_i_h200x1 RUNNING 19:26:07 4:33:53 gres/gpu:1 aisciit03
-4491372 wtg_i_h200x1 RUNNING 5:45:04 18:14:56 gres/gpu:1 aisciit04
+4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4491374 wtg_i_h200x1 RUNNING 47:44 23:12:16 gres/gpu:1 aisciit04
+4488430 wtg_i_h200x1 RUNNING 23:46:29 13:31 gres/gpu:1 aisciit03
+4488676 wtg_i_h200x1 RUNNING 23:46:29 13:31 gres/gpu:1 aisciit03
+4491372 wtg_i_h200x1 RUNNING 10:05:26 13:54:34 gres/gpu:1 aisciit04
+4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
-4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 9:17:22 1-02:42:38 N/A compt266
-4496363 wtgm_report RUNNING 7:36:13 1-04:23:47 N/A compt361
-4505076 wtgn_report RUNNING 5:07:01 1-06:52:59 N/A compt312
-4495576 wtgjkl_report RUNNING 4:25:58 1-07:34:02 N/A compt273
-4484752 cpu-workspace RUNNING 3-22:31:15 6-11:28:45 N/A compt369
+4495575 wtgi_disp RUNNING 13:37:44 22:22:16 N/A compt266
+4496363 wtgm_report RUNNING 11:56:35 1-00:03:25 N/A compt361
+4505076 wtgn_report RUNNING 9:27:23 1-02:32:37 N/A compt312
+4495576 wtgjkl_report RUNNING 8:46:20 1-03:13:40 N/A compt273
+4484752 cpu-workspace RUNNING 4-02:51:37 6-07:08:23 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4493787 wtg_i_h100x1 RUNNING 6:44:49 17:15:11 gres/gpu:1 gput073
+4493787 wtg_i_h100x1 RUNNING 11:05:11 12:54:49 gres/gpu:1 gput073
 ```
 
 ## Resume
