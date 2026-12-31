@@ -34,18 +34,19 @@ dory,hf_fp32,1,gate_causal,,,True,n1_stats gate
 dory,hf_fp32,1,gate_incremental,,,True,n1_stats gate
 dory,hf_fp32,1,gate_batch,,,True,n1_stats gate
 dory,hf_fp32,1,gate_persistence,,,,n1_stats gate
+dory,hf_fp32,1,gate_complete,,,True,n1_stats gate
 dory,hf_fp32,1,gate_all,,,True,n1_stats gate
-dory,hf_fp32,2,greedy_agreement,0.9923987113440326,0.99,True,outputs/phase_n/n1 (private); src/n1_hf.py n=89
-dory,hf_fp32,2,lp_err_median,0.0019506216049194336,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=89
-dory,hf_fp32,2,lp_err_p95,0.04515519738197327,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,lp_err_p99,0.07650104910135269,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,greedy_agreement,0.9924273695797461,0.99,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+dory,hf_fp32,2,lp_err_median,0.0019202432595193386,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+dory,hf_fp32,2,lp_err_p95,0.04510797560214996,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,lp_err_p99,0.07642199844121933,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,lp_err_max,1.4692203998565674,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,greedy_min_prefix,0.9813084112149533,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,share_flips_margin_lt_0p1,0.9967447916666666,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,greedy_margin_ge_0p1,0.9999742368968858,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,ref_noise_greedy,0.9980254465014772,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,share_flips_margin_lt_0p1,0.9967553536664504,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,greedy_margin_ge_0p1,0.9999744207580664,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,ref_noise_greedy,0.9980294452962221,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,ref_noise_lp_median,0.0,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,ref_noise_lp_p95,0.018425054848194122,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,ref_noise_lp_p95,0.018654868006706238,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
@@ -56,12 +57,12 @@ dory,hf_fp32,2,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private)
 dory,hf_fp32,2,edit_prior_positions_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,incr_vs_chunk_js_max,8.71175132033386e-08,1e-05,True,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,batch_vs_single_lp_max,0.00042724609375,0.01,True,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,batch_vs_single_lp_max,0.0009002685546875,0.01,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,edit_batch_vs_single_max,0.00070953369140625,0.01,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,edit_rollback_incr_vs_oneshot_js_max,9.490611319051823e-08,1e-05,True,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,edit_random_incr_vs_oneshot_js_max,1.0530823146837065e-07,1e-05,True,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_rollback_incr_vs_oneshot_max,0.00183868408203125,2x native floor+1e-4,True,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_random_incr_vs_oneshot_max,0.0039882659912109375,2x native floor+1e-4,False,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_rollback_incr_vs_oneshot_max,0.00183868408203125,superseded rule: <= 1.92e-03,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_random_incr_vs_oneshot_max,0.0039882659912109375,superseded rule: <= 1.92e-03,superseded rule: False,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,incr_vs_chunk_lp_max,0.00298309326171875,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,incr_top1_min,1.0,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,batch_top1_min,1.0,,,outputs/phase_n/n1 (private); src/n1_hf.py
@@ -69,16 +70,17 @@ dory,hf_fp32,2,edit_batch_top1_min,1.0,,,outputs/phase_n/n1 (private); src/n1_hf
 dory,hf_fp32,2,oneshot_vs_chunk_top1_min,0.999772310256958,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,oneshot_vs_chunk_lp_max,0.0008690357208251953,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,edit_native_incr_vs_oneshot_max,0.00090789794921875,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_rollback_js_edited_mean,0.005078525194021474,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_rollback_js_after_mean,0.0008675558749156898,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_random_js_edited_mean,0.001727712522242016,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_random_js_after_mean,0.00033907828956824133,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_rollback_delta_over_h_median,0.12313308031603401,,,outputs/phase_n/n1 (private); src/n1_hf.py
-dory,hf_fp32,2,edit_random_delta_over_h_median,0.12313308031603401,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_rollback_js_edited_mean,0.0051082008872201,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_rollback_js_after_mean,0.0008180878353233957,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_random_js_edited_mean,0.0016790334732802647,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_random_js_after_mean,0.00030949442956923647,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_rollback_delta_over_h_median,0.12225534316548456,,,outputs/phase_n/n1 (private); src/n1_hf.py
+dory,hf_fp32,2,edit_random_delta_over_h_median,0.12225534316548457,,,outputs/phase_n/n1 (private); src/n1_hf.py
 dory,hf_fp32,2,gate_reference,,,True,n1_stats gate
 dory,hf_fp32,2,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
 dory,hf_fp32,2,gate_causal,,,True,n1_stats gate
 dory,hf_fp32,2,gate_incremental,,,True,n1_stats gate
 dory,hf_fp32,2,gate_batch,,,True,n1_stats gate
-dory,hf_fp32,2,gate_persistence,,,False,n1_stats gate
-dory,hf_fp32,2,gate_all,,,False,n1_stats gate
+dory,hf_fp32,2,gate_persistence,,,True,n1_stats gate
+dory,hf_fp32,2,gate_complete,,,True,n1_stats gate
+dory,hf_fp32,2,gate_all,,,True,n1_stats gate

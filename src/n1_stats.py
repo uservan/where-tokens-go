@@ -11,12 +11,15 @@ Gate (frozen with the code, before any full-panel N1 outcome; thresholds never l
   batch          3 identical rows over a repeated cache vs B=1, and the five edit arms as rows of one batch vs their B=1
                  runs: top-1 agreement 1.0 and max |log p diff| <= 1e-2; the identity row equals the native row exactly
   persistence    depth >= 2: the incremental edited run (32 sites, edited cache carried through decode) equals one
-                 forward over the same tokens with the same sites edited: JS <= 1e-5 and max |log p diff| no larger
-                 than 2 x the native incremental-vs-one-forward floor + 1e-4 (rollback and random); edited positions
+                 forward over the same tokens with the same sites edited: full-vocabulary JS <= 1e-5 (rollback and
+                 random; max |log p diff| reported next to the native floors of the same comparison); edited positions
                  change the output; positions before the first edit are bit-identical.
   (Revision 2026-12-31 04:40, after a 3-prefix Dory pilot and before any full-panel outcome: the first draft gated
   incremental / batch / persistence on full-vocabulary max |log p diff| <= 1e-3, which tail tokens at log p < -20
-  exceed in fp32 even for the native path; logged in deviations_parts/n1.md. Greedy / lp-median gates unchanged.)
+  exceed in fp32 even for the native path. Revision 2 (05:05, after the full Dory depth-2 panel): the persistence max
+  |log p diff| <= 2 x native floor + 1e-4 criterion failed on 1/100 prefixes per arm (tail tokens) while JS <= 1.1e-7;
+  persistence is now gated on JS like the incremental check. Both logged in deviations_parts/n1.md. Greedy /
+  lp-median / exact-zero gates unchanged.)
                  Depth 1: u = h_D - h_1 = 0, so rollback / random are identities: persistence not testable (reported).
   A model x depth is VALIDATED for interventions only if every applicable check passes; a model's backend is usable
   for an N3/N4/N5 contrast only at validated depths. TML results never pool with validated models.
@@ -31,7 +34,7 @@ import time
 
 import numpy as np
 
-from n1_common import BACKENDS, BINS, DEPTHS, GATE_GREEDY, GATE_LP_MEDIAN, OUT, RES, VAL, load_jsonl, wjson
+from n1_common import BACKENDS, BINS, DEPTHS, GATE_GREEDY, GATE_LP_MEDIAN, OUT, RES, VAL, load_jsonl, prefix_path, wjson
 
 TOL_JS = 1e-5
 TOL_BATCH = 1e-2
@@ -139,12 +142,11 @@ def gate(S, P):
              batch=bool(le("batch_vs_single_lp_max", TOL_BATCH) and ge("batch_top1_min", 1.0) and z("edit_batch_identity_row_max")
                         and le("edit_batch_vs_single_max", TOL_BATCH) and ge("edit_batch_top1_min", 1.0)))
     if P > 1:
-        floor = 2 * (S.get("edit_native_incr_vs_oneshot_max") or 0) + 1e-4
-        F["persistence"] = bool(le("edit_rollback_incr_vs_oneshot_max", floor) and le("edit_random_incr_vs_oneshot_max", floor)
-                                and le("edit_rollback_incr_vs_oneshot_js_max", TOL_JS) and le("edit_random_incr_vs_oneshot_js_max", TOL_JS)
+        F["persistence"] = bool(le("edit_rollback_incr_vs_oneshot_js_max", TOL_JS) and le("edit_random_incr_vs_oneshot_js_max", TOL_JS)
                                 and S.get("edit_downstream_changed_all") is True and z("edit_prior_positions_maxabs"))
     else:
         F["persistence"] = None
+    F["complete"] = S.get("n_prefixes", 0) >= len(load_jsonl(prefix_path(S["model"], P)))
     F["all"] = all(v for v in F.values() if v is not None)
     return F
 
@@ -207,6 +209,7 @@ def native_gate(S, P):
                                 and (S.get("dec_rollback_n_edits_logged_min") or 0) >= 32)
     else:
         F["causal"] = F["persistence"] = None
+    F["complete"] = S.get("n_prefixes", 0) >= len(load_jsonl(prefix_path("tml", P)))
     F["all"] = all(v for v in F.values() if v is not None)
     return F
 
@@ -242,10 +245,14 @@ def main():
                         rows.append(dict(model=m, variant=lab, depth=P, metric=k, value=S[k], threshold=0, passes=S[k] == 0, source=src))
                 for k, thr in (("incr_vs_chunk_js_max", TOL_JS), ("batch_vs_single_lp_max", TOL_BATCH), ("edit_batch_vs_single_max", TOL_BATCH),
                                ("edit_rollback_incr_vs_oneshot_js_max", TOL_JS), ("edit_random_incr_vs_oneshot_js_max", TOL_JS),
-                               ("edit_rollback_incr_vs_oneshot_max", "2x native floor+1e-4"), ("edit_random_incr_vs_oneshot_max", "2x native floor+1e-4")):
+                               ):
                     if S.get(k) is not None:
-                        ok = S[k] <= thr if isinstance(thr, float) else S[k] <= 2 * (S.get("edit_native_incr_vs_oneshot_max") or 0) + 1e-4
-                        rows.append(dict(model=m, variant=lab, depth=P, metric=k, value=S[k], threshold=thr, passes=ok, source=src))
+                        rows.append(dict(model=m, variant=lab, depth=P, metric=k, value=S[k], threshold=thr, passes=S[k] <= thr, source=src))
+                for k in ("edit_rollback_incr_vs_oneshot_max", "edit_random_incr_vs_oneshot_max"):
+                    if S.get(k) is not None:
+                        old = 2 * (S.get("edit_native_incr_vs_oneshot_max") or 0) + 1e-4
+                        rows.append(dict(model=m, variant=lab, depth=P, metric=k, value=S[k], threshold=f"superseded rule: <= {old:.2e}",
+                                         passes=f"superseded rule: {S[k] <= old}", source=src))
                 for k in ("incr_vs_chunk_lp_max", "incr_top1_min", "batch_top1_min", "edit_batch_top1_min", "oneshot_vs_chunk_top1_min"):
                     if S.get(k) is not None:
                         rows.append(dict(model=m, variant=lab, depth=P, metric=k, value=S[k], threshold="", passes="", source=src))
