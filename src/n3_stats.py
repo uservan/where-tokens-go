@@ -211,7 +211,56 @@ def main():
                 rows_out.append(row(dict(model=m, depth=f"{D}-{S}", contrast="D_minus_S", measure=k), pt, bs, n))
     add_bh([r for r in rows_out if r["contrast"] == "D_minus_S"])
     wcsv(f"{RES}/canon_readout.csv", rows_out)
+    try:
+        figures(rows_out)
+    except Exception as e:  # a figure failure never blocks the tables
+        print("[n3 fig]", e)
     print(f"[n3 stats] {len(rows_out)} rows")
+
+
+
+def figures(rows):
+    """paper figures: state readout accuracy by cut and depth; mid-step counterfactual tracking; answer readout."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    L = [r for r in rows if r["contrast"] == "level" and r["estimate"] is not None]
+    ms = sorted({r["model"] for r in L})
+    if not ms:
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.4))
+    cuts = ("pre", "mention", "post")
+    for mi, m in enumerate(ms):
+        ds = sorted({r["depth"] for r in L if r["model"] == m})
+        for di, P in enumerate(ds):
+            q = {r["measure"]: r for r in L if r["model"] == m and r["depth"] == P}
+            for ax, meas in zip(axes[:2], ("{c}_correct", "{c}_mid_tracks_both")):
+                ys = [q.get(meas.format(c=c), {}).get("estimate") for c in cuts]
+                lo = [q[meas.format(c=c)]["lo"] if meas.format(c=c) in q else None for c in cuts]
+                hi = [q[meas.format(c=c)]["hi"] if meas.format(c=c) in q else None for c in cuts]
+                x = np.arange(3) + (mi * len(ds) + di - 1.5) * .08
+                ok = [y is not None for y in ys]
+                ax.errorbar(x[ok], [y for y in ys if y is not None],
+                            yerr=[[y - l for y, l in zip(ys, lo) if y is not None], [h - y for y, h in zip(ys, hi) if y is not None]],
+                            fmt="o-" if di else "s--", ms=4, lw=1, label=f"{m} depth {P}")
+            fs = q.get("answer_first_stable_frac")
+            if fs:
+                axes[2].bar(mi * 2.5 + di, fs["estimate"], yerr=[[fs["estimate"] - fs["lo"]], [fs["hi"] - fs["estimate"]]],
+                            label=f"{m} depth {P}")
+    for ax, t in zip(axes[:2], ("next-state preferred over foils", "mid-step: both worlds prefer own state")):
+        ax.set_xticks(range(3))
+        ax.set_xticklabels(["before update", "first mention", "after mention"], fontsize=8)
+        ax.set_title(t, fontsize=9)
+        ax.set_ylim(0, 1.02)
+        ax.grid(axis="y", lw=.3)
+    axes[0].axhline(1 / 3, color="k", lw=.5, ls=":")
+    axes[2].set_title("first stable correct answer readout\n(fraction of updates written)", fontsize=9)
+    axes[2].set_xticks([])
+    axes[0].legend(fontsize=7, frameon=False)
+    fig.suptitle("N3 canonical prefixes (synthetic counterfactual pairs), native readout with whole-prefix cache", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(f"{RES}/fig_canon_readout.png", dpi=150)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

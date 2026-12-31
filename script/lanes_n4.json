@@ -38,7 +38,6 @@
    "after": [
     "n4_dev_main"
    ],
-   "hold": "released after the dev gates pass",
    "scope": "Phase N4 lane D: frozen synthetic panel (25 per cell x 16 cells, neutral solver traces) for qwen3, olmo2, dory, phi4m",
    "cmd": "bash script/run_hf.sh {gpu} n4_syn_main 'n4_run.py --model qwen3 --task run --source phase_n_syn' 'n4_run.py --model olmo2 --task run --source phase_n_syn' 'n4_run.py --model dory --task run --source phase_n_syn' 'n4_run.py --model phi4m --task run --source phase_n_syn'"
   },
@@ -54,7 +53,6 @@
    "after": [
     "n4_dev_ouro"
    ],
-   "hold": "released after the dev gates pass",
    "scope": "Phase N4 lane D: frozen synthetic panel for Ouro fp32",
    "cmd": "bash script/run_hf_ouro.sh {gpu} n4_syn_ouro 'n4_run.py --model ouro --task run --source phase_n_syn'"
   }
