@@ -1,0 +1,4 @@
+model,variant,depth,metric,value,threshold,passes,source
+tml,tml_sglang_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)
+dory,dory_vllm_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)
+ouro,ouro_hf_bf16_static_cache,S/D,native_serving_behavior_runtime,Phase I gate_pass all depths,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)

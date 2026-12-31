@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+N2-tml,tml,D_writer_minus_S_writer,p_correct@1024,0,,,,,unavailable (no continuations yet),tml_sglang_bf16_native
+N2-dory,dory,D_writer_minus_S_writer,p_correct@1024,0,,,,,unavailable (no continuations yet),dory_vllm_bf16_native
+N2-ouro,ouro,D_writer_minus_S_writer,p_correct@1024,0,,,,,unavailable (no continuations yet),ouro_hf_bf16_static_cache

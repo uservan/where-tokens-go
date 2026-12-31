@@ -1,0 +1,22 @@
+file,written,target,remaining,tokens,mean_tokens,capped,gpu_hours
+c_dory_r1.jsonl,0,2652,2652,0,0.0,0,
+c_dory_r4.jsonl,0,2652,2652,0,0.0,0,
+c_ouro_r1.jsonl,0,0,0,0,0.0,0,
+c_ouro_r4.jsonl,0,0,0,0,0.0,0,
+c_tml_r1.jsonl,0,0,0,0,0.0,0,
+c_tml_r5.jsonl,0,0,0,0,0.0,0,
+w_nat_dory_p1.jsonl,785,800,15,2514990,3203.8,92,
+w_nat_dory_p2.jsonl,0,153,153,0,0.0,0,
+w_nat_dory_p4.jsonl,0,800,800,0,0.0,0,
+w_nat_ouro_p1.jsonl,0,80,80,0,0.0,0,
+w_nat_ouro_p4.jsonl,0,80,80,0,0.0,0,
+w_nat_tml_p1.jsonl,0,800,800,0,0.0,0,
+w_nat_tml_p3.jsonl,0,153,153,0,0.0,0,
+w_nat_tml_p5.jsonl,0,800,800,0,0.0,0,
+w_pilot_dory_p1.jsonl,64,,0,198659,3104.0,4,
+w_syn_dory_p1.jsonl,0,960,960,0,0.0,0,
+w_syn_dory_p4.jsonl,0,960,960,0,0.0,0,
+w_syn_tml_p1.jsonl,0,960,960,0,0.0,0,
+w_syn_tml_p5.jsonl,0,960,960,0,0.0,0,
+lane:n2w_dory1,,,,,,,0.019
+lane:n2w_dory1 (running),,,,,,,0.071
