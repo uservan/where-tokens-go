@@ -1,11 +1,37 @@
-kind,lane,allocated_gpu_hours,active_gpu_hours,remaining,job,ngpu,cpu_hours,state,node,source
-summary,ALLOCATED wtg_i_* holders since phase_n_start (incl. idle holders and non-N lanes),0.424,,,,,,,,
-summary,ACTIVE Phase N runner GPU-hours (all n* lanes),,0,,,,,,,
-summary,ACTIVE N5 runner GPU-hours,,0,,,,,,,
-budget,first-wave ceiling (allocated basis),96.0,,95.576,,,,,,
-budget,N5 reserve (40% of ceiling),38.4,,,,,,,,
-budget,non-N5 share (60% of ceiling) vs active non-N5,57.6,0,,,,,,,
-allocation,wtg_i_h200x1,0.106,,,4488430,1,1.278,RUNNING,aisciit03,sacct 2026-12-30T14:00:07..Unknown
-allocation,wtg_i_h200x1,0.106,,,4488676,1,1.278,RUNNING,aisciit03,sacct 2026-12-30T14:00:07..Unknown
-allocation,wtg_i_h200x1,0.106,,,4491372,1,1.278,RUNNING,aisciit04,sacct 2026-12-31T03:41:10..Unknown
-allocation,wtg_i_h100x1,0.106,,,4493787,1,0.852,RUNNING,gput073,sacct 2026-12-31T02:41:25..Unknown
+kind,lane,allocated_gpu_hours,active_gpu_hours,remaining,group,file,job,ngpu,source,cpu_hours,state,node
+summary,ALLOCATED wtg_i_* holders since phase_n_start (incl. idle holders and non-N lanes),1.488,,,,,,,,,,
+summary,ACTIVE Phase N runner GPU-hours (all n* lanes),,0.551,,,,,,,,,
+summary,ACTIVE N5 runner GPU-hours,,0.2,,,,,,,,,
+budget,first-wave ceiling (allocated basis),96.0,,94.512,,,,,,,,
+budget,N5 reserve (40% of ceiling),38.4,,,,,,,,,,
+budget,non-N5 share (60% of ceiling) vs active non-N5,57.6,0.351,,,,,,,,,
+active,n1_srv_dory_p1,,0.1,,n1,lanes_n1.json,4488430,1,gpu_samples,,,
+active,n1_srv_dory_p2,,0.117,,n1,lanes_n1.json,4491372,1,gpu_samples,,,
+active,n1_srv_dory_p4,,0.117,,n1,lanes_n1.json,4493787,1,gpu_samples,,,
+active,n1_srv_tml_p1,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_srv_tml_p3,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_srv_tml_p5,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_gen_ouro_p1,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_gen_ouro_p2,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_gen_ouro_p3,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_gen_ouro_p4,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_dory_p1,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_dory_p2,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_dory_p4,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_ouro_p1,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_ouro_p2,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_ouro_p3,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_ouro_p4,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_tml_p1_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_tml_p3_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n1_hf_tml_p5_bf16,,0.0,,n1,lanes_n1.json,,1,none,,,
+active,n4_dev_main,,0.017,,n4,lanes_n4.json,4488430,1,gpu_samples,,,
+active,n4_dev_ouro,,0.0,,n4,lanes_n4.json,,1,none,,,
+active,n4_syn_main,,0.0,,n4,lanes_n4.json,,1,none,,,
+active,n4_syn_ouro,,0.0,,n4,lanes_n4.json,,1,none,,,
+active,n5_bench_dory,,0.05,,n5,lanes_n5.json,4488430,1,gpu_samples,,,
+active,n5_bench_ouro,,0.15,,n5,lanes_n5.json,4488676,1,gpu_samples,,,
+allocation,wtg_i_h200x1,0.372,,,,,4488430,1,sacct 2026-12-30T14:00:07..Unknown,4.466,RUNNING,aisciit03
+allocation,wtg_i_h200x1,0.372,,,,,4488676,1,sacct 2026-12-30T14:00:07..Unknown,4.466,RUNNING,aisciit03
+allocation,wtg_i_h200x1,0.372,,,,,4491372,1,sacct 2026-12-31T03:41:10..Unknown,4.466,RUNNING,aisciit04
+allocation,wtg_i_h100x1,0.372,,,,,4493787,1,sacct 2026-12-31T02:41:25..Unknown,2.977,RUNNING,gput073

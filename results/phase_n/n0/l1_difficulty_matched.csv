@@ -1,0 +1,25 @@
+model,split,eval_seed,stratifier_seed,stratum,contrast,n,estimate,lo,hi,p,n_by_set,q_bh
+tml,blind,12102,12103,easy,writer_D_minus_S_success@1024,492,0.11992,0.08633,0.15416,0.0001,arlsat:94;bbh_ld:130;logiqa2:123;reclor:145,0.00033
+tml,blind,12102,12103,hard,writer_D_minus_S_success@1024,221,0.25935,0.13469,0.3833,0.0001,arlsat:83;bbh_ld:5;logiqa2:84;reclor:49,0.00033
+tml,blind,12102,12103,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,713,0.18964,0.12613,0.25265,0.0001,,0.00033
+tml,blind,12103,12102,easy,writer_D_minus_S_success@1024,497,0.10799,0.07263,0.14359,0.0001,arlsat:96;bbh_ld:130;logiqa2:124;reclor:147,0.00033
+tml,blind,12103,12102,hard,writer_D_minus_S_success@1024,216,0.27843,0.13378,0.39438,0.0001,arlsat:81;bbh_ld:5;logiqa2:83;reclor:47,0.00033
+tml,blind,12103,12102,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,713,0.19321,0.11972,0.25454,0.0001,,0.00033
+tml,dev,12102,12103,easy,writer_D_minus_S_success@1024,127,0.0893,0.02565,0.15209,0.0057,arlsat:30;bbh_ld:33;logiqa2:24;reclor:40,0.00867
+tml,dev,12102,12103,hard,writer_D_minus_S_success@1024,79,0.20074,0.07403,0.3514,0.0039,arlsat:40;bbh_ld:4;logiqa2:19;reclor:16,0.00709
+tml,dev,12102,12103,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,206,0.14502,0.07539,0.22448,0.0002,,0.00057
+tml,dev,12103,12102,easy,writer_D_minus_S_success@1024,135,0.08405,0.02544,0.14485,0.0064,arlsat:33;bbh_ld:36;logiqa2:24;reclor:42,0.00867
+tml,dev,12103,12102,hard,writer_D_minus_S_success@1024,71,0.11278,0.04924,0.22445,0.0242,arlsat:37;bbh_ld:1;logiqa2:19;reclor:14,0.02867
+tml,dev,12103,12102,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,206,0.09842,0.05752,0.16168,0.0018,,0.0045
+dory,blind,12102,12103,easy,writer_D_minus_S_success@1024,286,0.02265,0.00813,0.03764,0.0024,arlsat:44;bbh_ld:121;logiqa2:58;reclor:63,0.0048
+dory,blind,12102,12103,hard,writer_D_minus_S_success@1024,427,0.0,,,,arlsat:133;bbh_ld:14;logiqa2:149;reclor:131,
+dory,blind,12102,12103,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,713,0.01133,0.00407,0.01882,0.0024,,0.0048
+dory,blind,12103,12102,easy,writer_D_minus_S_success@1024,282,0.01991,0.00313,0.03815,0.0258,arlsat:42;bbh_ld:118;logiqa2:58;reclor:64,0.02867
+dory,blind,12103,12102,hard,writer_D_minus_S_success@1024,431,0.0,,,,arlsat:135;bbh_ld:17;logiqa2:149;reclor:130,
+dory,blind,12103,12102,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,713,0.00995,0.00157,0.01907,0.0258,,0.02867
+dory,dev,12102,12103,easy,writer_D_minus_S_success@1024,77,0.02014,-0.0021,0.04602,0.11509,arlsat:12;bbh_ld:34;logiqa2:8;reclor:23,0.11509
+dory,dev,12102,12103,hard,writer_D_minus_S_success@1024,129,0.0,,,,arlsat:58;bbh_ld:3;logiqa2:35;reclor:33,
+dory,dev,12102,12103,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,206,0.01007,-0.00105,0.02301,0.11509,,0.11509
+dory,dev,12103,12102,easy,writer_D_minus_S_success@1024,81,0.02941,0.01071,0.05147,0.0065,arlsat:15;bbh_ld:34;logiqa2:6;reclor:26,0.00867
+dory,dev,12103,12102,hard,writer_D_minus_S_success@1024,125,0.0,,,,arlsat:55;bbh_ld:3;logiqa2:37;reclor:30,
+dory,dev,12103,12102,difficulty-matched (equal stratum weight),writer_D_minus_S_success@1024,206,0.01471,0.00536,0.02574,0.0065,,0.00867

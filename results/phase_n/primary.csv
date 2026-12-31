@@ -1,0 +1,7 @@
+test,model,contrast,measure,description,n,estimate,lo,hi,p,runtime,status,source,p_for_holm,p_holm
+N2-tml,tml,D_writer_minus_S_writer,p_correct@1024,"natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight",0,,,,,,unavailable (not yet run),,1.0,1.0
+N2-dory,dory,D_writer_minus_S_writer,p_correct@1024,"natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight",0,,,,,,unavailable (not yet run),,1.0,1.0
+N2-ouro,ouro,D_writer_minus_S_writer,p_correct@1024,"natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight",0,,,,,,unavailable (not yet run),,1.0,1.0
+N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,"synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048)",0,,,,,,unavailable (not yet run),,1.0,1.0
+N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,"synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048)",0,,,,,,unavailable (not yet run),,1.0,1.0
+N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,"synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048)",0,,,,,,unavailable (not yet run),,1.0,1.0
