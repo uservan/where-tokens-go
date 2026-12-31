@@ -100,17 +100,23 @@ def src_phase_n(part):
 
 
 def writer_texts():
-    """qid -> (text_src, reasoning) from lane C N2 writer generations (D writer; frozen model order by qid hash)."""
+    """qid -> (text_src, reasoning) from lane C N2 natural writer generations of the native deep writer
+    (outputs/phase_n/n2/gen/w_nat_{model}_p{D}.jsonl, seed 14101). Reasoning = generated text before the model's
+    end-of-thinking marker (whole text if capped / unclosed). When several models wrote one qid, the source is the
+    one with the smallest frozen hash of (qid, source); text availability, never outcomes, decides."""
+    from jkl_common import END, SD
     out = {}
-    for p in sorted(glob.glob(f"{OUTN}/n2/**/*.jsonl", recursive=True)):
-        for r in load_jsonl(p):
-            if r.get("role", "writer") != "writer" or "reasoning" not in r:
+    for m, (_, D) in SD.items():
+        for r in load_jsonl(f"{OUTN}/n2/gen/w_nat_{m}_p{D}.jsonl"):
+            if r.get("seed", 14101) != 14101 or not r.get("out"):
                 continue
-            m, d = r.get("model"), r.get("depth")
-            cand = (f"writer:{m}:{d}", r["reasoning"])
+            R = r["out"].split(END[m])[0]
+            for h in ("<|message_model|>", "<|content_thinking|>"):
+                R = R.replace(h, "")
+            src = f"writer:{m}:{D}"
             q = r["qid"]
-            if q not in out or hrank("n4_writer", q, cand[0]) < hrank("n4_writer", q, out[q][0]):
-                out[q] = cand
+            if q not in out or hrank("n4_writer", q, src) < hrank("n4_writer", q, out[q][0]):
+                out[q] = (src, R)
     return out
 
 

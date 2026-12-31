@@ -111,7 +111,7 @@ class Model:
             from transformers import AutoModelForCausalLM
             c = MODELS[m]
             self.model = AutoModelForCausalLM.from_pretrained(c["repo"], revision=c["rev"], dtype=dt,
-                                                              attn_implementation="sdpa").cuda().eval()
+                                                              attn_implementation="sdpa", device_map="cuda").eval()
             base = self.model.model
             self.layers = list(base.layers)
             self.root = base

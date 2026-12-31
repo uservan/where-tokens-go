@@ -117,10 +117,75 @@ def per_base(rows):
     return out, cell
 
 
+WRITER_SD = {"dory": (1, 4), "tml": (1, 5), "ouro": (1, 4)}
+AUDIT_OK = ("modaff", "bool")  # H2 audit: swap recall .895 (exploratory), pointer recall unverified
+
+
+def writer_rows():
+    """N2 synthetic writer accounting (n3_writer.py) -> H2-style D - S contrasts per model on the same bases.
+    Samples: all pairs and paired correct uncapped; families: all four (as in H2) and audit-passing (modaff, bool).
+    Coverage equivalence (H2 rule): the 98.75 % interval of D - S coverage lies inside +-3 pp."""
+    from i_boot import Joint, row
+    from n4_common import load_jsonl
+    A = [r for r in load_jsonl(f"{OUT}/writer_acct.jsonl") if "error" not in r and r.get("seed", 14101) == 14101]
+    out = []
+    for m, (S, D) in WRITER_SD.items():
+        by = {}
+        for r in A:
+            if r["model"] == m and r["P"] in (S, D):
+                by.setdefault(r["base"], {})[r["P"]] = r
+        pairs = {b: d for b, d in by.items() if S in d and D in d}
+        if len(pairs) < 10:
+            continue
+        cell = {b: f"{d[S]['family']}_{d[S]['length']}" for b, d in pairs.items()}
+        for sample in ("all_pairs", "paired_correct_uncapped"):
+            for fams in ("all_families", "audit_passing"):
+                bs = [b for b, d in pairs.items()
+                      if (sample == "all_pairs" or all(d[P]["correct"] and not d[P]["cap"] for P in (S, D)))
+                      and (fams == "all_families" or d[S]["family"] in AUDIT_OK)]
+                if len(bs) < 10:
+                    continue
+                J = Joint(bs, lambda b: cell[b], lambda b: b)
+
+                def fu_aligned(d):
+                    a, b2 = d[S]["fu_tok"], d[D]["fu_tok"]
+                    k = [j for j in a if j in b2]
+                    return float(np.mean([a[j] - b2[j] for j in k])) if k else None
+                meas = {
+                    "coverage_D_minus_S": {b: pairs[b][D]["cov_lo"] - pairs[b][S]["cov_lo"] for b in bs},
+                    "coverage_upper_D_minus_S": {b: pairs[b][D]["cov_hi"] - pairs[b][S]["cov_hi"] for b in bs},
+                    "first_update_tok_per_aligned_update_S_minus_D": {b: fu_aligned(pairs[b]) for b in bs},
+                    "repeats_per_problem_D_minus_S": {b: pairs[b][D]["n_repeats"] - pairs[b][S]["n_repeats"] for b in bs},
+                    "wrong_steps_per_problem_D_minus_S": {b: pairs[b][D]["n_wrong"] - pairs[b][S]["n_wrong"] for b in bs},
+                    "corrected_steps_D_minus_S": {b: pairs[b][D]["n_corrected"] - pairs[b][S]["n_corrected"] for b in bs},
+                    "reasoning_tokens_S_minus_D": {b: pairs[b][S]["n_reason_tok"] - pairs[b][D]["n_reason_tok"] for b in bs},
+                    "accuracy_D_minus_S": {b: float(pairs[b][D]["correct"]) - float(pairs[b][S]["correct"]) for b in bs},
+                }
+                for P in (S, D):
+                    meas[f"coverage_d{P}"] = {b: pairs[b][P]["cov_lo"] for b in bs}
+                    meas[f"repeats_per_problem_d{P}"] = {b: pairs[b][P]["n_repeats"] for b in bs}
+                    meas[f"wrong_steps_per_problem_d{P}"] = {b: pairs[b][P]["n_wrong"] for b in bs}
+                    meas[f"first_update_tokens_total_d{P}"] = {b: pairs[b][P]["buckets"]["first_update"] for b in bs}
+                    meas[f"accuracy_d{P}"] = {b: float(pairs[b][P]["correct"]) for b in bs}
+                for k, v in meas.items():
+                    pt, bsr, n, nds = J.stat(v)
+                    r = row(dict(model=m, sample=sample, families=fams, measure=k), pt, bsr, n)
+                    if k == "coverage_D_minus_S" and pt is not None:
+                        lo, hi = np.nanpercentile(bsr, [0.625, 99.375])
+                        r.update(lo_9875=round(float(lo), 5), hi_9875=round(float(hi), 5),
+                                 equivalent_pm3pp=bool(lo > -.03 and hi < .03))
+                    out.append(r)
+    return out
+
+
 def main():
     from i_boot import Joint, add_bh, row
     from jkl_common import wcsv
     os.makedirs(RES, exist_ok=True)
+    wr = writer_rows()
+    if wr:
+        add_bh(wr)
+        wcsv(f"{RES}/writer_accounting.csv", wr)
     rows_out = []
     cfg = {"dory": (1, 4), "ouro": (1, 4)}
     for m, (S, D) in cfg.items():
