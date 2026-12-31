@@ -112,6 +112,10 @@ class Eng:
 
 
 def repeat_cache(cache, B):
+    if type(cache).__module__.startswith("transformers_modules"):
+        # Ouro's official cache: m7_run.repeat_cache returns an object with inconsistent per-layer batch sizes
+        # (run 05:51 failed in modeling_ouro update); the callers fall back to a B-row prefill
+        raise TypeError("ouro official cache: no repeat")
     from m7_run import repeat_cache as rc
     return rc(cache, B)
 

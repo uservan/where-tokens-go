@@ -122,7 +122,7 @@
     "h200",
     "h100"
    ],
-   "prio": 1,
+   "prio": 2,
    "after": [],
    "scope": "Phase N1 lane B: Ouro depth 4 official-forward writer traces + prefix selection",
    "cmd": "bash script/run_hf_ouro.sh {gpu} n1_gen_ouro_p4 'n1_ouro_gen.py --depth 4 --limit 8' 'n1_ouro_gen.py --depth 4'"
@@ -286,7 +286,8 @@
     "n1_srv_tml_p1"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 1: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'",
+   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
   },
   {
    "tag": "n1_nat_tml_p3",
@@ -300,7 +301,8 @@
     "n1_srv_tml_p3"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 3: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'",
+   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
   },
   {
    "tag": "n1_nat_tml_p5",
@@ -314,7 +316,8 @@
     "n1_srv_tml_p5"
    ],
    "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 5: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
-   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'"
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'",
+   "hold": "paused so the Dory/Ouro gates (which N3-N5 wait on) get the 2 n1 GPUs first; resumes by key"
   },
   {
    "tag": "n1_trace_tml_p1_bf16",
