@@ -1,6 +1,6 @@
 # Phase M | Which recurrent updates change the cost of solving a problem?
 
-Generated 2026-12-31 03:25 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
+Generated 2026-12-31 03:26 EST by src/m_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv)). Plan: docs/phase-m-representation-dynamics.md. Historical (J-L / I) items are exploratory; only the fresh M7 synthetic blind block is confirmatory.
 
 Lanes: 35 completed, 1 held.
 
@@ -194,6 +194,7 @@ Tables and figures: [branch_swap_dory.csv](m6/branch_swap_dory.csv) (184 rows), 
 - [effects.csv](m7/effects.csv) (3602 rows)
 - [primary_rows.csv](m7/primary_rows.csv) (4 rows)
 - [selection.csv](m7/selection.csv) (76 rows)
+- [m7_contrasts.png](m7/m7_contrasts.png)
 
 ## Verdicts per prediction
 
