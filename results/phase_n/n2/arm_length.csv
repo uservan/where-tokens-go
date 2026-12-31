@@ -1,4 +1,10 @@
 model,split,arm,n,mean_len_mismatch,median,frac_nonzero
+tml,blind,mask,260,0.14,0.0,0.046
+tml,blind,shuffle,260,-0.02,0.0,0.015
+tml,blind,replay,260,0.14,0.0,0.046
+tml,dev,mask,52,0.15,0.0,0.077
+tml,dev,shuffle,52,0.0,0.0,0.0
+tml,dev,replay,52,0.08,0.0,0.077
 dory,blind,mask,896,9.84,6.5,0.991
 dory,blind,shuffle,896,-0.02,0.0,0.018
 dory,blind,replay,896,9.61,6.0,0.991

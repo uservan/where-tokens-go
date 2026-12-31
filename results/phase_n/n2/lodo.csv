@@ -1,5 +1,13 @@
 model,split,cut,arm,budget,contrast,left_out,n,estimate,lo,hi,p,n_by_dataset,q_bh
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,495,0.02012,9e-05,0.04133,0.05589,arc:88;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84,0.05589
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,general,572,0.04677,0.0253,0.06804,0.0001,arc:88;asdiv:76;logiqa1:76;logiqa2:82;obqa:87;sciq:84;svamp:79,0.0004
+tml,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,495,0.05502,0.02682,0.08346,0.0002,arc:88;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84,0.0008
+tml,blind,512,clean,1024,writer_D_minus_S_p_correct,general,572,0.02726,0.00496,0.04963,0.0175,arc:88;asdiv:76;logiqa1:76;logiqa2:82;obqa:87;sciq:84;svamp:79,0.021
+tml,blind,512,clean,1024,writer_D_minus_S_p_correct,logic,492,0.01803,-0.00314,0.03965,0.10429,arc:88;asdiv:76;mmlupro:78;obqa:87;sciq:84;svamp:79,0.10429
+tml,blind,512,clean,1024,writer_D_minus_S_p_correct,science,391,0.05198,0.02314,0.08063,0.0005,asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;svamp:79,0.0014
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,495,0.02012,9e-05,0.04133,0.05589,arc:88;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84,0.06097
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,general,572,0.04677,0.0253,0.06804,0.0001,arc:88;asdiv:76;logiqa1:76;logiqa2:82;obqa:87;sciq:84;svamp:79,0.0008
 dory,blind,512,clean,1024,writer_D_minus_S_p_correct,logic,492,0.04942,0.0224,0.07634,0.0007,arc:88;asdiv:76;mmlupro:78;obqa:87;sciq:84;svamp:79,0.0014
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,science,391,0.03041,0.00557,0.05512,0.0164,asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;svamp:79,0.02187
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,science,391,0.03041,0.00557,0.05512,0.0164,asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;svamp:79,0.021
+ouro,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,47,0.19206,0.08131,0.31048,0.0013,arc:10;logiqa1:7;logiqa2:7;mmlupro:9;obqa:6;sciq:8,0.00223
+ouro,blind,512,clean,1024,writer_D_minus_S_p_correct,general,56,0.21521,0.1087,0.32729,0.0002,arc:10;asdiv:9;logiqa1:7;logiqa2:7;obqa:6;sciq:8;svamp:9,0.0008
+ouro,blind,512,clean,1024,writer_D_minus_S_p_correct,logic,51,0.16296,0.05602,0.27848,0.0043,arc:10;asdiv:9;mmlupro:9;obqa:6;sciq:8;svamp:9,0.00645
+ouro,blind,512,clean,1024,writer_D_minus_S_p_correct,science,41,0.18651,0.09392,0.29433,0.0007,asdiv:9;logiqa1:7;logiqa2:7;mmlupro:9;svamp:9,0.0014

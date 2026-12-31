@@ -1,7 +1,7 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
 N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,767,17.01879,2.59819,31.16314,0.0181,available,dory_fp32_hf_packed
 N5-dory-rollback32-minus-native,dory,rollback32_minus_native,fp_suffix_tokens@2048,767,15.23284,0.90158,29.28154,0.0354,available,dory_fp32_hf_packed
-N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,295,9.02887,-21.80507,39.73397,0.56584,interim (blind core lanes running),ouro_fp32_hf_packed_static
-N5-ouro-rollback32-minus-native,ouro,rollback32_minus_native,fp_suffix_tokens@2048,295,21.25688,-12.80818,57.55097,0.23068,interim (blind core lanes running),ouro_fp32_hf_packed_static
+N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,309,9.89148,-20.93545,40.64202,0.52785,interim (blind core lanes running),ouro_fp32_hf_packed_static
+N5-ouro-rollback32-minus-native,ouro,rollback32_minus_native,fp_suffix_tokens@2048,309,17.80668,-16.11963,51.42653,0.30377,interim (blind core lanes running),ouro_fp32_hf_packed_static
 N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),TML HF (not validated)
 N5-tml-rollback32-minus-native,tml,rollback32_minus_native,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),TML HF (not validated)

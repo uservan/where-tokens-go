@@ -23,4 +23,5 @@ ouro,ouro_fp32_hf_packed_static,4,n5_packed_vs_unpacked_max_abs_logit,0.00087022
 ouro,ouro_fp32_hf_packed_static,4,n5_oneshot_vs_chunked_max_abs_logit,1.4066696166992188e-05,info,,results/phase_n/n5/det_ouro.json
 ouro,ouro_fp32_hf_packed_static,4,n5_median_rollback_abs_logit_window,5.118746399879456,info,,results/phase_n/n5/det_ouro.json
 ouro,ouro_fp32_hf_packed_static,4,n5_repeat_native_equal_rate_128,1.0,info,,results/phase_n/n5/det_ouro.json
-ouro,ouro_fp32_hf_packed_static,4,n5_batched_vs_b1,pending,,,lane n5_bgate_ouro
+ouro,ouro_fp32_hf_packed_static,4,"n5_batched_vs_b1_laneB_rule (top1 1.0, max|dlogp|<=1e-2)",0/350 rows fail; worst 0.000589,0 rows fail,True,results/phase_n/n5/det_ouro_bgate.json
+ouro,ouro_fp32_hf_packed_static,4,n5_batched_vs_b1_decision_rule (info),"top1 1.00000, sampled 1.00000, max JS 2.00e-11","edit rows: mean top-1 agreement >= .999, mean sampled-token agreement (same generator state) >= .999, max full-vocabulary JS <= 1e-5 (prespecified 2026-12-31 07:00 before this gate ran)",,results/phase_n/n5/det_ouro_bgate.json
