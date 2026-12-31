@@ -13,4 +13,4 @@ exec singularity exec --nv -B /scratch -B /home/wxy320 /scratch/pioneer/jobs/wxy
   bash -c 'export LD_LIBRARY_PATH=/usr/local/cuda/compat:$LD_LIBRARY_PATH; exec python3 -m sglang.launch_server "$@"' _ \
   --model-path thinkingmachines/TML-d24-varloop-research \
   --inkling2-loop-num-passes $PASSES --reasoning-parser inkling --host 127.0.0.1 --port $PORT \
-  --mem-fraction-static $MEM --random-seed 42 --disable-cuda-graph --disable-radix-cache --forward-hooks "$HOOKS"
+  --mem-fraction-static $MEM --random-seed 42 --disable-decode-cuda-graph --disable-prefill-cuda-graph --disable-radix-cache --forward-hooks "$HOOKS"

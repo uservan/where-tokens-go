@@ -17,7 +17,8 @@ case $M in
   tml) bash script/sglang_tml_server.sh $GPU $P $PORT 0.8 > $SLOG 2>&1 & B=sglang; READY="fired up";;
   tmlhook) bash script/sglang_tml_server_n1.sh $GPU $P $PORT 0.8 $PWD/outputs/phase_n/n1/sgl/$TAG > $SLOG 2>&1 & B=sglang; READY="fired up"; M=tml;;
 esac
-until grep -qE "$READY|Traceback|RuntimeError" $SLOG; do sleep 15; done
+SPID=$!
+until grep -qE "$READY|Traceback|RuntimeError|error:" $SLOG || ! kill -0 $SPID 2>/dev/null; do sleep 15; done
 grep -q "$READY" $SLOG || { echo "[i] $TAG server failed $H $(date)" >> $MAIN; kill $MON; exit 1; }
 echo "[i] $TAG server up $H gpu$GPU port $PORT $(date)" >> $MAIN
 NFAIL=0
