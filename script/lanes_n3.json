@@ -1,0 +1,24 @@
+{
+ "lanes": [
+  {
+   "tag": "n3_canon_dory",
+   "ngpu": 1,
+   "group": "n3",
+   "types": ["h200", "h100"],
+   "prio": 2,
+   "after": [],
+   "scope": "Phase N3 lane D: Dory fp32 canonical-prefix state readout (25 bases per cell x 2 worlds, depths 1 and 4): branch-cache gate, 4-text pilot, full run",
+   "cmd": "bash script/run_hf.sh {gpu} n3_canon_dory 'n3_run.py --model dory --task gate --depths 1,4' 'n3_run.py --model dory --task run --depths 1,4 --limit 4' 'n3_run.py --model dory --task run --depths 1,4'"
+  },
+  {
+   "tag": "n3_canon_ouro",
+   "ngpu": 1,
+   "group": "n3",
+   "types": ["h200", "h100"],
+   "prio": 3,
+   "after": [],
+   "scope": "Phase N3 lane D: Ouro fp32 (envs/ouro) canonical-prefix state readout, depths 1 and 4",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n3_canon_ouro 'n3_run.py --model ouro --task gate --depths 1,4' 'n3_run.py --model ouro --task run --depths 1,4 --limit 4' 'n3_run.py --model ouro --task run --depths 1,4'"
+  }
+ ]
+}

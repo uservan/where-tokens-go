@@ -163,10 +163,13 @@ class Model:
 # --------------------------------------------------------------------------------------------- decomposition
 def _basis(rows):
     """rows [n, K, d] -> (Vh [n, K, d], mask [n, K]) orthonormal basis of the centred row space, numerical rank."""
-    c = rows - rows.mean(1, keepdim=True)
-    _, S, Vh = torch.linalg.svd(c, full_matrices=False)
+    c = (rows - rows.mean(1, keepdim=True)).double()
+    ev, U = torch.linalg.eigh(c @ c.transpose(1, 2))  # Gram eigendecomposition (fp64), ascending
+    S = ev.clamp_min(0).sqrt()
     tol = S.amax(1, keepdim=True) * 1e-6 * max(rows.shape[1], rows.shape[2])
-    return Vh, (S > tol)
+    msk = S > tol
+    Vh = (U.transpose(1, 2) @ c) / torch.where(msk, S, torch.ones_like(S))[..., None]
+    return Vh.float() * msk[..., None], msk
 
 
 def decompose(M, hX, hY, lpX, lpY, ids_by_type, gen):
@@ -195,7 +198,7 @@ def decompose(M, hX, hY, lpX, lpY, ids_by_type, gen):
         for K in KS:
             if typ == "rand":
                 r = rank_top[K]
-                G = torch.randn(n, d, K, generator=gen, device="cpu").to(dz.device)
+                G = torch.randn(n, d, K, generator=gen, device=gen.device).to(dz.device)
                 Q, _ = torch.linalg.qr(G)  # [n, d, min(d, K)]
                 msk = torch.arange(Q.shape[2], device=dz.device)[None] < r[:, None]
                 coef = torch.einsum("ndk,nd->nk", Q, dz) * msk
@@ -302,7 +305,10 @@ def score_text(M, row, vocab, pool, gen):
     dev = M.Weff.device
     jx = torch.as_tensor(pos, device=dev)
     jp = jx - 1
+    t0 = time.time()
     st = states_for(M, row)
+    torch.cuda.synchronize()
+    t_fwd = time.time() - t0
     Kx = max(KS)
     freq_rank = vocab["freq_rank"]
     by_rank = vocab["by_rank"]
@@ -315,7 +321,7 @@ def score_text(M, row, vocab, pool, gen):
         topX = lpX.topk(Kx, dim=1).indices
         fr = freq_rank[topX]
         alt = (fr + Kx + 1).clamp(max=len(by_rank) - 1)
-        lab = torch.randint(0, M.V, (n, Kx), generator=gen, device="cpu").to(dev)
+        lab = torch.randint(0, M.V, (n, Kx), generator=gen, device=gen.device).to(dev)
         entX = (-(lpX.exp() * lpX).nan_to_num().sum(1)).cpu().numpy()
         don = pool.donor(row["qid"], name, entX)
         ids = dict(top=topX, freq=by_rank[alt], lab=lab, fixed=fixed[None, :Kx].expand(n, Kx),
@@ -326,6 +332,7 @@ def score_text(M, row, vocab, pool, gen):
             res[f"{name}|{k}"] = v
         keep[name] = (entX, topX.cpu().numpy())
     pool.add(row["qid"], keep)
+    res["_t_fwd"] = np.asarray([t_fwd])
     return res
 
 
@@ -434,13 +441,13 @@ def run(M, a):
     pool = EntPool()
     t0, nd = time.time(), 0
     for r in rows:
-        key = sha([CFGN, "n4", M.m, MODELS[M.m].get("rev", MODELS[M.m]["repo"]), r["pid"], len(r["sites"])])
+        key = sha([CFGN, "n4", "v2", M.m, MODELS[M.m].get("rev", MODELS[M.m]["repo"]), r["pid"], len(r["sites"])])
         f = f"{od}/{r['pid']}.npz"
         if key in done and os.path.exists(f):  # rebuild the entropy pool from the stored shallow top-K
             z = np.load(f)
-            pool.add(r["qid"], {k[:-len("|keep_ent")]: (z[k], z[k[:-4] + "top"]) for k in z.files if k.endswith("|keep_ent")})
+            pool.add(r["qid"], {k[:-len("|keep_ent")]: (z[k], z[k[:-3] + "top"]) for k in z.files if k.endswith("|keep_ent")})
             continue
-        gen = torch.Generator().manual_seed(int(sha(["n4_gen", r["pid"], M.m]), 16) % (2 ** 62))
+        gen = torch.Generator(device="cuda").manual_seed(int(sha(["n4_gen", r["pid"], M.m]), 16) % (2 ** 62))
         t1 = time.time()
         res = score_text(M, r, vocab, pool, gen)
         if res is None:
@@ -452,7 +459,8 @@ def run(M, a):
         np.savez(f + ".tmp.npz", **res)
         os.replace(f + ".tmp.npz", f)
         append(idx, dict(key=key, pid=r["pid"], qid=r["qid"], model=M.m, n_sites=len(r["models"][M.m]["pos"]),
-                         n_tok=r["models"][M.m]["n_tok"], sec=round(time.time() - t1, 2)))
+                         n_tok=r["models"][M.m]["n_tok"], sec=round(time.time() - t1, 2),
+                         sec_fwd=round(float(res["_t_fwd"][0]), 2)))
         nd += 1
         if nd % 10 == 0:
             print(f"[n4 {M.m}] {nd} texts {(time.time() - t0) / 60:.1f} min", flush=True)
