@@ -58,7 +58,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_det_dory"
    ],
@@ -73,7 +73,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_det_ouro"
    ],
@@ -115,7 +115,7 @@
    "types": [
     "h200"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_prefix_dory"
    ],
@@ -129,7 +129,7 @@
    "types": [
     "h200"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_prefix_ouro"
    ],
@@ -143,7 +143,7 @@
    "types": [
     "h200"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_prefix_dory"
    ],
@@ -157,7 +157,7 @@
    "types": [
     "h200"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [
     "n5_prefix_ouro"
    ],
