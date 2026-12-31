@@ -164,7 +164,9 @@ class Model:
 def _basis(rows):
     """rows [n, K, d] -> (Vh [n, K, d], mask [n, K]) orthonormal basis of the centred row space, numerical rank."""
     c = (rows - rows.mean(1, keepdim=True)).double()
-    ev, U = torch.linalg.eigh(c @ c.transpose(1, 2))  # Gram eigendecomposition (fp64), ascending
+    # Gram eigendecomposition (fp64, ascending) on the CPU: batched cusolver syevd failed (INTERNAL_ERROR) on H200
+    ev, U = torch.linalg.eigh((c @ c.transpose(1, 2)).cpu())
+    ev, U = ev.to(c.device), U.to(c.device)
     S = ev.clamp_min(0).sqrt()
     tol = S.amax(1, keepdim=True) * 1e-6 * max(rows.shape[1], rows.shape[2])
     msk = S > tol
