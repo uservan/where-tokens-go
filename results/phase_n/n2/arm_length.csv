@@ -1,0 +1,7 @@
+model,split,arm,n,mean_len_mismatch,median,frac_nonzero
+dory,blind,mask,896,9.84,6.5,0.991
+dory,blind,shuffle,896,-0.02,0.0,0.018
+dory,blind,replay,896,9.61,6.0,0.991
+dory,dev,mask,152,9.87,7.0,0.974
+dory,dev,shuffle,152,-0.03,0.0,0.026
+dory,dev,replay,152,8.68,7.0,0.974

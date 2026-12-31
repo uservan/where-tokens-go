@@ -1,7 +1,7 @@
 model,split,cut,arm,budget,component,n_in_component,n,estimate,lo,hi,p,n_by_dataset,q_bh
-dory,blind,512,clean,1024,both_finished,47,424,0.0,0.0,0.0,1.0,arc:60;asdiv:54;logiqa1:43;logiqa2:51;mmlupro:50;obqa:55;sciq:60;svamp:51,1.0
-dory,blind,512,clean,1024,one_finished,36,424,0.00861,0.00116,0.01924,0.05249,arc:60;asdiv:54;logiqa1:43;logiqa2:51;mmlupro:50;obqa:55;sciq:60;svamp:51,0.10498
-dory,blind,512,clean,1024,both_live,341,424,0.03367,0.00944,0.05961,0.0088,arc:60;asdiv:54;logiqa1:43;logiqa2:51;mmlupro:50;obqa:55;sciq:60;svamp:51,0.0528
-dory,dev,512,clean,1024,both_finished,13,96,0.0,0.0,0.0,1.0,arc:7;asdiv:18;logiqa1:14;logiqa2:8;mmlupro:11;obqa:10;sciq:12;svamp:16,1.0
-dory,dev,512,clean,1024,one_finished,10,96,0.00412,-0.00347,0.01367,0.31107,arc:7;asdiv:18;logiqa1:14;logiqa2:8;mmlupro:11;obqa:10;sciq:12;svamp:16,0.46661
-dory,dev,512,clean,1024,both_live,73,96,0.04529,0.00109,0.09211,0.05149,arc:7;asdiv:18;logiqa1:14;logiqa2:8;mmlupro:11;obqa:10;sciq:12;svamp:16,0.10498
+dory,blind,512,clean,1024,both_finished,47,650,0.0,0.0,0.0,1.0,arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79,1.0
+dory,blind,512,clean,1024,one_finished,47,650,0.00344,-0.00566,0.01221,0.42926,arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79,0.64389
+dory,blind,512,clean,1024,both_live,556,650,0.03325,0.01458,0.05192,0.0008,arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79,0.0048
+dory,dev,512,clean,1024,both_finished,13,150,0.0,0.0,0.0,1.0,arc:12;asdiv:24;logiqa1:24;logiqa2:18;mmlupro:22;obqa:13;sciq:16;svamp:21,1.0
+dory,dev,512,clean,1024,one_finished,16,150,0.00713,-0.00707,0.02499,0.38056,arc:12;asdiv:24;logiqa1:24;logiqa2:18;mmlupro:22;obqa:13;sciq:16;svamp:21,0.64389
+dory,dev,512,clean,1024,both_live,121,150,0.04271,0.00988,0.07735,0.0136,arc:12;asdiv:24;logiqa1:24;logiqa2:18;mmlupro:22;obqa:13;sciq:16;svamp:21,0.0408

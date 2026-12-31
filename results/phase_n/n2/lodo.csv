@@ -1,5 +1,5 @@
 model,split,cut,arm,budget,contrast,left_out,n,estimate,lo,hi,p,n_by_dataset,q_bh
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,319,0.03045,0.00522,0.05867,0.0263,arc:60;logiqa1:43;logiqa2:51;mmlupro:50;obqa:55;sciq:60,0.0344
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,general,374,0.04637,0.01987,0.07357,0.0005,arc:60;asdiv:54;logiqa1:43;logiqa2:51;obqa:55;sciq:60;svamp:51,0.002
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,logic,330,0.05637,0.02218,0.09294,0.0014,arc:60;asdiv:54;mmlupro:50;obqa:55;sciq:60;svamp:51,0.0028
-dory,blind,512,clean,1024,writer_D_minus_S_p_correct,science,249,0.03592,0.00373,0.0699,0.0344,asdiv:54;logiqa1:43;logiqa2:51;mmlupro:50;svamp:51,0.0344
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,arithmetic,495,0.02012,9e-05,0.04133,0.05589,arc:88;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84,0.05589
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,general,572,0.04677,0.0253,0.06804,0.0001,arc:88;asdiv:76;logiqa1:76;logiqa2:82;obqa:87;sciq:84;svamp:79,0.0004
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,logic,492,0.04942,0.0224,0.07634,0.0007,arc:88;asdiv:76;mmlupro:78;obqa:87;sciq:84;svamp:79,0.0014
+dory,blind,512,clean,1024,writer_D_minus_S_p_correct,science,391,0.03041,0.00557,0.05512,0.0164,asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;svamp:79,0.02187
