@@ -1,4 +1,4 @@
-# Phases J-L report — 2026-12-31 05:25 EST
+# Phases J-L report — 2026-12-31 09:45 EST
 
 Question: do extra loops reduce the explicit cost of reaching a correct answer? Plan: [docs/phase-jkl-experiments.md](../../docs/phase-jkl-experiments.md); preregistration: [manifest/PREREG.md](manifest/PREREG.md); status: [STATUS.md](STATUS.md); deviations: [deviations.md](deviations.md).
 
