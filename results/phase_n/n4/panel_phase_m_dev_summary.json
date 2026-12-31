@@ -1,0 +1,43 @@
+{
+ "source": "phase_m_dev",
+ "n_items": 88,
+ "cells": {
+  "natural|arlsat": 10,
+  "natural|bbh_ld": 10,
+  "natural|logiqa": 10,
+  "natural|reclor": 10,
+  "synthetic|bool_12": 3,
+  "synthetic|bool_16": 3,
+  "synthetic|bool_4": 3,
+  "synthetic|bool_8": 3,
+  "synthetic|modaff_12": 3,
+  "synthetic|modaff_16": 3,
+  "synthetic|modaff_4": 3,
+  "synthetic|modaff_8": 3,
+  "synthetic|pointer_12": 3,
+  "synthetic|pointer_16": 3,
+  "synthetic|pointer_4": 3,
+  "synthetic|pointer_8": 3,
+  "synthetic|swap_12": 3,
+  "synthetic|swap_16": 3,
+  "synthetic|swap_4": 3,
+  "synthetic|swap_8": 3
+ },
+ "boundary_exclusions": {
+  "all|candidates": 45753,
+  "all|common": 45665,
+  "dory|boundary_without_token_start": 88,
+  "olmo2|boundary_without_token_start": 88,
+  "ouro|boundary_without_token_start": 88,
+  "phi4m|boundary_without_token_start": 88,
+  "qwen3|boundary_without_token_start": 88
+ },
+ "models": {
+  "dory": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "ouro": "ByteDance/Ouro-2.6B-Thinking",
+  "qwen3": "Qwen/Qwen3-4B",
+  "olmo2": "allenai/OLMo-2-1124-7B-Instruct",
+  "phi4m": "microsoft/Phi-4-mini-instruct"
+ },
+ "n_sites": 2816
+}
