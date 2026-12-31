@@ -147,6 +147,19 @@ def det_rows(m):
             ("n5_repeat_native_equal_rate_128", d["repeat_native_equal_rate"])]
     rows += [dict(model=m, variant=rt, depth=d["D"], metric=k, value=v, threshold="info", passes="", source=src)
              for k, v in info]
+    bp = f"{RES5}/det_{m}_bgate.json"
+    if os.path.exists(bp):
+        b = json.load(open(bp))
+        bs = f"results/phase_n/n5/det_{m}_bgate.json"
+        rows += [dict(model=m, variant=rt, depth=d["D"], metric="n5_batched_vs_b1_laneB_rule (top1 1.0, max|dlogp|<=1e-2)",
+                      value=f"{b['n_rows_fail_laneB']}/{b['n_rows']} rows fail; worst {b['worst_max_abs_dlogp']:.3g}",
+                      threshold="0 rows fail", passes=b["laneB_batch_rule_pass"], source=bs),
+                 dict(model=m, variant=rt, depth=d["D"], metric="n5_batched_vs_b1_decision_rule (info)",
+                      value=f"top1 {b['mean_top1']:.5f}, sampled {b['mean_sample_agree']:.5f}, max JS {b['worst_max_js']:.2e}",
+                      threshold=b["n5_rule"], passes="", source=bs)]
+    else:
+        rows.append(dict(model=m, variant=rt, depth=d["D"], metric="n5_batched_vs_b1", value="pending", threshold="",
+                         passes="", source="lane n5_bgate_" + m))
     return rows
 
 

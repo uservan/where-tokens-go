@@ -191,6 +191,35 @@
    ],
    "cmd": "bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'",
    "note": "blind; manifest results/phase_n/manifest/n5_manifest_dory.json committed 2026-12-31"
+  },
+  {
+   "tag": "n5_bgate_dory",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [
+    "n5_prefix_dory"
+   ],
+   "cmd": "bash script/run_hf.sh {gpu} n5_bgate_dory 'n5_run.py --model dory --task bgate --limit 100'",
+   "note": "batched (packed) edit rows vs B=1 on 100 Phase N dev prefixes (lane B: Dory D=4 validated B=1 only)"
+  },
+  {
+   "tag": "n5_bgate_ouro",
+   "ngpu": 1,
+   "group": "n5",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n5_prefix_ouro"
+   ],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_bgate_ouro 'n5_run.py --model ouro --task bgate --limit 50'",
+   "note": "batched (static-cache, 8-row) edit rows vs B=1 on 50 Phase N dev prefixes"
   }
  ]
 }

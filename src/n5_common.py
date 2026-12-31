@@ -24,7 +24,7 @@ ROW_SEEDS = (14102, 14103)      # Phase N reader seeds = the two suffix seeds (c
 CAPS = (512, 1024, 2048)
 NAT_PER_SET = 40
 MODELS = ("dory", "ouro", "tml")
-VALIDATED = {"dory": "dory_fp32_hf", "ouro": "ouro_fp32_hf"}   # Phase M validated fp32 HF paths (until n1_backends)
+VALIDATED = {"dory": "dory_fp32_hf_packed", "ouro": "ouro_fp32_hf_packed_static"}  # N5 runtime strings (validation variant)
 
 
 def sha(x):

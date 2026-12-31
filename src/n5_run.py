@@ -463,10 +463,82 @@ def run_det(E, R, a):
     return 0 if gate else 3
 
 
+def run_bgate(E, R, a):
+    """batched-edit equivalence on Phase N dev prefixes (no outcomes): each edit row of the production pack layout
+    (4 items x [native, identity, rollback32, random32] x 2 seeds, packed) vs the same row alone at B=1 (unpacked
+    repeated cache = one sequence per forward), teacher forced on the item's own native text for 48 steps.
+    Per row: top-1 agreement, max full-vocabulary |dlog p| (lane B's batch criterion: top-1 1.0 and <= 1e-2), JS, and
+    agreement of the token the production sampler would draw (same generator state per step) -> det_<m>_bgate.json"""
+    import n5_engine as NE
+    m, tok = E.m, R.tok
+    X = build_prefixes(m, tok, "n", "auto", E)
+    dev = sorted([x for x in X.values() if x["eligible"] and x["split"] == "dev"], key=lambda x: h256("n5_bgate", x["qid"]))
+    dev = dev[:a.limit or 100]
+    ipp = 4 if m != "ouro" else 1
+    nT = 48
+    res = []
+    for p0 in range(0, len(dev), ipp):
+        pack = dev[p0:p0 + ipp]
+        units, texts = [], []
+        for x in pack:
+            ids = x["prompt_ids"] + x["gen_ids"]
+            c1 = E.prefill(ids[:-1])
+            base = E.run([dict(cache1=c1, last=ids[-1], rows=[dict(kind="native", seed=0, sites=frozenset())],
+                               gens=[torch.Generator().manual_seed(gen_seed("n5bg", m, x["qid"]))])], nT, prune=False,
+                         packed=(m == "ouro"))[0][0]["seq"]
+            eos = E_EOS(tok, m)
+            text = [t for t in base if t not in eos][:nT]
+            text += [text[-1]] * (nT - len(text))
+            rows, gens = make_rows(E, x, "core", "blind")
+            units.append(dict(cache1=c1, last=ids[-1], rows=rows, gens=gens, force={j: text for j in range(len(rows))}))
+            texts.append(text)
+        LP = {}
+        E.run(units, nT, prune=False, packed=True, track=lambda t, act, lg: LP.__setitem__(t, lg.double().cpu()))
+        b0 = 0
+        for x, u in zip(pack, units):
+            for j, rw in enumerate(u["rows"]):
+                if rw["arm"] == "native" and rw["seed"] != ROW_SEEDS[0]:
+                    b0 += 1
+                    continue
+                L1 = {}
+                g1 = [torch.Generator().manual_seed(1)]
+                E.run([dict(cache1=u["cache1"], last=u["last"], rows=[dict(rw, kind=rw["kind"])], gens=g1,
+                            force={0: u["force"][j]})], nT, prune=False, packed=(m == "ouro"),
+                      track=lambda t, act, lg, L1=L1: L1.__setitem__(t, lg.double().cpu()))
+                lp_p = torch.stack([torch.log_softmax(LP[t][b0], -1) for t in range(nT)])  # b0 = global row index
+                lp_1 = torch.stack([torch.log_softmax(L1[t][0], -1) for t in range(nT)])
+                d = (lp_p - lp_1).abs()
+                gA = [torch.Generator().manual_seed(gen_seed("n5bgs", x["qid"], t)) for t in range(nT)]
+                gB = [torch.Generator().manual_seed(gen_seed("n5bgs", x["qid"], t)) for t in range(nT)]
+                sa = [top_p_sample(lp_p[t:t + 1].float() * 0.6, [gA[t]])[0] for t in range(nT)]
+                sb = [top_p_sample(lp_1[t:t + 1].float() * 0.6, [gB[t]])[0] for t in range(nT)]
+                res.append(dict(qid_hash=h256(x["qid"])[:8], arm=rw["arm"], seed=rw["seed"],
+                                top1_agree=float((lp_p.argmax(-1) == lp_1.argmax(-1)).double().mean()),
+                                max_abs_dlogp=float(d.max()), median_abs_dlogp_top1=float(d.gather(1, lp_1.argmax(-1, keepdim=True)).median()),
+                                max_js=float(NE.js_rows(lp_p, lp_1).max()),
+                                sample_agree=float(np.mean([u_ == v_ for u_, v_ in zip(sa, sb)]))))
+                b0 += 1
+        print(f"[n5 bgate {m}] {min(p0 + ipp, len(dev))}/{len(dev)} max_dlogp so far {max(r['max_abs_dlogp'] for r in res):.2e}", flush=True)
+        torch.cuda.empty_cache()
+    ed = [r for r in res if r["arm"] != "native"]
+    laneB = all(r["top1_agree"] == 1.0 and r["max_abs_dlogp"] <= 1e-2 for r in res)
+    n5rule = (np.mean([r["top1_agree"] for r in ed]) >= .999 and np.mean([r["sample_agree"] for r in ed]) >= .999
+              and max(r["max_js"] for r in ed) <= 1e-5)
+    out = dict(model=m, n_prefixes=len(dev), n_rows=len(res), laneB_batch_rule_pass=bool(laneB), n5_decision_rule_pass=bool(n5rule),
+               n5_rule="edit rows: mean top-1 agreement >= .999, mean sampled-token agreement (same generator state) >= .999, "
+                       "max full-vocabulary JS <= 1e-5 (prespecified 2026-12-31 07:00 before this gate ran)",
+               worst_max_abs_dlogp=max(r["max_abs_dlogp"] for r in res), worst_max_js=max(r["max_js"] for r in res),
+               mean_top1=float(np.mean([r["top1_agree"] for r in res])), mean_sample_agree=float(np.mean([r["sample_agree"] for r in res])),
+               n_rows_fail_laneB=sum(not (r["top1_agree"] == 1.0 and r["max_abs_dlogp"] <= 1e-2) for r in res), rows=res)
+    json.dump(out, open(f"{RES5}/det_{m}_bgate.json", "w"), indent=1)
+    print(json.dumps({k: v for k, v in out.items() if k != "rows"}), flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--task", required=True, choices=["det", "prefix", "run"])
+    ap.add_argument("--task", required=True, choices=["det", "prefix", "run", "bgate"])
     ap.add_argument("--block", default="core", choices=["core", "dose", "nat", "long", "stress"])
     ap.add_argument("--split", default="dev")
     ap.add_argument("--panel", default="n", choices=["n", "m7dev"])
@@ -490,6 +562,8 @@ def main():
         X = build_prefixes(a.model, R.tok, a.panel, a.src, E)
         print(json.dumps({"n": len(X), "eligible": sum(x["eligible"] for x in X.values())}), flush=True)
         return 0
+    if a.task == "bgate":
+        return run_bgate(E, R, a)
     return run_det(E, R, a) if a.task == "det" else run_block(E, R, a)
 
 
