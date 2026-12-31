@@ -1,0 +1,291 @@
+{
+ "lanes": [
+  {
+   "tag": "n2w_dory1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase N2 lane C: dory p1 pilot + natural writers (800, cap 8192)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 n2w_dory1 'n2_gen.py --task w --set pilot' 'n2_gen.py --task w --set nat'"
+  },
+  {
+   "tag": "n2w_dory4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase N2 lane C: dory p4 pilot + natural writers (800, cap 8192)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 n2w_dory4 'n2_gen.py --task w --set pilot' 'n2_gen.py --task w --set nat'"
+  },
+  {
+   "tag": "n2c_dory1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "n2w_dory1",
+    "n2w_dory4"
+   ],
+   "scope": "Phase N2 lane C: dory reader p1: cut 512 all; 128/2048 and mask/shuffle/replay on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 n2c_dory1 'n2_gen.py --task c --cuts 512' 'n2_gen.py --task c --cuts 128,2048' 'n2_gen.py --task c --cuts 512 --arms mask,shuffle,replay'"
+  },
+  {
+   "tag": "n2c_dory4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "n2w_dory1",
+    "n2w_dory4"
+   ],
+   "scope": "Phase N2 lane C: dory reader p4: cut 512 all; 128/2048 and mask/shuffle/replay on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 n2c_dory4 'n2_gen.py --task c --cuts 512' 'n2_gen.py --task c --cuts 128,2048' 'n2_gen.py --task c --cuts 512 --arms mask,shuffle,replay'"
+  },
+  {
+   "tag": "n2m_dory2",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "Phase N2 lane C: dory mid-depth p2 natural writers on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 n2m_dory2 'n2_gen.py --task w --set nat --sub20'"
+  },
+  {
+   "tag": "n2s_dory1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_dory1"
+   ],
+   "scope": "Phase N2 lane C: dory p1 full synthetic writers (960) for state accounting",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 n2s_dory1 'n2_gen.py --task w --set syn'"
+  },
+  {
+   "tag": "n2s_dory4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_dory4"
+   ],
+   "scope": "Phase N2 lane C: dory p4 full synthetic writers (960) for state accounting",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 n2s_dory4 'n2_gen.py --task w --set syn'"
+  },
+  {
+   "tag": "n2w_tml1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase N2 lane C: tml p1 pilot + natural writers (800, cap 8192)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 n2w_tml1 'n2_gen.py --task w --set pilot' 'n2_gen.py --task w --set nat'"
+  },
+  {
+   "tag": "n2w_tml5",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase N2 lane C: tml p5 pilot + natural writers (800, cap 8192)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 n2w_tml5 'n2_gen.py --task w --set pilot' 'n2_gen.py --task w --set nat'"
+  },
+  {
+   "tag": "n2c_tml1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n2w_tml1",
+    "n2w_tml5"
+   ],
+   "scope": "Phase N2 lane C: tml reader p1: cut 512 all; 128/2048 and mask/shuffle/replay on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 n2c_tml1 'n2_gen.py --task c --cuts 512' 'n2_gen.py --task c --cuts 128,2048' 'n2_gen.py --task c --cuts 512 --arms mask,shuffle,replay'"
+  },
+  {
+   "tag": "n2c_tml5",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n2w_tml1",
+    "n2w_tml5"
+   ],
+   "scope": "Phase N2 lane C: tml reader p5: cut 512 all; 128/2048 and mask/shuffle/replay on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 n2c_tml5 'n2_gen.py --task c --cuts 512' 'n2_gen.py --task c --cuts 128,2048' 'n2_gen.py --task c --cuts 512 --arms mask,shuffle,replay'"
+  },
+  {
+   "tag": "n2m_tml3",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "Phase N2 lane C: tml mid-depth p3 natural writers on sub20",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 n2m_tml3 'n2_gen.py --task w --set nat --sub20'"
+  },
+  {
+   "tag": "n2s_tml1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_tml1"
+   ],
+   "scope": "Phase N2 lane C: tml p1 full synthetic writers (960) for state accounting",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 n2s_tml1 'n2_gen.py --task w --set syn'"
+  },
+  {
+   "tag": "n2s_tml5",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_tml5"
+   ],
+   "scope": "Phase N2 lane C: tml p5 full synthetic writers (960) for state accounting",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 n2s_tml5 'n2_gen.py --task w --set syn'"
+  },
+  {
+   "tag": "n2w_ouro1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Phase N2 lane C: ouro p1 pilot + natural writers block 1 (10 per set, round robin)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w_ouro1 'n2_ouro.py --task w --depth 1 --set pilot' 'n2_ouro.py --task w --depth 1 --set nat --per 10'"
+  },
+  {
+   "tag": "n2w_ouro4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Phase N2 lane C: ouro p4 pilot + natural writers block 1 (10 per set, round robin)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w_ouro4 'n2_ouro.py --task w --depth 4 --set pilot' 'n2_ouro.py --task w --depth 4 --set nat --per 10'"
+  },
+  {
+   "tag": "n2c_ouro1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_ouro1",
+    "n2w_ouro4"
+   ],
+   "scope": "Phase N2 lane C: ouro reader p1: cut 512 on block 1",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2c_ouro1 'n2_ouro.py --task c --depth 1 --per 10'"
+  },
+  {
+   "tag": "n2c_ouro4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "n2w_ouro1",
+    "n2w_ouro4"
+   ],
+   "scope": "Phase N2 lane C: ouro reader p4: cut 512 on block 1",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2c_ouro4 'n2_ouro.py --task c --depth 4 --per 10'"
+  },
+  {
+   "tag": "n2w2_ouro1",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "n2c_ouro1",
+    "n2c_ouro4"
+   ],
+   "scope": "Phase N2 lane C: ouro p1 block 2 writers + reader",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro1 'n2_ouro.py --task w --depth 1 --set nat --per 25' 'n2_ouro.py --task c --depth 1 --per 25'",
+   "hold": "budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check"
+  },
+  {
+   "tag": "n2w2_ouro4",
+   "ngpu": 1,
+   "group": "n2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "n2c_ouro1",
+    "n2c_ouro4"
+   ],
+   "scope": "Phase N2 lane C: ouro p4 block 2 writers + reader",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro4 'n2_ouro.py --task w --depth 4 --set nat --per 25' 'n2_ouro.py --task c --depth 4 --per 25'",
+   "hold": "budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check"
+  }
+ ]
+}

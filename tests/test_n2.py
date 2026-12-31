@@ -111,6 +111,92 @@ def numeric_equivalence_and_parsing():
     assert extract("tml", "<|end_message|><|message_model|><|content_text|>\\boxed{7}") == "7"
 
 
+# ------------------------------------------------------------------ N2 runner (mock server)
+class FakeTok:
+    def decode(self, ids, skip_special_tokens=False):
+        return "".join(chr(65 + (i % 26)) if i < 1000 else ("\n" if i == 1000 else " ") for i in ids)
+
+
+class FakeClient:
+    """Deterministic fake server: reasoning of length (seed % 900) + 40 then end id 999, then 5 answer tokens."""
+    calls = []
+
+    def __init__(self, m, backend, port):
+        self.m, self.tok, self.end_id = m, FakeTok(), 999
+
+    def prompt_ids(self, text):
+        return [len(text) % 500, 7, 8]
+
+    def enc(self, text):
+        return [1000 if ch == "\n" else (ord(ch) - 65 if ch.isalpha() else 1001) for ch in text]
+
+    def gen(self, ids, seed, max_new):
+        FakeClient.calls.append((tuple(ids[:4]), seed, max_new))
+        n = seed % 900 + 40
+        out = list(range(n))[:max_new]
+        if len(out) < max_new:
+            out = out + [999, 1, 2, 3, 4][:max_new - len(out)]
+        return ("stop" if len(out) < max_new else "length"), "x", out
+
+
+def _run_mock(argv, tmp):
+    import n2_gen as G
+    import g_gen_util
+    G.GEN = tmp
+    g_gen_util.Client = FakeClient
+    sys.argv = ["n2_gen.py", "--model", "dory", "--backend", "vllm", "--port", "1"] + argv
+    try:
+        G.main()
+    except SystemExit as e:
+        assert e.code == 0, e.code
+
+
+@test
+def runner_resume_and_design():
+    import tempfile
+    import n2_common as C
+    from jkl_common import load_jsonl
+    with tempfile.TemporaryDirectory() as tmp:
+        for P in (1, 4):
+            _run_mock(["--depth", str(P), "--task", "w", "--set", "nat", "--per", "3"], tmp)
+        w1 = load_jsonl(f"{tmp}/w_nat_dory_p1.jsonl")
+        assert len(w1) == 3 * 8 and len({r["key"] for r in w1}) == len(w1)
+        # sampler seed shared across depths for the same question (paired writers)
+        w4 = {r["qid"]: r for r in load_jsonl(f"{tmp}/w_nat_dory_p4.jsonl")}
+        assert all(w4[r["qid"]]["sampler_seed"] == r["sampler_seed"] for r in w1)
+        n0 = len(FakeClient.calls)
+        _run_mock(["--depth", "1", "--task", "w", "--set", "nat", "--per", "3"], tmp)   # resume: nothing new
+        assert len(FakeClient.calls) == n0 and len(load_jsonl(f"{tmp}/w_nat_dory_p1.jsonl")) == 24
+        for R in (1, 4):
+            _run_mock(["--depth", str(R), "--task", "c", "--per", "3"], tmp)
+        c1 = load_jsonl(f"{tmp}/c_dory_r1.jsonl")
+        live = sum(r["n_reason"] - r["n_header"] > C.MAIN_CUT for P in (1, 4) for r in load_jsonl(f"{tmp}/w_nat_dory_p{P}.jsonl"))
+        assert len(c1) == 2 * live, (len(c1), live)
+        # common random numbers across readers; prefix = prompt + first 512 reasoning ids only
+        c4 = {(r["qid"], r["writer"], r["seed"]): r for r in load_jsonl(f"{tmp}/c_dory_r4.jsonl")}
+        for r in c1:
+            assert c4[(r["qid"], r["writer"], r["seed"])]["sampler_seed"] == r["sampler_seed"]
+            assert r["n_prefix"] == 3 + C.MAIN_CUT
+        assert len({r["sampler_seed"] for r in c1}) == len(c1)
+
+
+@test
+def prefix_arms():
+    import n2_gen as G
+    tok, enc = FakeTok(), FakeClient("dory", 0, 0).enc
+    w = dict(P=4, prompt_ids=[5, 6], ids=list(range(20)) + [1000, 1000] + list(range(30)) + [999], n_reason=52)
+    ids, info = G.build_prefix("clean", w, 0, 40, enc, tok.decode, "q")
+    assert ids == [5, 6] + w["ids"][:40] and info["n_body"] == 40
+    ids, info = G.build_prefix("shuffle", w, 0, 40, enc, tok.decode, "q")
+    assert sorted(ids[2:]) == sorted(w["ids"][:40]) and info["n_steps"] >= 2
+    ids, info = G.build_prefix("replay", w, 0, 40, enc, tok.decode, "q")
+    assert ids == [5, 6] + w["ids"][:40] and info["len_mismatch"] == 0
+    import n2_common as C
+    t, n = C.mask_proposals("so the answer is (C). Option B is correct. \\boxed{12}. The answer is 7.5, A is the right choice.")
+    assert n == 5 and "C)" not in t and "12" not in t and "7.5" not in t, t
+    assert "A is the right" not in t and C.has_proposal("the answer is B") and not C.has_proposal("B seems unlikely")
+
+
 def main():
     bad = 0
     for f in TESTS:
