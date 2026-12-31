@@ -1,0 +1,566 @@
+{
+ "synthetic": {
+  "n": 960,
+  "target": 960,
+  "rejected": {
+   "shortcut_or_degenerate": 1441,
+   "no_change": 467
+  },
+  "seed_range": [
+   900001,
+   901008
+  ],
+  "by_cell": {
+   "modaff_4": 60,
+   "modaff_8": 60,
+   "modaff_12": 60,
+   "modaff_16": 60,
+   "swap_4": 60,
+   "swap_8": 60,
+   "swap_12": 60,
+   "swap_16": 60,
+   "pointer_4": 60,
+   "pointer_8": 60,
+   "pointer_12": 60,
+   "pointer_16": 60,
+   "bool_4": 60,
+   "bool_8": 60,
+   "bool_12": 60,
+   "bool_16": 60
+  },
+  "blind": 773,
+  "dev": 187,
+  "sub20": 192,
+  "gold_pos": {
+   "A": 240,
+   "B": 240,
+   "C": 240,
+   "D": 240
+  },
+  "all_states_verified": true,
+  "sha": "bf28d08ff1b10c7d",
+  "frozen_at": "2026-12-31T04:08:02-0500"
+ },
+ "natural": {
+  "sets": {
+   "logiqa2": {
+    "available": true,
+    "access": "local csitfun/LogiQA2.0 (CC BY-NC-SA 4.0)",
+    "pool": 3141,
+    "flagged": 753,
+    "flagged_by": {
+     "exact:phase_jkl": 250,
+     "exact:phase_i": 300,
+     "exact:phase_g": 78,
+     "exact:phase_m": 100,
+     "exact:phase_h": 19,
+     "near:phase_n": 2,
+     "near:phase_i": 2,
+     "near:phase_g": 2
+    },
+    "eligible": 2388,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 98,
+     "dev": 2
+    },
+    "blind": 82,
+    "dev": 18,
+    "sub20": 17,
+    "gold": {
+     "A": 20,
+     "B": 23,
+     "C": 27,
+     "D": 30
+    },
+    "domain": "logic",
+    "role": "primary"
+   },
+   "reclor": {
+    "available": true,
+    "access": "local metaeval/reclor (research use, non-commercial); test split unlabeled -> not used",
+    "pool": 500,
+    "flagged": 500,
+    "flagged_by": {
+     "exact:phase_g": 400,
+     "exact:phase_h": 100
+    },
+    "eligible": 0,
+    "target": 100,
+    "selected": 0,
+    "deficit": 100,
+    "by_source_split": {},
+    "blind": 0,
+    "dev": 0,
+    "sub20": 0,
+    "gold": {},
+    "domain": "logic",
+    "role": "primary"
+   },
+   "logiqa1": {
+    "available": true,
+    "access": "local lucasmccabe/logiqa (LogiQA English)",
+    "pool": 1302,
+    "flagged": 620,
+    "flagged_by": {
+     "exact:phase_g": 401,
+     "exact:phase_h": 200,
+     "near:phase_i": 3,
+     "near:phase_g": 3,
+     "near:phase_n": 10,
+     "shared_passage": 3
+    },
+    "eligible": 682,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 44,
+     "validation": 56
+    },
+    "blind": 76,
+    "dev": 24,
+    "sub20": 18,
+    "gold": {
+     "A": 14,
+     "B": 28,
+     "C": 26,
+     "D": 32
+    },
+    "domain": "logic",
+    "role": "fallback"
+   },
+   "arc": {
+    "available": true,
+    "access": "local allenai/ai2_arc ARC-Challenge (CC BY-SA 4.0)",
+    "pool": 1471,
+    "flagged": 406,
+    "flagged_by": {
+     "exact:phase_g": 402,
+     "near:phase_i": 1,
+     "near:phase_g": 1,
+     "exact:phase_n": 2
+    },
+    "eligible": 1065,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 100
+    },
+    "blind": 88,
+    "dev": 12,
+    "sub20": 17,
+    "gold": {
+     "A": 19,
+     "B": 36,
+     "C": 19,
+     "D": 26
+    },
+    "domain": "science",
+    "role": "primary"
+   },
+   "obqa": {
+    "available": true,
+    "access": "local allenai/openbookqa main (Apache-2.0)",
+    "pool": 1000,
+    "flagged": 404,
+    "flagged_by": {
+     "exact:phase_g": 402,
+     "exact:phase_n": 2
+    },
+    "eligible": 596,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 98,
+     "validation": 2
+    },
+    "blind": 87,
+    "dev": 13,
+    "sub20": 26,
+    "gold": {
+     "A": 28,
+     "B": 24,
+     "C": 30,
+     "D": 18
+    },
+    "domain": "science",
+    "role": "primary"
+   },
+   "gpqa": {
+    "available": true,
+    "access": "local Idavidrein/gpqa diamond only (gated; main/extended not local, no new access requests)",
+    "pool": 198,
+    "flagged": 198,
+    "flagged_by": {
+     "exact:phase_i": 198
+    },
+    "eligible": 0,
+    "target": 100,
+    "selected": 0,
+    "deficit": 100,
+    "by_source_split": {},
+    "blind": 0,
+    "dev": 0,
+    "sub20": 0,
+    "gold": {},
+    "domain": "science",
+    "role": "primary"
+   },
+   "sciq": {
+    "available": true,
+    "access": "downloaded allenai/sciq (public, ungated, CC BY-NC 3.0); support passage not shown",
+    "pool": 2000,
+    "flagged": 1,
+    "flagged_by": {
+     "near:phase_n": 1
+    },
+    "eligible": 1999,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 100
+    },
+    "blind": 84,
+    "dev": 16,
+    "sub20": 23,
+    "gold": {
+     "A": 25,
+     "B": 25,
+     "C": 25,
+     "D": 25
+    },
+    "domain": "science",
+    "role": "fallback"
+   },
+   "gsm8k": {
+    "available": true,
+    "access": "local openai/gsm8k main (MIT)",
+    "pool": 1319,
+    "flagged": 1319,
+    "flagged_by": {
+     "exact:prior_qid": 1119,
+     "exact:phase_i": 200
+    },
+    "eligible": 0,
+    "target": 100,
+    "selected": 0,
+    "deficit": 100,
+    "by_source_split": {},
+    "blind": 0,
+    "dev": 0,
+    "sub20": 0,
+    "gold": {},
+    "domain": "arithmetic",
+    "role": "primary"
+   },
+   "svamp": {
+    "available": true,
+    "access": "local ChilleD/SVAMP (MIT); its train split = training split -> stress only",
+    "pool": 300,
+    "flagged": 124,
+    "flagged_by": {
+     "exact:phase_g": 123,
+     "near:phase_g": 1
+    },
+    "eligible": 176,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 100
+    },
+    "blind": 79,
+    "dev": 21,
+    "sub20": 16,
+    "gold": {},
+    "domain": "arithmetic",
+    "role": "primary"
+   },
+   "asdiv": {
+    "available": true,
+    "access": "downloaded EleutherAI/asdiv (public, ungated, CC BY-NC 4.0); numeric answers only",
+    "pool": 2167,
+    "flagged": 23,
+    "flagged_by": {
+     "near:phase_n": 22,
+     "exact:phase_n": 1
+    },
+    "eligible": 2144,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "validation": 100
+    },
+    "blind": 76,
+    "dev": 24,
+    "sub20": 20,
+    "gold": {},
+    "domain": "arithmetic",
+    "role": "fallback"
+   },
+   "mmlupro": {
+    "available": true,
+    "access": "local TIGER-Lab/MMLU-Pro test (MIT)",
+    "pool": 12032,
+    "flagged": 1649,
+    "flagged_by": {
+     "exact:prior_qid": 785,
+     "near:phase_jkl": 1,
+     "exact:phase_i": 308,
+     "near:prior_qid": 77,
+     "near:phase_i": 6,
+     "exact:phase_n": 343,
+     "near:phase_n": 127,
+     "exact:phase_jkl": 2
+    },
+    "eligible": 10383,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "test": 100
+    },
+    "blind": 78,
+    "dev": 22,
+    "sub20": 16,
+    "gold": {
+     "A": 12,
+     "B": 12,
+     "C": 9,
+     "D": 12,
+     "E": 10,
+     "F": 14,
+     "G": 9,
+     "H": 10,
+     "I": 5,
+     "J": 7
+    },
+    "domain": "general",
+    "role": "primary"
+   }
+  },
+  "stress": {
+   "reclor_train": {
+    "available": true,
+    "access": "local metaeval/reclor (research use, non-commercial); test split unlabeled -> not used",
+    "pool": 4638,
+    "flagged": 1362,
+    "flagged_by": {
+     "exact:phase_m": 100,
+     "exact:phase_n": 934,
+     "exact:phase_jkl": 250,
+     "exact:phase_g": 36,
+     "near:phase_g": 5,
+     "near:phase_n": 20,
+     "shared_passage": 3,
+     "exact:phase_h": 10,
+     "near:phase_i": 2,
+     "near:phase_h": 1,
+     "near:phase_jkl": 1
+    },
+    "eligible": 3276,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "train": 100
+    },
+    "blind": 76,
+    "dev": 24,
+    "sub20": 22,
+    "gold": {
+     "A": 27,
+     "B": 24,
+     "C": 23,
+     "D": 26
+    },
+    "domain": "logic",
+    "role": "stress (training split, never pooled with primaries)"
+   },
+   "gsm8k_train": {
+    "available": true,
+    "access": "local openai/gsm8k main (MIT)",
+    "pool": 7473,
+    "flagged": 4,
+    "flagged_by": {
+     "near:prior_qid": 2,
+     "near:phase_n": 2
+    },
+    "eligible": 7469,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "train": 100
+    },
+    "blind": 79,
+    "dev": 21,
+    "sub20": 19,
+    "gold": {},
+    "domain": "arithmetic",
+    "role": "stress (training split, never pooled with primaries)"
+   },
+   "svamp_train": {
+    "available": true,
+    "access": "local ChilleD/SVAMP (MIT); its train split = training split -> stress only",
+    "pool": 700,
+    "flagged": 277,
+    "flagged_by": {
+     "exact:phase_g": 277
+    },
+    "eligible": 423,
+    "target": 100,
+    "selected": 100,
+    "deficit": 0,
+    "by_source_split": {
+     "train": 100
+    },
+    "blind": 83,
+    "dev": 17,
+    "sub20": 14,
+    "gold": {},
+    "domain": "arithmetic",
+    "role": "stress (training split, never pooled with primaries)"
+   }
+  },
+  "n": 800,
+  "sets_with_items": 8,
+  "domains_with_items": [
+   "arithmetic",
+   "general",
+   "logic",
+   "science"
+  ],
+  "prior_items": 17118,
+  "prior_qids_found": 2551,
+  "fallback_decisions": [
+   {
+    "domain": "logic",
+    "fallback": "logiqa1",
+    "used": true,
+    "reason": "1/2 full sets before; selected 100"
+   },
+   {
+    "domain": "logic",
+    "fallback": "arlsat",
+    "used": false,
+    "reason": "2/2 full sets"
+   },
+   {
+    "domain": "science",
+    "fallback": "sciq",
+    "used": true,
+    "reason": "2/3 full sets before; selected 100"
+   },
+   {
+    "domain": "science",
+    "fallback": "arc_easy",
+    "used": false,
+    "reason": "3/3 full sets"
+   },
+   {
+    "domain": "arithmetic",
+    "fallback": "asdiv",
+    "used": true,
+    "reason": "1/2 full sets before; selected 100"
+   },
+   {
+    "domain": "arithmetic",
+    "fallback": "mawps",
+    "used": false,
+    "reason": "2/2 full sets"
+   },
+   {
+    "domain": "general",
+    "fallback": "csqa",
+    "used": false,
+    "reason": "1/1 full sets"
+   },
+   {
+    "domain": "general",
+    "fallback": "piqa",
+    "used": false,
+    "reason": "1/1 full sets"
+   }
+  ],
+  "transfer_limited": false,
+  "full_sets": 8,
+  "sha": "8ae7684a2f96736d",
+  "stress_sha": "e6f1ecfe41d7abf9",
+  "frozen_at": "2026-12-31T04:10:49-0500"
+ },
+ "ledger": {
+  "n": 2060,
+  "sha": "1b548f10636380f0",
+  "frozen_at": "2026-12-31T04:11:07-0500",
+  "files": {
+   "n_synth.jsonl": "bf28d08ff1b10c7d",
+   "n_natural.jsonl": "8ae7684a2f96736d",
+   "n_natural_stress.jsonl": "e6f1ecfe41d7abf9",
+   "ledger.jsonl": "1b548f10636380f0"
+  },
+  "counts": {
+   "natural|arc|blind|main": 88,
+   "natural|arc|dev|main": 12,
+   "natural|asdiv|blind|main": 76,
+   "natural|asdiv|dev|main": 24,
+   "natural|gsm8k_train|blind|stress": 79,
+   "natural|gsm8k_train|dev|stress": 21,
+   "natural|logiqa1|blind|main": 76,
+   "natural|logiqa1|dev|main": 24,
+   "natural|logiqa2|blind|main": 82,
+   "natural|logiqa2|dev|main": 18,
+   "natural|mmlupro|blind|main": 78,
+   "natural|mmlupro|dev|main": 22,
+   "natural|obqa|blind|main": 87,
+   "natural|obqa|dev|main": 13,
+   "natural|reclor_train|blind|stress": 76,
+   "natural|reclor_train|dev|stress": 24,
+   "natural|sciq|blind|main": 84,
+   "natural|sciq|dev|main": 16,
+   "natural|svamp|blind|main": 79,
+   "natural|svamp|dev|main": 21,
+   "natural|svamp_train|blind|stress": 83,
+   "natural|svamp_train|dev|stress": 17,
+   "synthetic|h2_bool_12|blind|main": 46,
+   "synthetic|h2_bool_12|dev|main": 14,
+   "synthetic|h2_bool_16|blind|main": 52,
+   "synthetic|h2_bool_16|dev|main": 8,
+   "synthetic|h2_bool_4|blind|main": 49,
+   "synthetic|h2_bool_4|dev|main": 11,
+   "synthetic|h2_bool_8|blind|main": 39,
+   "synthetic|h2_bool_8|dev|main": 21,
+   "synthetic|h2_modaff_12|blind|main": 48,
+   "synthetic|h2_modaff_12|dev|main": 12,
+   "synthetic|h2_modaff_16|blind|main": 46,
+   "synthetic|h2_modaff_16|dev|main": 14,
+   "synthetic|h2_modaff_4|blind|main": 50,
+   "synthetic|h2_modaff_4|dev|main": 10,
+   "synthetic|h2_modaff_8|blind|main": 51,
+   "synthetic|h2_modaff_8|dev|main": 9,
+   "synthetic|h2_pointer_12|blind|main": 51,
+   "synthetic|h2_pointer_12|dev|main": 9,
+   "synthetic|h2_pointer_16|blind|main": 52,
+   "synthetic|h2_pointer_16|dev|main": 8,
+   "synthetic|h2_pointer_4|blind|main": 50,
+   "synthetic|h2_pointer_4|dev|main": 10,
+   "synthetic|h2_pointer_8|blind|main": 53,
+   "synthetic|h2_pointer_8|dev|main": 7,
+   "synthetic|h2_swap_12|blind|main": 47,
+   "synthetic|h2_swap_12|dev|main": 13,
+   "synthetic|h2_swap_16|blind|main": 51,
+   "synthetic|h2_swap_16|dev|main": 9,
+   "synthetic|h2_swap_4|blind|main": 43,
+   "synthetic|h2_swap_4|dev|main": 17,
+   "synthetic|h2_swap_8|blind|main": 45,
+   "synthetic|h2_swap_8|dev|main": 15
+  }
+ }
+}
