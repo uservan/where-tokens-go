@@ -1,0 +1,15 @@
+{
+ "lanes": [
+  {"tag": "n5_bench_dory", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [],
+   "cmd": "bash script/run_hf.sh {gpu} n5_bench_dory 'n5_bench.py --model dory'",
+   "note": "throughput pilot, no outcomes"},
+  {"tag": "n5_bench_ouro", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [], "hold": "superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'"},
+  {"tag": "n5_det_dory", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [],
+   "cmd": "bash script/run_hf.sh {gpu} n5_det_dory 'n5_run.py --model dory --task det --panel m7dev' 'n5_run.py --model dory --task run --block core --split dev --panel m7dev --limit 16'",
+   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items (no blind outcome)"},
+  {"tag": "n5_det_ouro", "ngpu": 1, "group": "n5", "types": ["h200"], "prio": 1, "after": [],
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n5_det_ouro 'n5_run.py --model ouro --task det --panel m7dev' 'n5_run.py --model ouro --task run --block core --split dev --panel m7dev --limit 8'",
+   "note": "determinism / integrity gate + dev throughput pilot on Phase M7 dev items, own native 64-token prefixes"}
+ ]
+}
