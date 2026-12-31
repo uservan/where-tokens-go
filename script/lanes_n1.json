@@ -46,7 +46,7 @@
    "types": [
     "h200"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [],
    "scope": "Phase N1 lane B: tml depth 1 native serving writer traces on the N1 pool, prefix selection, teacher-forced reference (two concurrency reps)",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 1 n1_srv_tml_p1 'n1_serve.py --task gen --limit 8' 'n1_serve.py --task gen' 'n1_serve.py --task select' 'n1_serve.py --task score --rep a' 'n1_serve.py --task score --rep b'"
@@ -58,7 +58,7 @@
    "types": [
     "h200"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [],
    "scope": "Phase N1 lane B: tml depth 3 native serving writer traces on the N1 pool, prefix selection, teacher-forced reference (two concurrency reps)",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 3 n1_srv_tml_p3 'n1_serve.py --task gen --limit 8' 'n1_serve.py --task gen' 'n1_serve.py --task select' 'n1_serve.py --task score --rep a' 'n1_serve.py --task score --rep b'"
@@ -70,7 +70,7 @@
    "types": [
     "h200"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [],
    "scope": "Phase N1 lane B: tml depth 5 native serving writer traces on the N1 pool, prefix selection, teacher-forced reference (two concurrency reps)",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 5 n1_srv_tml_p5 'n1_serve.py --task gen --limit 8' 'n1_serve.py --task gen' 'n1_serve.py --task select' 'n1_serve.py --task score --rep a' 'n1_serve.py --task score --rep b'"
@@ -273,6 +273,48 @@
    ],
    "scope": "Phase N1 lane B: TML HF bf16 (diagnostic port) validation suite at depth 5 vs SGLang",
    "cmd": "bash script/run_hf.sh {gpu} n1_hf_tml_p5_bf16 'n1_hf.py --model tml --depth 5 --limit 4' 'n1_hf.py --model tml --depth 5'"
+  },
+  {
+   "tag": "n1_nat_tml_p1",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n1_srv_tml_p1"
+   ],
+   "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 1: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 1 n1_nat_tml_p1 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p1' 'n1_tml_native.py --task ref --tag n1_nat_tml_p1' 'n1_tml_native.py --task dump --tag n1_nat_tml_p1' 'n1_tml_native.py --task edit --tag n1_nat_tml_p1'"
+  },
+  {
+   "tag": "n1_nat_tml_p3",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n1_srv_tml_p3"
+   ],
+   "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 3: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 3 n1_nat_tml_p3 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p3' 'n1_tml_native.py --task ref --tag n1_nat_tml_p3' 'n1_tml_native.py --task dump --tag n1_nat_tml_p3' 'n1_tml_native.py --task edit --tag n1_nat_tml_p3'"
+  },
+  {
+   "tag": "n1_nat_tml_p5",
+   "ngpu": 1,
+   "group": "n1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "n1_srv_tml_p5"
+   ],
+   "scope": "Phase N1 lane B: TML native hooks inside SGLang (plugin) at depth 5: hooked-server reference, identity/causal/persistence edit checks, per-layer dumps",
+   "cmd": "bash script/run_n1_sgl.sh {gpu} {port} tmlhook 5 n1_nat_tml_p5 'n1_tml_native.py --task edit --limit 3 --tag n1_nat_tml_p5' 'n1_tml_native.py --task ref --tag n1_nat_tml_p5' 'n1_tml_native.py --task dump --tag n1_nat_tml_p5' 'n1_tml_native.py --task edit --tag n1_nat_tml_p5'"
   }
  ]
 }
