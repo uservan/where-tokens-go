@@ -1,0 +1,25 @@
+model,variant,depth,metric,value,threshold,passes,source
+dory,dory_fp32_hf_packed,4,n5_identity_max_abs_logit,0.0,== 0,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_gate_all_integrity_checks,True,all true,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_timing_edits_at_intended_steps,True,all,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_prior_positions_identical,True,all,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_upstream_unchanged,True,all,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_downstream_changed_and_kept,True,all,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_prune_eq_noprune,True,all,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_packed_vs_unpacked_max_abs_logit,0.00024008750915527344,<= 1e-3,True,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_oneshot_vs_chunked_max_abs_logit,8.58306884765625e-05,info,,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_median_rollback_abs_logit_window,1.2211853861808777,info,,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_repeat_native_equal_rate_128,1.0,info,,results/phase_n/n5/det_dory.json
+dory,dory_fp32_hf_packed,4,n5_batched_vs_b1,pending,,,lane n5_bgate_dory
+ouro,ouro_fp32_hf_packed_static,4,n5_identity_max_abs_logit,0.0,== 0,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_gate_all_integrity_checks,True,all true,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_timing_edits_at_intended_steps,True,all,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_prior_positions_identical,True,all,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_upstream_unchanged,True,all,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_downstream_changed_and_kept,True,all,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_prune_eq_noprune,True,all,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_packed_vs_unpacked_max_abs_logit,0.0008702278137207031,<= 1e-3,True,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_oneshot_vs_chunked_max_abs_logit,1.4066696166992188e-05,info,,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_median_rollback_abs_logit_window,5.118746399879456,info,,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_repeat_native_equal_rate_128,1.0,info,,results/phase_n/n5/det_ouro.json
+ouro,ouro_fp32_hf_packed_static,4,n5_batched_vs_b1,pending,,,lane n5_bgate_ouro
