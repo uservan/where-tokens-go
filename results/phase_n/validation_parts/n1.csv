@@ -84,17 +84,17 @@ tml,hf_bf16,3,gate_batch,,,False,n1_stats gate
 tml,hf_bf16,3,gate_persistence,,,False,n1_stats gate
 tml,hf_bf16,3,gate_complete,,,True,n1_stats gate
 tml,hf_bf16,3,gate_all,,,False,n1_stats gate
-tml,hf_bf16,5,greedy_agreement,0.9714463988590445,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=15
-tml,hf_bf16,5,lp_err_median,0.006082025822252035,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=15
-tml,hf_bf16,5,lp_err_p95,0.17312437295913696,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,lp_err_p99,0.34233805537223816,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,greedy_agreement,0.9727517076418514,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=69
+tml,hf_bf16,5,lp_err_median,0.00311553617939353,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=69
+tml,hf_bf16,5,lp_err_p95,0.1706952452659607,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,lp_err_p99,0.3419131338596344,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,lp_err_max,3.3922228813171387,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,greedy_min_prefix,0.958984375,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,share_flips_margin_lt_0p1,0.72840790842872,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,greedy_margin_ge_0p1,0.9918022488849803,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,ref_noise_greedy,0.9956619919182316,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,ref_noise_lp_median,0.00015200814232230186,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,ref_noise_lp_p95,0.018500089645385742,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,greedy_min_prefix,0.9466192170818505,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,share_flips_margin_lt_0p1,0.7,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,greedy_margin_ge_0p1,0.9914205854188773,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_greedy,0.9973121593963455,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_lp_median,1.9265105947852135e-05,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_lp_p95,0.012340337038040161,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
@@ -104,26 +104,26 @@ tml,hf_bf16,5,reset_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1
 tml,hf_bf16,5,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,edit_prior_positions_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,incr_vs_chunk_js_max,0.004226045683026314,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,batch_vs_single_lp_max,6.569818496704102,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_batch_vs_single_max,9.437934875488281,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_js_max,0.0026126806624233723,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_random_incr_vs_oneshot_js_max,0.005524785257875919,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_max,4.9944915771484375,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_random_incr_vs_oneshot_max,7.172332763671875,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,incr_vs_chunk_lp_max,6.675350189208984,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,incr_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_vs_chunk_js_max,0.014851925894618034,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,batch_vs_single_lp_max,13.10400390625,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_batch_vs_single_max,12.246238708496094,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_js_max,0.013359681703150272,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_incr_vs_oneshot_js_max,0.011179475113749504,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_max,12.708969116210938,superseded rule: <= 2.66e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_incr_vs_oneshot_max,12.252365112304688,superseded rule: <= 2.66e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_vs_chunk_lp_max,14.829082489013672,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_top1_min,0.875,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,batch_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,edit_batch_top1_min,0.9750000238418579,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,oneshot_vs_chunk_top1_min,0.9713886976242065,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,oneshot_vs_chunk_lp_max,1.2172248363494873,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_native_incr_vs_oneshot_max,7.912229537963867,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_rollback_js_edited_mean,0.0031492449657501234,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_rollback_js_after_mean,0.00033613450809103336,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_random_js_edited_mean,0.0013461135394886507,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_random_js_after_mean,0.0003105747072871574,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_rollback_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
-tml,hf_bf16,5,edit_random_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_native_incr_vs_oneshot_max,13.282394409179688,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_js_edited_mean,0.0014717183484381224,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_js_after_mean,0.0003086266667074379,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_js_edited_mean,0.0006579431320386971,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_js_after_mean,0.0001924838041534122,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_delta_over_h_median,0.4672169007838669,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_delta_over_h_median,0.4672169007838669,,,outputs/phase_n/n1 (private); src/n1_hf.py
 tml,hf_bf16,5,gate_reference,,,False,n1_stats gate
 tml,hf_bf16,5,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
 tml,hf_bf16,5,gate_causal,,,True,n1_stats gate
