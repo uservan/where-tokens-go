@@ -411,8 +411,7 @@
    "after": [],
    "mem": "64G",
    "scope": "Q2 dory: read-only final/raw-pass state capture at Q1 query + first-divergence sites, heavy sub25 dev+blind, all gated depths (P0 Backend fp32)",
-   "cmd": "bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'",
-   "hold": "validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for dory; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths"
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'"
   },
   {
    "tag": "phaseq_q2_ouro",
@@ -426,8 +425,7 @@
    "after": [],
    "mem": "64G",
    "scope": "Q2 ouro: read-only final/raw-pass state capture at Q1 query + first-divergence sites, heavy sub25 dev+blind, all gated depths (P0 Backend fp32)",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'",
-   "hold": "validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for ouro; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'"
   },
   {
    "tag": "phaseq_q1r_tml1",
