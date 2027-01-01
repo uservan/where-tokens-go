@@ -1,0 +1,321 @@
+{
+ "_comment": "Phase O lane A (O0 Ouro N2 top-up). Group o0 cap lives in lanes_o.json. Blocks after b1 are released progressively by src/o_status.py --release (budget gate), never because of significance.",
+ "lanes": [
+  {
+   "tag": "o0_pilot_ouro3",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "O0 pilot: Ouro depth-3 writer throughput on the 64 excluded N2 pilot items (never analysed)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0_pilot_ouro3 'o0_ouro.py --task w --set pilot --depth 3'"
+  },
+  {
+   "tag": "o0c_b0_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "O0 repair b0: 60 missing reader-1 rows of live depth-4 writers (N2 block-2 ordering gap)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b0_o1 'o0_ouro.py --task c --block b0 --depth 1'"
+  },
+  {
+   "tag": "o0w_b1_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "O0 top-up b1: Ouro depth-1 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b1_o1 'o0_ouro.py --task w --block b1 --depth 1'"
+  },
+  {
+   "tag": "o0w_b1_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "O0 top-up b1: Ouro depth-4 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b1_o4 'o0_ouro.py --task w --block b1 --depth 4'"
+  },
+  {
+   "tag": "o0c_b1_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "o0w_b1_o1",
+    "o0w_b1_o4"
+   ],
+   "scope": "O0 top-up b1: reader 1 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b1_o1 'o0_ouro.py --task c --block b1 --depth 1'"
+  },
+  {
+   "tag": "o0c_b1_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "o0w_b1_o1",
+    "o0w_b1_o4"
+   ],
+   "scope": "O0 top-up b1: reader 4 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b1_o4 'o0_ouro.py --task c --block b1 --depth 4'"
+  },
+  {
+   "tag": "o0w_b2_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "O0 top-up b2: Ouro depth-1 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b2_o1 'o0_ouro.py --task w --block b2 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_b2_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "O0 top-up b2: Ouro depth-4 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b2_o4 'o0_ouro.py --task w --block b2 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b2_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_b2_o1",
+    "o0w_b2_o4"
+   ],
+   "scope": "O0 top-up b2: reader 1 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b2_o1 'o0_ouro.py --task c --block b2 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b2_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_b2_o1",
+    "o0w_b2_o4"
+   ],
+   "scope": "O0 top-up b2: reader 4 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b2_o4 'o0_ouro.py --task c --block b2 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_b3_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "O0 top-up b3: Ouro depth-1 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b3_o1 'o0_ouro.py --task w --block b3 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_b3_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "O0 top-up b3: Ouro depth-4 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b3_o4 'o0_ouro.py --task w --block b3 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b3_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_b3_o1",
+    "o0w_b3_o4"
+   ],
+   "scope": "O0 top-up b3: reader 1 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b3_o1 'o0_ouro.py --task c --block b3 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b3_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_b3_o1",
+    "o0w_b3_o4"
+   ],
+   "scope": "O0 top-up b3: reader 4 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b3_o4 'o0_ouro.py --task c --block b3 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_b4_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "scope": "O0 top-up b4: Ouro depth-1 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b4_o1 'o0_ouro.py --task w --block b4 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_b4_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "scope": "O0 top-up b4: Ouro depth-4 writers",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_b4_o4 'o0_ouro.py --task w --block b4 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b4_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "o0w_b4_o1",
+    "o0w_b4_o4"
+   ],
+   "scope": "O0 top-up b4: reader 1 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b4_o1 'o0_ouro.py --task c --block b4 --depth 1'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_b4_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "o0w_b4_o1",
+    "o0w_b4_o4"
+   ],
+   "scope": "O0 top-up b4: reader 4 x writers 1/4, cut 512, seeds 14102/14103",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_b4_o4 'o0_ouro.py --task c --block b4 --depth 4'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0w_s20_o3",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "scope": "O0 frozen 20%: Ouro depth-3 writers (3 vs 4, identical readers)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0w_s20_o3 'o0_ouro.py --task w --block s20 --depth 3'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_s20_o1",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_s20_o3"
+   ],
+   "scope": "O0 frozen 20%: reader 1 x writer 3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_s20_o1 'o0_ouro.py --task c --block s20 --depth 1 --writers 3'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  },
+  {
+   "tag": "o0c_s20_o4",
+   "ngpu": 1,
+   "group": "o0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "o0w_s20_o3"
+   ],
+   "scope": "O0 frozen 20%: reader 4 x writer 3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} o0c_s20_o4 'o0_ouro.py --task c --block s20 --depth 4 --writers 3'",
+   "hold": "budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows"
+  }
+ ]
+}

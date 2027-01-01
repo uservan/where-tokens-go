@@ -1,0 +1,14 @@
+block,n_ids,jobs,forecast_gpu_h,worst_case_gpu_h,cap_gpu_h,source
+b0,30,c1:60,0.13,0.19,,
+b1,80,w1:80;w4:80;c1:191;c4:191,1.98,2.97,,
+b2,120,w1:120;w4:120;c1:287;c4:287,2.82,4.23,,
+b3,200,w1:200;w4:200;c1:478;c4:478,4.48,6.72,,
+b4,88,w1:88;w4:88;c1:210;c4:210,2.15,3.22,,
+s20,128,w3:128;c1:118;c4:118,1.57,2.35,,
+pilot_ouro3,64,w3:64,0.39,0.58,,
+TOTAL,,,13.52,20.28,20.0,
+rate_c1,,414,0.00077,,,n2 lanes (GPU-h per job)
+rate_c4,,478,0.00531,,,n2 lanes (GPU-h per job)
+rate_w1,,200,0.0015,,,n2 lanes (GPU-h per job)
+rate_w4,,200,0.00479,,,n2 lanes (GPU-h per job)
+live_fraction,,p1:0.735;p3:0.460;p4:0.460,,,,
