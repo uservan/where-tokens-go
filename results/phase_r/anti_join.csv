@@ -3,3 +3,7 @@ ouro,gen_ouro_syn,1,9102,400,0,400,seed 9101 rows exist in Phase I for every coh
 ouro,gen_ouro_syn,2,9102,400,0,400,seed 9101 rows exist in Phase I for every cohort item (not re-run)
 ouro,gen_ouro_syn,3,9102,400,0,400,seed 9101 rows exist in Phase I for every cohort item (not re-run)
 ouro,gen_ouro_syn,4,9102,400,0,400,seed 9101 rows exist in Phase I for every cohort item (not re-run)
+ouro,gen_ouro_nat,1,9102,300,0,300,seed 9101 rows exist in Phase I for every cohort item (not re-run)
+ouro,gen_ouro_nat,2,9102,300,0,300,seed 9101 rows exist in Phase I for every cohort item (not re-run)
+ouro,gen_ouro_nat,3,9102,300,0,300,seed 9101 rows exist in Phase I for every cohort item (not re-run)
+ouro,gen_ouro_nat,4,9102,300,0,300,seed 9101 rows exist in Phase I for every cohort item (not re-run)

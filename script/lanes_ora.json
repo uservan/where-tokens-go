@@ -1,5 +1,5 @@
 {
- "_comment": "Phase R lane RA. Only GPU work: second Ouro sampling seed (9102) for the 400-item I7 Ouro synthetic cohort (the only missing forward passes for R2 sampling baselines; anti-join results/phase_r/anti_join.csv). Group r, prio >= 3, no group caps; holds are validity holds (pilot review) only.",
+ "_comment": "Phase R lane RA. Only GPU work: second Ouro sampling seed (9102) for the 400-item I7 Ouro synthetic cohort and (prio 5, 2 hash shards per depth) the 300-item I7 Ouro natural cohort (the only missing forward passes for R2 sampling baselines; anti-join results/phase_r/anti_join.csv). Group r, prio >= 3, no group caps; holds are validity holds (pilot review) only.",
  "lanes": [
   {
    "tag": "phaser_a_ouro_pilot",
@@ -82,6 +82,158 @@
    "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
    "scope": "Phase R lane RA: Ouro I7 synthetic cohort (400 items) second sampling seed 9102 at depth 4 (R2 same-depth cross-seed churn baseline); Phase I ouro_hf.gen path, output outputs/phase_r/gen",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p4 'r_ouro_seed.py --task gen --depth 4'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p1_s0",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "0/2",
+   "out": "ouro_nat_p1",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 1, hash shard 0/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s0of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p1_s0 'r_ouro_seed.py --task gen --set nat --depth 1 --shard 0/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p1_s1",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "1/2",
+   "out": "ouro_nat_p1",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 1, hash shard 1/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s1of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p1_s1 'r_ouro_seed.py --task gen --set nat --depth 1 --shard 1/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p2_s0",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "0/2",
+   "out": "ouro_nat_p2",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 2, hash shard 0/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s0of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p2_s0 'r_ouro_seed.py --task gen --set nat --depth 2 --shard 0/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p2_s1",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "1/2",
+   "out": "ouro_nat_p2",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 2, hash shard 1/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s1of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p2_s1 'r_ouro_seed.py --task gen --set nat --depth 2 --shard 1/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p3_s0",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "0/2",
+   "out": "ouro_nat_p3",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 3, hash shard 0/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s0of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p3_s0 'r_ouro_seed.py --task gen --set nat --depth 3 --shard 0/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p3_s1",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "1/2",
+   "out": "ouro_nat_p3",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 3, hash shard 1/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s1of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p3_s1 'r_ouro_seed.py --task gen --set nat --depth 3 --shard 1/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p4_s0",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "0/2",
+   "out": "ouro_nat_p4",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 4, hash shard 0/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s0of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p4_s0 'r_ouro_seed.py --task gen --set nat --depth 4 --shard 0/2'"
+  },
+  {
+   "tag": "phaser_a_ouro_nat_p4_s1",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "shard": "1/2",
+   "out": "ouro_nat_p4",
+   "scope": "Phase R lane RA: Ouro I7 natural cohort (300 items, 12 datasets) second sampling seed 9102 at depth 4, hash shard 1/2 (cap 16384 as Phase I); own output dir outputs/phase_r/gen/s1of2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p4_s1 'r_ouro_seed.py --task gen --set nat --depth 4 --shard 1/2'"
   }
  ]
 }

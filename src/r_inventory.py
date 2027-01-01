@@ -30,7 +30,7 @@ def targets(name, model, kind):
     if name == "gen_i7mc":
         sub = set(json.load(open("outputs/phase_i/manifest/subsets.json"))["i7_mc"])
         return {q["qid"]: (q["dataset"], None, "all") for q in load_jsonl("outputs/phase_i/manifest/panel.jsonl") if q["qid"] in sub}
-    if name == "gen_ouro_nat":
+    if name in ("gen_ouro_nat", "gen_ouro_nat2"):
         return {r["qid"]: (r["dataset"], None, "all") for r in load_jsonl(f"{RC.PI_GEN}/ouro_nat_p1.jsonl") if r["seed"] == 9101}
     out = {}
     for r in RC.ledger().values():

@@ -36,7 +36,7 @@ def main():
     c = json.load(open(LANES))
     n = 0
     for L in c["lanes"]:
-        if L["tag"].startswith("phaser_a_ouro_syn_p") and L.get("hold", "").startswith("validity: awaiting lane RA 8-item Ouro pilot"):
+        if L["tag"].startswith(("phaser_a_ouro_syn_p", "phaser_a_ouro_nat_p")) and L.get("hold", "").startswith("validity: awaiting lane RA 8-item Ouro pilot"):
             L.pop("hold")
             L["released"] = why[:200]
             n += 1

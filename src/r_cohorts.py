@@ -40,6 +40,7 @@ GEN_COHORTS = {
     # added after the freeze (deviation): the same 400 items with lane RA's seed-9102 rows (outputs/phase_r/gen), used for
     # the Ouro same-depth cross-seed sampling baseline; empty until those lanes run
     "gen_ouro_syn2": dict(kind="synthetic", models={"ouro": (1, 2, 3, 4)}, seeds=(9101, 9102)),
+    "gen_ouro_nat2": dict(kind="natural", models={"ouro": (1, 2, 3, 4)}, seeds=(9101, 9102)),
 }
 PRE_COHORTS = ("pre_q1", "pre_o2")
 
@@ -143,7 +144,9 @@ def _i7mc_rows(m, P, Q, seeds):
 
 def _ouro_rows(which, P, extra=False):
     path = f"{PI_GEN}/ouro_{which}_p{P}.jsonl"
-    paths = [path] + ([f"outputs/phase_r/gen/ouro_{which}_p{P}.jsonl"] if extra else [])
+    import glob
+    paths = [path] + ([f"outputs/phase_r/gen/ouro_{which}_p{P}.jsonl"] + sorted(glob.glob(f"outputs/phase_r/gen/s*/ouro_{which}_p{P}.jsonl"))
+                      if extra else [])
 
     def build():
         out = []
@@ -193,10 +196,10 @@ def load_gen(name, model):
             if r["unit"] in units:
                 units[r["unit"]]["dev_difficulty"] = "solved_dev" if r["y"] else "unsolved_dev"
     else:
-        which = "nat" if name == "gen_ouro_nat" else "syn"  # gen_ouro_syn / gen_ouro_syn2
+        which = "nat" if name.startswith("gen_ouro_nat") else "syn"
         man = _h2_meta() if which == "syn" else {}
         for P in depths:
-            for r in _ouro_rows(which, P, extra=name == "gen_ouro_syn2"):
+            for r in _ouro_rows(which, P, extra=name in ("gen_ouro_syn2", "gen_ouro_nat2")):
                 if r["seed"] not in seeds:
                     continue
                 u = r["unit"]

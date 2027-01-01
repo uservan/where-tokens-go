@@ -108,7 +108,7 @@ def get(rows, **kw):
 
 MAIN = [("gen_h2", "tml", "synthetic", "blind"), ("gen_h2", "dory", "synthetic", "blind"), ("gen_i7syn", "tml", "synthetic", "all"),
         ("gen_i7syn", "dory", "synthetic", "all"), ("gen_i7mc", "tml", "natural", "all"), ("gen_i7mc", "dory", "natural", "all"),
-        ("gen_ouro_nat", "ouro", "natural", "all"), ("gen_ouro_syn", "ouro", "synthetic", "all"), ("gen_ouro_syn2", "ouro", "synthetic", "all"),
+        ("gen_ouro_nat", "ouro", "natural", "all"), ("gen_ouro_syn", "ouro", "synthetic", "all"), ("gen_ouro_syn2", "ouro", "synthetic", "all"), ("gen_ouro_nat2", "ouro", "natural", "all"),
         ("pre_q1", "tml", "synthetic", "blind"), ("pre_q1", "tml", "natural", "blind"), ("pre_q1", "dory", "synthetic", "blind"),
         ("pre_q1", "dory", "natural", "blind"), ("pre_q1", "ouro", "synthetic", "blind"), ("pre_q1", "ouro", "natural", "blind"),
         ("pre_o2", "tml", "synthetic", "dev"), ("pre_o2", "tml", "synthetic", "blind"), ("pre_o2", "tml", "natural", "dev"),

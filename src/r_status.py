@@ -43,8 +43,10 @@ def upstream():
         rows.append(dict(input=f"Q3 rows ({m})", rows=nrows(f"outputs/phase_q/q3/*{m}*.jsonl"), used_by="RB R6"))
         rows.append(dict(input=f"P3 rows ({m})", rows=nrows(f"outputs/phase_p/p3/*{m}*.jsonl"), used_by="RB R5"))
         rows.append(dict(input=f"P4 rows ({m})", rows=nrows(f"outputs/phase_p/p4/*{m}*.jsonl"), used_by="RB R5"))
-    rows.append(dict(input="Ouro seed-9102 syn rows (RA lanes)", rows=nrows("outputs/phase_r/gen/ouro_syn_p*.jsonl"),
+    rows.append(dict(input="Ouro seed-9102 syn rows (RA lanes)", rows=nrows("outputs/phase_r/gen/ouro_syn_p*.jsonl") + nrows("outputs/phase_r/gen/s*/ouro_syn_p*.jsonl"),
                      used_by="RA R2 Ouro sampling baseline (gen_ouro_syn2)"))
+    rows.append(dict(input="Ouro seed-9102 nat rows (RA lanes)", rows=nrows("outputs/phase_r/gen/s*/ouro_nat_p*.jsonl"),
+                     used_by="RA R2 Ouro natural sampling baseline (gen_ouro_nat2)"))
     return rows
 
 
