@@ -1,0 +1,3 @@
+model,depth,q1_rows,o2_matched,o2_same_candidates,o2_margin_absdiff_median,o2_margin_absdiff_p95,p_matched
+dory,2,629,629,629,0.0,0.08448932059736801,0
+dory,4,624,624,624,0.0,0.029325319768395284,0

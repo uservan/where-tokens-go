@@ -1,0 +1,3 @@
+model,kind,set,depths,units,tele_err_max,passes
+dory,synthetic,blind,2/4,235,0.0,True
+dory,natural,blind,2/4,20,0.0,True

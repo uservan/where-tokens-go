@@ -1,0 +1,42 @@
+part,model,depth,set,expected,done,share,gate
+q1,tml,1,pilot,268,0,0.0,pass
+q1,tml,1,dev,345,0,0.0,pass
+q1,tml,1,blind,2269,0,0.0,pass
+q1,tml,2,pilot,268,0,0.0,pass
+q1,tml,2,dev,345,0,0.0,pass
+q1,tml,2,blind,2269,0,0.0,pass
+q1,tml,3,pilot,268,0,0.0,pass
+q1,tml,3,dev,345,0,0.0,pass
+q1,tml,3,blind,2269,0,0.0,pass
+q1,tml,4,pilot,268,0,0.0,pass
+q1,tml,4,dev,345,0,0.0,pass
+q1,tml,4,blind,2269,0,0.0,pass
+q1,tml,5,pilot,268,0,0.0,pass
+q1,tml,5,dev,345,0,0.0,pass
+q1,tml,5,blind,2269,0,0.0,pass
+q2_state,tml,-,-,0,0,,unavailable (no validated TML HF path)
+q1,dory,1,pilot,268,0,0.0,pass
+q1,dory,1,dev,345,0,0.0,pass
+q1,dory,1,blind,2269,0,0.0,pass
+q1,dory,2,pilot,268,268,1.0,pass
+q1,dory,2,dev,345,345,1.0,pass
+q1,dory,2,blind,2269,269,0.1186,pass
+q1,dory,4,pilot,268,268,1.0,pass
+q1,dory,4,dev,345,345,1.0,pass
+q1,dory,4,blind,2269,255,0.1124,pass
+q2_state,dory,all gated,dev,79,0,0.0,pending
+q2_state,dory,all gated,blind,604,0,0.0,pending
+q1,ouro,1,pilot,268,268,1.0,pass
+q1,ouro,1,dev,345,0,0.0,pass
+q1,ouro,1,blind,2269,0,0.0,pass
+q1,ouro,2,pilot,268,268,1.0,pass
+q1,ouro,2,dev,345,0,0.0,pass
+q1,ouro,2,blind,2269,0,0.0,pass
+q1,ouro,3,pilot,268,268,1.0,pass
+q1,ouro,3,dev,345,0,0.0,pass
+q1,ouro,3,blind,2269,0,0.0,pass
+q1,ouro,4,pilot,268,268,1.0,pass
+q1,ouro,4,dev,345,0,0.0,pass
+q1,ouro,4,blind,2269,0,0.0,pass
+q2_state,ouro,all gated,dev,79,0,0.0,pending
+q2_state,ouro,all gated,blind,604,0,0.0,pending

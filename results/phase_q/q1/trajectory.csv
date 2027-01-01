@@ -1,0 +1,13 @@
+model,kind,set,depths,measure,n,estimate,lo,hi,p,n_by_dataset
+dory,synthetic,blind,2/4,net_gain,223,0.23758,0.07245,0.40347,0.0053,bool_12:17;bool_16:10;bool_4:13;bool_8:21;modaff_12:15;modaff_16:14;modaff_4:20;modaff_8:12;pointer_12:13;pointer_16:12;pointer_4:9;pointer_8:17;swap_12:14;swap_16:13;swap_4:8;swap_8:15
+dory,synthetic,blind,2/4,largest_increment_share,223,1.0,1.0,1.0,0.0001,bool_12:17;bool_16:10;bool_4:13;bool_8:21;modaff_12:15;modaff_16:14;modaff_4:20;modaff_8:12;pointer_12:13;pointer_16:12;pointer_4:9;pointer_8:17;swap_12:14;swap_16:13;swap_4:8;swap_8:15
+dory,synthetic,blind,2/4,reversals,223,0.0,0.0,0.0,1.0,bool_12:17;bool_16:10;bool_4:13;bool_8:21;modaff_12:15;modaff_16:14;modaff_4:20;modaff_8:12;pointer_12:13;pointer_16:12;pointer_4:9;pointer_8:17;swap_12:14;swap_16:13;swap_4:8;swap_8:15
+dory,synthetic,blind,2/4,cross_up,223,0.01042,0.0,0.02604,0.20838,bool_12:17;bool_16:10;bool_4:13;bool_8:21;modaff_12:15;modaff_16:14;modaff_4:20;modaff_8:12;pointer_12:13;pointer_16:12;pointer_4:9;pointer_8:17;swap_12:14;swap_16:13;swap_4:8;swap_8:15
+dory,synthetic,blind,2/4,cross_down,223,0.02584,0.00833,0.04691,0.0112,bool_12:17;bool_16:10;bool_4:13;bool_8:21;modaff_12:15;modaff_16:14;modaff_4:20;modaff_8:12;pointer_12:13;pointer_16:12;pointer_4:9;pointer_8:17;swap_12:14;swap_16:13;swap_4:8;swap_8:15
+dory,synthetic,blind,2/4,largest_at_2->4,235,1.0,,,,
+dory,natural,blind,2/4,net_gain,20,0.3191,0.20607,0.43379,0.0001,asdiv:19;svamp:1
+dory,natural,blind,2/4,largest_increment_share,20,1.0,1.0,1.0,0.0001,asdiv:19;svamp:1
+dory,natural,blind,2/4,reversals,20,0.0,0.0,0.0,1.0,asdiv:19;svamp:1
+dory,natural,blind,2/4,cross_up,20,0.0,0.0,0.0,1.0,asdiv:19;svamp:1
+dory,natural,blind,2/4,cross_down,20,0.0,0.0,0.0,1.0,asdiv:19;svamp:1
+dory,natural,blind,2/4,largest_at_2->4,20,1.0,,,,

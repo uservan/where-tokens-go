@@ -29,7 +29,7 @@ while [ ! -f outputs/phase_q/reporter_stop ]; do
       git add results/phase_q/STATUS.md results/phase_q/costs.csv results/phase_q/coverage.csv script/lanes_oqa.json \
               $(ls results/phase_q/{REPORT.md,primary.csv,validation.csv,deviations.md,intervals.csv,COMMANDS.md} 2>/dev/null) \
               $(ls results/phase_q/q0/*.csv results/phase_q/q1/*.csv results/phase_q/q1/*.png results/phase_q/q2/*.csv \
-                   results/phase_q/q2/*.json results/phase_q/validation_parts/qa.csv 2>/dev/null)
+                   results/phase_q/q2/*.json results/phase_q/validation_parts/qa.csv results/phase_q/verdict_parts/q[012].md results/phase_q/deviations_parts/qa.md 2>/dev/null)
       if ! git diff --cached --quiet; then
         git commit -q -m "Phase Q: periodic status and aggregates ($(date +%F' '%H:%M))
 

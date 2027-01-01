@@ -63,7 +63,7 @@ def main():
     join_rows, unmatched, val = [], [], []
     add = lambda m, var, P, metric, v, thr=None, ok=None, src="": val.append(dict(  # noqa: E731
         model=m, variant=var, depth=P, metric=metric, value=None if v is None else round(float(v), 6), threshold=thr,
-        passes=ok, source=src))
+        passes=ok, src=src))
     PI = p_index()
     for m, ds in DEPTHS.items():
         for P in ds:
@@ -110,15 +110,15 @@ def main():
                 add(m, rt, P, "q1_vs_o2_pre_margin_absdiff_median", np.median(diffs), .02, bool(np.median(diffs) <= .02),
                     "src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)")
             tails = [r["pre"]["query"]["tail"] for r in rows]
-            add(m, rt, P, "q1_query_top256_tail_median", np.median(tails), source="src/q1_run.py (top-256 next-token list)")
-            add(m, rt, P, "q1_query_top256_tail_p95", np.percentile(tails, 95), source="src/q1_run.py")
+            add(m, rt, P, "q1_query_top256_tail_median", np.median(tails), src="src/q1_run.py (top-256 next-token list)")
+            add(m, rt, P, "q1_query_top256_tail_p95", np.percentile(tails, 95), src="src/q1_run.py")
             sp = [r["pre"].get("shared_prefix_maxdiff") for r in rows if r["pre"].get("shared_prefix_maxdiff") is not None]
             if sp:
                 add(m, rt, P, "q1_shared_candidate_prefix_lp_maxdiff_p95", np.percentile(sp, 95),
-                    source="value vs foil forced log-probs before the first diverging token (same context; batch noise only)")
+                    src="value vs foil forced log-probs before the first diverging token (same context; batch noise only)")
             cen = [r["pre"]["div"]["v_rank"] is None for r in rows if r["pre"].get("div")]
             if cen:
-                add(m, rt, P, "q1_div_rank_censored_share", np.mean(cen), source="value token beyond top-1024 at first divergence")
+                add(m, rt, P, "q1_div_rank_censored_share", np.mean(cen), src="value token beyond top-1024 at first divergence")
         if m != "tml":
             gp = f"{OUT}/q2/gate_{m}.json"
             if os.path.exists(gp):
@@ -138,7 +138,7 @@ def main():
                     r["head_err_max"] or None, 1e-2, r["passes"] == "True", "src/q2_stats.py (dvec . dz vs readout logit gap)")
                 if r.get("hf_vs_native_gdiv_median"):
                     add(r["model"], "hf_fp32_vs_native", r["interval"], f"q2_hf_vs_native_gdiv_median_{r['kind']}_{r['set']}",
-                        r["hf_vs_native_gdiv_median"], source="src/q2_stats.py")
+                        r["hf_vs_native_gdiv_median"], src="src/q2_stats.py")
     os.makedirs(f"{RES}/q0", exist_ok=True)
     os.makedirs(f"{RES}/validation_parts", exist_ok=True)
     wcsv(f"{RES}/q0/join.csv", join_rows or [dict(note="no Q1 rows yet")])
@@ -150,7 +150,7 @@ def main():
         for u in unmatched:
             fh.write(json.dumps(u) + "\n")
     wcsv(f"{RES}/validation_parts/qa.csv", val or [dict(model="", variant="", depth="", metric="none yet", value="",
-                                                        threshold="", passes="", source="")])
+                                                        threshold="", passes="", src="")])
     print(f"[q0_join] join rows {len(join_rows)}; unmatched {len(unmatched)}; validation rows {len(val)}")
 
 
