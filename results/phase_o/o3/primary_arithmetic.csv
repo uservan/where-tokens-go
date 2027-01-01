@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+O3-tml,tml,S_gain_minus_D_gain(correct-neutral),p_correct@1024,170,-0.05346,-0.16667,0.00839,0.44646,available,tml_sglang_bf16_native
+O3-dory,dory,S_gain_minus_D_gain(correct-neutral),p_correct@1024,170,0.0326,-0.08407,0.14853,0.59984,available,dory_vllm_bf16_native
+O3-ouro,ouro,S_gain_minus_D_gain(correct-neutral),p_correct@1024,142,-0.03227,-0.23436,0.15628,0.75402,interim,ouro_hf_official
