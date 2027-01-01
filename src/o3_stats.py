@@ -26,6 +26,7 @@ from o3_common import (all_paths, ARMS, BUDGETS, CAP, DEPTHS, EXT_CAP, GEN, PRIM
 from jkl_common import wcsv  # noqa: E402
 
 OUT = f"{RES}/o3"
+EVID, BUDG = [], []
 
 
 # ------------------------------------------------------------------ loading
@@ -210,6 +211,36 @@ def analyse(m, Q, R, split, rows, prim, cov, released_block, target=4):
         only = [q for q in have if str(Q[q].get("difficulty")) == dif]
         rows.append(DJ(only, Q).row(dict(lab, contrast="interaction", measure=f"p_correct@{B}", difficulty=dif),
                                     {q: pv[q] for q in only}))
+    # ceiling: dataset difficulty tertiles fixed from the INDEPENDENT dev items (clean arm, S and D averaged)
+    dev = [q for q in Q if Q[q]["split"] == "dev" and not Q[q]["synthetic"]]
+    dc = per_item(R, m, dev, corr(B), arms=("clean",))
+    acc = collections.defaultdict(list)
+    for q, c in dc.items():
+        if need(c, [("S", "clean"), ("D", "clean")]):
+            acc[Q[q]["dataset"]].append((c[("S", "clean")] + c[("D", "clean")]) / 2)
+    dacc = {d: float(np.mean(v)) for d, v in acc.items() if len(v) >= 5}
+    if len(dacc) >= 3:
+        order = sorted(dacc, key=dacc.get)
+        k = len(order)
+        grp = {d: ("hard" if i < k / 3 else "medium" if i < 2 * k / 3 else "easy") for i, d in enumerate(order)}
+        for g in ("hard", "medium", "easy"):
+            only = [q for q in have if grp.get(Q[q]["dataset"]) == g]
+            if only:
+                rows.append(DJ(only, Q).row(dict(lab, contrast="interaction", measure=f"p_correct@{B}", dev_difficulty=g,
+                                                 datasets=";".join(d for d in order if grp[d] == g)), {q: pv[q] for q in only}))
+    # evidence matrix (model x dataset) and budget curves for the lane A report
+    for ds in sorted({Q[q]["dataset"] for q in have}):
+        only = [q for q in have if Q[q]["dataset"] == ds]
+        r = DJ(only, Q).row(dict(test=f"O3-{m}", model=m, dataset=ds), {q: pv[q] for q in only})
+        EVID.append(dict(test=r["test"], model=m, dataset=ds, n=r["n"], estimate=r["estimate"], lo=r["lo"], hi=r["hi"],
+                         p=r["p"], status="secondary"))
+    for b in BUDGETS:
+        c = per_item(R, m, have, corr(b))
+        for role in ("S", "D"):
+            for arm in ARMS:
+                r = J.row(dict(lab), {q: c[q].get((role, arm)) for q in have})
+                BUDG.append(dict(test=f"O3-{m}", model=m, condition=f"{role}:{arm}", budget=b, estimate=r["estimate"],
+                                 lo=r["lo"], hi=r["hi"]))
     # mid -> D (e.g. Ouro 3 -> 4): the same interaction with the mid depth in place of S
     for Pm in DEPTHS[m][1:-1]:
         cm = per_item(R, m, have, corr(B), readers={"S": Pm, "D": D}, arms=("correct", "neutral"))
@@ -256,6 +287,9 @@ def main(argv=None):
     if a.split == "blind":
         os.makedirs(f"{RES}/primary_parts", exist_ok=True)
         wcsv(f"{RES}/primary_parts/c.csv", prim)
+        for d, rows_ in (("evidence_parts", EVID), ("budget_parts", BUDG)):
+            os.makedirs(f"{RES}/{d}", exist_ok=True)
+            wcsv(f"{RES}/{d}/c.csv", rows_)
     else:
         wcsv(f"{OUT}/primary{sfx}.csv", prim)
     forest(rows, f"{OUT}/o3_forest{sfx}.pdf", a.split)
