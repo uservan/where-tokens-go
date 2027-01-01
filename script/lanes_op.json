@@ -1,0 +1,12 @@
+{
+ "_comment": "Phase P shared group caps (lane PA), merged by script/dispatch_i.py (it globs script/lanes_o*.json; this file and lanes_op<lane>.json match). No cap/holders/max_launch overrides here: the global cap stays 8 (lanes_jkl.json). Group caps are soft (strict pass first, idle GPUs reassigned). Fair sharing with Phase O: (1) P0 validation lanes (short, they gate every P lane) run at prio 1; (2) every Phase P block k takes the SAME prio as the Phase O block stage it is paired with (O blocks 10/25/50 -> prio 2/3/4; P blocks 10/25/50 per stratum -> prio 2/3/4), so both phases finish block k before either starts block k+1 and neither starves; (3) at equal prio the dispatcher's stable order puts lanes_o[a-d] first, and the P group caps below keep P to at most 4 GPUs per group in the strict pass, leaving room for O; (4) CPU analysis never holds a GPU.",
+ "group_caps": {
+  "p0": 4,
+  "p1": 4,
+  "p2": 3,
+  "p3": 4,
+  "p4": 2,
+  "p5": 4
+ },
+ "lanes": []
+}
