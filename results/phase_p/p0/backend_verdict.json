@@ -1,0 +1,22 @@
+{
+ "gates": {
+  "greedy_min": 0.99,
+  "lp_median_max": 0.02,
+  "branch_vs_full_median_max": 0.02,
+  "branch_vs_full_max": 0.1,
+  "repeat_max": 0.0,
+  "identity_max": 0.0,
+  "restore_max": 0.0,
+  "mask_empty_max": 0.0,
+  "qswap_identity_max": 0.0,
+  "read_identity_max": 0.0,
+  "mask_slots_exact": 1.0,
+  "future_max": 0.0001,
+  "prefix_property_max": 1e-05,
+  "edited_incr_vs_one_max_abs": 0.001,
+  "edited_incr_vs_one_floor_mult": 3.0,
+  "positive_control_min_frac": 0.5
+ },
+ "verdict": {},
+ "updated": "2027-01-01 12:54 EST"
+}
