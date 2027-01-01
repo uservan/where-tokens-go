@@ -9,7 +9,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [],
    "mem": "64G",
    "scope": "Q3 dory: Q3-specific gate on 12 excluded pilot units (P0 backend validation is PA's)",
@@ -39,7 +39,7 @@
     "h200",
     "h100"
    ],
-   "prio": 2,
+   "prio": 1,
    "after": [],
    "mem": "64G",
    "scope": "Q3 ouro: Q3-specific gate on 12 excluded pilot units (P0 backend validation is PA's)",
