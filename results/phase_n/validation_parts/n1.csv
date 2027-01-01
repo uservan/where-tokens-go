@@ -1,4 +1,137 @@
 model,variant,depth,metric,value,threshold,passes,source
+tml,hf_bf16,1,greedy_agreement,0.972352570613116,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+tml,hf_bf16,1,lp_err_median,0.002562134526669979,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+tml,hf_bf16,1,lp_err_p95,0.177016019821167,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,lp_err_p99,0.34850743412971497,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,lp_err_max,14.406414031982422,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,greedy_min_prefix,0.925,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,share_flips_margin_lt_0p1,0.7242501743780516,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,greedy_margin_ge_0p1,0.9920028590116181,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,ref_noise_greedy,0.9957252870164431,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,ref_noise_lp_median,4.30205836892128e-05,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,ref_noise_lp_p95,0.019648969173431396,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_identity_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_noop_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,reset_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,incr_vs_chunk_js_max,0.006966038141399622,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,batch_vs_single_lp_max,11.015518188476562,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_batch_vs_single_max,10.359981536865234,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,incr_vs_chunk_lp_max,10.272207260131836,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,incr_top1_min,0.875,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,batch_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_batch_top1_min,0.925000011920929,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,oneshot_vs_chunk_top1_min,0.9831606149673462,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,oneshot_vs_chunk_lp_max,1.9883943796157837,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,edit_native_incr_vs_oneshot_max,11.22650146484375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,1,gate_reference,,,False,n1_stats gate
+tml,hf_bf16,1,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
+tml,hf_bf16,1,gate_causal,,,True,n1_stats gate
+tml,hf_bf16,1,gate_incremental,,,False,n1_stats gate
+tml,hf_bf16,1,gate_batch,,,False,n1_stats gate
+tml,hf_bf16,1,gate_persistence,,,,n1_stats gate
+tml,hf_bf16,1,gate_complete,,,True,n1_stats gate
+tml,hf_bf16,1,gate_all,,,False,n1_stats gate
+tml,hf_bf16,3,greedy_agreement,0.9720754852818099,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+tml,hf_bf16,3,lp_err_median,0.003564925864338875,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+tml,hf_bf16,3,lp_err_p95,0.17717885971069336,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,lp_err_p99,0.34412556886672974,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,lp_err_max,6.350984573364258,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,greedy_min_prefix,0.9425287356321839,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,share_flips_margin_lt_0p1,0.7083467611988399,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,greedy_margin_ge_0p1,0.991449438308406,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,ref_noise_greedy,0.9969582707139064,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,ref_noise_lp_median,3.7678517401218414e-05,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,ref_noise_lp_p95,0.014113545417785645,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_identity_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_noop_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,reset_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_prior_positions_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,incr_vs_chunk_js_max,0.020576177164912224,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,batch_vs_single_lp_max,8.900520324707031,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_batch_vs_single_max,14.187820434570312,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_rollback_incr_vs_oneshot_js_max,0.006547847762703896,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_random_incr_vs_oneshot_js_max,0.020138975232839584,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_rollback_incr_vs_oneshot_max,12.158899307250977,superseded rule: <= 3.21e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_random_incr_vs_oneshot_max,18.12102508544922,superseded rule: <= 3.21e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,incr_vs_chunk_lp_max,11.867107391357422,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,incr_top1_min,0.875,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,batch_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_batch_top1_min,0.9625,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,oneshot_vs_chunk_top1_min,0.9767716526985168,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,oneshot_vs_chunk_lp_max,1.415764570236206,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_native_incr_vs_oneshot_max,16.037099838256836,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_rollback_js_edited_mean,0.002864684452543187,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_rollback_js_after_mean,0.0009381257673815799,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_random_js_edited_mean,0.0012255321373141285,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_random_js_after_mean,0.0004391379581205208,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_rollback_delta_over_h_median,0.5662280650679032,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,edit_random_delta_over_h_median,0.5662280650679034,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,3,gate_reference,,,False,n1_stats gate
+tml,hf_bf16,3,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
+tml,hf_bf16,3,gate_causal,,,True,n1_stats gate
+tml,hf_bf16,3,gate_incremental,,,False,n1_stats gate
+tml,hf_bf16,3,gate_batch,,,False,n1_stats gate
+tml,hf_bf16,3,gate_persistence,,,False,n1_stats gate
+tml,hf_bf16,3,gate_complete,,,True,n1_stats gate
+tml,hf_bf16,3,gate_all,,,False,n1_stats gate
+tml,hf_bf16,5,greedy_agreement,0.9714463988590445,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=15
+tml,hf_bf16,5,lp_err_median,0.006082025822252035,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=15
+tml,hf_bf16,5,lp_err_p95,0.17312437295913696,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,lp_err_p99,0.34233805537223816,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,lp_err_max,3.3922228813171387,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,greedy_min_prefix,0.958984375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,share_flips_margin_lt_0p1,0.72840790842872,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,greedy_margin_ge_0p1,0.9918022488849803,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_greedy,0.9956619919182316,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_lp_median,0.00015200814232230186,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,ref_noise_lp_p95,0.018500089645385742,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_identity_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_noop_vs_native_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,reset_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_prior_positions_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_vs_chunk_js_max,0.004226045683026314,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,batch_vs_single_lp_max,6.569818496704102,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_batch_vs_single_max,9.437934875488281,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_js_max,0.0026126806624233723,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_incr_vs_oneshot_js_max,0.005524785257875919,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_max,4.9944915771484375,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_incr_vs_oneshot_max,7.172332763671875,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_vs_chunk_lp_max,6.675350189208984,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,incr_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,batch_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_batch_top1_min,0.9750000238418579,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,oneshot_vs_chunk_top1_min,0.9713886976242065,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,oneshot_vs_chunk_lp_max,1.2172248363494873,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_native_incr_vs_oneshot_max,7.912229537963867,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_js_edited_mean,0.0031492449657501234,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_js_after_mean,0.00033613450809103336,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_js_edited_mean,0.0013461135394886507,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_js_after_mean,0.0003105747072871574,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_rollback_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,edit_random_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
+tml,hf_bf16,5,gate_reference,,,False,n1_stats gate
+tml,hf_bf16,5,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
+tml,hf_bf16,5,gate_causal,,,True,n1_stats gate
+tml,hf_bf16,5,gate_incremental,,,False,n1_stats gate
+tml,hf_bf16,5,gate_batch,,,False,n1_stats gate
+tml,hf_bf16,5,gate_persistence,,,False,n1_stats gate
+tml,hf_bf16,5,gate_complete,,,False,n1_stats gate
+tml,hf_bf16,5,gate_all,,,False,n1_stats gate
 dory,hf_fp32,1,greedy_agreement,0.9919888639527286,0.99,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
 dory,hf_fp32,1,lp_err_median,0.002328133210539818,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
 dory,hf_fp32,1,lp_err_p95,0.04429572820663452,,,outputs/phase_n/n1 (private); src/n1_hf.py
@@ -301,6 +434,82 @@ ouro,hf_fp32,4,gate_batch,,,False,n1_stats gate
 ouro,hf_fp32,4,gate_persistence,,,True,n1_stats gate
 ouro,hf_fp32,4,gate_complete,,,True,n1_stats gate
 ouro,hf_fp32,4,gate_all,,,False,n1_stats gate
+tml,sglang_native_hooks,1,n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,tf_identity_vs_none_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,tf_identity_top_equal_all,False,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,dec_identity_tokens_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,dec_identity_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,re_none_argmax_agree_mean,0.978974358974359,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,re_none_argmax_agree_min,0.8717948717948718,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,re_none_lp_absdiff_max,1.2321349522098899,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,batch_tokens_equal_frac_min,0.05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,batch_lp_max,1.886484028880659,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,batch_identity_vs_none_equal_all,False,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,batch_identity_vs_none_lp_max,0.06461527151986957,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,hooked_vs_default_greedy,0.9956288649190698,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,hooked_vs_default_lp_median,6.79963268339634e-05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,hooked_vs_default_lp_p95,0.02012428641319275,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,hooked_vs_default_lp_max,5.15500545501709,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,hooked_vs_default_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,default_c1_vs_c32_greedy,0.9957252870164431,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,default_c1_vs_c32_lp_median,4.30205836892128e-05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,default_c1_vs_c32_lp_p95,0.019648969173431396,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,default_c1_vs_c32_lp_max,5.153561115264893,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,default_c1_vs_c32_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,1,gate_reference,,,True,n1_stats native gate
+tml,sglang_native_hooks,1,gate_identity,,,False,n1_stats native gate
+tml,sglang_native_hooks,1,gate_causal_decode,,,,n1_stats native gate
+tml,sglang_native_hooks,1,gate_persistence,,,,n1_stats native gate
+tml,sglang_native_hooks,1,gate_batch_identity_in_batch,,,False,n1_stats native gate
+tml,sglang_native_hooks,1,gate_complete,,,True,n1_stats native gate
+tml,sglang_native_hooks,1,gate_all,,,False,n1_stats native gate
+tml,sglang_native_hooks,3,n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_identity_vs_none_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_identity_top_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_identity_tokens_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_identity_lp_max,0.0,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_none_argmax_agree_mean,0.9823076923076924,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_none_argmax_agree_min,0.8974358974358975,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_none_lp_absdiff_max,12.871966138482094,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,batch_tokens_equal_frac_min,0.2375,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,batch_lp_max,2.819037079811096,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,batch_identity_vs_none_equal_all,False,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,batch_identity_vs_none_lp_max,1.5872942209243774,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_rollback_prior_lp_max,0.17649078369140625,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_rollback_first_lp_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_rollback_after_top1_change_mean,0.029532340777502063,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_rollback_argmax_agree_mean,0.9846153846153847,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_rollback_argmax_agree_min,0.8974358974358975,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_rollback_lp_absdiff_max,6.9566087275743484,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_rollback_lp_absdiff_median_mean,0.004977152580448134,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_rollback_tokens_changed_mean,0.33475,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_rollback_n_edits_logged_min,32,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_random_prior_lp_max,0.3354783058166504,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_random_first_lp_equal_all,True,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,tf_random_after_top1_change_mean,0.019641490901571544,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_random_argmax_agree_mean,0.9869230769230769,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_random_argmax_agree_min,0.9230769230769231,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_random_lp_absdiff_max,2.8158442676067352,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,re_random_lp_absdiff_median_mean,0.006226118836281174,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_random_tokens_changed_mean,0.26225000000000004,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,dec_random_n_edits_logged_min,32,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,hooked_vs_default_greedy,0.9968322819269085,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,hooked_vs_default_lp_median,0.00010580918751657009,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,hooked_vs_default_lp_p95,0.01472318172454834,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,hooked_vs_default_lp_max,0.7440750598907471,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,hooked_vs_default_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,default_c1_vs_c32_greedy,0.9969582707139064,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,default_c1_vs_c32_lp_median,3.7678517401218414e-05,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,default_c1_vs_c32_lp_p95,0.014113545417785645,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,default_c1_vs_c32_lp_max,0.7535219192504883,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,default_c1_vs_c32_n_prefixes,100,,,src/n1_tml_native.py
+tml,sglang_native_hooks,3,gate_reference,,,True,n1_stats native gate
+tml,sglang_native_hooks,3,gate_identity,,,True,n1_stats native gate
+tml,sglang_native_hooks,3,gate_causal_decode,,,True,n1_stats native gate
+tml,sglang_native_hooks,3,gate_persistence,,,True,n1_stats native gate
+tml,sglang_native_hooks,3,gate_batch_identity_in_batch,,,False,n1_stats native gate
+tml,sglang_native_hooks,3,gate_complete,,,True,n1_stats native gate
+tml,sglang_native_hooks,3,gate_all,,,False,n1_stats native gate
 tml,sglang_native_hooks,5,n_prefixes,100,,,src/n1_tml_native.py
 tml,sglang_native_hooks,5,tf_identity_vs_none_lp_max,0.0,,,src/n1_tml_native.py
 tml,sglang_native_hooks,5,tf_identity_top_equal_all,False,,,src/n1_tml_native.py

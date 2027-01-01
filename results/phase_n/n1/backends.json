@@ -1,12 +1,62 @@
 {
- "generated": "2026-12-31T17:28:31",
+ "generated": "2026-12-31T21:56:49",
  "rule": "(frozen with the code, before any full-panel N1 outcome; thresholds never lowered):\n  reference      greedy agreement >= .99 (pooled over every scored prefix position) and median |emitted-token log p\n                 error| <= .02 nats, vs the native runtime (serving engine for Dory / TML; official forward for Ouro)\n  exactness      same-arm repeat, no-op hook, identity patch (all positions; and in the multi-site decode path), reset:\n                 max |difference| == 0 on every prefix\n  causal         replacing the last 8 tokens leaves every earlier final state bit-identical (max == 0) on every prefix\n  incremental    token-by-token decode on the native cache vs chunked: full-vocabulary JS <= 1e-5 nats and top-1\n                 agreement 1.0 (the full-vocabulary max |log p diff| is reported, not gated: it is set by tail tokens)\n  batch          3 identical rows over a repeated cache vs B=1, and the five edit arms as rows of one batch vs their B=1\n                 runs: top-1 agreement 1.0 and max |log p diff| <= 1e-2; the identity row equals the native row exactly\n  persistence    depth >= 2: the incremental edited run (32 sites, edited cache carried through decode) equals one\n                 forward over the same tokens with the same sites edited: full-vocabulary JS <= 1e-5 (rollback and\n                 random; max |log p diff| reported next to the native floors of the same comparison); edited positions\n                 change the output; positions before the first edit are bit-identical.\n  (Revision 2026-12-31 04:40, after a 3-prefix Dory pilot and before any full-panel outcome: the first draft gated\n  incremental / batch / persistence on full-vocabulary max |log p diff| <= 1e-3, which tail tokens at log p < -20\n  exceed in fp32 even for the native path. Revision 2 (05:05, after the full Dory depth-2 panel): the persistence max\n  |log p diff| <= 2 x native floor + 1e-4 criterion failed on 1/100 prefixes per arm (tail tokens) while JS <= 1.1e-7;\n  persistence is now gated on JS like the incremental check. Both logged in deviations_parts/n1.md. Greedy /\n  lp-median / exact-zero gates unchanged.)\n                 Depth 1: u = h_D - h_1 = 0, so rollback / random are identities: persistence not testable (reported).\n  A model x depth is VALIDATED for interventions only if every applicable check passes; a model's backend is usable\n  for an N3/N4/N5 contrast only at validated depths. TML results never pool with validated models.",
  "models": {
   "tml": {
    "depths": {
-    "1": {},
-    "3": {},
+    "1": {
+     "hf_bf16": {
+      "reference": false,
+      "exact_repeat_noop_identity_reset": true,
+      "causal": true,
+      "incremental": false,
+      "batch": false,
+      "persistence": null,
+      "complete": true,
+      "all": false
+     },
+     "sglang_native_hooks": {
+      "reference": true,
+      "identity": false,
+      "causal_decode": null,
+      "persistence": null,
+      "batch_identity_in_batch": false,
+      "complete": true,
+      "all": false
+     }
+    },
+    "3": {
+     "hf_bf16": {
+      "reference": false,
+      "exact_repeat_noop_identity_reset": true,
+      "causal": true,
+      "incremental": false,
+      "batch": false,
+      "persistence": false,
+      "complete": true,
+      "all": false
+     },
+     "sglang_native_hooks": {
+      "reference": true,
+      "identity": true,
+      "causal_decode": true,
+      "persistence": true,
+      "batch_identity_in_batch": false,
+      "complete": true,
+      "all": false
+     }
+    },
     "5": {
+     "hf_bf16": {
+      "reference": false,
+      "exact_repeat_noop_identity_reset": true,
+      "causal": true,
+      "incremental": false,
+      "batch": false,
+      "persistence": false,
+      "complete": false,
+      "all": false
+     },
      "sglang_native_hooks": {
       "reference": true,
       "identity": false,
@@ -28,7 +78,7 @@
    "SD_validated": false,
    "D_validated": false,
    "D_validated_b1_only": false,
-   "complete": false
+   "complete": true
   },
   "dory": {
    "depths": {

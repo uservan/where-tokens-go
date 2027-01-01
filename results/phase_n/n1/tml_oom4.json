@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "name": "4a484199aa90aa0a.npz",
+   "depth": 1,
+   "n_tokens": 18822,
+   "oneshot2048_vs_c512_lp_max": 1.71661376953125e-05,
+   "oneshot2048_vs_c512_top1_agree": 1.0,
+   "oneshot4096_vs_c512_lp_max": 2.47955322265625e-05,
+   "oneshot4096_vs_c512_top1_agree": 1.0
+  },
+  {
+   "name": "3626d7fe886c8cde.npz",
+   "depth": 5,
+   "n_tokens": 18822,
+   "oneshot2048_vs_c512_lp_max": 1.4901161193847656e-05,
+   "oneshot2048_vs_c512_top1_agree": 1.0,
+   "oneshot4096_vs_c512_lp_max": 0.12585759162902832,
+   "oneshot4096_vs_c512_top1_agree": 0.9946723580360413
+  },
+  {
+   "name": "261c69fbb8386126.npz",
+   "depth": 1,
+   "n_tokens": 32897,
+   "oneshot2048_vs_c512_lp_max": 1.33514404296875e-05,
+   "oneshot2048_vs_c512_top1_agree": 1.0,
+   "oneshot4096_vs_c512_lp_max": 1.6450881958007812e-05,
+   "oneshot4096_vs_c512_top1_agree": 1.0
+  },
+  {
+   "name": "0b7d2b664ed4ae5c.npz",
+   "depth": 5,
+   "n_tokens": 32897,
+   "oneshot2048_vs_c512_lp_max": 0.08496665954589844,
+   "oneshot2048_vs_c512_top1_agree": 0.9994794726371765,
+   "oneshot4096_vs_c512_lp_max": 0.08496451377868652,
+   "oneshot4096_vs_c512_top1_agree": 0.999244213104248
+  },
+  {
+   "name": "a5fd2adf2846f568.npz",
+   "depth": 1,
+   "n_tokens": 33003,
+   "oneshot2048_vs_c512_lp_max": 1.52587890625e-05,
+   "oneshot2048_vs_c512_top1_agree": 0.9999999403953552,
+   "oneshot4096_vs_c512_lp_max": 1.7881393432617188e-05,
+   "oneshot4096_vs_c512_top1_agree": 1.0
+  },
+  {
+   "name": "3fe18731a084edc2.npz",
+   "depth": 5,
+   "n_tokens": 33003,
+   "oneshot2048_vs_c512_lp_max": 0.05419278144836426,
+   "oneshot2048_vs_c512_top1_agree": 0.9999999403953552,
+   "oneshot4096_vs_c512_lp_max": 0.6097192764282227,
+   "oneshot4096_vs_c512_top1_agree": 0.997668981552124
+  },
+  {
+   "name": "119984f56ef02e12.npz",
+   "depth": 1,
+   "n_tokens": 33171,
+   "oneshot2048_vs_c512_lp_max": 1.4543533325195312e-05,
+   "oneshot2048_vs_c512_top1_agree": 0.9999999403953552,
+   "oneshot4096_vs_c512_lp_max": 0.004039764404296875,
+   "oneshot4096_vs_c512_top1_agree": 1.0
+  },
+  {
+   "name": "b3723917298eefcf.npz",
+   "depth": 5,
+   "n_tokens": 33171,
+   "oneshot2048_vs_c512_lp_max": 0.29046130180358887,
+   "oneshot2048_vs_c512_top1_agree": 0.9993928074836731,
+   "oneshot4096_vs_c512_lp_max": 0.4248313903808594,
+   "oneshot4096_vs_c512_top1_agree": 0.9978349208831787
+  }
+ ],
+ "note": "memory-safe 512-chunk fp32 forward of the J0 traces whose Phase M fp32 dump OOMed"
+}
