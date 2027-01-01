@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+Q3-HR-identity-tml,tml,4->5,max |H+R-g| per unit,0,,,,,diagnostic,none_validated
+Q3-HR-identity-dory,dory,2->4,max |H+R-g| per unit,0,,,,,diagnostic,dory_hf_fp32_B1
+Q3-HR-identity-ouro,ouro,3->4,max |H+R-g| per unit,0,,,,,diagnostic,ouro_hf_official_fp32_B1
