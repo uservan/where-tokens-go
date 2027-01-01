@@ -191,6 +191,8 @@ def run_gate(Q, a):
     t0 = time.time()
     for it in its:
         pre, cv, cf, rec = Q.unit_seqs(it)
+        from n5_run import prompt_ids as p3_prompt_ids   # P3/O2 convention (Ouro: explicit "<think>\n" opener)
+        o.setdefault("prompt_match", []).append(Q.prompt_ids(it["prompt_text"]) == p3_prompt_ids(m, Q.tok, it["prompt_text"]))
         for r in ds:
             P = Q.hist(pre, r)
             fp0 = B.storage_fingerprint(P.cache, m, r)
@@ -214,11 +216,11 @@ def run_gate(Q, a):
              oneshot_lp_err_median=q(o["oneshot_lp_err"], np.median), oneshot_lp_err_max=q(o["oneshot_lp_err"], np.max),
              identity_err_max=q(o["identity_err"], np.max), repeat_err_max=q(o["repeat_err"], np.max),
              donor_immutable=all(o["immutable"]), bypass_applied_all=all(x == 2 for x in o["bypass_applied"]),
-             bypass_disarmed=all(o["bypass_off"]),
+             bypass_disarmed=all(o["bypass_off"]), prompt_ids_match_o2_p3=all(o.get("prompt_match", [False])),
              p0_intervention_ok={r: eligible(m, r, True) for r in ds}, readout_ok={r: eligible(m, r, False) for r in ds})
     s["gate_pass"] = bool(s["identity_err_max"] == 0 and s["repeat_err_max"] == 0 and s["donor_immutable"]
                           and s["oneshot_lp_err_median"] is not None and s["oneshot_lp_err_median"] <= .02
-                          and s["bypass_applied_all"] and s["bypass_disarmed"])
+                          and s["bypass_applied_all"] and s["bypass_disarmed"] and s["prompt_ids_match_o2_p3"])
     os.makedirs(C.OUT, exist_ok=True)
     json.dump(s, open(f"{C.OUT}/gate_{m}.json", "w"), indent=1)
     print(json.dumps(s, indent=1), flush=True)
