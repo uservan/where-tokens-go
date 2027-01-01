@@ -1,12 +1,41 @@
 kind,item,realized,target,pending,note
-keys,o0/gen/c_ouro_r1.jsonl,60,,,
-keys,o0/gen/w_nat_ouro_p1.jsonl,316,,,
-keys,o0/gen/w_nat_ouro_p3.jsonl,97,,,
-keys,o0/gen/w_nat_ouro_p4.jsonl,222,,,
+keys,c/o2_dory_d1.jsonl,268,,,
+keys,c/o2_dory_d2.jsonl,268,,,
+keys,c/o2_dory_d4.jsonl,268,,,
+keys,c/o2_ouro_d1.jsonl,117,,,
+keys,c/o2_tml_d1.jsonl,268,,,
+keys,c/o2_tml_d3.jsonl,268,,,
+keys,c/o2_tml_d5.jsonl,268,,,
+keys,c/o3_dory_d1.jsonl,440,,,
+keys,c/o3_dory_d4.jsonl,218,,,
+keys,c/o3_tml_d1.jsonl,440,,,
+keys,c/o3_tml_d5.jsonl,440,,,
+keys,c/o3val_dory_d1.jsonl,200,,,
+keys,c/o3val_dory_d4.jsonl,200,,,
+keys,c/o3val_tml_d1.jsonl,200,,,
+keys,c/o3val_tml_d5.jsonl,200,,,
+keys,c/val2_dory_d1.jsonl,100,,,
+keys,c/val2_dory_d2.jsonl,100,,,
+keys,c/val2_dory_d4.jsonl,100,,,
+keys,c/val2_ouro_d1.jsonl,100,,,
+keys,c/val2_ouro_d2.jsonl,100,,,
+keys,c/val2_ouro_d3.jsonl,54,,,
+keys,c/val2_tml_d1.jsonl,100,,,
+keys,c/val2_tml_d3.jsonl,100,,,
+keys,c/val2_tml_d5.jsonl,100,,,
+keys,c/val_dory_d1.jsonl,100,,,
+keys,c/val_tml_d1.jsonl,100,,,
+keys,c/val_tml_d3.jsonl,100,,,
+keys,o0/gen/c_ouro_r1.jsonl,322,,,
+keys,o0/gen/c_ouro_r4.jsonl,142,,,
+keys,o0/gen/w_nat_ouro_p1.jsonl,449,,,
+keys,o0/gen/w_nat_ouro_p3.jsonl,128,,,
+keys,o0/gen/w_nat_ouro_p4.jsonl,457,,,
 keys,o0/gen/w_pilot_ouro_p3.jsonl,64,,,
+keys,review/o1_review_queue.jsonl,0,,,
 o0_block_ids,b0,30,30,0,known pending keys 0; writers missing 0
-o0_block_ids,b1,28,80,52,known pending keys 322; writers missing 2
-o0_block_ids,b2,24,120,96,known pending keys 367; writers missing 83
-o0_block_ids,b3,29,200,171,known pending keys 629; writers missing 177
-o0_block_ids,b4,0,88,88,known pending keys 176; writers missing 176
-o0_block_ids,s20,72,128,56,known pending keys 131; writers missing 31
+o0_block_ids,b1,51,80,29,known pending keys 64; writers missing 0
+o0_block_ids,b2,26,120,94,known pending keys 469; writers missing 33
+o0_block_ids,b3,45,200,155,known pending keys 958; writers missing 6
+o0_block_ids,b4,10,88,78,known pending keys 431; writers missing 31
+o0_block_ids,s20,92,128,36,known pending keys 72; writers missing 0
