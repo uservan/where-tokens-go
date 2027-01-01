@@ -1,0 +1,15 @@
+dataset,exploratory,split,n
+asdiv,historical,blind,11
+asdiv,historical,dev,5
+bbh_ld,historical,blind,161
+bbh_ld,historical,dev,39
+gsm8k,historical,blind,156
+gsm8k,historical,dev,44
+gsm8k,training_split,blind,158
+gsm8k,training_split,dev,42
+mawps,training_split,blind,12
+mawps,training_split,dev,1
+svamp,historical,blind,82
+svamp,historical,dev,19
+svamp,training_split,blind,22
+svamp,training_split,dev,3

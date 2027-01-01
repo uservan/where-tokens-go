@@ -1,0 +1,27 @@
+model,variant,depth,metric,value,threshold,passes,source
+all,o1_ledger,,natural_nonpilot_items,214,1200,False,results/phase_o/o1/funnel.csv
+all,o1_ledger,,natural_blind_items,173,960,False,results/phase_o/o1/funnel.csv
+all,o1_ledger,,synthetic_nonpilot_items,1200,1200,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,natural_transfer_datasets_ge10_blind,1,4,False,o1_manifest.json
+all,o1_ledger,,natural_transfer_domains_ge10_blind,1,2,False,o1_manifest.json
+all,o1_ledger,,anchor_primary_verified_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,natural_second_path_correct_or_ambiguous_share,1.0,1.0,True,src/o1_audit.py
+all,o1_ledger,,natural_second_path_correct_share_candidates,0.8691275167785235,report,n/a,results/phase_o/o1/audit.csv
+all,o1_ledger,,natural_candidates_excluded_by_second_path,6,report,n/a,results/phase_o/o1/audit.csv
+all,o1_ledger,,note_check_syntax_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,note_check_unit_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,note_check_plausible_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,note_check_no_leak_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,note_char_len_ratio_le_1.5_share_natural,0.9027,report,n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,note_char_len_ratio_le_1.5_share_synthetic,0.9985,report,n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,groups_straddling_splits,0,0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,duplicate_ids,0,0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,dev_share_nonpilot,0.1365,~0.2 (+pilot),n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+all,o1_ledger,,synthetic_cf_mid_and_answer_changed_share,1.0,1.0,True,n_panel_verify.verify_instance
+all,o1_ledger,,o2_pre_is_prefix_of_statement_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py
+tml,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
+tml,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
+dory,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
+dory,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
+ouro,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
+ouro,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py
