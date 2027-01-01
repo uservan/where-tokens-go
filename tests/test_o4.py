@@ -17,7 +17,7 @@ import o4_gen as G  # noqa: E402
 
 def item(i, ds="gsm8k", dom="arithmetic", sub20=False):
     return dict(qid=f"q{i}", dataset=ds, domain=dom, group=f"g{i}", split="blind", kind="svamp", gold="7", n_options=None,
-                prompt_text="p", note_correct="x = 12", note_neutral="there are 3 boxes", anchor_value="12", rank=i,
+                prompt_text="p", note_correct=" x = 12 ", note_neutral="there are 3 boxes", anchor_value="12", rank=i,
                 sub20=sub20, sub25=False)
 
 
@@ -35,7 +35,7 @@ def test_prefix_exact():
     q = item(0)
     w = writer(4, 500, nh=2)
     ids, info = C.build_prefix(q, "correct", w, 128, enc)
-    note = enc(C.NOTE_WRAP % "x = 12")
+    note = enc(C.NOTE_WRAP % "x = 12")  # note text is stripped before wrapping
     assert ids == [1, 2, 3] + w["ids"][:2] + w["ids"][2:130] + note
     assert info == dict(n_body=128, n_note=len(note), n_head=5)
     sh, inf2 = C.build_prefix(q, "sham", w, 128, enc)
@@ -159,24 +159,26 @@ def test_resume_idempotent():
 
 
 def test_ledger_orders():
-    rows = [dict(qid=f"a{i}", dataset="gsm8k", split="blind", note_correct="n", note_neutral="m", group=f"g{i}") for i in range(20)]
-    rows += [dict(qid=f"b{i}", dataset="reclor", split="blind", note_correct="n", note_neutral="m") for i in range(10)]
-    rows += [dict(qid="c0", dataset="reclor", split="dev", note_correct="n", note_neutral="m")]
-    rows += [dict(qid="c1", dataset="reclor", split="blind", note_correct="n", note_neutral=None)]
+    def row(i, ds, split="blind", rank=None, neutral="m", sub20=False):
+        return dict(id=f"o1-{ds}-{i}", dataset=ds, domain="arithmetic" if ds == "svamp" else "logic", stratum=ds,
+                    group=f"g{ds}{i}", split=split, rank=i if rank is None else rank, sub20=sub20, sub25=False, kind="natural",
+                    prompt_text="p", answer="7", grader={"type": "numeric", "value": 7.0},
+                    notes={"correct": "Note: 3 + 4 = 7.", "neutral": neutral}, anchor={"value": "7", "foil": "8"})
+    rows = [row(i, "svamp", sub20=i % 5 == 0) for i in range(20)] + [row(i, "bbh_ld") for i in range(10)]
+    rows += [row(99, "bbh_ld", split="dev"), row(98, "bbh_ld", neutral=None), dict(row(97, "svamp"), kind="synthetic")]
     with tempfile.TemporaryDirectory() as td:
         p = f"{td}/o1_ledger.jsonl"
         with open(p, "w") as fh:
             for r in rows:
                 fh.write(json.dumps(r) + "\n")
         Q = L.natural("blind", [p])
-        assert len(Q) == 30 and all(q["domain"] in ("arithmetic", "logic") for q in Q)
-        Q2 = L.natural("blind", [p])
-        assert [(q["qid"], q["rank"]) for q in Q] == [(q["qid"], q["rank"]) for q in Q2]   # stable
-        assert sum(q["sub20"] for q in Q if q["dataset"] == "gsm8k") == 4
-        assert sum(q["sub25"] for q in Q if q["dataset"] == "gsm8k") == 5
+        assert len(Q) == 30 and {q["kind"] for q in Q} == {"svamp"} and Q[0]["gold"] == "7"
+        assert sum(q["sub20"] for q in Q) == 4                  # lane B's frozen subset is kept
         rr = L.round_robin(Q, 3)
-        assert len(rr) == 6 and [q["dataset"] for q in rr] == ["gsm8k", "reclor"] * 3
+        assert len(rr) == 6 and [q["stratum"] for q in rr] == ["bbh_ld", "svamp"] * 3
+        assert [q["rank"] for q in rr] == [0, 0, 1, 1, 2, 2]
         assert L.round_robin(Q, 10)[:6] == rr       # blocks are nested prefixes
+        assert len(L.synthetic("blind", [p])) == 1 and len(L.natural("dev", [p])) == 1
 
 
 def test_anchor_in():

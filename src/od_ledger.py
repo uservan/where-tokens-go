@@ -1,18 +1,15 @@
-"""Phase O lane D: read-only adapter from lane B's frozen O1 ledger to the item dicts used by O4 / O5.
+"""Phase O lane D: read-only adapter from lane B's frozen O1 ledger (schema results/phase_o/o1/LEDGER_SCHEMA.md,
+schema_version 1) to the item dicts used by O4 / O5. Never writes the ledger.
 
-Lane B owns the ledger (outputs/phase_o/manifest/o1_ledger*.jsonl, schema results/phase_o/o1/LEDGER_SCHEMA.md). This
-module never writes it. It normalizes one record to
-  qid, dataset, domain, group (cluster: passage / base problem), split (dev | blind | pilot), kind (grader), gold,
-  n_options, prompt_text, note_correct, note_neutral, note_wrong, note_irrelevant, anchor_value, anchor_foil,
-  eligible, rank (frozen within-dataset order), sub20 (O4 repeats), sub25 (O5 frozen 25%), source record (raw).
-Field names are resolved through FIELD (first present wins) so a schema rename only touches this table.
-Frozen orders (stable hash, independent of any outcome):
-  rank  = lane B's order field if present, else sha256("o_order", qid) order within dataset
-  sub20 = rank % 5 == 0   (20% of every dataset in every balanced block)
-  sub25 = rank % 4 == 1   (25% of every dataset in every balanced block)
+Normalized item:
+  qid (= id), dataset, domain, stratum, group (bootstrap cluster = split unit), split (pilot | dev | blind), rank
+  (lane B's frozen order within stratum x split; balanced blocks = ranks [0,10), [10,35), [35,85), ...), sub20 / sub25
+  (lane B's frozen outcome-free subsets), kind (grader: svamp | mc), gold, n_options, prompt_text, options,
+  note_correct / note_neutral / note_wrong / note_irrelevant (notes.*), anchor (dict: cue, value, foil, terminator,
+  statement, masked, derivation, expr, kind, ...), anchor_value, anchor_foil, synthetic, family, length, worlds,
+  locked, cf_anchor, raw (the ledger row).
 """
 import glob
-import json
 import os
 import sys
 
@@ -20,97 +17,75 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jkl_common import h256, load_jsonl  # noqa: E402
 
 MAN = "outputs/phase_o/manifest"
-LEDGER_GLOB = f"{MAN}/o1_ledger*.jsonl"
-FIELD = {
-    "qid": ("qid", "id", "item_id"),
-    "dataset": ("dataset", "pool", "source"),
-    "domain": ("domain",),
-    "group": ("group", "cluster", "passage_id", "base_id"),
-    "split": ("split",),
-    "kind": ("kind", "grader", "answer_kind"),
-    "gold": ("gold", "answer", "gold_answer"),
-    "n_options": ("n_options",),
-    "prompt_text": ("prompt_text", "prompt", "question_prompt"),
-    "note_correct": ("note_correct", "notes.correct", "hint_correct"),
-    "note_neutral": ("note_neutral", "notes.neutral", "hint_neutral"),
-    "note_wrong": ("note_wrong", "notes.wrong", "hint_wrong"),
-    "note_irrelevant": ("note_irrelevant", "notes.irrelevant", "hint_irrelevant"),
-    "anchor_value": ("anchor_value", "anchor.value", "value"),
-    "anchor_foil": ("anchor_foil", "anchor.foil", "foil"),
-    "eligible": ("eligible", "primary_eligible"),
-    "set": ("set", "kind_set", "family_type"),
-    "order": ("rank", "order", "hash_rank"),
-}
-DOMAIN = {"gsm8k": "arithmetic", "asdiv": "arithmetic", "svamp": "arithmetic", "math500": "arithmetic",
-          "mawps": "arithmetic", "multiarith": "arithmetic", "olympiadbench": "arithmetic", "minerva": "arithmetic",
-          "logiqa": "logic", "logiqa2": "logic", "reclor": "logic", "arlsat": "logic", "bbh_logical": "logic"}
-
-
-def _get(r, names):
-    for n in names:
-        cur, ok = r, True
-        for p in n.split("."):
-            if isinstance(cur, dict) and p in cur:
-                cur = cur[p]
-            else:
-                ok = False
-                break
-        if ok:
-            return cur
-    return None
+LEDGER = f"{MAN}/o1_ledger.jsonl"
 
 
 def norm(r):
-    q = {k: _get(r, v) for k, v in FIELD.items()}
-    q["domain"] = q["domain"] or DOMAIN.get(str(q["dataset"]).lower().split("_")[0], "other")
-    q["group"] = q["group"] or q["qid"]
-    q["eligible"] = True if q["eligible"] is None else bool(q["eligible"])
-    q["raw"] = r
+    a = r.get("anchor") or {}
+    notes = r.get("notes") or {}
+    gr = r.get("grader") or {}
+    kind = {"numeric": "svamp", "mc": "mc"}.get(gr.get("type"), r.get("grader_kind", "svamp"))
+    q = dict(qid=r.get("id") or r.get("qid"), dataset=r["dataset"], domain=r.get("domain"), stratum=r.get("stratum", r["dataset"]),
+             group=r.get("group") or r.get("id"), split=r["split"], rank=r.get("rank"), hash=r.get("hash"),
+             sub20=bool(r.get("sub20")), sub25=bool(r.get("sub25")), kind=kind, gold=r.get("answer"),
+             n_options=gr.get("n_options") if kind == "mc" else None, prompt_text=r["prompt_text"], options=r.get("options"),
+             note_correct=notes.get("correct"), note_neutral=notes.get("neutral"), note_wrong=notes.get("wrong"),
+             note_irrelevant=notes.get("irrelevant"), anchor=a, anchor_value=a.get("value"), anchor_foil=a.get("foil"),
+             synthetic=r.get("kind") == "synthetic", family=r.get("family"), length=r.get("length"), worlds=r.get("worlds"),
+             locked=r.get("locked"), cf_anchor=r.get("cf_anchor"), eligible=r.get("eligible", True), raw=r)
+    if q["rank"] is None:
+        q["rank"] = None
     return q
 
 
 def load(paths=None):
-    paths = paths or sorted(glob.glob(LEDGER_GLOB))
+    paths = paths or ([LEDGER] if os.path.exists(LEDGER) else sorted(glob.glob(f"{MAN}/o1_ledger*.jsonl")))
     out = []
     for p in paths:
+        if "exploratory" in p:
+            continue
         out += [norm(r) for r in load_jsonl(p)]
     return out
 
 
-def order_key(q):
-    o = q.get("order")
-    return (0, o) if isinstance(o, (int, float)) else (1, h256("o_order", q["qid"]))
-
-
 def assign_ranks(Q):
+    """Keep lane B's rank; only rows without one get a stable sha256 order within (stratum, split)."""
     by = {}
-    for q in sorted(Q, key=order_key):
-        by.setdefault(q["dataset"], []).append(q)
-    for ds, L in by.items():
-        for i, q in enumerate(L):
+    for q in Q:
+        by.setdefault((q["stratum"], q["split"]), []).append(q)
+    for L in by.values():
+        if all(isinstance(q["rank"], int) for q in L):
+            continue
+        for i, q in enumerate(sorted(L, key=lambda q: h256("o_order", q["qid"]))):
             q["rank"] = i
-            q["sub20"] = i % 5 == 0
-            q["sub25"] = i % 4 == 1
     return Q
 
 
 def round_robin(Q, per=0):
-    """Interleave datasets in frozen order; keep the first `per` per dataset (0 = all). Any prefix is balanced."""
+    """Interleave strata in frozen rank order; keep ranks < `per` (0 = all). Any prefix is a balanced block."""
     by = {}
-    for q in sorted(Q, key=lambda q: (q["rank"], q["dataset"])):
-        by.setdefault(q["dataset"], []).append(q)
+    for q in sorted(Q, key=lambda q: (q["rank"], q["stratum"])):
+        by.setdefault(q["stratum"], []).append(q)
     out = []
     for i in range(max(map(len, by.values())) if by else 0):
         if per and i >= per:
             break
-        for ds in sorted(by):
-            if i < len(by[ds]):
-                out.append(by[ds][i])
+        for st in sorted(by):
+            if i < len(by[st]):
+                out.append(by[st][i])
     return out
 
 
+def _ok(q):
+    return q["eligible"] and q["qid"] and q["prompt_text"]
+
+
 def natural(which="blind", paths=None):
-    """Eligible natural items of one split, with frozen ranks (ranks assigned within split and dataset)."""
-    Q = [q for q in load(paths) if q["eligible"] and (q.get("set") in (None, "natural", "nat"))
-         and q["split"] == which and q["note_correct"] and q["note_neutral"]]
-    return assign_ranks(Q)
+    """Eligible natural items of one split (pilot | dev | blind) with both O3/O4 notes."""
+    return assign_ranks([q for q in load(paths) if _ok(q) and not q["synthetic"] and q["split"] == which
+                         and q["note_correct"] and q["note_neutral"]])
+
+
+def synthetic(which="blind", paths=None):
+    """Eligible synthetic base items (world A evaluated; worlds / cf_anchor / locked carried)."""
+    return assign_ranks([q for q in load(paths) if _ok(q) and q["synthetic"] and q["split"] == which])

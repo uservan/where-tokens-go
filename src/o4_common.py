@@ -115,7 +115,7 @@ def note_text(q, arm):
 def note_ids(q, arm, enc):
     if arm == "sham":
         return []
-    return enc(NOTE_WRAP % note_text(q, arm))
+    return enc(NOTE_WRAP % note_text(q, arm).strip())   # identical note block to lane C's O3 (o3_common.note_text)
 
 
 def live(w, cut):
