@@ -131,6 +131,28 @@ def secondary(rows, m, nboot=10000):
     return out
 
 
+def spans(m, which, nboot=10000):
+    """dependency vs matched control at (b, a): H_dep = M(b,b) - M_dep(b,a), H_ctl (mean over control sets),
+    specificity = M_ctl - M_dep; parents K-only / V-only. Worlds averaged within base, strata equal weight."""
+    rows = [r for r in C.load_jsonl(f"{C.OUT}/spans_{m}_{which}.jsonl") if r.get("ok")]
+    by = collections.defaultdict(list)
+    for r in rows:
+        if not r.get("ctl_kv"):
+            continue
+        mc = float(np.mean([c["m"] for c in r["ctl_kv"]]))
+        by[r["base"]].append(dict(H_dep=r["native"] - r["dep_kv"], H_ctl=r["native"] - mc, spec=mc - r["dep_kv"],
+                                  H_dep_K=r["native"] - r["dep_k"], H_dep_V=r["native"] - r["dep_v"],
+                                  stratum=r["stratum"]))
+    if not by:
+        return []
+    U = {b: dict(stratum=v[0]["stratum"], vals={k: float(np.mean([x[k] for x in v])) for k in v[0] if k != "stratum"})
+         for b, v in by.items()}
+    J = joint(U, nboot)
+    a, b = C.FINAL[m]
+    return [dict(model=m, interval=f"{a}->{b}", measure=f"span_{ms}", scope="p3_spans_sub25", **est(J, U, ms))
+            for ms in ("H_dep", "H_ctl", "spec", "H_dep_K", "H_dep_V")]
+
+
 def fmt(x):
     return "" if x is None else (f"{x:.5g}" if isinstance(x, float) else x)
 
@@ -187,7 +209,7 @@ def main(which="blind"):
             if r["status"] == "available" and any(not x.get("donor_immutable", True) for x in rows):
                 r["status"] = "diagnostic"
         prim += pr
-        sec += secondary(rows, m) if rows else []
+        sec += (secondary(rows, m) if rows else []) + spans(m, which)
     add_bh(sec)
     tag = "" if which == "blind" else f"_{which}"
     if which == "blind":

@@ -1,22 +1,28 @@
 """Phase Q lane QB, Q3 GPU runner: triangular grid M(r,k) on frozen pre-mention cuts (q3_core for definitions).
 
-Runtime: the Phase N validated fp32 HF paths (jkl_hf.Runner: Dory loops fp32 sdpa, Ouro official remote code fp32),
-B = 1 only (Dory depth 4 and Ouro depth 4 are validated for B = 1). TML: no HF/hook path passed (Phase N); TML cells
-are produced only if Phase P lane PA validates a TML intervention path (p0_gate) - otherwise unavailable.
+Runtime and mapping: Phase P lane PA's trusted backend (src/p0_backend.py, results/phase_p/p0/BACKEND_API.md):
+Backend.prefill / margin / rolled with rollback_ops (pass p <- native pass min(p, k), donor = the immutable native
+prefix cache, identity through the same path for k >= r), prev_pass_ops (adjacent donors), K-only / V-only ops.
+Dory / Ouro fp32 HF, B = 1. Cell eligibility: k < r cells need p0_backend.intervention_ok(m, r); native cells need
+readout_ok(m, r) or the Phase N1 HF fp32 validation (Dory 1/2/4, Ouro 1-4). Every cell records its flag; statistics
+use only validated cells for blind primaries. TML: no validated intervention path -> unavailable.
 
 Units: O1 frozen ledger synthetic items, both worlds (o3_common.load_items(worlds=True)); sequence = O2 `pre` cut
 exactly (o3_common.o2_branches: prompt ids + header + derivation + sep + cue | " " + value/foil + terminator).
-History = pre[:-1] prefilled natively at depth r (chunked); the query token pre[-1] and the candidate tokens are current.
+History = pre[:-1] prefilled natively at depth r (BACKEND_API: "for a pre-mention probe, put the cue's last token at the
+end of ids"); the query token pre[-1] and the candidate tokens are current (recomputed, never in the edited history).
 
 Per unit and native depth r: native margin (no edit), then every k < r via q3_core.cap_history (copy, donor read-only).
 --controls (final interval a -> b only): K-only / V-only caps at (b, a); identity map through the assignment path at b;
 adjacent donors p -> p-1 at b; same-world independent re-prefill donor at b (unchanged-world control: should be 0 up
 to recompute noise); current-position bypass of one recurrent update (middle core layer, pass b) with the native past.
 Tasks:
-  gate   excluded pilot units: cached native vs one-shot uncached forward, identity map == native (exact), repeat
-         exactness, donor fingerprint unchanged after every cell, deep-run pass-k history == native depth-k history.
+  gate   excluded pilot units, Q3-specific only (P0 backend validation is lane PA's): these sequences cached vs
+         one-shot, identity via rollback_ops(k=r) exact, repeat exact, donor fingerprint unchanged, bypass hook.
          -> outputs/phase_q/q3/gate_{m}.json
   run    --set dev|blind [--controls] [--limit N] [--shard i/n] -> outputs/phase_q/q3/{m}_{set}.jsonl (resume by key)
+  spans  --set dev|blind: dependency vs matched control caps at (b, a) on lane PC's P3 spans (25% subset)
+         -> outputs/phase_q/q3/spans_{m}_{set}.jsonl
   PYTHONPATH=src .venv/bin/python src/q3_run.py --model dory --task gate
 """
 import argparse
@@ -31,43 +37,33 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import q3_core as C  # noqa: E402
 
-P0_CSV = "results/phase_p/validation_parts/pa.csv"
+N1_HF_OK = {"dory": (1, 2, 4), "ouro": (1, 2, 3, 4), "tml": ()}   # Phase N1 HF fp32 B = 1 validated depths
 
 
-def p0_gate(m, depths):
-    """True iff lane PA's validation part has rows for this model at every depth and all of them pass.
-    Missing file / rows = not validated (intervention outcomes are not produced on blind units)."""
-    import csv
-    if not os.path.exists(P0_CSV):
-        return False, "no P0 validation part yet"
-    rows = [r for r in csv.DictReader(open(P0_CSV)) if r.get("model") == m]
-    bad = []
-    for d in depths:
-        rd = [r for r in rows if str(r.get("depth")) == str(d)]
-        if not rd:
-            bad.append(f"d{d}:missing")
-        elif not all(str(r.get("passes")).lower() in ("true", "1", "yes", "pass") for r in rd):
-            bad.append(f"d{d}:fail")
-    return (not bad), ";".join(bad) or "ok"
+def eligible(m, r, intervention):
+    import p0_backend as B
+    if intervention:
+        return B.intervention_ok(m, r)
+    return B.readout_ok(m, r) or r in N1_HF_OK.get(m, ())
 
 
 class Q3:
-    def __init__(self, m, R=None):
+    def __init__(self, m, be=None):
         import torch
-        self.torch = torch
-        self.m = m
-        if R is None:
-            from jkl_hf import Runner
-            R = Runner(m, dtype=torch.float32)
-        self.R = R
-        self.tok = R.tok
-        self.think = self.enc("<think>\n") if m == "ouro" else []
-        self.mid = None
         import jkl_arch as A
+        import p0_backend as B
+        self.torch, self.B, self.m = torch, B, m
+        self.be = be if be is not None else B.Backend(m)
+        self.tok = self.be.tok
+        self.think = self.enc("<think>\n") if m == "ouro" else []
         s, e = A.ARCH[m]["core"]
         self.mid = s + (e - s - 1) // 2
         self._byp = dict(on=False, target=None, calls=0, n=0)
-        R.loc["layers"][self.mid].register_forward_hook(self._bypass_hook, with_kwargs=True)
+        self.be.R.loc["layers"][self.mid].register_forward_hook(self._bypass_hook, with_kwargs=True)
+        self.be.R.model.register_forward_pre_hook(self._reset_calls)   # pass count restarts at every model forward
+
+    def _reset_calls(self, mod, args):
+        self._byp["calls"] = 0
 
     # ---------------------------------------------------------------- sequences
     def enc(self, t):
@@ -98,71 +94,64 @@ class Q3:
         return (h,) + tuple(out[1:]) if isinstance(out, tuple) else h
 
     def hist(self, pre, r):
-        H, cache, _ = self.R.forward(pre[:-1], r)
-        return cache
+        return self.be.prefill(pre, r)
 
-    def score(self, cache, r, pre, cand, bypass=None):
-        """teacher-forced log p of cand after pre, history = `cache` (deep-copied, never mutated).
-        -> (sum lp, per-token lp list, top-1 id at the first candidate position)."""
-        torch = self.torch
-        c = copy.deepcopy(cache)
-        x = [pre[-1]] + cand[:-1]
+    def margin(self, P, cache=None, cv=None, cf=None, bypass=None):
+        """P0 Backend.margin on independent copies of `cache` (default the native prefix cache)."""
         if bypass:
             self._byp.update(on=True, target=bypass, calls=0)
         try:
-            H, _, _ = self.R.forward(x, r, cache=c)
+            o = self.be.margin(P, cv, cf, cache=cache)
         finally:
             self._byp["on"] = False
-        lp = self.R.logp(H.float())
-        tl = lp.gather(1, torch.as_tensor(cand, device=lp.device)[:, None])[:, 0].double().cpu().tolist()
-        top = int(lp[0].argmax())
-        del c
-        return float(sum(tl)), [round(v, 6) for v in tl], top
+        return dict(m=o["margin"], lp=[o["lp_a"], o["lp_b"]], fd=o["first_div"], fdm=o["first_div_margin"])
 
-    def oneshot(self, r, pre, cand):
+    def ops(self, P, r, k, kv="kv"):
+        return self.B.rollback_ops(self.m, r, k, range(P.n), kv=kv)
+
+    def oneshot_lp(self, r, pre, cand):
         torch = self.torch
-        H, _, _ = self.R.forward(pre + cand, r, chunk=len(pre) + len(cand) + 1)
-        lp = self.R.logp(H[len(pre) - 1:len(pre) + len(cand) - 1].float())
+        H = self.be.oneshot(pre + cand, r)
+        lp = self.be.R.logp(H[len(pre) - 1:len(pre) + len(cand) - 1].float())
         return float(lp.gather(1, torch.as_tensor(cand, device=lp.device)[:, None])[:, 0].double().sum())
 
-    def margin(self, cache, r, pre, cv, cf, **kw):
-        a, b = self.score(cache, r, pre, cv, **kw), self.score(cache, r, pre, cf, **kw)
-        return dict(m=a[0] - b[0], lp=[a[0], b[0]], tok=[a[1], b[1]], top1=a[2])
-
     # ---------------------------------------------------------------- one unit
-    def unit(self, it, depths, controls=False):
-        pre, cv, cf, rec = self.unit_seqs(it)
-        a, b = C.FINAL[self.m]
-        cells, ctrl, fps = {}, {}, {}
+    def unit(self, it, depths, controls=False, seqs=None):
+        pre, cv, cf, rec = seqs or self.unit_seqs(it)
+        m, B = self.m, self.B
+        a, b = C.FINAL[m]
+        cells, ctrl, immut = {}, {}, True
         for r in depths:
-            cache = self.hist(pre, r)
-            fp0 = C.cache_fingerprint(cache)
-            cells[f"{r},{r}"] = self.margin(cache, r, pre, cv, cf)
+            P = self.hist(pre, r)
+            fp0 = B.storage_fingerprint(P.cache, m, r)
+            cells[f"{r},{r}"] = dict(self.margin(P, None, cv, cf), ok=eligible(m, r, False))
+            iv = eligible(m, r, True)
             for k in range(1, r):
-                capd, info = C.cap_history(cache, self.m, r, k)
-                cells[f"{r},{k}"] = dict(self.margin(capd, r, pre, cv, cf), n_slots=info["n_slots"])
-                del capd
+                c = self.be.rolled(P, self.ops(P, r, k))
+                cells[f"{r},{k}"] = dict(self.margin(P, c, cv, cf), ok=iv)
+                del c
             if controls and r == b:
-                for parts in ("k", "v"):
-                    capd, _ = C.cap_history(cache, self.m, b, a, parts=parts)
-                    ctrl[f"{parts}_only_{b},{a}"] = self.margin(capd, b, pre, cv, cf)
-                    del capd
-                capd, _ = C.cap_history(cache, self.m, b, donor=C.identity_donor())
-                ctrl["identity"] = self.margin(capd, b, pre, cv, cf)
-                del capd
-                capd, _ = C.cap_history(cache, self.m, b, donor=lambda p: max(1, p - 1))
-                ctrl["adjacent"] = self.margin(capd, b, pre, cv, cf)
-                del capd
-                c2 = self.hist(pre, b)
-                capd, _ = C.cap_history(cache, self.m, b, donor=lambda p: p, src=c2)
-                ctrl["same_world_reprefill"] = self.margin(capd, b, pre, cv, cf)
-                del capd, c2
-                ctrl["bypass_mid_pass_b"] = self.margin(cache, b, pre, cv, cf, bypass=b)
-                ctrl["bypass_mid_pass_1"] = self.margin(cache, b, pre, cv, cf, bypass=1)
-            fps[r] = (fp0, C.cache_fingerprint(cache))
-            del cache
-            self.torch.cuda.empty_cache() if self.torch.cuda.is_available() else None
-        immut = all(x == y for x, y in fps.values())
+                for kv in ("k", "v"):
+                    c = self.be.rolled(P, self.ops(P, b, a, kv=kv))
+                    ctrl[f"{kv}_only_{b},{a}"] = self.margin(P, c, cv, cf)
+                    del c
+                c = self.be.rolled(P, self.ops(P, b, b))                  # identity through the edit path
+                ctrl["identity"] = self.margin(P, c, cv, cf)
+                del c
+                c = self.be.rolled(P, B.prev_pass_ops(m, b, range(P.n)))  # adjacent donors p <- p-1
+                ctrl["adjacent"] = self.margin(P, c, cv, cf)
+                del c
+                P2 = self.hist(pre, b)                                    # unchanged world, independent prefill
+                c = self.be.rolled(P, self.ops(P, b, b), donor=P2.cache)
+                ctrl["same_world_reprefill"] = self.margin(P, c, cv, cf)
+                del c, P2
+                ctrl["bypass_mid_pass_b"] = self.margin(P, None, cv, cf, bypass=b)
+                ctrl["bypass_mid_pass_1"] = self.margin(P, None, cv, cf, bypass=1)
+                ctrl["_ok"] = iv
+            immut &= B.storage_fingerprint(P.cache, m, r) == fp0
+            del P
+            if self.torch.cuda.is_available():
+                self.torch.cuda.empty_cache()
         return dict(n_pre=len(pre), ntok=[len(cv), len(cf)], visible=rec.get("visible"), cells=cells, ctrl=ctrl,
                     donor_immutable=immut)
 
@@ -192,63 +181,44 @@ def depths_for(m, a):
 
 
 def run_gate(Q, a):
-    import jkl_arch as A
-    torch = Q.torch
-    m = Q.m
+    """Q3-specific checks on excluded pilot units only (P0's backend validation is PA's and is not repeated here):
+    these exact sequences cached vs one-shot, identity through rollback_ops(k = r) exact, repeat exact, donor
+    fingerprint unchanged after every cell and control, bypass hook fires once per scoring forward then disarms."""
+    torch, B, m = Q.torch, Q.B, Q.m
     ds = depths_for(m, a)
     its = pilot_units(a.n_gate)
-    o = dict(model=m, depths=ds, n_units=len(its), oneshot_err=[], identity_err=[], repeat_err=[],
-             immutable=[], causal_kv_maxdiff={}, bypass_applied=[])
+    o = dict(oneshot_lp_err=[], identity_err=[], repeat_err=[], immutable=[], bypass_applied=[], bypass_off=[])
     t0 = time.time()
     for it in its:
-        pre, cv, cf, _ = Q.unit_seqs(it)
-        hs = {}
+        pre, cv, cf, rec = Q.unit_seqs(it)
         for r in ds:
-            cache = Q.hist(pre, r)
-            hs[r] = cache
-            fp0 = C.cache_fingerprint(cache)
-            nat = Q.margin(cache, r, pre, cv, cf)
-            rep = Q.margin(cache, r, pre, cv, cf)
-            o["repeat_err"].append(abs(nat["m"] - rep["m"]))
-            ref = Q.oneshot(r, pre, cv) - Q.oneshot(r, pre, cf)
-            o["oneshot_err"].append(abs(ref - nat["m"]))
-            o.setdefault("oneshot_lp_err", []).extend(abs(x - y) for x, y in zip(
-                nat["lp"], [Q.oneshot(r, pre, cv), Q.oneshot(r, pre, cf)]))
+            P = Q.hist(pre, r)
+            fp0 = B.storage_fingerprint(P.cache, m, r)
+            nat = Q.margin(P, None, cv, cf)
+            o["repeat_err"].append(abs(nat["m"] - Q.margin(P, None, cv, cf)["m"]))
+            o["oneshot_lp_err"] += [abs(x - Q.oneshot_lp(r, pre, c)) for x, c in zip(nat["lp"], (cv, cf))]
             if r >= 2:
-                capd, _ = C.cap_history(cache, m, r, donor=C.identity_donor())
-                o["identity_err"].append(abs(Q.margin(capd, r, pre, cv, cf)["m"] - nat["m"]))
-                del capd
-                for k in range(1, r):
-                    capd, _ = C.cap_history(cache, m, r, k)
-                    Q.margin(capd, r, pre, cv, cf)
-                    del capd
+                c = Q.be.rolled(P, Q.ops(P, r, r))
+                o["identity_err"].append(abs(Q.margin(P, c, cv, cf)["m"] - nat["m"]))
+                del c
                 Q._byp["n"] = 0
-                Q.margin(cache, r, pre, cv, cf, bypass=r)
+                Q.margin(P, None, cv, cf, bypass=r)
                 o["bypass_applied"].append(Q._byp["n"])
-            o["immutable"].append(C.cache_fingerprint(cache) == fp0)
-        for r in ds:     # deep-run pass-k history vs native depth-k history (the donor is a native pass)
-            for k in ds:
-                if k >= r:
-                    continue
-                mx = 0.0
-                for l in C.core_layers(m):
-                    Kr, Vr = C._kv(hs[r], A.cache_index(m, l, k))
-                    Kk, Vk = C._kv(hs[k], A.cache_index(m, l, k))
-                    mx = max(mx, float((Kr - Kk).abs().max()), float((Vr - Vk).abs().max()))
-                o["causal_kv_maxdiff"][f"{r}>{k}"] = max(o["causal_kv_maxdiff"].get(f"{r}>{k}", 0.0), mx)
-        del hs
-        torch.cuda.empty_cache()
+                o["bypass_off"].append(Q.margin(P, None, cv, cf)["m"] == nat["m"])
+            Q.unit(it, [r], controls=(r == C.FINAL[m][1]), seqs=(pre, cv, cf, rec))
+            o["immutable"].append(B.storage_fingerprint(P.cache, m, r) == fp0)
+            del P
+            torch.cuda.empty_cache()
     q = lambda v, f: float(f(v)) if v else None  # noqa: E731
     s = dict(model=m, depths=ds, n_units=len(its), minutes=round((time.time() - t0) / 60, 2),
-             oneshot_margin_err_median=q(o["oneshot_err"], np.median), oneshot_margin_err_max=q(o["oneshot_err"], np.max),
-             oneshot_lp_err_median=q(o.get("oneshot_lp_err", []), np.median),
-             oneshot_lp_err_max=q(o.get("oneshot_lp_err", []), np.max),
+             oneshot_lp_err_median=q(o["oneshot_lp_err"], np.median), oneshot_lp_err_max=q(o["oneshot_lp_err"], np.max),
              identity_err_max=q(o["identity_err"], np.max), repeat_err_max=q(o["repeat_err"], np.max),
-             donor_immutable=all(o["immutable"]), causal_kv_maxdiff=o["causal_kv_maxdiff"],
-             bypass_applied_all=all(x == 1 for x in o["bypass_applied"]))
+             donor_immutable=all(o["immutable"]), bypass_applied_all=all(x == 2 for x in o["bypass_applied"]),
+             bypass_disarmed=all(o["bypass_off"]),
+             p0_intervention_ok={r: eligible(m, r, True) for r in ds}, readout_ok={r: eligible(m, r, False) for r in ds})
     s["gate_pass"] = bool(s["identity_err_max"] == 0 and s["repeat_err_max"] == 0 and s["donor_immutable"]
                           and s["oneshot_lp_err_median"] is not None and s["oneshot_lp_err_median"] <= .02
-                          and s["bypass_applied_all"])
+                          and s["bypass_applied_all"] and s["bypass_disarmed"])
     os.makedirs(C.OUT, exist_ok=True)
     json.dump(s, open(f"{C.OUT}/gate_{m}.json", "w"), indent=1)
     print(json.dumps(s, indent=1), flush=True)
@@ -257,19 +227,20 @@ def run_gate(Q, a):
 
 def run(Q, a):
     m = Q.m
+    ds = depths_for(m, a)
     if a.set == "blind":
         g = json.load(open(f"{C.OUT}/gate_{m}.json")) if os.path.exists(f"{C.OUT}/gate_{m}.json") else {}
-        ok, why = p0_gate(m, depths_for(m, a))
-        if not g.get("gate_pass") or not (ok or a.allow_n_gate):
-            print(f"[q3 {m}] blind refused: q3 gate {g.get('gate_pass')} p0 {why}", flush=True)
+        b = C.FINAL[m][1]
+        if not g.get("gate_pass") or not eligible(m, b, True):
+            print(f"[q3 {m}] blind refused: q3 gate {g.get('gate_pass')} p0 intervention d{b} "
+                  f"{eligible(m, b, True)}", flush=True)
             return 4
-    ds = depths_for(m, a)
     path = f"{C.OUT}/{m}_{a.set}" + (f"_s{a.shard.replace('/', 'of')}" if a.shard else "") + ".jsonl"
     done = C.done_keys(path)
     its = units(a.set, a.limit, a.shard)
     t0, n = time.time(), 0
     for it in its:
-        ctl = bool(a.controls and (a.controls == "all" or it.get("sub25", C.sub25(it))))
+        ctl = bool(a.controls and (a.controls == "all" or C.sub25(it)))
         k = C.key("q3", m, it["qid"], it["world"], "pre", ds, ctl)
         if k in done:
             continue
@@ -285,26 +256,84 @@ def run(Q, a):
     return 0
 
 
+def p3_records(m, which):
+    """lane PC's P3 unit records (parents / matched control token positions) keyed by (qid, world)."""
+    import glob as _g
+    out = {}
+    for p in sorted(_g.glob(f"outputs/phase_p/p3/run_{m}*.jsonl")):
+        for r in C.load_jsonl(p):
+            if r.get("eligible") and r.get("split") == which and r.get("kind") == "synthetic":
+                out[(r["qid"], r.get("world") or "A")] = r
+    return out
+
+
+def run_spans(Q, a):
+    """dependency vs matched control on the final interval: history capped at (b, a) only at P3's parent positions vs
+    at each of P3's matched control sets (equal-size, same type, frozen calipers), K+V; parents also K-only / V-only.
+    P3's own k = 1 arms at D are joined in the analysis, not recomputed."""
+    m, B = Q.m, Q.B
+    a_, b = C.FINAL[m]
+    if a.set == "blind" and not eligible(m, b, True):
+        print(f"[q3 spans {m}] blind refused: p0 intervention d{b} not validated", flush=True)
+        return 4
+    P3 = p3_records(m, a.set)
+    path = f"{C.OUT}/spans_{m}_{a.set}.jsonl"
+    done = C.done_keys(path)
+    its = [it for it in units(a.set, 0, a.shard) if (it["qid"], it["world"]) in P3 and C.sub25(it)]
+    t0, n = time.time(), 0
+    for it in its:
+        r3 = P3[(it["qid"], it["world"])]
+        k = C.key("q3spans", m, it["qid"], it["world"], b, a_, r3.get("key"))
+        if k in done:
+            continue
+        pre, cv, cf, rec = Q.unit_seqs(it)
+        if r3.get("n_ids") != len(pre):
+            C.append(path, dict(key=k, model=m, qid=it["qid"], world=it["world"], base=it["base"], ok=False,
+                                reason="p3_ids_length_mismatch"))
+            continue
+        P = Q.hist(pre, b)
+        fp0 = B.storage_fingerprint(P.cache, m, b)
+        par = sorted({t for x in r3["parents"] for t in x["tok"]})
+        o = dict(native=Q.margin(P, None, cv, cf)["m"])
+        for kv in ("kv", "k", "v"):
+            c = Q.be.rolled(P, B.rollback_ops(m, b, a_, par, kv=kv))
+            o[f"dep_{kv}"] = Q.margin(P, c, cv, cf)["m"]
+            del c
+        ctl = []
+        for cs in r3.get("controls") or []:
+            T = sorted({t for x in cs for t in x["tok"]})
+            c = Q.be.rolled(P, B.rollback_ops(m, b, a_, T))
+            ctl.append(dict(m=Q.margin(P, c, cv, cf)["m"], ntok=len(T)))
+            del c
+        o["ctl_kv"] = ctl
+        C.append(path, dict(key=k, model=m, qid=it["qid"], world=it["world"], base=it["base"], stratum=it["stratum"],
+                            family=it["family"], length=it["length"], split=it["split"], b=b, a=a_, ok=True,
+                            n_par_tok=len(par), p3_key=r3.get("key"), donor_immutable=
+                            B.storage_fingerprint(P.cache, m, b) == fp0, valid=eligible(m, b, True), **o))
+        del P
+        n += 1
+    print(f"[q3 spans {m}] done {n} new units ({len(its)} with P3 records) in {(time.time() - t0) / 60:.1f} min",
+          flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=C.MODELS)
-    ap.add_argument("--task", default="run", choices=("gate", "run"))
+    ap.add_argument("--task", default="run", choices=("gate", "run", "spans"))
     ap.add_argument("--set", default="dev", choices=("dev", "blind"))
     ap.add_argument("--depths", default="")
     ap.add_argument("--controls", default="sub25", choices=("", "sub25", "all"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--shard", default=None)
     ap.add_argument("--n_gate", type=int, default=12)
-    ap.add_argument("--allow_n_gate", action="store_true",
-                    help="blind allowed on the Phase N validated fp32 path + Q3 gate while PA's part is absent")
     a = ap.parse_args()
     if a.model == "tml":
-        ok, why = p0_gate("tml", C.NATIVE["tml"])
-        if not ok:
-            print(f"[q3 tml] no validated TML intervention path ({why}); TML Q3 is unavailable", flush=True)
-            return 0
+        print("[q3 tml] no validated TML intervention path (BACKEND_API: TML readout only); TML Q3 is unavailable",
+              flush=True)
+        return 0
     Q = Q3(a.model)
-    return run_gate(Q, a) if a.task == "gate" else run(Q, a)
+    return {"gate": run_gate, "run": run, "spans": run_spans}[a.task](Q, a)
 
 
 if __name__ == "__main__":

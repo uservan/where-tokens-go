@@ -1,8 +1,8 @@
 """Phase Q lane QB, Q3 offline tests (CPU, tiny random HF Dory with real cache classes: sliding + full layers, 4 loops,
-no weights; fake Ouro list cache for the (p-1)*48+l layout):
+no weights) driving lane PA's p0_backend (the mapping itself is tested in tests/test_p0.py):
 telescoping H + R = g exactly, path-1 interaction identity, M(r,r) == native (plain and through the identity assignment
-path), cached == one-shot uncached, donor immutability, adjacent donors without cascade, deep-run pass-k history ==
-native depth-k history, position-restricted caps (sliding window skip accounting), bypass hook fires once, resume by key
+path), cached == one-shot uncached, donor immutability, controls (K-only, V-only, identity, adjacent, same-world
+re-prefill), bypass hook fires once and disarms, resume by key
 (torn last line), primary-row statistics (paired, within-problem world averaging, equal family x length weights).
   PYTHONPATH=src .venv/bin/python tests/test_q3.py
 """
@@ -66,104 +66,53 @@ def test_decompose():
 
 
 def test_engine():
+    import p0_backend as B
     import q3_run as QR
     R = tiny_runner()
-    Q = QR.Q3("dory", R=R)
+    be = object.__new__(B.Backend)
+    be.m, be.R, be.loc, be.tok = "dory", R, R.loc, R.tok
+    Q = QR.Q3("dory", be=be)
     g = torch.Generator().manual_seed(1)
     pre = torch.randint(5, 97, (20,), generator=g).tolist()
     cv, cf = [11, 12, 13], [14, 15]
-    caches = {r: Q.hist(pre, r) for r in (1, 2, 4)}
-    check("history length = len(pre)-1", caches[4].get_seq_length() == len(pre) - 1)
-    nat = {r: Q.margin(caches[r], r, pre, cv, cf)["m"] for r in caches}
-    ref = {r: Q.oneshot(r, pre, cv) - Q.oneshot(r, pre, cf) for r in caches}
-    check("cached native == one-shot uncached (1e-4)", all(abs(nat[r] - ref[r]) < 1e-4 for r in caches))
+    Ps = {r: Q.hist(pre, r) for r in (1, 2, 4)}
+    check("history length = len(pre)-1", Ps[4].n == len(pre) - 1 and Ps[4].cache.get_seq_length() == len(pre) - 1)
+    nat = {r: Q.margin(Ps[r], None, cv, cf)["m"] for r in Ps}
+    ref = {r: Q.oneshot_lp(r, pre, cv) - Q.oneshot_lp(r, pre, cf) for r in Ps}
+    check("cached native == one-shot uncached (1e-4)", all(abs(nat[r] - ref[r]) < 1e-4 for r in Ps))
     check("depths differ (non-degenerate fixture)", abs(nat[4] - nat[1]) > 1e-4)
-    # donor immutability and identity
-    snap = [(l.keys.clone(), l.values.clone()) for l in caches[4].layers]
-    fp = C.cache_fingerprint(caches[4])
+    snap = [(l.keys.clone(), l.values.clone()) for l in Ps[4].cache.layers]
     M = {}
     for r in (1, 2, 4):
         for k in range(1, r + 1):
-            capd, info = C.cap_history(caches[r], "dory", r, k)
-            M[(r, k)] = Q.margin(capd, r, pre, cv, cf)["m"]
-    check("M(r,r) == native exactly", all(M[(r, r)] == nat[r] for r in caches))
-    idc, info = C.cap_history(caches[4], "dory", 4, donor=C.identity_donor())
-    check("identity assignment path touches every pass", info["n_maps"] == 4)
-    check("identity path == native exactly", Q.margin(idc, 4, pre, cv, cf)["m"] == nat[4])
+            c = be.rolled(Ps[r], Q.ops(Ps[r], r, k)) if k < r else None
+            M[(r, k)] = Q.margin(Ps[r], c, cv, cf)["m"]
+    check("M(r,r) == native", all(M[(r, r)] == nat[r] for r in Ps))
+    c = be.rolled(Ps[4], Q.ops(Ps[4], 4, 4))
+    check("identity through the P0 edit path == native exactly", Q.margin(Ps[4], c, cv, cf)["m"] == nat[4])
     check("history cap changes the margin", abs(M[(4, 1)] - nat[4]) > 1e-6)
-    check("donor fingerprint unchanged", C.cache_fingerprint(caches[4]) == fp)
     check("donor tensors bitwise unchanged", all(torch.equal(a, l.keys) and torch.equal(b, l.values)
-                                               for (a, b), l in zip(snap, caches[4].layers)))
-    check("repeat exact", Q.margin(caches[4], 4, pre, cv, cf)["m"] == nat[4])
-    # adjacent donor: pass p gets ORIGINAL pass p-1 (no cascade to pass 1)
-    adj, _ = C.cap_history(caches[4], "dory", 4, donor=lambda p: max(1, p - 1))
-    l = S_
-    orig3 = caches[4].layers[A.cache_index("dory", l, 3)].keys
-    new4 = adj.layers[A.cache_index("dory", l, 4)].keys
-    orig1 = caches[4].layers[A.cache_index("dory", l, 1)].keys
-    check("adjacent donor: pass4 := original pass3", torch.equal(new4, orig3) and not torch.equal(new4, orig1))
-    # causality: pass-k history of the deep run == native depth-k history
-    mx = 0.0
-    for k in (1, 2):
-        for l in C.core_layers("dory"):
-            Kr, Vr = C._kv(caches[4], A.cache_index("dory", l, k))
-            Kk, Vk = C._kv(caches[k], A.cache_index("dory", l, k))
-            mx = max(mx, float((Kr - Kk).abs().max()), float((Vr - Vk).abs().max()))
-    check(f"deep-run pass-k history == native depth-k ({mx:.1e})", mx < 1e-5)
-    # K-only + V-only vs both
-    ko, _ = C.cap_history(caches[4], "dory", 4, 2, parts="k")
-    i3 = A.cache_index("dory", l, 3)
-    check("K-only leaves V native", torch.equal(ko.layers[i3].values, caches[4].layers[i3].values)
-          and torch.equal(ko.layers[i3].keys, caches[4].layers[A.cache_index("dory", l, 2)].keys))
-    # position-restricted cap: only those slots change; sliding layers count skipped positions
-    pos = [1, 17]
-    pc, info = C.cap_history(caches[4], "dory", 4, 1, positions=pos)
-    changed = set()
-    full_i = A.cache_index("dory", 3, 4) if 3 in C.core_layers("dory") else None
-    for li in range(len(pc.layers)):
-        a, b = pc.layers[li].keys, caches[4].layers[li].keys
-        if a.shape == b.shape and not torch.equal(a, b):
-            diff = (a - b).abs().sum((0, 1, 3)).nonzero().flatten().tolist()
-            T, tot = b.shape[-2], getattr(caches[4].layers[li], "cumulative_length", b.shape[-2])
-            changed |= {d + tot - T for d in diff}
-    check(f"position cap changes only requested positions {sorted(changed)}", changed <= set(pos) and changed)
-    check("sliding window skips counted", info["skipped"] > 0)
-    # unchanged-world control: independent re-prefill donor == native up to recompute noise
-    c2 = Q.hist(pre, 4)
-    sw, _ = C.cap_history(caches[4], "dory", 4, donor=lambda p: p, src=c2)
-    check("same-world re-prefill donor ~ native", abs(Q.margin(sw, 4, pre, cv, cf)["m"] - nat[4]) < 1e-5)
-    # bypass of one current-position recurrent update
+                                               for (a, b), l in zip(snap, Ps[4].cache.layers)))
+    check("repeat exact", Q.margin(Ps[4], None, cv, cf)["m"] == nat[4])
     Q._byp["n"] = 0
-    bp = Q.margin(caches[4], 4, pre, cv, cf, bypass=4)["m"]
+    bp = Q.margin(Ps[4], None, cv, cf, bypass=4)["m"]
     check("bypass hook fired once per scoring forward (2 candidates)", Q._byp["n"] == 2)
     check("bypass changes margin, then hook disarmed", abs(bp - nat[4]) > 1e-7
-          and Q.margin(caches[4], 4, pre, cv, cf)["m"] == nat[4])
-    # full unit record via monkeypatched sequences
-    Q.unit_seqs = lambda it: (pre, cv, cf, {"visible": [False, False]})
+          and Q.margin(Ps[4], None, cv, cf)["m"] == nat[4])
     C.FINAL["dory"] = (2, 4)
-    rec = Q.unit({}, [1, 2, 4], controls=True)
+    QR.eligible = lambda m, r, iv: True
+    rec = Q.unit({}, [1, 2, 4], controls=True, seqs=(pre, cv, cf, {"visible": [False, False]}))
     Mu = {tuple(map(int, k.split(","))): v["m"] for k, v in rec["cells"].items()}
-    check("unit grid == direct grid", all(abs(Mu[c] - M[c]) == 0 for c in M))
+    check("unit grid == direct grid", all(Mu[c] == M[c] for c in M))
     check("unit controls present", {"k_only_4,2", "v_only_4,2", "identity", "adjacent", "same_world_reprefill",
                                     "bypass_mid_pass_b"} <= set(rec["ctrl"]))
     check("unit identity control == native", rec["ctrl"]["identity"]["m"] == rec["cells"]["4,4"]["m"])
+    check("unit same-world re-prefill ~ native", abs(rec["ctrl"]["same_world_reprefill"]["m"] - nat[4]) < 1e-5)
+    check("K-only and V-only differ from both", rec["ctrl"]["k_only_4,2"]["m"] != M[(4, 2)]
+          and rec["ctrl"]["v_only_4,2"]["m"] != M[(4, 2)])
     check("unit donor immutable", rec["donor_immutable"])
     d = C.decompose(Mu, 2, 4)
     check("unit H+R==g", abs(d["resid"]) < 1e-12)
-
-
-def test_ouro_lists():
-    class FakeOuro:
-        pass
-    A.ARCH["ouro"]["n_layers"] = 3
-    A.ARCH["ouro"]["core"] = (0, 3)
-    c = FakeOuro()
-    c.key_cache = [torch.full((1, 1, 4, 2), float(i)) for i in range(3 * 3)]
-    c.value_cache = [torch.full((1, 1, 4, 2), 100. + i) for i in range(3 * 3)]
-    n, _ = C.cap_history(c, "ouro", 3, 1)
-    check("ouro layout: pass3 layer2 := pass1 layer2", float(n.key_cache[2 * 3 + 2][0, 0, 0, 0]) == 2.0
-          and float(n.value_cache[1 * 3 + 0][0, 0, 0, 0]) == 100.0)
-    check("ouro donor untouched", float(c.key_cache[8][0, 0, 0, 0]) == 8.0)
 
 
 def test_resume():
@@ -205,11 +154,26 @@ def test_stats():
     check("unavailable rows keep p=None and status unavailable", all(r["status"] == "unavailable" for r in un))
 
 
+def test_spans_stats():
+    import q3_stats as S
+    with tempfile.TemporaryDirectory() as d:
+        old, C.OUT = C.OUT, d
+        C.FINAL["dory"] = (2, 4)
+        for i in range(30):
+            for w in ("A", "B"):
+                C.append(f"{d}/spans_dory_blind.jsonl", dict(
+                    key=f"{i}{w}", ok=True, base=f"b{i}", stratum=f"s{i % 3}", native=1.0, dep_kv=0.2, dep_k=0.6,
+                    dep_v=0.5, ctl_kv=[dict(m=0.9), dict(m=0.7)]))
+        rows = {r["measure"]: r for r in S.spans("dory", "blind", nboot=200)}
+        C.OUT = old
+    check("span specificity = mean ctl - dep (0.6)", abs(rows["span_spec"]["estimate"] - 0.6) < 1e-9)
+    check("H_dep = 0.8, n = 30 bases", abs(rows["span_H_dep"]["estimate"] - 0.8) < 1e-9 and rows["span_H_dep"]["n"] == 30)
+
+
 if __name__ == "__main__":
     test_decompose()
-    test_ouro_lists()
-    A.ARCH["ouro"].update(n_layers=48, core=(0, 48))
     test_engine()
     test_resume()
     test_stats()
+    test_spans_stats()
     print("all q3 tests passed")
