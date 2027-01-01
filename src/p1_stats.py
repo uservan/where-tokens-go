@@ -210,8 +210,34 @@ def main():
         w.writeheader()
         w.writerows(prim_rows)
     fig(allrows)
+    validation()
     print(json.dumps(prim_rows, indent=1))
     return 0
+
+
+def validation():
+    """outputs/phase_p/pb/gate/*.json -> results/phase_p/validation_parts/pb.csv"""
+    from p1_run import TH
+    spec = [("identity_max", 0.0, "=="), ("repeat_max", 0.0, "=="), ("alias_max", 0.0, "=="),
+            ("passthrough_max", 0.0, "=="), ("pe_all_equal", True, "=="), ("cross_median", TH["cross_median"], "<="),
+            ("cross_max", TH["cross_max"], "<="), ("ref_err_median", TH["ref_median"], "<="),
+            ("ref_err_p99", TH["ref_p99"], "<="), ("ref_err_max", None, ""), ("cross_p99", None, ""),
+            ("boundary_ok_frac", None, ""), ("n_cuts", None, ""), ("n_hist_max", None, ""), ("sec_per_arm", None, ""),
+            ("pa_intervention_ok", True, "=="), ("gate_pass", True, "==")]
+    rows = []
+    for f in sorted(glob.glob(f"{OUT}/gate/*.json")):
+        o = json.load(open(f))
+        for k, th, op in spec:
+            v = o.get(k)
+            ok = "" if not op else (v == th if op == "==" else (v is not None and v <= th))
+            rows.append(dict(model=o["model"], variant="hf_fp32_B1_p0backend", depth=o["depth"], metric=k, value=v,
+                             threshold="" if th is None else f"{op} {th}", passes=ok,
+                             source=f"p1_run --task gate ({o.get('n_cuts')} excluded cuts)"))
+    os.makedirs(f"{RES}/validation_parts", exist_ok=True)
+    with open(f"{RES}/validation_parts/pb.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["model", "variant", "depth", "metric", "value", "threshold", "passes", "source"])
+        w.writeheader()
+        w.writerows(rows)
 
 
 def fig(rows):
