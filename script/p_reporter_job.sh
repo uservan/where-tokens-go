@@ -11,7 +11,8 @@
 # Then commit ONLY lane PA's aggregate files (results/phase_p top level, validation_parts/pa.csv, p0 verdict; never ids,
 # text, vectors or other lanes' parts) under the shared git lock, rebase and push (never force).
 # Chaining: at start, if no wtgp_report is PENDING, queue exactly one successor --dependency=afterany:$SLURM_JOB_ID.
-# Stop: touch outputs/phase_p/reporter_stop
+# A failed rebase (e.g. another agent writing a file mid-autostash) is aborted, which restores HEAD and re-applies the
+# autostash, so other lanes' uncommitted work is never left stashed. Stop: touch outputs/phase_p/reporter_stop
 cd /home/wxy320/ondemand/program/where-tokens-go
 mkdir -p outputs/phase_p/logs
 export PYTHONPATH=src HF_HOME=/scratch/pioneer/jobs/wxy320/huggingface HF_HUB_OFFLINE=1
@@ -32,7 +33,7 @@ while [ ! -f outputs/phase_p/reporter_stop ]; do
         git commit -q -m "Phase P: periodic status and aggregates ($(date +%F' '%H:%M))
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01HcKTsqk82MKp4qnBXhcUsr" && git pull -q --rebase --autostash origin master && git push -q origin master && echo pushed
+Claude-Session: https://claude.ai/code/session_01HcKTsqk82MKp4qnBXhcUsr" && { git pull -q --rebase --autostash origin master || { [ -d .git/rebase-merge ] && git rebase --abort; false; }; } && git push -q origin master && echo pushed
       fi
     ) 9> outputs/phase_jkl/git.lock
   } >> outputs/phase_p/reporter.log 2>&1
