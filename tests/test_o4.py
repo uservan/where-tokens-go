@@ -246,6 +246,7 @@ def test_stats_end_to_end():
         T.tokenizer = lambda m: Tok()
         T.RES, T.PRIMARY_PARTS, T.VERDICT = f"{td}/res", f"{td}/primary_d.csv", f"{td}/o4.md"
         T.MODELS = ("dory",)
+        T.lane_done = lambda tag: False     # lanes "running": status must be interim
         S, D = C.SD["dory"]
         boxed = lambda v: "x</think>\\boxed{%s}" % v
         for P in (S, D):
