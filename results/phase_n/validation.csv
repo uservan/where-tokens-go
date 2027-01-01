@@ -84,17 +84,17 @@ n1,tml,hf_bf16,3,gate_batch,,,False,n1_stats gate
 n1,tml,hf_bf16,3,gate_persistence,,,False,n1_stats gate
 n1,tml,hf_bf16,3,gate_complete,,,True,n1_stats gate
 n1,tml,hf_bf16,3,gate_all,,,False,n1_stats gate
-n1,tml,hf_bf16,5,greedy_agreement,0.9714463988590445,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=15
-n1,tml,hf_bf16,5,lp_err_median,0.006082025822252035,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=15
-n1,tml,hf_bf16,5,lp_err_p95,0.17312437295913696,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,lp_err_p99,0.34233805537223816,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,greedy_agreement,0.9727788494269829,0.99,False,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+n1,tml,hf_bf16,5,lp_err_median,0.0029149355832487345,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
+n1,tml,hf_bf16,5,lp_err_p95,0.17150652408599854,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,lp_err_p99,0.34429365396499634,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,lp_err_max,3.3922228813171387,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,greedy_min_prefix,0.958984375,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,share_flips_margin_lt_0p1,0.72840790842872,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,greedy_margin_ge_0p1,0.9918022488849803,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,ref_noise_greedy,0.9956619919182316,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,ref_noise_lp_median,0.00015200814232230186,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,ref_noise_lp_p95,0.018500089645385742,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,greedy_min_prefix,0.9368932038834952,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,share_flips_margin_lt_0p1,0.6998749478949562,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,greedy_margin_ge_0p1,0.9914297957434652,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,ref_noise_greedy,0.9974696471122206,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,ref_noise_lp_median,1.1201613233424723e-05,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,ref_noise_lp_p95,0.011774728074669838,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,repeat_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,noop_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,identity_all_sites_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
@@ -104,33 +104,33 @@ n1,tml,hf_bf16,5,reset_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src
 n1,tml,hf_bf16,5,causal_prior_state_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,edit_prior_positions_maxabs,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,edit_batch_identity_row_max,0.0,0,True,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,incr_vs_chunk_js_max,0.004226045683026314,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,batch_vs_single_lp_max,6.569818496704102,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_batch_vs_single_max,9.437934875488281,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_js_max,0.0026126806624233723,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_random_incr_vs_oneshot_js_max,0.005524785257875919,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_max,4.9944915771484375,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_random_incr_vs_oneshot_max,7.172332763671875,superseded rule: <= 1.58e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,incr_vs_chunk_lp_max,6.675350189208984,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,incr_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,batch_top1_min,0.9375,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,incr_vs_chunk_js_max,0.024560023099184036,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,batch_vs_single_lp_max,13.10400390625,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_batch_vs_single_max,12.246238708496094,0.01,False,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_js_max,0.013359681703150272,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_random_incr_vs_oneshot_js_max,0.014053388498723507,1e-05,False,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_rollback_incr_vs_oneshot_max,12.708969116210938,superseded rule: <= 2.66e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_random_incr_vs_oneshot_max,12.252365112304688,superseded rule: <= 2.66e+01,superseded rule: True,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,incr_vs_chunk_lp_max,14.829082489013672,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,incr_top1_min,0.875,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,batch_top1_min,0.875,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,edit_batch_top1_min,0.9750000238418579,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,oneshot_vs_chunk_top1_min,0.9713886976242065,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,oneshot_vs_chunk_lp_max,1.2172248363494873,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_native_incr_vs_oneshot_max,7.912229537963867,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_rollback_js_edited_mean,0.0031492449657501234,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_rollback_js_after_mean,0.00033613450809103336,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_random_js_edited_mean,0.0013461135394886507,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_random_js_after_mean,0.0003105747072871574,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_rollback_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
-n1,tml,hf_bf16,5,edit_random_delta_over_h_median,0.4583014056399472,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_native_incr_vs_oneshot_max,13.282394409179688,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_rollback_js_edited_mean,0.0015720668911967286,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_rollback_js_after_mean,0.000396966061606941,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_random_js_edited_mean,0.0007282565350742347,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_random_js_after_mean,0.0002154748668179555,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_rollback_delta_over_h_median,0.47974531035001017,,,outputs/phase_n/n1 (private); src/n1_hf.py
+n1,tml,hf_bf16,5,edit_random_delta_over_h_median,0.4797453103500101,,,outputs/phase_n/n1 (private); src/n1_hf.py
 n1,tml,hf_bf16,5,gate_reference,,,False,n1_stats gate
 n1,tml,hf_bf16,5,gate_exact_repeat_noop_identity_reset,,,True,n1_stats gate
 n1,tml,hf_bf16,5,gate_causal,,,True,n1_stats gate
 n1,tml,hf_bf16,5,gate_incremental,,,False,n1_stats gate
 n1,tml,hf_bf16,5,gate_batch,,,False,n1_stats gate
 n1,tml,hf_bf16,5,gate_persistence,,,False,n1_stats gate
-n1,tml,hf_bf16,5,gate_complete,,,False,n1_stats gate
+n1,tml,hf_bf16,5,gate_complete,,,True,n1_stats gate
 n1,tml,hf_bf16,5,gate_all,,,False,n1_stats gate
 n1,dory,hf_fp32,1,greedy_agreement,0.9919888639527286,0.99,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
 n1,dory,hf_fp32,1,lp_err_median,0.002328133210539818,0.02,True,outputs/phase_n/n1 (private); src/n1_hf.py n=100
@@ -584,6 +584,18 @@ n3_n4,olmo2,n4_fp32_hooks,dense,full_replay_js_max,6.547075059870622e-08,<1e-6,T
 n3_n4,olmo2,n4_fp32_hooks,dense,gap_rel_err_max,3.003380697919056e-06,<1e-3,True,outputs/phase_n/n4/gate_olmo2.json
 n3_n4,olmo2,n4_fp32_hooks,dense,decomp_sum_max,1.9073486328125e-06,report,True,outputs/phase_n/n4/gate_olmo2.json
 n3_n4,olmo2,n4,dense,gate_pass,True,all,True,outputs/phase_n/n4/gate_olmo2.json
+n3_n4,ouro,n4_fp32_hooks,1;4,hook_vs_unhooked_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,zero_noise_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,future_state_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,future_tap_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,future_edit_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,rerun_max,0.0,==0,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,head_logits_max,0.0,<1e-5,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,final_tap_max,0.0,<1e-5,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,full_replay_js_max,8.051381428231252e-08,<1e-6,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,gap_rel_err_max,4.062350490130484e-05,<1e-3,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4_fp32_hooks,1;4,decomp_sum_max,9.5367431640625e-07,report,True,outputs/phase_n/n4/gate_ouro.json
+n3_n4,ouro,n4,1;4,gate_pass,True,all,True,outputs/phase_n/n4/gate_ouro.json
 n3_n4,phi4m,n4_fp32_hooks,dense,hook_vs_unhooked_max,0.0,==0,True,outputs/phase_n/n4/gate_phi4m.json
 n3_n4,phi4m,n4_fp32_hooks,dense,zero_noise_max,0.0,==0,True,outputs/phase_n/n4/gate_phi4m.json
 n3_n4,phi4m,n4_fp32_hooks,dense,future_state_max,0.0,==0,True,outputs/phase_n/n4/gate_phi4m.json
@@ -608,6 +620,16 @@ n3_n4,qwen3,n4_fp32_hooks,dense,full_replay_js_max,7.086063646966068e-08,<1e-6,T
 n3_n4,qwen3,n4_fp32_hooks,dense,gap_rel_err_max,3.0979488201410277e-06,<1e-3,True,outputs/phase_n/n4/gate_qwen3.json
 n3_n4,qwen3,n4_fp32_hooks,dense,decomp_sum_max,7.62939453125e-06,report,True,outputs/phase_n/n4/gate_qwen3.json
 n3_n4,qwen3,n4,dense,gate_pass,True,all,True,outputs/phase_n/n4/gate_qwen3.json
+n3_n4,dory,n3_branch_cache,1;4,branch_vs_oneshot_max,0.0004520416259765625,<=0.1,True,outputs/phase_n/n3/gate_dory.json
+n3_n4,dory,n3_branch_cache,1;4,branch_vs_oneshot_median,3.7942081689834595e-06,<=0.02,True,outputs/phase_n/n3/gate_dory.json
+n3_n4,dory,n3_branch_cache,1;4,branch_repeat_max,0.0,==0,True,outputs/phase_n/n3/gate_dory.json
+n3_n4,dory,n3_branch_cache,1;4,chunked_vs_oneshot_lp_max,0.0040187835693359375,report,True,outputs/phase_n/n3/gate_dory.json
+n3_n4,dory,n3,1;4,gate_pass,True,all,True,outputs/phase_n/n3/gate_dory.json
+n3_n4,ouro,n3_branch_cache,1;4,branch_vs_oneshot_max,4.76837158203125e-06,<=0.1,True,outputs/phase_n/n3/gate_ouro.json
+n3_n4,ouro,n3_branch_cache,1;4,branch_vs_oneshot_median,8.344650268554688e-07,<=0.02,True,outputs/phase_n/n3/gate_ouro.json
+n3_n4,ouro,n3_branch_cache,1;4,branch_repeat_max,0.0,==0,True,outputs/phase_n/n3/gate_ouro.json
+n3_n4,ouro,n3_branch_cache,1;4,chunked_vs_oneshot_lp_max,8.7738037109375e-05,report,True,outputs/phase_n/n3/gate_ouro.json
+n3_n4,ouro,n3,1;4,gate_pass,True,all,True,outputs/phase_n/n3/gate_ouro.json
 n5,dory,dory_fp32_hf_packed,4,n5_identity_max_abs_logit,0.0,== 0,True,results/phase_n/n5/det_dory.json
 n5,dory,dory_fp32_hf_packed,4,n5_gate_all_integrity_checks,True,all true,True,results/phase_n/n5/det_dory.json
 n5,dory,dory_fp32_hf_packed,4,n5_timing_edits_at_intended_steps,True,all,True,results/phase_n/n5/det_dory.json

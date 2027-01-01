@@ -1,8 +1,8 @@
-# Phase N status — 2026-12-31 21:54 EST
+# Phase N status — 2027-01-01 02:30 EST
 
-Plan: docs/phase-n-cross-model-evidence.md. Lane files: script/lanes_n.json, script/lanes_n1.json, script/lanes_n2.json, script/lanes_n3.json, script/lanes_n4.json, script/lanes_n5.json. Lanes (75): 65 completed, 3 held, 3 queued, 4 running.
+Plan: docs/phase-n-cross-model-evidence.md. Lane files: script/lanes_n.json, script/lanes_n1.json, script/lanes_n2.json, script/lanes_n3.json, script/lanes_n4.json, script/lanes_n5.json. Lanes (75): 73 completed, 1 held, 1 running.
 
-**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **72.1 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 71.0 (N5 37.5; reserve 38.4). Details: [costs.csv](costs.csv).
+**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **90.5 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 82.0 (N5 44.0; reserve 38.4). Details: [costs.csv](costs.csv).
 
 Status meanings: completed = every task exited 0 ('[i] TAG all done'); running = live Slurm step; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times; held = not released; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -27,7 +27,7 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n1_hf_ouro_p4 | lanes_n1.json | n1 | completed | 4488676 | 1 | 12-31 08:05 | n1_gen_ouro_p4 |  | [n1 hf ouro p4 fp32] done failed=0 hours=0.90 |
 | n1_hf_tml_p1_bf16 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 20:09 | n1_srv_tml_p1 |  | [n1 hf tml p1 bf16] done failed=0 hours=0.33 |
 | n1_hf_tml_p3_bf16 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 20:32 | n1_srv_tml_p3 |  | [n1 hf tml p3 bf16] done failed=0 hours=1.04 |
-| n1_hf_tml_p5_bf16 | lanes_n1.json | n1 | running | 4491372 | 1 | 12-31 21:38 | n1_srv_tml_p5 |  | [n1 hf tml p5] 2048-4096 n=2247 greedy=0.9590 ident=0.0 70.3s |
+| n1_hf_tml_p5_bf16 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 21:38 | n1_srv_tml_p5 |  | [n1 hf tml p5 bf16] done failed=0 hours=1.61 |
 | n1_nat_tml_p1 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 17:48 | n1_srv_tml_p1 |  | [n1 tml native p1] 32-256 n=503 ident_tf=0.0 ident_dec=True re_none=0.949 re_rb=None 11.3s |
 | n1_nat_tml_p3 | lanes_n1.json | n1 | completed | 4496750 | 1 | 12-31 17:53 | n1_srv_tml_p3 |  | [n1 tml native p3] 32-256 n=250 ident_tf=0.0 ident_dec=True re_none=1.000 re_rb=0.9743589743589743 16.5s |
 | n1_nat_tml_p5 | lanes_n1.json | n1 | completed | 4491372 | 4 | 12-31 14:52 | n1_srv_tml_p5 |  | [n1 tml native p5] 32-256 n=366 ident_tf=0.0 ident_dec=True re_none=1.000 re_rb=1.0 24.8s |
@@ -37,7 +37,7 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n1_trace_tml_p3_fp32 | lanes_n1.json | n1 | completed | 4496750 | 1 | 12-31 19:02 | n1_nat_tml_p3 |  | [n1 trace fp32 p3] n=7381 greedy=0.9731 first visit with a route flip: 0 |
 | n1_trace_tml_p5_bf16 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 15:18 |  |  | [n1 trace bf16 p5] n=5213 greedy=0.9732 first visit with a route flip: 0 |
 | n1_trace_tml_p5_fp32 | lanes_n1.json | n1 | completed | 4491372 | 1 | 12-31 15:19 |  |  | [n1 trace fp32 p5] n=5213 greedy=0.9728 first visit with a route flip: 0 |
-| n1_tml_oom4 | lanes_n1.json | n1 | running | 4491374 | 1 | 12-31 21:52 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
+| n1_tml_oom4 | lanes_n1.json | n1 | completed | 4491374 | 1 | 12-31 21:52 |  |  | [transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bi |
 | n2w_dory1 | lanes_n2.json | n2 | completed | 4491372 | 1 | 12-31 04:23 |  |  | [n2 w nat dory p1] wall_hours=0.072 jobs=800 |
 | n2w_dory4 | lanes_n2.json | n2 | completed | 4491372 | 1 | 12-31 04:30 |  |  | [n2 w nat dory p4] wall_hours=0.167 jobs=800 |
 | n2c_dory1 | lanes_n2.json | n2 | completed | 4488430 | 1 | 12-31 05:57 | n2w_dory1,n2w_dory4 |  | [n2 c nat dory p1] wall_hours=0.085 jobs=1572 |
@@ -56,13 +56,13 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n2w_ouro4 | lanes_n2.json | n2 | completed | 4493787 | 1 | 12-31 09:31 |  |  | [n2 w nat ouro p4] done wall_hours=0.374 tokens=104745 jobs=80 |
 | n2c_ouro1 | lanes_n2.json | n2 | completed | 4493787 | 1 | 12-31 15:11 | n2w_ouro1,n2w_ouro4 |  | [n2 c nat ouro p1] done wall_hours=0.162 tokens=422921 jobs=192 |
 | n2c_ouro4 | lanes_n2.json | n2 | completed | 4493787 | 1 | 12-31 15:23 | n2w_ouro1,n2w_ouro4 |  | [n2 c nat ouro p4] done wall_hours=1.032 tokens=323491 jobs=192 |
-| n2w2_ouro1 | lanes_n2.json | n2 | held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check) |  |  |  | n2c_ouro1,n2c_ouro4 |  |  |
-| n2w2_ouro4 | lanes_n2.json | n2 | held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check) |  |  |  | n2c_ouro1,n2c_ouro4 |  |  |
+| n2w2_ouro1 | lanes_n2.json | n2 | completed | 4491372 | 1 | 12-31 23:43 | n2c_ouro1,n2c_ouro4 |  | [n2 c nat ouro p1] done wall_hours=0.156 tokens=493136 jobs=222 |
+| n2w2_ouro4 | lanes_n2.json | n2 | completed | 4493787 | 1 | 12-31 23:43 | n2c_ouro1,n2c_ouro4 |  | [n2 c nat ouro p4] done wall_hours=1.504 tokens=497901 jobs=286 |
 | n3_canon_dory | lanes_n3.json | n3 | completed | 4493787 | 1 | 12-31 10:18 |  |  | [n3 dory] done 1584 new texts in 260.4 min |
 | n3_canon_ouro | lanes_n3.json | n3 | completed | 4493787 | 1 | 12-31 16:26 |  |  | [n3 ouro] done 1584 new texts in 283.5 min |
-| n3_serve_tml1 | lanes_n3.json | n3 | queued |  |  |  |  |  |  |
-| n3_serve_tml5 | lanes_n3.json | n3 | queued |  |  |  |  |  |  |
-| n3_serve_dory4 | lanes_n3.json | n3 | running | 4493787 | 1 | 12-31 21:16 | n3_canon_dory |  | [n3 serve dory d4] 600/792 failed=0 34.2m |
+| n3_serve_tml1 | lanes_n3.json | n3 | completed | 4491372 | 1 | 12-31 23:21 |  |  | [n3 serve tml d1] done 792/792 failed=0 gpu_hours=0.08 |
+| n3_serve_tml5 | lanes_n3.json | n3 | completed | 4491372 | 1 | 12-31 23:28 |  |  | [n3 serve tml d5] done 792/792 failed=0 gpu_hours=0.17 |
+| n3_serve_dory4 | lanes_n3.json | n3 | completed | 4493787 | 1 | 12-31 21:16 | n3_canon_dory |  | [n3 serve dory d4] done 792/792 failed=0 gpu_hours=0.81 |
 | n4_dev_main | lanes_n4.json | n4 | completed | 4491372 | 2 | 12-31 04:56 |  | n4_run.py:1x9;n4_run.py:137x4 | [n4 phi4m] done 0 new texts in 0.0 min |
 | n4_dev_ouro | lanes_n4.json | n4 | completed | 4491372 | 1 | 12-31 19:12 |  |  | [n4 ouro] done 88 new texts in 6.5 min |
 | n4_syn_main | lanes_n4.json | n4 | completed | 4491372 | 1 | 12-31 05:14 | n4_dev_main |  | [n4 phi4m] done 320 new texts in 10.7 min |
@@ -79,8 +79,8 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n5_core_ouro_s0 | lanes_n5.json | n5 | completed | 4491372 | 1 | 12-31 07:16 | n5_prefix_ouro |  | [n5 ouro core] done 200 wall_hours=7.59 |
 | n5_core_dory_s1 | lanes_n5.json | n5 | completed | 4496750 | 2 | 12-31 14:55 | n5_prefix_dory |  | [n5 dory core] done 75 wall_hours=1.17 |
 | n5_core_ouro_s1 | lanes_n5.json | n5 | completed | 4491374 | 1 | 12-31 12:59 | n5_prefix_ouro |  | [n5 ouro core] done 200 wall_hours=8.87 |
-| n5_nat_dory | lanes_n5.json | n5 | running | 4496750 | 1 | 12-31 19:17 | n5_prefix_dory |  | [n5 dory nat] 180/320 items 2.58 h (207 s last pack of 4) |
-| n5_dose_dory | lanes_n5.json | n5 | queued |  |  |  | n5_prefix_dory |  |  |
+| n5_nat_dory | lanes_n5.json | n5 | completed | 4496750 | 1 | 12-31 19:17 | n5_prefix_dory |  | [n5 dory nat] done 320 wall_hours=4.59 |
+| n5_dose_dory | lanes_n5.json | n5 | running | 4491374 | 1 | 12-31 21:57 | n5_prefix_dory |  | [n5 dory dose] 61/96 items 4.48 h (283 s last pack of 1) |
 | n5_bgate_dory | lanes_n5.json | n5 | completed | 4493787 | 1 | 12-31 07:06 | n5_prefix_dory |  | [n5 bgate dory] 100/100 max_dlogp so far 4.76e-03 |
 | n5_bgate_ouro | lanes_n5.json | n5 | completed | 4496750 | 1 | 12-31 17:08 | n5_prefix_ouro |  | [n5 bgate ouro] 50/50 max_dlogp so far 5.89e-04 |
 
@@ -107,7 +107,7 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n1/hf/ouro_p4_fp32/index.jsonl | 100 |  |  |
 | n1/hf/tml_p1_bf16/index.jsonl | 100 |  |  |
 | n1/hf/tml_p3_bf16/index.jsonl | 100 |  |  |
-| n1/hf/tml_p5_bf16/index.jsonl | 12 |  |  |
+| n1/hf/tml_p5_bf16/index.jsonl | 100 |  |  |
 | n1/native/tml_p1_dump/index.jsonl | 12 |  |  |
 | n1/native/tml_p1_v2/index.jsonl | 100 |  |  |
 | n1/native/tml_p3_dump/index.jsonl | 12 |  |  |
@@ -2983,15 +2983,15 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n1/sgl/n1_nat_tml_p5/edits/ffea003bff44491b9bafe0c863ed06ce.jsonl | 0 |  |  |
 | n2/gen/c_dory_r1.jsonl | 5290 | 2652 | 0 |
 | n2/gen/c_dory_r4.jsonl | 5290 | 2652 | 0 |
-| n2/gen/c_ouro_r1.jsonl | 192 | 0 | 0 |
-| n2/gen/c_ouro_r4.jsonl | 192 | 0 | 0 |
+| n2/gen/c_ouro_r1.jsonl | 414 | 0 | 0 |
+| n2/gen/c_ouro_r4.jsonl | 478 | 0 | 0 |
 | n2/gen/c_tml_r1.jsonl | 1822 | 0 | 0 |
 | n2/gen/c_tml_r5.jsonl | 1822 | 0 | 0 |
 | n2/gen/w_nat_dory_p1.jsonl | 800 | 800 | 0 |
 | n2/gen/w_nat_dory_p2.jsonl | 153 | 153 | 0 |
 | n2/gen/w_nat_dory_p4.jsonl | 800 | 800 | 0 |
-| n2/gen/w_nat_ouro_p1.jsonl | 80 | 80 | 0 |
-| n2/gen/w_nat_ouro_p4.jsonl | 80 | 80 | 0 |
+| n2/gen/w_nat_ouro_p1.jsonl | 200 | 80 | 0 |
+| n2/gen/w_nat_ouro_p4.jsonl | 200 | 80 | 0 |
 | n2/gen/w_nat_tml_p1.jsonl | 800 | 800 | 0 |
 | n2/gen/w_nat_tml_p3.jsonl | 153 | 153 | 0 |
 | n2/gen/w_nat_tml_p5.jsonl | 800 | 800 | 0 |
@@ -3009,9 +3009,12 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n2/pilot_items.jsonl | 0 |  |  |
 | n3/canon/dory_d1.jsonl | 800 |  |  |
 | n3/canon/dory_d4.jsonl | 800 |  |  |
-| n3/canon/dory_d4_serve.jsonl | 651 |  |  |
+| n3/canon/dory_d4_serve.jsonl | 800 |  |  |
 | n3/canon/ouro_d1.jsonl | 800 |  |  |
 | n3/canon/ouro_d4.jsonl | 800 |  |  |
+| n3/canon/tml_d1_serve.jsonl | 800 |  |  |
+| n3/canon/tml_d5_serve.jsonl | 800 |  |  |
+| n3/writer_acct.jsonl | 3840 |  |  |
 | n4/panel_phase_m_dev.jsonl | 0 |  |  |
 | n4/panel_phase_n_nat.jsonl | 0 |  |  |
 | n4/panel_phase_n_syn.jsonl | 0 |  |  |
@@ -3034,8 +3037,9 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n5/core_dory_m7dev.jsonl | 16 |  |  |
 | n5/core_ouro.jsonl | 416 |  |  |
 | n5/core_ouro_m7dev.jsonl | 8 |  |  |
-| n5/dose_dory.jsonl | 16 |  |  |
-| n5/nat_dory.jsonl | 180 |  |  |
+| n5/dose_dory.jsonl | 77 |  |  |
+| n5/nat_dory.jsonl | 320 |  |  |
+| n6/per_id.jsonl | 0 |  |  |
 
 ## Allocations since the Phase N start (sacct, real job IDs)
 
@@ -3043,26 +3047,18 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 |---|---|---|---|---|---|---|---|
 | 4488430 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
 | 4488676 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
-| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 18.001 | 18.001 | 216.009 |
-| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 8.915 | 8.915 | 106.985 |
-| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 18.001 | 18.001 | 144.006 |
-| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 6.98 | 6.98 | 83.755 |
-| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 17.576 | 0.0 | 70.305 |
+| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 22.606 | 22.606 | 271.277 |
+| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 13.521 | 13.521 | 162.254 |
+| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 22.606 | 22.606 | 180.852 |
+| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 11.585 | 11.585 | 139.024 |
+| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 22.182 | 0.0 | 88.728 |
 
 ## Outstanding lanes and exact resume commands
 
 Every runner skips keys already written. `bash script/phase_n.sh resume` checks that the shared dispatcher and the reporter are queued; the dispatcher relaunches the lanes below (holders stay queued):
 
-- `n1_hf_tml_p5_bf16` (running): `bash script/run_hf.sh {gpu} n1_hf_tml_p5_bf16 'n1_hf.py --model tml --depth 5 --limit 4' 'n1_hf.py --model tml --depth 5'`
-- `n1_tml_oom4` (running): `bash script/run_hf.sh {gpu} n1_tml_oom4 'n1_tml_trace.py --task oom4'`
-- `n2w2_ouro1` (held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check)): `bash script/run_hf_ouro.sh {gpu} n2w2_ouro1 'n2_ouro.py --task w --depth 1 --set nat --per 25' 'n2_ouro.py --task c --depth 1 --per 25'`
-- `n2w2_ouro4` (held (budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check)): `bash script/run_hf_ouro.sh {gpu} n2w2_ouro4 'n2_ouro.py --task w --depth 4 --set nat --per 25' 'n2_ouro.py --task c --depth 4 --per 25'`
-- `n3_serve_tml1` (queued): `bash script/run_i.sh {gpu} {port} tml 1 n3_serve_tml1 'n3_serve.py --limit 4' 'n3_serve.py'`
-- `n3_serve_tml5` (queued): `bash script/run_i.sh {gpu} {port} tml 5 n3_serve_tml5 'n3_serve.py --limit 4' 'n3_serve.py'`
-- `n3_serve_dory4` (running): `bash script/run_i.sh {gpu} {port} dory 4 n3_serve_dory4 'n3_serve.py --limit 4' 'n3_serve.py'`
 - `n5_bench_ouro` (held (superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now))): `bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'`
-- `n5_nat_dory` (running): `bash script/run_hf.sh {gpu} n5_nat_dory 'n5_run.py --model dory --task run --block nat --split blind'`
-- `n5_dose_dory` (queued): `bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'`
+- `n5_dose_dory` (running): `bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'`
 
 ## Live queue
 
@@ -3071,23 +3067,27 @@ Every runner skips keys already written. `bash script/phase_n.sh resume` checks 
 4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4491374 wtg_i_h200x1 RUNNING 8:55:32 15:04:28 gres/gpu:1 aisciit04
-4491372 wtg_i_h200x1 RUNNING 18:13:14 5:46:46 gres/gpu:1 aisciit04
-4496750 wtg_i_h200x1 RUNNING 6:59:23 17:00:37 gres/gpu:1 aisciit05
+4509330 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
+4509329 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
+4509328 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
+4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
+4491374 wtg_i_h200x1 RUNNING 13:31:46 10:28:14 gres/gpu:1 aisciit04
+4491372 wtg_i_h200x1 RUNNING 22:49:28 1:10:32 gres/gpu:1 aisciit04
+4496750 wtg_i_h200x1 RUNNING 11:35:37 12:24:23 gres/gpu:1 aisciit05
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 21:45:32 14:14:28 N/A compt266
-4496363 wtgm_report RUNNING 20:04:23 15:55:37 N/A compt361
-4505076 wtgn_report RUNNING 17:35:11 18:24:49 N/A compt312
-4495576 wtgjkl_report RUNNING 16:54:08 19:05:52 N/A compt273
-4484752 cpu-workspace RUNNING 4-10:59:25 5-23:00:35 N/A compt369
+4495575 wtgi_disp RUNNING 1-02:21:46 9:38:14 N/A compt266
+4496363 wtgm_report RUNNING 1-00:40:37 11:19:23 N/A compt361
+4505076 wtgn_report RUNNING 22:11:25 13:48:35 N/A compt312
+4495576 wtgjkl_report RUNNING 21:30:22 14:29:38 N/A compt273
+4484752 cpu-workspace RUNNING 4-15:35:39 5-18:24:21 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4493787 wtg_i_h100x1 RUNNING 19:12:59 4:47:01 gres/gpu:1 gput073
+4493787 wtg_i_h100x1 RUNNING 23:49:13 10:47 gres/gpu:1 gput073
 ```
