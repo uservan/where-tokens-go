@@ -1,0 +1,87 @@
+{
+ "_comment": "Phase R lane RA. Only GPU work: second Ouro sampling seed (9102) for the 400-item I7 Ouro synthetic cohort (the only missing forward passes for R2 sampling baselines; anti-join results/phase_r/anti_join.csv). Group r, prio >= 3, no group caps; holds are validity holds (pilot review) only.",
+ "lanes": [
+  {
+   "tag": "phaser_a_ouro_pilot",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [],
+   "mem": "64G",
+   "scope": "Phase R lane RA: 8 excluded Ouro syn items, seed 9102, depth 4, bmax 8 vs 1 (agreement, throughput, outcomes) -> results/phase_r/pilot/ouro_pilot.json",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_pilot 'r_ouro_seed.py --task pilot --depth 4'"
+  },
+  {
+   "tag": "phaser_a_ouro_syn_p1",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "scope": "Phase R lane RA: Ouro I7 synthetic cohort (400 items) second sampling seed 9102 at depth 1 (R2 same-depth cross-seed churn baseline); Phase I ouro_hf.gen path, output outputs/phase_r/gen",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p1 'r_ouro_seed.py --task gen --depth 1'"
+  },
+  {
+   "tag": "phaser_a_ouro_syn_p2",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "scope": "Phase R lane RA: Ouro I7 synthetic cohort (400 items) second sampling seed 9102 at depth 2 (R2 same-depth cross-seed churn baseline); Phase I ouro_hf.gen path, output outputs/phase_r/gen",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p2 'r_ouro_seed.py --task gen --depth 2'"
+  },
+  {
+   "tag": "phaser_a_ouro_syn_p3",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "scope": "Phase R lane RA: Ouro I7 synthetic cohort (400 items) second sampling seed 9102 at depth 3 (R2 same-depth cross-seed churn baseline); Phase I ouro_hf.gen path, output outputs/phase_r/gen",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p3 'r_ouro_seed.py --task gen --depth 3'"
+  },
+  {
+   "tag": "phaser_a_ouro_syn_p4",
+   "ngpu": 1,
+   "group": "r",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaser_a_ouro_pilot"
+   ],
+   "mem": "64G",
+   "hold": "validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)",
+   "scope": "Phase R lane RA: Ouro I7 synthetic cohort (400 items) second sampling seed 9102 at depth 4 (R2 same-depth cross-seed churn baseline); Phase I ouro_hf.gen path, output outputs/phase_r/gen",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p4 'r_ouro_seed.py --task gen --depth 4'"
+  }
+ ]
+}

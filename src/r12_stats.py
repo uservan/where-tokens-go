@@ -32,7 +32,7 @@ from r_common import (B, RES, RBoot, brow, classify, intervals, irregular, is_ti
 
 # splits analysed per cohort (main first); pilot rows are diagnostic only
 SPLITS = {"gen_h2": ("blind", "dev"), "gen_i7syn": ("all",), "gen_i7mc": ("all",), "gen_ouro_nat": ("all",),
-          "gen_ouro_syn": ("all",), "pre_q1": ("blind", "dev"), "pre_o2": ("blind", "dev", "pilot")}
+          "gen_ouro_syn": ("all",), "gen_ouro_syn2": ("all",), "pre_q1": ("blind", "dev"), "pre_o2": ("blind", "dev", "pilot")}
 MAIN_SPLIT = {"gen_h2": "blind", "pre_q1": "blind", "pre_o2": "blind"}
 MIN_UNITS = 10
 

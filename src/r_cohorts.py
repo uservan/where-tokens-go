@@ -37,6 +37,9 @@ GEN_COHORTS = {
     "gen_i7mc": dict(kind="natural", models={"tml": (1, 2, 3, 4, 5), "dory": (1, 2, 4)}, seeds=(9101, 9102)),
     "gen_ouro_nat": dict(kind="natural", models={"ouro": (1, 2, 3, 4)}, seeds=(9101,)),
     "gen_ouro_syn": dict(kind="synthetic", models={"ouro": (1, 2, 3, 4)}, seeds=(9101,)),
+    # added after the freeze (deviation): the same 400 items with lane RA's seed-9102 rows (outputs/phase_r/gen), used for
+    # the Ouro same-depth cross-seed sampling baseline; empty until those lanes run
+    "gen_ouro_syn2": dict(kind="synthetic", models={"ouro": (1, 2, 3, 4)}, seeds=(9101, 9102)),
 }
 PRE_COHORTS = ("pre_q1", "pre_o2")
 
@@ -54,7 +57,8 @@ class Cohort:
             if split and meta.get("split") != split:
                 continue
             reps = [set(self.data.get(P, {}).get(u, {})) for P in ds]
-            if all(reps) and all(r == reps[0] for r in reps):
+            need = set(self.info.get("seeds", ())) if self.rep_kind == "seed" else set()
+            if all(reps) and all(r == reps[0] for r in reps) and need <= reps[0]:
                 out.append(u)
         return sorted(out)
 
@@ -137,19 +141,20 @@ def _i7mc_rows(m, P, Q, seeds):
     return [r for r in rows if r["unit"] in Q and r["seed"] in seeds]
 
 
-def _ouro_rows(which, P):
+def _ouro_rows(which, P, extra=False):
     path = f"{PI_GEN}/ouro_{which}_p{P}.jsonl"
+    paths = [path] + ([f"outputs/phase_r/gen/ouro_{which}_p{P}.jsonl"] if extra else [])
 
     def build():
         out = []
-        raw, dup = dedup(load_jsonl(path))
+        raw, dup = dedup([r for p in paths for r in load_jsonl(p)])
         for r in raw:
             cat, y, pred = gen_category("ouro", r, r.get("kind") or "mc", r["gold"], r.get("n_options"))
             out.append(dict(key=r["key"], unit=r["qid"], seed=r["seed"], cat=cat, y=y, pred=pred, n_gen=r["n_gen"],
                             t_sec=r.get("t_sec"), dataset=r["dataset"], family=r.get("family"), length=r.get("length"),
                             split=r.get("split")))
         return out
-    return _cached([path], f"gen_ouro_{which}_p{P}", build)
+    return _cached(paths, f"gen_ouro_{which}_p{P}" + ("_r" if extra else ""), build)
 
 
 def _h2_meta():
@@ -188,10 +193,10 @@ def load_gen(name, model):
             if r["unit"] in units:
                 units[r["unit"]]["dev_difficulty"] = "solved_dev" if r["y"] else "unsolved_dev"
     else:
-        which = "nat" if name == "gen_ouro_nat" else "syn"
+        which = "nat" if name == "gen_ouro_nat" else "syn"  # gen_ouro_syn / gen_ouro_syn2
         man = _h2_meta() if which == "syn" else {}
         for P in depths:
-            for r in _ouro_rows(which, P):
+            for r in _ouro_rows(which, P, extra=name == "gen_ouro_syn2"):
                 if r["seed"] not in seeds:
                     continue
                 u = r["unit"]

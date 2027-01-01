@@ -17,7 +17,7 @@ from r_common import RES, load_jsonl, wcsv  # noqa: E402
 
 def targets(name, model, kind):
     """-> {unit: (family, length, split)} intended cohort membership (before any depth is observed)."""
-    if name in ("gen_h2", "gen_i7syn", "gen_ouro_syn"):
+    if name in ("gen_h2", "gen_i7syn", "gen_ouro_syn", "gen_ouro_syn2"):
         man = {r["base"]: r for r in load_jsonl("outputs/phase_h/manifest/h2_instances.jsonl")}
         if name == "gen_h2":
             ids = [b for b, r in man.items() if not r.get("pilot")]
