@@ -1,5 +1,5 @@
 model,split,kind,interval,a,b,units,CC,CW,WC,WW,ties,CC_ge0,WC_ge0,CW_ge0,WW_ge0,with_state,ra_checked,ra_agree
-dory,blind,synthetic,2->4 (2-pass interval),2,4,1256,1046,29,26,155,0,1046,26,29,155,0,0,
-dory,blind,natural,2->4 (2-pass interval),2,4,104,104,0,0,0,0,104,0,0,0,0,0,
+dory,blind,synthetic,2->4 (2-pass interval),2,4,1869,1566,37,42,224,0,1566,42,37,224,0,0,
+dory,blind,natural,2->4 (2-pass interval),2,4,151,150,1,0,0,0,150,0,1,0,0,0,
 dory,dev,synthetic,2->4 (2-pass interval),2,4,304,260,5,5,34,0,260,5,5,34,0,0,
 dory,dev,natural,2->4 (2-pass interval),2,4,41,41,0,0,0,0,41,0,0,0,0,0,
