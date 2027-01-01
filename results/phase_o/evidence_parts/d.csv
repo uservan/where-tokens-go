@@ -1,5 +1,12 @@
 test,model,dataset,n,estimate,lo,hi,p,status
-O4-tml,tml,asdiv,126,0.00397,-0.01389,0.02381,0.75692,interim
-O4-tml,tml,bbh_ld,3,0.0,0.0,0.0,1.0,interim
-O4-tml,tml,mawps,6,0.0,0.0,0.0,1.0,interim
-O4-tml,tml,svamp,5,0.0,0.0,0.0,1.0,interim
+O4-tml,tml,asdiv,159,0.00157,-0.0173,0.02201,0.93181,available
+O4-tml,tml,bbh_ld,3,0.0,0.0,0.0,1.0,available
+O4-tml,tml,mawps,6,0.0,0.0,0.0,1.0,available
+O4-tml,tml,svamp,5,0.0,0.0,0.0,1.0,available
+O4-dory,dory,asdiv,159,0.00472,-0.03145,0.04088,0.82902,available
+O4-dory,dory,bbh_ld,3,-0.08333,-0.25,0.0,0.56114,available
+O4-dory,dory,mawps,6,0.125,0.0,0.29167,0.18998,available
+O4-dory,dory,svamp,5,-0.05,-0.45,0.3,0.83052,available
+O4-ouro,ouro,asdiv,6,0.04167,-0.16667,0.25,0.85031,interim
+O4-ouro,ouro,mawps,1,0.0,0.0,0.0,1.0,interim
+O4-ouro,ouro,svamp,4,-0.1875,-0.25,-0.0625,0.005,interim

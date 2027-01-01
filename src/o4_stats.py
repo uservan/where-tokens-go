@@ -408,6 +408,13 @@ def write_verdict(t_run, primary, contrasts, coverage, verdict):
                 contrast="delta_Gneutral_minus_Gcorrect")
         if r and r[0]["estimate"] is not None:
             parts.append(f"delta[note charged] {r[0]['estimate']:+.3f} [{r[0]['lo']:+.3f}, {r[0]['hi']:+.3f}]")
+        for nm in ("S_writer_gain_correct_minus_neutral", "D_writer_gain_correct_minus_neutral", "delta_Gneutral_minus_Gcorrect"):
+            r = sel(model=m, split="blind", cut=MAIN_CUT, design="all", subset="all", budget=2048, note_charged=False, contrast=nm)
+            if r and r[0]["estimate"] is not None:
+                parts.append(f"{nm}@2048 {r[0]['estimate']:+.3f} [{r[0]['lo']:+.3f}, {r[0]['hi']:+.3f}]")
+        r = sel(model=m, split="blind", cut=MAIN_CUT, design="sub20", subset="all", budget=PRIMARY_BUDGET, note_charged=False, contrast="G_sham")
+        if r and r[0]["estimate"] is not None:
+            parts.append(f"G_sham[sub20, n={r[0]['n']}] {r[0]['estimate']:+.3f} [{r[0]['lo']:+.3f}, {r[0]['hi']:+.3f}]")
         if parts:
             L.append(f"- {m}: " + "; ".join(parts))
     L += ["", "Coverage and prior-anchor rates: results/phase_o/o4/coverage.csv. Leave-one-out: lodo.csv. Note repetition: "
