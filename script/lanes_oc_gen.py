@@ -48,7 +48,7 @@ def main():
             v = f"oc_v_{m}{P}"
             tasks = ["o2_run.py --task val", "o2_run.py --task score --set pilot"]
             if P in (S, D):
-                o3 = ["o3_run.py --task val", "o3_run.py --task gen --set pilot", "o3_run.py --task gen --set pilot --kind synthetic"]
+                o3 = ["o3_run.py --task val", "o3_run.py --task gen --set pilot", "o3_run.py --task gen --set pilot --kind synthetic --per 2"]
                 tasks += o3
             out.append(lane(v, m, P, "o2", 1, [], f"O2/O3 {m} d{P}: 100-site validation, O2 pilot" +
                             (", O3 pilot (natural + synthetic, 8 per stratum)" if P in (S, D) else ""), tasks, "v", rel))

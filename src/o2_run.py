@@ -129,9 +129,14 @@ def main():
     E = engine(a)
     if a.task == "val":
         out = path("val", m, P, a.shard)
-        exc = [it for it in items if it["split"] in ("dev", "pilot", "excluded") and it.get("foil") and it.get("cue")]
-        exc.sort(key=lambda it: (it["split"] != "pilot", h256("o2_val", it["qid"], it.get("world"))))   # pilot first
-        exc = exc[:a.limit or N_VAL]
+        # 100 excluded sites (never blind; scoring mechanics only): all pilot natural, then dev natural up to 50, then
+        # pilot synthetic (worlds A/B) to 100; stable hash order within each group
+        ok = [it for it in items if it.get("foil") and it.get("cue")]
+        hs = lambda it: h256("o2_val", it["qid"], it.get("world"))  # noqa: E731
+        g1 = sorted([it for it in ok if it["split"] == "pilot" and not it["synthetic"]], key=hs)
+        g2 = sorted([it for it in ok if it["split"] == "dev" and not it["synthetic"]], key=hs)[:max(0, 50 - len(g1))]
+        g3 = sorted([it for it in ok if it["split"] == "pilot" and it["synthetic"]], key=hs)
+        exc = (g1 + g2 + g3)[:a.limit or N_VAL]
         jobs = [dict(k=key("val", m, P, it["qid"], it.get("world")), it=it) for it in exc]
         fn = lambda j: dict(key=j["k"], cfg=CFG, task="val", model=m, depth=P, runtime=E.runtime, qid=j["it"]["qid"],  # noqa: E731
                             world=j["it"].get("world"), dataset=j["it"]["dataset"], **val_site(E, j["it"]))

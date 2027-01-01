@@ -155,6 +155,8 @@ def _next_probe(a):
                 foil = f"{x:.2f}".rstrip("0").rstrip(".") if abs(x * 100 - round(x * 100)) < 1e-9 else None
         except Exception:  # noqa: BLE001
             foil = None
+    if foil is None and nv.strip().lower() in ("true", "false"):   # boolean state: the foil is the negation
+        foil = "false" if nv.strip().lower() == "true" else "true"
     if foil is not None and foil == nv:
         foil = None
     return cue, term, foil
@@ -168,7 +170,7 @@ def norm(r, world="A"):
     if syn and world == "B":
         a = dict(a, **(r.get("cf_anchor") or {}))
         W = (r.get("worlds") or {}).get("B") or {}
-        prompt, answer = W.get("prompt_text", prompt), W.get("answer", answer)
+        prompt, answer = W.get("prompt_text", prompt), W.get("gold", answer)   # worlds.X.gold = option letter
     gr = r.get("grader") or {}
     kind = "mc" if gr.get("type") == "mc" else "svamp"
     notes = r.get("notes") or {}

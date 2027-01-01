@@ -138,8 +138,11 @@ def main():
     else:   # val: repeat determinism + note lengths on excluded items
         out = path("o3val", m, P, a.shard)
         done = done_keys(path("o3val", m, P))
-        exc = sorted([it for it in items if it["split"] in ("dev", "pilot", "excluded")],
-                     key=lambda it: (it["split"] != "pilot", h256("o3_val", it["qid"])))[:a.limit or 100]
+        hs = lambda it: h256("o3_val", it["qid"])  # noqa: E731
+        g1 = sorted([it for it in items if it["split"] == "pilot" and not it["synthetic"]], key=hs)
+        g2 = sorted([it for it in items if it["split"] == "dev" and not it["synthetic"]], key=hs)[:max(0, 50 - len(g1))]
+        g3 = sorted([it for it in items if it["split"] == "pilot" and it["synthetic"]], key=hs)
+        exc = (g1 + g2 + g3)[:a.limit or 100]
         for it in exc:
             pid = E.prompt_ids(it["prompt_text"])
             for rep in (0, 1):

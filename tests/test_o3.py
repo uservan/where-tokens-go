@@ -35,6 +35,11 @@ def test_norm_and_kind():
     assert it["sep"] == "\n" and it["gold"] == "7" and it["next_cue"] == "Then 7 * 2 =" and it["next_term"] == "."
     assert it["next_foil"] == "16"                          # downstream recomputed with the foil
     assert C.norm(row(downstream="So Ann wins.", next_value="Ann"))["next_foil"] is None
+    assert C.norm(row(downstream="The value of onyx is true.", next_value="true"))["next_foil"] == "false"
+    syn = dict(row(), kind="synthetic", answer="A", worlds=dict(A=dict(gold="A", answer="x"), B=dict(gold="D", answer="y", prompt_text="PB")),
+               cf_anchor=dict(value="8", foil="7"))
+    b = C.norm(syn, "B")
+    assert b["gold"] == "D" and b["prompt_text"] == "PB" and b["value"] == "8" and b["world"] == "B" and b["cue"] == "So the total is"
     assert set(it["notes"]) == set(C.ARMS[1:])
 
 

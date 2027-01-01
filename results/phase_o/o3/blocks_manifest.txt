@@ -1,0 +1,2 @@
+ledger_sha=f9093b4250e423cf (sha256 over outputs/phase_o/manifest/o1_ledger.jsonl, first 16 hex)
+frozen 2027-01-01 before any lane C blind outcome; blocks = src/o3_common.assign_blocks (ledger rank, sizes 10/25/50 then the rest)

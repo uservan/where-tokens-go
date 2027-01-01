@@ -10,9 +10,8 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 tml d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_v_tml1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_v_tml1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic --per 2'",
+   "stage": "v"
   },
   {
    "tag": "oc_o2_tml1",
@@ -153,8 +152,7 @@
    "after": [],
    "scope": "O2/O3 tml d3: 100-site validation, O2 pilot",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_v_tml3 'o2_run.py --task val' 'o2_run.py --task score --set pilot'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "stage": "v"
   },
   {
    "tag": "oc_o2_tml3",
@@ -198,9 +196,8 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 tml d5: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_v_tml5 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_v_tml5 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic --per 2'",
+   "stage": "v"
   },
   {
    "tag": "oc_o2_tml5",
@@ -341,9 +338,8 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 dory d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_v_dory1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_v_dory1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic --per 2'",
+   "stage": "v"
   },
   {
    "tag": "oc_o2_dory1",
@@ -493,8 +489,7 @@
    "after": [],
    "scope": "O2/O3 dory d2: 100-site validation, O2 pilot",
    "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_v_dory2 'o2_run.py --task val' 'o2_run.py --task score --set pilot'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "stage": "v"
   },
   {
    "tag": "oc_o2_dory2",
@@ -541,9 +536,8 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 dory d4: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_v_dory4 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
-   "stage": "v",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_v_dory4 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic --per 2'",
+   "stage": "v"
   },
   {
    "tag": "oc_o2_dory4",
@@ -692,10 +686,9 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 ouro d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro1 'o2_run.py --task val --dtype fp32 --model ouro --depth 1' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 1' 'o3_run.py --task val --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --kind synthetic --dtype bf16 --model ouro --depth 1'",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro1 'o2_run.py --task val --dtype fp32 --model ouro --depth 1' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 1' 'o3_run.py --task val --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --kind synthetic --per 2 --dtype bf16 --model ouro --depth 1'",
    "stage": "v",
-   "mem": "64G",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "mem": "64G"
   },
   {
    "tag": "oc_o2_ouro1",
@@ -854,8 +847,7 @@
    "scope": "O2/O3 ouro d2: 100-site validation, O2 pilot",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro2 'o2_run.py --task val --dtype fp32 --model ouro --depth 2' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 2'",
    "stage": "v",
-   "mem": "64G",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "mem": "64G"
   },
   {
    "tag": "oc_o2_ouro2",
@@ -924,8 +916,7 @@
    "scope": "O2/O3 ouro d3: 100-site validation, O2 pilot",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro3 'o2_run.py --task val --dtype fp32 --model ouro --depth 3' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 3'",
    "stage": "v",
-   "mem": "64G",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "mem": "64G"
   },
   {
    "tag": "oc_o2_ouro3",
@@ -992,10 +983,9 @@
    "prio": 1,
    "after": [],
    "scope": "O2/O3 ouro d4: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro4 'o2_run.py --task val --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 4' 'o3_run.py --task val --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --kind synthetic --dtype bf16 --model ouro --depth 4'",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro4 'o2_run.py --task val --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 4' 'o3_run.py --task val --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --kind synthetic --per 2 --dtype bf16 --model ouro --depth 4'",
    "stage": "v",
-   "mem": "64G",
-   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+   "mem": "64G"
   },
   {
    "tag": "oc_o2_ouro4",
