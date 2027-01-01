@@ -187,6 +187,25 @@ def main():
         for P in SD[m]:
             wt, wn, ct, cn = token_counts(m, P, "dev")
             L.append(f"| {m} | {P} | {wt / max(1, wn):.0f} (n={wn}) | {ct / max(1, cn):.0f} (n={cn}) | see STATUS |")
+    # blind forecast: dev wall hours per job x blind job counts (jobs/item measured on dev, same design)
+    import od_ledger as Ld
+    nb = len(Ld.natural("blind"))
+    ns = sum(q["sub25"] for q in Ld.synthetic("blind"))
+    nn5 = sum(q["sub25"] for q in Ld.natural("blind"))
+    nd, nds = len(Ld.natural("dev")), sum(q["sub25"] for q in Ld.synthetic("dev"))
+    nd5 = sum(q["sub25"] for q in Ld.natural("dev"))
+    L += ["", f"Blind forecast (natural blind items {nb}, O5 sub25: natural {nn5}, synthetic {ns}); GPU-hours per reader depth "
+          "= dev wall hours x (blind items / dev items), model load included once per dev task:", "",
+          "| lane | task | dev wall h | scale | blind forecast GPU-h |", "|---|---|---|---|---|"]
+    tot = collections.defaultdict(float)
+    for r in tp:
+        if " dev " not in r["task"] or r["jobs"] in (0, 48):
+            continue
+        sc = nb / nd if r["task"].startswith("o4") else (ns / max(1, nds) if " syn " in r["task"] else nn5 / max(1, nd5))
+        f = r["wall_hours"] * sc
+        tot[r["tag"].split("_")[2]] += f
+        L.append(f"| {r['tag']} | {r['task']} | {r['wall_hours']:.3f} | {sc:.2f} | {f:.2f} |")
+    L += ["", "Total blind forecast per model x depth (GPU-h): " + ", ".join(f"{k} {v:.1f}" for k, v in sorted(tot.items()))]
     os.makedirs("results/phase_o/o4", exist_ok=True)
     with open("results/phase_o/o4/forecast.md", "w") as fh:
         fh.write("\n".join(L) + "\n")
