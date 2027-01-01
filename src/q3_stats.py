@@ -37,8 +37,10 @@ def load(m, which="blind"):
     return out
 
 
-def cellmap(r):
-    return {tuple(map(int, k.split(","))): v["m"] for k, v in r["cells"].items()}
+def cellmap(r, validated_only=True):
+    """(r, k) -> margin; cells whose runtime was not validated (ok False: P0 intervention / readout gate) are dropped."""
+    return {tuple(map(int, k.split(","))): v["m"] for k, v in r["cells"].items()
+            if not validated_only or v.get("ok", True)}
 
 
 def units(rows, m, a, b, fn=None):
