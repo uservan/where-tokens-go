@@ -12,4 +12,16 @@ dory,q3_gate_p0backend_fp32_B1,"1,2,4",gate_pass,True,True,True,outputs/phase_q/
 dory,p0_intervention_ok,1,intervention_validated,True,True,True,results/phase_p/p0/backend_verdict.json
 dory,p0_intervention_ok,2,intervention_validated,False,True,False,results/phase_p/p0/backend_verdict.json
 dory,p0_intervention_ok,4,intervention_validated,True,True,True,results/phase_p/p0/backend_verdict.json
-ouro,q3_gate,,gate_run,absent,,False,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",oneshot_lp_err_median,1.1921e-06,0.02,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",oneshot_lp_err_max,2.4557e-05,0.1,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",identity_err_max,0,0,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",repeat_err_max,0,0,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",donor_immutable,True,True,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",bypass_applied_all,True,True,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",bypass_disarmed,True,True,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",prompt_ids_match_o2_p3,True,True,True,outputs/phase_q/q3/gate_ouro.json
+ouro,q3_gate_p0backend_fp32_B1,"1,2,3,4",gate_pass,True,True,True,outputs/phase_q/q3/gate_ouro.json
+ouro,p0_intervention_ok,1,intervention_validated,True,True,True,results/phase_p/p0/backend_verdict.json
+ouro,p0_intervention_ok,2,intervention_validated,False,True,False,results/phase_p/p0/backend_verdict.json
+ouro,p0_intervention_ok,3,intervention_validated,True,True,True,results/phase_p/p0/backend_verdict.json
+ouro,p0_intervention_ok,4,intervention_validated,True,True,True,results/phase_p/p0/backend_verdict.json

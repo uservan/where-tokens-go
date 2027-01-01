@@ -69,7 +69,7 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [
     "phaseq_q3_gate_dory"
    ],
@@ -85,7 +85,7 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [
     "phaseq_q3_gate_dory"
    ],
@@ -101,7 +101,7 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [
     "phaseq_q3_gate_ouro"
    ],
@@ -117,7 +117,7 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [
     "phaseq_q3_gate_ouro"
    ],
