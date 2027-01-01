@@ -191,8 +191,36 @@
    "frozen_at": "2027-01-01T13:36:53"
   }
  },
- "pre_o2|dory|synthetic": {},
- "pre_o2|dory|natural": {},
+ "pre_o2|dory|synthetic": {
+  "abs_m": {
+   "cut": [
+    3.1187202107976177,
+    8.145052691185507
+   ],
+   "n_dev": 456,
+   "frozen_at": "2027-01-01T13:48:13"
+  }
+ },
+ "pre_o2|dory|natural": {
+  "abs_m": {
+   "cut": [
+    9.197143219134887,
+    11.22392741853461
+   ],
+   "n_dev": 123,
+   "frozen_at": "2027-01-01T13:48:14"
+  }
+ },
  "pre_o2|ouro|synthetic": {},
- "pre_o2|ouro|natural": {}
+ "pre_o2|ouro|natural": {},
+ "gen_ouro_syn2|ouro|synthetic": {
+  "log_len": {
+   "cut": [
+    7.050989447068045,
+    8.04044688130311
+   ],
+   "n_dev": 388,
+   "frozen_at": "2027-01-01T13:48:13"
+  }
+ }
 }
