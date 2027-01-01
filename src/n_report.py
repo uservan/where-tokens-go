@@ -109,7 +109,8 @@ def gate(model, runtime, val):
 
 def lanes_running(group, model, lanes):
     sel = [r for r in lanes if r.get("group") == group and model in r["lane"]]
-    return [r["lane"] for r in sel if r["status"] != "completed"]
+    # a lane held as superseded will never run and carries no pending work for the test
+    return [r["lane"] for r in sel if r["status"] != "completed" and not r["status"].startswith("held (superseded")]
 
 
 def primary(val, lanes):
@@ -231,6 +232,47 @@ def f3(v, d=3):
     return "" if v is None else f"{v:.{d}f}"
 
 
+def forest(prim, path=f"{RESN}/fig_primary_forest.png"):
+    """Two small multiples (N2 in pp, N5 in tokens; never one shared axis): estimate and 95% CI per model, Holm p in
+    the label; untested rows are listed without a mark."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return None
+    ink, mute = "#257de0", "#8a8a8a"
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.2))
+    for ax, fam, scale, unit in ((axs[0], "N2", 100.0, "D writer − S writer, P(correct@1024), pp"),
+                                 (axs[1], "N5", 1.0, "rollback32 − random32, suffix tokens@2048")):
+        rows = [r for r in prim if r["test"].startswith(fam)]
+        for i, r in enumerate(rows):
+            y = len(rows) - 1 - i
+            ok = r["status"] == "available" and r["estimate"] is not None
+            if ok:
+                ax.plot([r["lo"] * scale, r["hi"] * scale], [y, y], color=ink, lw=2, solid_capstyle="round")
+                ax.plot([r["estimate"] * scale], [y], "o", color=ink, ms=8, mec="white", mew=2)
+                lab = f"{r['model']}  n={r['n']}  Holm p={r['p_holm']:.3g}"
+            else:
+                lab = f"{r['model']}  {r['status'].split(' (')[0]}"
+            ax.text(0.01, y + 0.22, lab, transform=ax.get_yaxis_transform(), fontsize=8,
+                    color="#222222" if ok else mute)
+        ax.axvline(0, color=mute, lw=1)
+        ax.set_yticks([])
+        ax.set_ylim(-0.6, len(rows) - 0.2)
+        ax.set_xlabel(unit, fontsize=9)
+        ax.set_title(f"{fam} primary (95% CI)", fontsize=10, loc="left")
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
+        ax.grid(axis="x", color="#e6e6e6", lw=0.8)
+        ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    fig.savefig(path[:-4] + ".pdf")
+    plt.close(fig)
+    return path
+
+
 def main():
     os.makedirs(RESN, exist_ok=True)
     lanes, cost = lane_rows()
@@ -276,6 +318,30 @@ def main():
           "random). Unavailable, interim, diagnostic, pending-gate and ambiguous tests enter Holm as p = 1. "
           "Non-significance is not equivalence. A negative N5 contrast is not a benefit without the native comparison.")
         w()
+        fp = forest(prim)
+        if fp:
+            w(f"![primary forest plot]({os.path.relpath(fp, RESN)})")
+            w()
+        bl = [s["Bottom line"] for s in secs.values() if s.get("Bottom line")]
+        if bl:
+            w("## Bottom line")
+            w()
+            for b in bl:
+                w(b)
+                w()
+        w("## Budget")
+        w()
+        a5 = next((fnum(r.get("active_gpu_hours")) for r in costs if r.get("lane", "").startswith("ACTIVE N5")), None)
+        w("| quantity | GPU-hours |\n|---|---|")
+        w(f"| first-wave ceiling (allocated basis) | {BUDGET:.0f} |")
+        w(f"| allocated to all wtg_i_* holders since the Phase N start (idle holders included) | {f3(alloc, 1) or '?'} |")
+        w(f"| active Phase N runner hours (all n* lanes) | {f3(act, 1) or '?'} |")
+        w(f"| of which N5 | {f3(a5, 1) or '?'} (reserve {BUDGET * N5_RESERVE:.1f}) |")
+        w()
+        w("Allocated hours exceed the ceiling because the idle GPU holders were kept running on the user's instruction "
+          "(they also served Phase I / J-L / M lanes); the active Phase N work is what the ceiling was planned for. "
+          "Per-lane rows: [costs.csv](costs.csv); lane states: [STATUS.md](STATUS.md).")
+        w()
         w("## Claim matrix (paper-ready)")
         w()
         w("| claim | model | dataset | n | estimate [95% CI] | status | limitation | source |\n|---|---|---|---|---|---|---|---|")
@@ -311,7 +377,8 @@ def main():
         w()
         for lane, s in secs.items():
             if "Verdicts" in s:
-                w(f"- **{lane}**" + (f": {s['_head']}" if s.get("_head") else ""))
+                head = "" if (s.get("_head") or "").startswith("<!--") else s.get("_head")
+                w(f"- **{lane}**" + (f": {head}" if head else ""))
                 for l in s["Verdicts"].splitlines():
                     w("  " + l if l.strip() else "")
         if not any("Verdicts" in s for s in secs.values()):
@@ -333,6 +400,25 @@ def main():
               "N1 validation rows for the runtime used all pass" +
               (" (they do)." if n1_tml_pass(val) else " (no passing N1 TML rows yet)."))
         w()
+        w("## Figures")
+        w()
+        figs = sorted(glob.glob(f"{RESN}/**/*.png", recursive=True))
+        for f in figs:
+            w(f"- [{os.path.relpath(f, RESN)}]({os.path.relpath(f, RESN)})")
+        if not figs:
+            w("- None yet.")
+        w()
+        w("## Deviations (all lanes, verbatim from deviations_parts)")
+        w()
+        for p in devs:
+            w(f"### {os.path.basename(p)[:-3]}")
+            w()
+            # demote the part's own headings below this section so the report outline stays intact
+            w("\n".join(("####" + l.lstrip("#")) if l.startswith("#") else l for l in open(p).read().strip().splitlines()))
+            w()
+        if not devs:
+            w("None recorded.")
+            w()
         w("## Unsupported and untested hypotheses")
         w()
         for r in prim:
@@ -341,9 +427,15 @@ def main():
             elif r["status"] != "available":
                 w(f"- {r['test']}: untested as a confirmatory test — {r['status']}.")
         for lane, s in secs.items():
-            for k in ("Untested", "Unsupported", "Untested hypotheses"):
+            for k in [k for k in s if k.startswith(("Untested", "Unsupported"))]:
                 if s.get(k):
-                    w(f"- {lane}: " + s[k].replace("\n", " "))
+                    body = [l for l in s[k].splitlines() if l.strip()]
+                    if all(l.lstrip().startswith("- ") for l in body[1:]) and len(body) > 1:
+                        w(f"- {lane}: {body[0].lstrip('- ')}")
+                        for l in body[1:]:
+                            w("  " + l.strip())
+                    else:
+                        w(f"- {lane}: " + " ".join(l.strip() for l in body))
         w("- A null N5 cannot establish absence of a distributed mechanism; N6 associations are not mediation.")
         w()
         w("## Outstanding keys and resume commands")

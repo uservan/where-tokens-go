@@ -1,6 +1,6 @@
 # Phase N | Can a recurrent update change the cost of correct reasoning?
 
-Generated 2027-01-01 12:13 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
+Generated 2027-01-01 12:21 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
 
 Lanes: 74 completed, 1 held. Budget: 155.3 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 84.5; N5 reserve 38.4 h.
 
@@ -67,6 +67,20 @@ Allocated hours exceed the ceiling because the idle GPU holders were kept runnin
 | N5-tml: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | tml | synthetic blind (equal family x length) | 0 |  | untested: unavailable (not run: no validated edit path; N1 fails HF bf16 and SGLang native hooks) | single layer; 32 consecutive sites; TML HF (not validated) | primary.csv (primary_parts/n5.csv) |
 | N5-dory: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | dory | synthetic blind (equal family x length) | 767 | 17.019 [2.598, 31.163] | not supported (Holm p >= .05; not equivalence) | single layer; 32 consecutive sites; dory_fp32_hf_packed | primary.csv (primary_parts/n5.csv) |
 | N5-ouro: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | ouro | synthetic blind (equal family x length) | 400 | 12.374 [-17.065, 41.903] | not supported (Holm p >= .05; not equivalence) | single layer; 32 consecutive sites; ouro_fp32_hf_packed_static | primary.csv (primary_parts/n5.csv) |
+| N1: edit path validated at D=4 only for B=1 (batched edit max |dlogp| .040 > 1e-2) | dory | BBH excluded prefixes | 100 | 0.040 [, ] | validation (gate fail: batch) | depth 2 persistence passes only under post-outcome tolerance revision (05:05) | validation_parts/n1.csv |
+| N1: edit path validated at D=4 only for B=1 (batch_vs_single lp max .0142 > 1e-2) | ouro | BBH excluded prefixes | 100 | 0.014 [, ] | validation (gate fail: batch) | depths 1-3 fully validated | validation_parts/n1.csv |
+| N1: no validated TML edit path (HF greedy .972 < .99; SGLang hooks fail in-batch identity) | tml | BBH excluded prefixes | 100 | 0.972 [, ] | diagnostic | native unhooked generation passes reference gate (behavior only) | validation_parts/n1.csv |
+| N2: Ouro writer benefit on selection-free block 1 (post-hoc sensitivity) | ouro | natural blind block 1 (8 sets) | 65 | 0.189 [0.099, 0.287] | sensitivity (raw p .0003) | primary n=132 includes outcome-dependent block-2 inclusion | n2/ouro_block_sensitivity.csv |
+| N2: writer benefit not stable without logic domain | tml | natural blind minus logic | 492 | 0.018 [-0.003, 0.040] | secondary (q .10) | TML gain concentrated in logiqa2/mmlupro | n2/lodo.csv |
+| N2: cost to correct finish (failures 4608) D minus S writer | dory | natural blind (8 sets) | 650 | -94.970 [-139.400, -51.620] | secondary (q .0003) | behavior only | n2/contrasts.csv |
+| N2: cost to correct finish (failures 4608) D minus S writer | tml | natural blind (8 sets) | 650 | -103.480 [-174.550, -33.510] | secondary (q .006) | behavior only | n2/contrasts.csv |
+| N2: cost to correct finish (failures 4608) D minus S writer | ouro | natural blind (8 sets) | 132 | -850.770 [-1134.530, -596.460] | secondary (q .0002) | block-2 selection caveat | n2/contrasts.csv |
+| N5: rollback32 minus native fp_suffix_tokens@2048 | dory | synthetic blind | 767 | 15.230 [0.900, 29.280] | secondary (q .056) | success@2048 -2.0 pp (p .10); no collapse | n5/effects.csv |
+| N5: rollback32 minus random32 on natural items fp_suffix_tokens@2048 | dory | natural blind 40/set x 8 | 320 | 26.420 [6.950, 45.950] | secondary (q .012) | via length; first-site JS rollback < random | n5/effects.csv |
+| N5: rollback128 minus random128 fp_suffix_tokens@2048 | dory | frozen 25% dose subset | 96 | 50.950 [9.530, 90.730] | secondary (q .025) | 1 and 8 sites null; n=96 | n5/effects.csv |
+| N5: rollback32 minus random32 fp_suffix_tokens@512 | ouro | synthetic blind | 400 | 4.800 [2.390, 7.330] | secondary (q .0007) | null at 1024/2048 | n5/effects.csv |
+| N5: rollback moves first-site next-token JS more than norm-matched random (strength confound) | dory | synthetic blind | 767 | 0.001 [-0.000, 0.002] | mechanics (p .037) | rollback .0025 vs random .0015 | n5/effects.csv |
+| N5: rollback moves first-site next-token JS more than norm-matched random (strength confound) | ouro | synthetic blind | 400 | 0.008 [0.004, 0.012] | mechanics (p .0001) | rollback .0142 vs random .0064 | n5/effects.csv |
 | N6 cross-model behavior: n2_acc dory minus ouro | dory-ouro | natural | 123 | -0.194 [-0.294, -0.091] | available | same IDs; model difference | results/phase_n/n6/cross_model.csv |
 | N6 cross-model behavior: n2_acc dory minus tml | dory-tml | natural | 650 | -0.001 [-0.032, 0.029] | available | same IDs; model difference | results/phase_n/n6/cross_model.csv |
 | N6 cross-model behavior: n2_acc ouro minus tml | ouro-tml | natural | 123 | 0.277 [0.172, 0.385] | available | same IDs; model difference | results/phase_n/n6/cross_model.csv |
@@ -992,7 +1006,7 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 
 ### n1
 
-# Phase N lane B (N1): deviations and decisions
+#### Phase N lane B (N1): deviations and decisions
 
 - 2026-12-31 04:00 **Validation pool.** The 100 excluded prefixes per model x depth come from a new 160-item pool drawn from BIG-Bench Hard (lukaemon/bbh, test, local cache), every subtask except logical_deduction_* (the only BBH subtasks any earlier phase used). No N2-N5 pool uses BBH. A 40-character signature check against every earlier manifest (31 files under outputs/**/manifest*) found no overlap. IDs are listed in `results/phase_n/n1/excluded_ids.txt` and `outputs/phase_n/manifest/n1_items.jsonl` for every lane to exclude. Items are never graded; only text prefixes matter.
 - 2026-12-31 04:05 **Prefixes are on-policy per depth.** Each model x depth generates its own writer traces on the pool with the native runtime at that depth (seed 14191, T .6, top-p .95, cap 8192). 100 prefixes are cut deterministically, 20 per generated-length bin (32-256, 256-1k, 1k-2k, 2k-4k, 4k-8k), longest bins first, hash order, one prefix per item. A short bin's deficit carries to the next shorter bin (recorded in prefixes/*_summary.json).
@@ -1008,7 +1022,7 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 
 ### n2
 
-# Lane C deviations (panels + N2)
+#### Lane C deviations (panels + N2)
 
 - 2026-12-31T04:05 Public, ungated datasets downloaded into the shared HF cache: allenai/sciq, EleutherAI/asdiv, MU-NLPC/Calc-mawps (hf download, no token). The download ran from the cpu-workspace Slurm job (compute node compt369, which has outbound access), as in earlier phases (script/download_annotators.sh), not from a login node. CommonsenseQA / PIQA / ARC-Easy were not downloaded (their fallback slot was never reached).
 - 2026-12-31T04:10 Natural primary pools exhausted by earlier phases: ReClor validation (all 500 used in G1/H6), GPQA diamond (all 198 used; main/extended are gated and not local, no new access requests), GSM8K test (all 1,319 qids appear in earlier outputs: Phases D/F/I and episodes). Each is reported with deficit 100 and replaced, per the plan's preordered within-domain fallbacks, by LogiQA English (logiqa1), SciQ and ASDiv. None is filled from another set.
@@ -1022,7 +1036,7 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 
 ### n4
 
-## Lane D / N4 deviations (timestamps EST)
+#### Lane D / N4 deviations (timestamps EST)
 
 - 2026-12-31 04:20. **Dense checkpoints.** Llama-3.1-8B-Instruct is gated, so it was not requested. Downloaded public, ungated, permitted checkpoints into the shared HF cache from the workspace node; GPU jobs stay offline:
   - Qwen/Qwen3-4B @1cfa9a72, Apache-2.0. Preferred in the plan; dense, 36 blocks, tied head.
@@ -1049,7 +1063,7 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 
 ### n5
 
-## N5 deviations (lane E)
+#### N5 deviations (lane E)
 
 - 2026-12-31 04:35 EST: site convention. Step 0 is the forward of the 64th generated token (the last prefix token), whose state predicts suffix token 1; the 32 core sites are steps 0-31, so they cover the predictions of suffix tokens 1-32. This is the same convention as M7.
 - 2026-12-31 04:35 EST: the M7 "plain repeated B=1 cache" decode is launch-bound. The pilot measured about 90 ms per step at 8 rows and 100-170 ms at 32 rows for Dory fp32 on an H200 (results/phase_n/n5/bench_dory.json). N5 therefore packs several items into one decode batch:
@@ -1077,7 +1091,7 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 
 ### n6
 
-## N6 deviations and operationalizations (timestamps EST)
+#### N6 deviations and operationalizations (timestamps EST)
 
 - 2027-01-01. **Operational definitions fixed in code before any N6 output was inspected** (src/n6_link.py docstring). The plan names constructs, not measures. N6 uses:
   - initial uncertainty: N3 answer preference at boundary 0, depth D; N5 native seed-14102 mean entropy over the 32 steps after token 64; N4 shallow-depth entropy;

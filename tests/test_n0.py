@@ -149,6 +149,26 @@ def test_interim_downgrade():
     assert out["N2-ouro"]["status"].startswith("interim") and out["N2-ouro"]["p_for_holm"] == 1.0
 
 
+def test_superseded_lane_not_interim():
+    """a lane held as superseded (never to run) must not downgrade a final primary; a plainly held lane still does."""
+    import n_report as R
+    with tempfile.TemporaryDirectory() as d:
+        old = R.RESN
+        R.RESN = d
+        os.makedirs(f"{d}/primary_parts")
+        with open(f"{d}/primary_parts/e.csv", "w") as fh:
+            fh.write("test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime\n"
+                     "N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,400,12,-17,42,0.41,available,ouro_fp32\n")
+        val = [dict(lane="n5", model="ouro", variant="ouro_fp32", metric="x", value=0, threshold=0, passes="True")]
+        sup = [dict(lane="n5_bench_ouro", group="n5", status="held (superseded by n5_det_ouro)"),
+               dict(lane="n5_core_ouro_s0", group="n5", status="completed")]
+        a = {r["test"]: r for r in R.primary(val, sup)}
+        b = {r["test"]: r for r in R.primary(val, [dict(lane="n5_core_ouro_s1", group="n5", status="held (budget)")])}
+        R.RESN = old
+    assert a["N5-ouro"]["status"] == "available" and a["N5-ouro"]["p_for_holm"] == 0.41
+    assert b["N5-ouro"]["status"].startswith("interim")
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for f in fns:

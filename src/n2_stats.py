@@ -264,13 +264,22 @@ def main():
         valid.append(dict(model=m, variant=RUNTIME[m], depth="S/D", metric="native_serving_behavior_runtime",
                           value="validated in earlier phases" if m != "ouro" else "Phase I gate_pass all depths",
                           threshold="behavior only (no hooks)", passes=True,
-                          source="Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)"))
+                          source={"tml": "native SGLang serving = N1 reference runtime (n1/tml_native_summary.json gate_reference "
+                                          "pass at 1/3/5; engine c1-vs-c32 greedy .996-.997); JKL L1 serving runtime",
+                                  "dory": "native vLLM serving = N1 reference runtime (n1/backends.json); JKL L1 serving runtime",
+                                  "ouro": "official forward, Phase I gate_pass all depths (results/phase_i/i1/validation.json)"}[m]))
     wcsv("results/phase_n/validation_parts/n2.csv", valid)
     os.makedirs(os.path.dirname(f"{OUT}/per_id.jsonl"), exist_ok=True)
     with open(f"{OUT}/per_id.jsonl", "w") as fh:
         for r in per_id:
             fh.write(json.dumps(r) + "\n")
-    with open("results/phase_n/verdict_parts/n2.md", "w") as fh:
+    vpath = "results/phase_n/verdict_parts/n2.md"
+    try:  # a hand-written final verdict (marker line) is never overwritten; the auto summary goes next to the tables
+        if "<!-- n2-final-verdict -->" in open(vpath).read():
+            vpath = f"{RES}/verdict_auto.md"
+    except OSError:
+        pass
+    with open(vpath, "w") as fh:
         fh.write(f"### N2\n\nRun {t_run}. Primary (blind natural IDs, cut 512, readers S/D x 2 seeds):\n\n" + "\n".join(verdict) +
                  "\n\nSecondary tables: results/phase_n/n2/{contrasts,decomposition,lodo,arms,arm_length,native_writer,outcomes,coverage}.csv\n\n"
                  "### Verdicts\n\nInterim until every N2 lane completes; see primary_parts/n2.csv status. Holm over the six primaries is applied by the report.\n")

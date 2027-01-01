@@ -1,0 +1,15 @@
+claim,model,dataset,n,estimate,lo,hi,status,limitation,source
+N1: edit path validated at D=4 only for B=1 (batched edit max |dlogp| .040 > 1e-2),dory,BBH excluded prefixes,100,0.040,,,validation (gate fail: batch),depth 2 persistence passes only under post-outcome tolerance revision (05:05),validation_parts/n1.csv
+N1: edit path validated at D=4 only for B=1 (batch_vs_single lp max .0142 > 1e-2),ouro,BBH excluded prefixes,100,0.0142,,,validation (gate fail: batch),depths 1-3 fully validated,validation_parts/n1.csv
+N1: no validated TML edit path (HF greedy .972 < .99; SGLang hooks fail in-batch identity),tml,BBH excluded prefixes,100,0.972,,,diagnostic,native unhooked generation passes reference gate (behavior only),validation_parts/n1.csv
+N2: Ouro writer benefit on selection-free block 1 (post-hoc sensitivity),ouro,natural blind block 1 (8 sets),65,0.18919,0.09935,0.28651,sensitivity (raw p .0003),primary n=132 includes outcome-dependent block-2 inclusion,n2/ouro_block_sensitivity.csv
+N2: writer benefit not stable without logic domain,tml,natural blind minus logic,492,0.01803,-0.00314,0.03965,secondary (q .10),TML gain concentrated in logiqa2/mmlupro,n2/lodo.csv
+N2: cost to correct finish (failures 4608) D minus S writer,dory,natural blind (8 sets),650,-94.97,-139.40,-51.62,secondary (q .0003),behavior only,n2/contrasts.csv
+N2: cost to correct finish (failures 4608) D minus S writer,tml,natural blind (8 sets),650,-103.48,-174.55,-33.51,secondary (q .006),behavior only,n2/contrasts.csv
+N2: cost to correct finish (failures 4608) D minus S writer,ouro,natural blind (8 sets),132,-850.77,-1134.53,-596.46,secondary (q .0002),block-2 selection caveat,n2/contrasts.csv
+N5: rollback32 minus native fp_suffix_tokens@2048,dory,synthetic blind,767,15.23,0.90,29.28,secondary (q .056),success@2048 -2.0 pp (p .10); no collapse,n5/effects.csv
+N5: rollback32 minus random32 on natural items fp_suffix_tokens@2048,dory,natural blind 40/set x 8,320,26.42,6.95,45.95,secondary (q .012),via length; first-site JS rollback < random,n5/effects.csv
+N5: rollback128 minus random128 fp_suffix_tokens@2048,dory,frozen 25% dose subset,96,50.95,9.53,90.73,secondary (q .025),1 and 8 sites null; n=96,n5/effects.csv
+N5: rollback32 minus random32 fp_suffix_tokens@512,ouro,synthetic blind,400,4.80,2.39,7.33,secondary (q .0007),null at 1024/2048,n5/effects.csv
+N5: rollback moves first-site next-token JS more than norm-matched random (strength confound),dory,synthetic blind,767,0.00099,-0.00005,0.00179,mechanics (p .037),rollback .0025 vs random .0015,n5/effects.csv
+N5: rollback moves first-site next-token JS more than norm-matched random (strength confound),ouro,synthetic blind,400,0.00778,0.0039,0.01153,mechanics (p .0001),rollback .0142 vs random .0064,n5/effects.csv

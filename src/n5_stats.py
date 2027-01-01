@@ -194,7 +194,8 @@ def main():
                    and r["sample"] == "all" and r["measure"] == f"fp_suffix_tokens@{CAP}" and r["contrast"] == f"rollback32_minus_{b}"]
             r = hit[0] if hit else None
             if r is None:
-                st = "unavailable (not yet run)"
+                st = ("unavailable (not run: no validated edit path; N1 fails HF bf16 and SGLang native hooks)"
+                      if not ok else "unavailable (not yet run)")
             elif not ok:
                 st = "diagnostic (backend not validated)"
             elif not lanes_done:
