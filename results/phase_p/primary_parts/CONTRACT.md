@@ -80,3 +80,10 @@ every arm.
 - Report a 95% percentile interval and a two-sided centered plus-one p. `NUM_FLOOR` (1e-8) sets p = 1.
 - The runtime field states the path, e.g. `dory_hf_fp32_B1`.
 - No significance-based stopping. Blind items are run only after this contract and `p0/TESTS_FROZEN.md` are committed.
+
+## Row strings (checked by src/p_report.py)
+
+- P1 rows: `contrast = native_D_minus_k1`, `measure = pre_mention_margin`.
+- P3 rows: `contrast = control_edited_minus_relevant_edited`, `measure = pre_mention_margin`.
+- `estimate`, `lo` and `hi` are in nats; `n` is the number of bases.
+- A row with any other string counts as a contract mismatch and enters Holm as p = 1.

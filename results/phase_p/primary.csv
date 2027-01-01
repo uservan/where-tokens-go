@@ -1,0 +1,7 @@
+test,model,family,description,n,status,p_for_holm,source,p_holm,verdict
+P1-tml,tml,P1,native D minus k=1 pre-mention margin (log p correct - log p foil); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
+P1-dory,dory,P1,native D minus k=1 pre-mention margin (log p correct - log p foil); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
+P1-ouro,ouro,P1,native D minus k=1 pre-mention margin (log p correct - log p foil); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
+P3-tml,tml,P3,control-edited margin minus relevant-edited margin (rollback to pass 1); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
+P3-dory,dory,P3,control-edited margin minus relevant-edited margin (rollback to pass 1); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
+P3-ouro,ouro,P3,control-edited margin minus relevant-edited margin (rollback to pass 1); O1 blind synthetic,0,unavailable (no primary row yet),1.0,,1.0,untested: unavailable (no primary row yet)
