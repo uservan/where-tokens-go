@@ -211,6 +211,20 @@ def analyse(m, Q, R, split, rows, prim, cov, released_block, target=4):
         only = [q for q in have if str(Q[q].get("difficulty")) == dif]
         rows.append(DJ(only, Q).row(dict(lab, contrast="interaction", measure=f"p_correct@{B}", difficulty=dif),
                                     {q: pv[q] for q in only}))
+    # note token-length sensitivity (lane B matched notes in characters): items whose neutral and correct notes differ by
+    # at most 25% in this model's tokens (from the S-reader records' n_note)
+    nl = {}
+    for q in have:
+        a_ = R.get((q, None, S, "correct", SEEDS[0]))
+        b_ = R.get((q, None, S, "neutral", SEEDS[0]))
+        if a_ and b_:
+            nl[q] = abs(a_["n_note"] - b_["n_note"]) <= .25 * max(1, a_["n_note"])
+    keep = [q for q in have if nl.get(q)]
+    rows.append(dict(lab, contrast="note_len_matched_share", measure="items", n=len(nl),
+                     estimate=round(len(keep) / max(1, len(nl)), 5)))
+    if keep:
+        rows.append(DJ(keep, Q).row(dict(lab, contrast="interaction(note_len_matched<=25%)", measure=f"p_correct@{B}"),
+                                    {q: pv[q] for q in keep}))
     # ceiling: dataset difficulty tertiles fixed from the INDEPENDENT dev items (clean arm, S and D averaged)
     dev = [q for q in Q if Q[q]["split"] == "dev" and not Q[q]["synthetic"]]
     dc = per_item(R, m, dev, corr(B), arms=("clean",))

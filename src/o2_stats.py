@@ -110,9 +110,11 @@ def main(argv=None):
             J = DJ(qids, Q)
             lab = dict(model=m, split=a.split, sample=dom)
 
-            def per_q(fn, P, cp):
+            def per_q(fn, P, cp, final=None):
                 acc = collections.defaultdict(list)
                 for u in units:
+                    if final is not None and bool(Q[u[0]].get("next_is_final")) != final:
+                        continue
                     x = U[u].get(P, {}).get(cp)
                     if x is None or (cp[0] == "pre" and x["visible"]):
                         continue
@@ -138,6 +140,13 @@ def main(argv=None):
                     rows.append(J.row(dict(t, measure="brier"), per_q(lambda x: (1 - sig(x["margin"])) ** 2, P, cp)))
                     rows.append(J.row(dict(t, measure="wrong_confidence"),
                                       per_q(lambda x: 1 - sig(x["margin"]) if x["margin"] < 0 else None, P, cp)))
+                    if cp in (("mention", "next"), ("down", "recall"), ("down", "next")):
+                        # lane B caveat: when the downstream step is the final one, NEXT predicts the answer and the
+                        # down cut shows it; report both subsets separately
+                        for fin in (False, True):
+                            w2 = per_q(lambda x: win(x["margin"]), P, cp, fin)
+                            if w2:
+                                rows.append(J.row(dict(t, measure="win_rate", next_is_final=fin), w2))
                     if cp == ("pre", "mc"):
                         rows.append(J.row(dict(t, measure="mc_order_bias"), per_q(lambda x: x.get("order_bias"), P, cp)))
                     # ECE (point only; descriptive)
