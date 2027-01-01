@@ -1,0 +1,47 @@
+{
+ "frozen_at": "2027-01-01",
+ "file_sha": "58881792b421aa67",
+ "o1_ledger_sha": "f9093b4250e423cf",
+ "n_rows": 3414,
+ "rows": {
+  "discovery/synthetic/blind": 644,
+  "discovery/synthetic/dev": 156,
+  "replication/natural/blind": 173,
+  "replication/natural/dev": 41,
+  "replication/synthetic/blind": 2096,
+  "replication/synthetic/dev": 304
+ },
+ "items": {
+  "discovery/synthetic/blind": 322,
+  "discovery/synthetic/dev": 78,
+  "replication/natural/blind": 173,
+  "replication/natural/dev": 41,
+  "replication/synthetic/blind": 1048,
+  "replication/synthetic/dev": 152
+ },
+ "n3_o1_base_overlap": 0,
+ "strata": {
+  "asdiv": 159,
+  "bbh_ld": 3,
+  "bool_12": 65,
+  "bool_16": 67,
+  "bool_4": 67,
+  "bool_8": 64,
+  "mawps": 6,
+  "modaff_12": 65,
+  "modaff_16": 63,
+  "modaff_4": 72,
+  "modaff_8": 60,
+  "pointer_12": 71,
+  "pointer_16": 65,
+  "pointer_4": 64,
+  "pointer_8": 63,
+  "svamp": 5,
+  "swap_12": 66,
+  "swap_16": 69,
+  "swap_4": 57,
+  "swap_8": 70
+ },
+ "sub25_blind_items": 326,
+ "pid_hashes": "154f5882d8e98067"
+}

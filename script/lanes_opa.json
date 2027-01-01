@@ -1,0 +1,94 @@
+{
+ "_comment": "Phase P lane PA GPU lanes (P0 backend validation). Tags phasep_p0_*. Group caps in script/lanes_op.json.",
+ "lanes": [
+  {
+   "tag": "phasep_p0_val_dory_p4",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 backend validation dory depth 4 (HF fp32; 100 excluded N1 prefixes; pilot 4 then all; frozen gates src/p0_validate.py GATES)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} phasep_p0_val_dory_p4 'p0_validate.py --task hf --model dory --depth 4 --limit 4' 'p0_validate.py --task hf --model dory --depth 4' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_ouro_p4",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 backend validation ouro depth 4 (HF fp32; 100 excluded N1 prefixes; pilot 4 then all; frozen gates src/p0_validate.py GATES)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} phasep_p0_val_ouro_p4 'p0_validate.py --task hf --model ouro --depth 4 --limit 4' 'p0_validate.py --task hf --model ouro --depth 4' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_dory_p1",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 backend validation dory depth 1 (HF fp32; 100 excluded N1 prefixes; pilot 4 then all; frozen gates src/p0_validate.py GATES)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf.sh {gpu} phasep_p0_val_dory_p1 'p0_validate.py --task hf --model dory --depth 1 --limit 4' 'p0_validate.py --task hf --model dory --depth 1' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_ouro_p1",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 backend validation ouro depth 1 (HF fp32; 100 excluded N1 prefixes; pilot 4 then all; frozen gates src/p0_validate.py GATES)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} phasep_p0_val_ouro_p1 'p0_validate.py --task hf --model ouro --depth 1 --limit 4' 'p0_validate.py --task hf --model ouro --depth 1' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_ouro_p3",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 backend validation ouro depth 3 (HF fp32; 100 excluded N1 prefixes; pilot 4 then all; frozen gates src/p0_validate.py GATES)",
+   "cmd": "JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} phasep_p0_val_ouro_p3 'p0_validate.py --task hf --model ouro --depth 3 --limit 4' 'p0_validate.py --task hf --model ouro --depth 3' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_tml_p1",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 TML native SGLang readout validation depth 1 (readout only; no intervention path)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 phasep_p0_val_tml_p1 'p0_validate.py --task tml --limit 4' 'p0_validate.py --task tml' 'p0_validate.py --task verdict'"
+  },
+  {
+   "tag": "phasep_p0_val_tml_p5",
+   "ngpu": 1,
+   "group": "p0",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "Phase P lane PA: P0 TML native SGLang readout validation depth 5 (readout only; no intervention path)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 phasep_p0_val_tml_p5 'p0_validate.py --task tml --limit 4' 'p0_validate.py --task tml' 'p0_validate.py --task verdict'"
+  }
+ ]
+}

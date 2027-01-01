@@ -225,7 +225,7 @@ def max_storage_diff(c1, c2, m, P):
 # ---------------------------------------------------------------- eligibility
 
 def verdict():
-    return json.load(open(VERDICT)) if os.path.exists(VERDICT) else {}
+    return json.load(open(VERDICT)).get("verdict", {}) if os.path.exists(VERDICT) else {}
 
 
 def intervention_ok(m, P, batched=False):
