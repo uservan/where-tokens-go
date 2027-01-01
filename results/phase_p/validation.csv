@@ -11,8 +11,8 @@ dory,hf_fp32,1,greedy_agreement_bin_4096-8192,0.99204,report (tail),True,p0_vali
 dory,hf_fp32,1,branch_vs_full_median,6.174668669700623e-07,<= 0.02,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,branch_vs_full_max,5.14984130859375e-05,<= 0.1,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,repeat_max,0.0,== 0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
-dory,hf_fp32,1,identity_max,0.0,<= 0.0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,read_identity_max,1.0609626770019531e-05,<= 0.0,False,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
+dory,hf_fp32,1,identity_max,0.0,<= 0.0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,qswap_identity_max,0.0,<= 0.0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,mask_empty_max,0.0,<= 0.0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,1,restore_max,0.0,<= 0.0,True,p0_validate dory_p1 (100 prefixes),validation_parts/pa.csv
@@ -30,8 +30,8 @@ dory,hf_fp32,4,greedy_agreement_bin_4096-8192,0.9916,report (tail),True,p0_valid
 dory,hf_fp32,4,branch_vs_full_median,1.1799857020378113e-06,<= 0.02,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,branch_vs_full_max,9.202957153320312e-05,<= 0.1,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,repeat_max,0.0,== 0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
-dory,hf_fp32,4,identity_max,0.0,<= 0.0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,read_identity_max,2.002716064453125e-05,<= 0.0,False,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
+dory,hf_fp32,4,identity_max,0.0,<= 0.0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,qswap_identity_max,0.0,<= 0.0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,mask_empty_max,0.0,<= 0.0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,restore_max,0.0,<= 0.0,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
@@ -43,6 +43,9 @@ dory,hf_fp32,4,edited_incr_vs_one_excess_over_allowance,-0.0009750852584838867,<
 dory,hf_fp32,4,native_incr_vs_one_max,2.002716064453125e-05,report (floor),True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,positive_control_k1_frac_js_gt_1e-6,0.76,>= 0.5,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 dory,hf_fp32,4,k1_js_query_median,0.0006381904531735927,report,True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
+dory,hf_fp32,4,read_identity_vs_same_length_native_max,0.0,"== 0 (revised 16:55, see deviations)",True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
+dory,hf_fp32,4,read_vs_storage_k1_one_token_max,0.0,<= 1e-5 (revised 16:55),True,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
+dory,hf_fp32,4,readfix_n_prefixes,73,>= 100,False,p0_validate dory_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,greedy_agreement_pooled,0.99591,>= 0.99,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,lp_err_median_of_prefix_medians,0.00094,<= 0.02,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,lp_err_p95_max,0.0643,report,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
@@ -55,8 +58,8 @@ ouro,hf_fp32,1,greedy_agreement_bin_4096-8192,0.99725,report (tail),True,p0_vali
 ouro,hf_fp32,1,branch_vs_full_median,1.1867814464494586e-07,<= 0.02,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,branch_vs_full_max,3.3855438232421875e-05,<= 0.1,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,repeat_max,0.0,== 0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
-ouro,hf_fp32,1,identity_max,0.0,<= 0.0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,read_identity_max,5.0067901611328125e-06,<= 0.0,False,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,1,identity_max,0.0,<= 0.0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,qswap_identity_max,0.0,<= 0.0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,mask_empty_max,0.0,<= 0.0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,1,restore_max,0.0,<= 0.0,True,p0_validate ouro_p1 (100 prefixes),validation_parts/pa.csv
@@ -74,8 +77,8 @@ ouro,hf_fp32,3,greedy_agreement_bin_4096-8192,0.99633,report (tail),True,p0_vali
 ouro,hf_fp32,3,branch_vs_full_median,1.1856900528073311e-07,<= 0.02,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,branch_vs_full_max,4.1961669921875e-05,<= 0.1,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,repeat_max,0.0,== 0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
-ouro,hf_fp32,3,identity_max,0.0,<= 0.0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,read_identity_max,5.662441253662109e-06,<= 0.0,False,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,3,identity_max,0.0,<= 0.0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,qswap_identity_max,0.0,<= 0.0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,mask_empty_max,0.0,<= 0.0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,3,restore_max,0.0,<= 0.0,True,p0_validate ouro_p3 (100 prefixes),validation_parts/pa.csv
@@ -99,8 +102,8 @@ ouro,hf_fp32,4,greedy_agreement_bin_4096-8192,0.99592,report (tail),True,p0_vali
 ouro,hf_fp32,4,branch_vs_full_median,5.8673322200775146e-08,<= 0.02,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,branch_vs_full_max,3.5643577575683594e-05,<= 0.1,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,repeat_max,0.0,== 0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
-ouro,hf_fp32,4,identity_max,0.0,<= 0.0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,read_identity_max,3.933906555175781e-06,<= 0.0,False,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,4,identity_max,0.0,<= 0.0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,qswap_identity_max,0.0,<= 0.0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,mask_empty_max,0.0,<= 0.0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,restore_max,0.0,<= 0.0,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
@@ -112,6 +115,9 @@ ouro,hf_fp32,4,edited_incr_vs_one_excess_over_allowance,-0.0009806880950927735,<
 ouro,hf_fp32,4,native_incr_vs_one_max,9.298324584960938e-06,report (floor),True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,positive_control_k1_frac_js_gt_1e-6,1.0,>= 0.5,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 ouro,hf_fp32,4,k1_js_query_median,0.1403503566980362,report,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,4,read_identity_vs_same_length_native_max,0.0,"== 0 (revised 16:55, see deviations)",True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,4,read_vs_storage_k1_one_token_max,0.0,<= 1e-5 (revised 16:55),True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
+ouro,hf_fp32,4,readfix_n_prefixes,100,>= 100,True,p0_validate ouro_p4 (100 prefixes),validation_parts/pa.csv
 tml,sglang_native,1,greedy_agreement_pooled,0.99551,>= 0.99,True,p0_validate tml_p1 (100 prefixes),validation_parts/pa.csv
 tml,sglang_native,1,lp_err_median_of_prefix_medians,3e-05,<= 0.02,True,p0_validate tml_p1 (100 prefixes),validation_parts/pa.csv
 tml,sglang_native,1,lp_err_p95_max,0.1978,report,True,p0_validate tml_p1 (100 prefixes),validation_parts/pa.csv

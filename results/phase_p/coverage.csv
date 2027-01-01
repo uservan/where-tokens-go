@@ -1,9 +1,11 @@
 kind,item,realized,target,pending
 keys,p0/val/dory_p1/index.jsonl,100,,
 keys,p0/val/dory_p4/index.jsonl,100,,
+keys,p0/val/dory_p4/readfix.jsonl,71,,
 keys,p0/val/ouro_p1/index.jsonl,100,,
 keys,p0/val/ouro_p3/index.jsonl,100,,
 keys,p0/val/ouro_p4/index.jsonl,100,,
+keys,p0/val/ouro_p4/readfix.jsonl,100,,
 keys,p0/val/tml_p1/index.jsonl,100,,
 keys,p0/val/tml_p5/index.jsonl,100,,
 keys,p3/sal_dory.jsonl,345,,

@@ -69,7 +69,7 @@
    "readout_reference_gate": true,
    "intervention_validated": true,
    "batch_validated": false,
-   "read_override_validated": false,
+   "read_override_validated": true,
    "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
@@ -90,5 +90,5 @@
    "batch_validated": false
   }
  },
- "updated": "2027-01-01 16:53 EST"
+ "updated": "2027-01-01 16:56 EST"
 }
