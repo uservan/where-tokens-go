@@ -1,24 +1,24 @@
-# Phase O status — 2027-01-01 16:59 EST
+# Phase O status — 2027-01-01 17:29 EST
 
-Plan: docs/phase-o-intermediate-results.md. Lane files: script/lanes_o.json, script/lanes_oa.json, script/lanes_oc.json, script/lanes_od.json, script/lanes_op.json, script/lanes_opa.json, script/lanes_opc.json, script/lanes_oq.json, script/lanes_oqa.json, script/lanes_oqb.json, script/lanes_ora.json, script/lanes_orb.json. Lanes (287): 120 completed, 86 held, 4 quarantined, 70 queued, 7 running.
+Plan: docs/phase-o-intermediate-results.md. Lane files: script/lanes_o.json, script/lanes_oa.json, script/lanes_oc.json, script/lanes_od.json. Lanes (197): 110 completed, 4 quarantined, 80 queued, 3 running.
 
 ## Budget (first wave, from 2027-01-01T11:49:59)
 
 | quantity | GPU-h |
 |---|---|
-| **allocated** to every wtg_i_* holder (GPUs x wall time, idle included) | **32.9 / 96** |
-| active Phase O runners | 31.3 |
+| **allocated** to every wtg_i_* holder (GPUs x wall time, idle included) | **36.4 / 96** |
+| active Phase O runners | 28.1 |
 | active non-Phase-O lanes (I-N) on the same holders | 0.0 |
-| idle holder time (allocated - all active) | 1.6 |
-| remaining headroom, allocated basis | 63.1 |
-| worst-case remaining of RUNNING holders (walltime x GPUs) | 95.2 |
+| idle holder time (allocated - all active) | 8.3 |
+| remaining headroom, allocated basis | 59.6 |
+| worst-case remaining of RUNNING holders (walltime x GPUs) | 91.6 |
 | headroom after that reservation | -32.0 |
 | pending holders' full limits (reservation if they all start) | 515.7 |
 | Phase O lanes' worst-case remaining (active basis) | 4.4 |
 | O0 active / cap (active basis) | 5.7 / 20 |
-| O2-O4 active / reserve | 21.1 / 48 |
+| O2-O4 active / reserve | 22.2 / 48 |
 
-GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated basis) is exhausted after 9.0 more wall hours (about 2027-01-02 02:00); it allows 63.1 more GPU-hours in total, whether used or idle. Holders are kept and replenished continuously by user decision (2027-01-01 ~12:00; deviations_parts/a.md), so idle holder time counts against the ceiling. By user instruction (2027-01-01 12:10) the 96 GPU-h ceiling and the 20 GPU-h O0 cap are REPORTED ONLY, not gates: every runnable lane runs whenever GPUs are free. Over-ceiling use is shown here, never hidden. Details: [costs.csv](costs.csv).
+GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated basis) is exhausted after 8.5 more wall hours (about 2027-01-02 02:00); it allows 59.6 more GPU-hours in total, whether used or idle. Holders are kept and replenished continuously by user decision (2027-01-01 ~12:00; deviations_parts/a.md), so idle holder time counts against the ceiling. By user instruction (2027-01-01 12:10) the 96 GPU-h ceiling and the 20 GPU-h O0 cap are REPORTED ONLY, not gates: every runnable lane runs whenever GPUs are free. Over-ceiling use is shown here, never hidden. Details: [costs.csv](costs.csv).
 
 | lane | file | group | status | job | launches | started | after | last progress |
 |---|---|---|---|---|---|---|---|---|
@@ -113,7 +113,7 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | oc_o3mid_ouro3_s1 | lanes_oc.json | o3 | queued |  |  |  | oc_v_ouro3,oc_v2_ouro3 |  |
 | oc_v2_ouro4 | lanes_oc.json | o2 | completed | 4495595 | 1 | 01-01 12:52 |  | [o2 val dev ouro d4] done wall_hours=0.109 jobs=100 failed=0 |
 | oc_v_ouro4 | lanes_oc.json | o2 | completed | 4498484 | 1 | 01-01 12:53 |  | [o3 gen pilot synthetic ouro d4] done wall_hours=0.589 tokens=182153 jobs=320 failed=0 |
-| oc_o2_ouro4 | lanes_oc.json | o2 | running | 4498484 | 1 | 01-01 14:12 | oc_v_ouro4,oc_v2_ouro4 | [o2 score blind ouro d4] todo=2269 runtime=ouro_hf_fp32_official_uncached |
+| oc_o2_ouro4 | lanes_oc.json | o2 | completed | 4498484 | 1 | 01-01 14:12 | oc_v_ouro4,oc_v2_ouro4 | [o2 score blind ouro d4] done wall_hours=2.797 jobs=2269 failed=0 |
 | oc_o3_ouro4_b1_s0 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 14:13 | oc_v_ouro4,oc_v2_ouro4 | [o3 gen blind natural ouro d4 shard 0/3] done wall_hours=0.168 tokens=46663 jobs=100 failed=0 |
 | oc_o3_ouro4_b1_s1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 14:24 | oc_v_ouro4,oc_v2_ouro4 | [o3 gen blind natural ouro d4 shard 1/3] done wall_hours=0.211 tokens=42605 jobs=80 failed=0 |
 | oc_o3_ouro4_b1_s2 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 14:38 | oc_v_ouro4,oc_v2_ouro4 | [o3 gen blind natural ouro d4 shard 2/3] done wall_hours=0.138 tokens=36860 jobs=60 failed=0 |
@@ -124,8 +124,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | oc_o3_ouro4_b3_s1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:04 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 1/3] done wall_hours=0.320 tokens=76975 jobs=190 failed=0 |
 | oc_o3_ouro4_b3_s2 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:10 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 2/3] done wall_hours=0.194 tokens=55453 jobs=110 failed=0 |
 | oc_o3_ouro4_b4_s0 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:27 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 0/3] done wall_hours=0.426 tokens=108686 jobs=240 failed=0 |
-| oc_o3_ouro4_b4_s1 | lanes_oc.json | o3 | running | 4495595 | 1 | 01-01 16:27 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 1/3] todo=340 runtime=ouro_hf_bf16_official_static_cache |
-| oc_o3_ouro4_b4_s2 | lanes_oc.json | o3 | running | 4510677 | 1 | 01-01 16:43 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 2/3] todo=160 runtime=ouro_hf_bf16_official_static_cache |
+| oc_o3_ouro4_b4_s1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:27 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 1/3] done wall_hours=0.623 tokens=159356 jobs=340 failed=0 |
+| oc_o3_ouro4_b4_s2 | lanes_oc.json | o3 | completed | 4510677 | 1 | 01-01 16:43 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 2/3] done wall_hours=0.320 tokens=77934 jobs=160 failed=0 |
 | oc_o3dev_ouro4 | lanes_oc.json | o3 | completed | 4510678 | 1 | 01-01 16:14 | oc_o3_ouro4_b1_s0 | [o3 gen dev natural ouro d4] done wall_hours=0.650 tokens=166915 jobs=410 failed=0 |
 | oc_o3x_ouro4 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b4_s0,oc_o3_ouro4_b4_s1,oc_o3_ouro4_b4_s2 |  |
 | oc_o3syn_ouro4_s0 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b4_s0,oc_o3_ouro4_b4_s1,oc_o3_ouro4_b4_s2 |  |
@@ -135,180 +135,90 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | od_o4w_tml5_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:07 |  | [o4 w dev tml p5] wall_hours=0.003 jobs=41 |
 | od_o4c_tml1_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:11 | od_o4w_tml1_pd,od_o4w_tml5_pd | [o5 trace dev tml r1] wall_hours=0.000 jobs=0 |
 | od_o4c_tml5_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:11 | od_o4w_tml1_pd,od_o4w_tml5_pd | [o5 trace dev tml r5] wall_hours=0.000 jobs=0 |
-| od_o4w_tml1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4w_tml5_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4c_tml1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
-| od_o4c_tml5_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
-| od_o5_tml1_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
-| od_o5_tml5_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
-| od_o4w_tml1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4w_tml5_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4c_tml1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35,od_o4c_tml1_b10,od_o4c_tml5_b10 |  |
-| od_o4c_tml5_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35,od_o4c_tml1_b10,od_o4c_tml5_b10 |  |
-| od_o5_tml1_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35 |  |
-| od_o5_tml5_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35 |  |
-| od_o4w_tml1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4w_tml5_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4c_tml1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85,od_o4c_tml1_b35,od_o4c_tml5_b35 |  |
-| od_o4c_tml5_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85,od_o4c_tml1_b35,od_o4c_tml5_b35 |  |
-| od_o5_tml1_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85 |  |
-| od_o5_tml5_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85 |  |
-| od_o4w_tml1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4w_tml5_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
-| od_o4c_tml1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball,od_o4c_tml1_b85,od_o4c_tml5_b85 |  |
-| od_o4c_tml5_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball,od_o4c_tml1_b85,od_o4c_tml5_b85 |  |
-| od_o5_tml1_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball |  |
-| od_o5_tml5_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball |  |
+| od_o5tr_tml1_dev | lanes_od.json | o5 | completed | 4495595 | 1 | 01-01 17:00 | od_o4w_tml1_pd,od_o4w_tml5_pd | [o5 trace dev tml r1] wall_hours=0.000 jobs=0 |
+| od_o5tr_tml5_dev | lanes_od.json | o5 | completed | 4495595 | 1 | 01-01 17:03 | od_o4w_tml1_pd,od_o4w_tml5_pd | [o5 trace dev tml r5] wall_hours=0.000 jobs=0 |
+| od_o4w_tml1_b10 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:10 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p1] wall_hours=0.001 jobs=24 |
+| od_o4w_tml5_b10 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:12 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p5] wall_hours=0.002 jobs=24 |
+| od_o4c_tml1_b10 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:16 | od_o4w_tml1_b10,od_o4w_tml5_b10 | [o4 c blind tml p1] wall_hours=0.000 jobs=14 |
+| od_o4c_tml5_b10 | lanes_od.json | o4 | completed | 4510678 | 1 | 01-01 17:18 | od_o4w_tml1_b10,od_o4w_tml5_b10 | [o4 c blind tml p5] wall_hours=0.001 jobs=14 |
+| od_o5_tml1_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
+| od_o5_tml5_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b10,od_o4w_tml5_b10 |  |
+| od_o4w_tml1_b35 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:18 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p1] wall_hours=0.002 jobs=25 |
+| od_o4w_tml5_b35 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:20 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p5] wall_hours=0.002 jobs=25 |
+| od_o4c_tml1_b35 | lanes_od.json | o4 | completed | 4498484 | 1 | 01-01 17:24 | od_o4w_tml1_b35,od_o4w_tml5_b35,od_o4c_tml1_b10,od_o4c_tml5_b10 | [o4 c blind tml p1] wall_hours=0.001 jobs=26 |
+| od_o4c_tml5_b35 | lanes_od.json | o4 | completed | 4510678 | 1 | 01-01 17:24 | od_o4w_tml1_b35,od_o4w_tml5_b35,od_o4c_tml1_b10,od_o4c_tml5_b10 | [o4 c blind tml p5] wall_hours=0.003 jobs=26 |
+| od_o5_tml1_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35 |  |
+| od_o5_tml5_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b35,od_o4w_tml5_b35 |  |
+| od_o4w_tml1_b85 | lanes_od.json | o4 | completed | 4510678 | 1 | 01-01 17:22 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p1] wall_hours=0.002 jobs=50 |
+| od_o4w_tml5_b85 | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 17:24 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p5] wall_hours=0.008 jobs=50 |
+| od_o4c_tml1_b85 | lanes_od.json | o4 | running | 4510678 | 1 | 01-01 17:27 | od_o4w_tml1_b85,od_o4w_tml5_b85,od_o4c_tml1_b35,od_o4c_tml5_b35 |  |
+| od_o4c_tml5_b85 | lanes_od.json | o4 | running | 4495595 | 1 | 01-01 17:27 | od_o4w_tml1_b85,od_o4w_tml5_b85,od_o4c_tml1_b35,od_o4c_tml5_b35 |  |
+| od_o5_tml1_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85 |  |
+| od_o5_tml5_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_b85,od_o4w_tml5_b85 |  |
+| od_o4w_tml1_ball | lanes_od.json | o4 | completed | 4498484 | 1 | 01-01 17:26 | od_o4c_tml1_pd,od_o4c_tml5_pd | [o4 w blind tml p1] wall_hours=0.002 jobs=74 |
+| od_o4w_tml5_ball | lanes_od.json | o4 | running | 4498484 | 1 | 01-01 17:29 | od_o4c_tml1_pd,od_o4c_tml5_pd |  |
+| od_o4c_tml1_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball,od_o4c_tml1_b85,od_o4c_tml5_b85 |  |
+| od_o4c_tml5_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball,od_o4c_tml1_b85,od_o4c_tml5_b85 |  |
+| od_o5_tml1_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball |  |
+| od_o5_tml5_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_tml1_ball,od_o4w_tml5_ball |  |
 | od_o4w_dory1_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:09 |  | [o4 w dev dory p1] wall_hours=0.003 jobs=41 |
 | od_o4w_dory4_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:15 |  | [o4 w dev dory p4] wall_hours=0.006 jobs=41 |
 | od_o4c_dory1_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:18 | od_o4w_dory1_pd,od_o4w_dory4_pd | [o5 trace dev dory r1] wall_hours=0.000 jobs=0 |
 | od_o4c_dory4_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:18 | od_o4w_dory1_pd,od_o4w_dory4_pd | [o5 trace dev dory r4] wall_hours=0.000 jobs=0 |
-| od_o4w_dory1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4w_dory4_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4c_dory1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
-| od_o4c_dory4_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
-| od_o5_dory1_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
-| od_o5_dory4_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
-| od_o4w_dory1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4w_dory4_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4c_dory1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35,od_o4c_dory1_b10,od_o4c_dory4_b10 |  |
-| od_o4c_dory4_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35,od_o4c_dory1_b10,od_o4c_dory4_b10 |  |
-| od_o5_dory1_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35 |  |
-| od_o5_dory4_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35 |  |
-| od_o4w_dory1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4w_dory4_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4c_dory1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85,od_o4c_dory1_b35,od_o4c_dory4_b35 |  |
-| od_o4c_dory4_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85,od_o4c_dory1_b35,od_o4c_dory4_b35 |  |
-| od_o5_dory1_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85 |  |
-| od_o5_dory4_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85 |  |
-| od_o4w_dory1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4w_dory4_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
-| od_o4c_dory1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball,od_o4c_dory1_b85,od_o4c_dory4_b85 |  |
-| od_o4c_dory4_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball,od_o4c_dory1_b85,od_o4c_dory4_b85 |  |
-| od_o5_dory1_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball |  |
-| od_o5_dory4_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball |  |
+| od_o5tr_dory1_dev | lanes_od.json | o5 | completed | 4510677 | 1 | 01-01 17:04 | od_o4w_dory1_pd,od_o4w_dory4_pd | [o5 trace dev dory r1] wall_hours=0.003 jobs=24 |
+| od_o5tr_dory4_dev | lanes_od.json | o5 | completed | 4495595 | 1 | 01-01 17:05 | od_o4w_dory1_pd,od_o4w_dory4_pd | [o5 trace dev dory r4] wall_hours=0.006 jobs=24 |
+| od_o4w_dory1_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4w_dory4_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4c_dory1_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
+| od_o4c_dory4_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
+| od_o5_dory1_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
+| od_o5_dory4_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b10,od_o4w_dory4_b10 |  |
+| od_o4w_dory1_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4w_dory4_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4c_dory1_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35,od_o4c_dory1_b10,od_o4c_dory4_b10 |  |
+| od_o4c_dory4_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35,od_o4c_dory1_b10,od_o4c_dory4_b10 |  |
+| od_o5_dory1_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35 |  |
+| od_o5_dory4_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b35,od_o4w_dory4_b35 |  |
+| od_o4w_dory1_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4w_dory4_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4c_dory1_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85,od_o4c_dory1_b35,od_o4c_dory4_b35 |  |
+| od_o4c_dory4_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85,od_o4c_dory1_b35,od_o4c_dory4_b35 |  |
+| od_o5_dory1_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85 |  |
+| od_o5_dory4_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_b85,od_o4w_dory4_b85 |  |
+| od_o4w_dory1_ball | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4w_dory4_ball | lanes_od.json | o4 | queued |  |  |  | od_o4c_dory1_pd,od_o4c_dory4_pd |  |
+| od_o4c_dory1_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball,od_o4c_dory1_b85,od_o4c_dory4_b85 |  |
+| od_o4c_dory4_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball,od_o4c_dory1_b85,od_o4c_dory4_b85 |  |
+| od_o5_dory1_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball |  |
+| od_o5_dory4_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_dory1_ball,od_o4w_dory4_ball |  |
 | od_o4w_ouro1_pd | lanes_od.json | o4 | completed | 4496750 | 1 | 01-01 13:16 |  | [o4 w dev ouro p1] done wall_hours=0.019 tokens=24751 jobs=41 |
 | od_o4w_ouro4_pd | lanes_od.json | o4 | completed | 4496750 | 1 | 01-01 13:20 |  | [o4 w dev ouro p4] done wall_hours=0.057 tokens=18743 jobs=41 |
 | od_o4c_ouro1_pd | lanes_od.json | o4 | completed | 4496750 | 1 | 01-01 13:25 | od_o4w_ouro1_pd,od_o4w_ouro4_pd | [o5 trace dev ouro r1] wall_hours=0.022 jobs=66 |
 | od_o4c_ouro4_pd | lanes_od.json | o4 | completed | 4495595 | 1 | 01-01 13:25 | od_o4w_ouro1_pd,od_o4w_ouro4_pd | [o5 trace dev ouro r4] wall_hours=0.128 jobs=66 |
-| od_o4w_ouro1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4w_ouro4_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4c_ouro1_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
-| od_o4c_ouro4_b10 | lanes_od.json | o4 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
-| od_o5_ouro1_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
-| od_o5_ouro4_b10 | lanes_od.json | o5 | held (lane D stage b10: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
-| od_o4w_ouro1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4w_ouro4_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4c_ouro1_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35,od_o4c_ouro1_b10,od_o4c_ouro4_b10 |  |
-| od_o4c_ouro4_b35 | lanes_od.json | o4 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35,od_o4c_ouro1_b10,od_o4c_ouro4_b10 |  |
-| od_o5_ouro1_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35 |  |
-| od_o5_ouro4_b35 | lanes_od.json | o5 | held (lane D stage b35: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35 |  |
-| od_o4w_ouro1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4w_ouro4_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4c_ouro1_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85,od_o4c_ouro1_b35,od_o4c_ouro4_b35 |  |
-| od_o4c_ouro4_b85 | lanes_od.json | o4 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85,od_o4c_ouro1_b35,od_o4c_ouro4_b35 |  |
-| od_o5_ouro1_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85 |  |
-| od_o5_ouro4_b85 | lanes_od.json | o5 | held (lane D stage b85: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85 |  |
-| od_o4w_ouro1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4w_ouro4_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
-| od_o4c_ouro1_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball,od_o4c_ouro1_b85,od_o4c_ouro4_b85 |  |
-| od_o4c_ouro4_ball | lanes_od.json | o4 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball,od_o4c_ouro1_b85,od_o4c_ouro4_b85 |  |
-| od_o5_ouro1_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball |  |
-| od_o5_ouro4_ball | lanes_od.json | o5 | held (lane D stage ball: waiting for frozen O1 ledger / dev validation) |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball |  |
-| phasep_p0_val_dory_p4 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 12:56 |  | [p0 val dory p4] done failed=0 hours=0.33 |
-| phasep_p0_val_ouro_p4 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:00 |  | [p0 val ouro p4] done failed=0 hours=0.17 |
-| phasep_p0_val_dory_p1 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:18 | phasep_p0_val_dory_p4 | [p0 val dory p1] done failed=0 hours=0.09 |
-| phasep_p0_val_ouro_p1 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:12 | phasep_p0_val_ouro_p4 | [p0 val ouro p1] done failed=0 hours=0.04 |
-| phasep_p0_val_ouro_p3 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:15 | phasep_p0_val_ouro_p1 | [p0 val ouro p3] done failed=0 hours=0.11 |
-| phasep_p0_val_tml_p1 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:02 |  | [p0 val tml p1] done hours=0.01 |
-| phasep_p0_val_tml_p5 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:05 | phasep_p0_val_tml_p1 | [p0 val tml p5] done hours=0.01 |
-| phasep_p0_readfix_dory | lanes_opa.json | p0 | completed | 4510678 | 1 | 01-01 16:53 |  | [p0 readfix dory p1] n=321 id=0.0 rs=0.0 |
-| phasep_p0_readfix_ouro | lanes_opa.json | p0 | running | 4495595 | 1 | 01-01 16:53 |  | [p0 readfix ouro p3] n=1295 id=0.0 rs=0.0 |
-| phasep_p3_val_dory | lanes_opc.json | p3 | completed | 4495595 | 1 | 01-01 13:22 |  |  |
-| phasep_p3_dev_dory | lanes_opc.json | p3 | running | 4510678 | 1 | 01-01 16:58 | phasep_p3_val_dory |  |
-| phasep_p3_dory_b10 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_b25 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_b50 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_rest | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p4_dory | lanes_opc.json | p4 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p5_dory_s0 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p5_dory_s1 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p5_dory_s2 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p5_dory_s3 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_val_ouro | lanes_opc.json | p3 | completed | 4495595 | 1 | 01-01 13:23 |  |  |
-| phasep_p3_dev_ouro | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b10 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b25 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b50 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_rest | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p4_ouro | lanes_opc.json | p4 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p5_ouro_s0 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p5_ouro_s1 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p5_ouro_s2 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p5_ouro_s3 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
-| phaseq_q1v_tml1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 14:04 |  | [q1 score pilot tml d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d1.json missing or failed |
-| phaseq_q1_tml1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:20 | phaseq_q1v_tml1 | [q1 score blind tml d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d1.json missing or failed |
-| phaseq_q1v_tml2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 14:07 |  | [q1 score pilot tml d2] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d2.json missing or failed |
-| phaseq_q1_tml2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:22 | phaseq_q1v_tml2 | [q1 score blind tml d2] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d2.json missing or failed |
-| phaseq_q1v_tml3 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 14:09 |  | [q1 score pilot tml d3] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d3.json missing or failed |
-| phaseq_q1_tml3 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:22 | phaseq_q1v_tml3 | [q1 score blind tml d3] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d3.json missing or failed |
-| phaseq_q1v_tml4 | lanes_oqa.json | q1 | completed | 4496750 | 1 | 01-01 14:44 |  | [q1 score pilot tml d4] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d4.json missing or failed |
-| phaseq_q1_tml4 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:23 | phaseq_q1v_tml4 | [q1 score blind tml d4] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d4.json missing or failed |
-| phaseq_q1v_tml5 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:03 |  | [q1 score pilot tml d5] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d5.json missing or failed |
-| phaseq_q1_tml5 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:25 | phaseq_q1v_tml5 | [q1 score blind tml d5] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d5.json missing or failed |
-| phaseq_q1v_dory1 | lanes_oqa.json | q1 | completed | 4510677 | 1 | 01-01 15:07 |  | [q1 score pilot dory d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_dory_d1.json missing or failed |
-| phaseq_q1_dory1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:25 | phaseq_q1v_dory1 | [q1 score blind dory d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_dory_d1.json missing or failed |
-| phaseq_q1v_dory2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:07 |  | [q1 score pilot dory d2] done wall_hours=0.230 jobs=268 failed=0 |
-| phaseq_q1_dory2 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory2 | [q1 score blind dory d2] 200/2269 failed=0 10.1m |
-| phaseq_q1v_dory4 | lanes_oqa.json | q1 | completed | 4510677 | 1 | 01-01 15:09 |  | [q1 score pilot dory d4] done wall_hours=0.225 jobs=268 failed=0 |
-| phaseq_q1_dory4 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory4 | [q1 score blind dory d4] 200/2269 failed=0 10.4m |
-| phaseq_q1v_ouro1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:21 |  | [q1 score pilot ouro d1] done wall_hours=0.049 jobs=268 failed=0 |
-| phaseq_q1_ouro1_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro1 |  |
-| phaseq_q1_ouro1_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro1 |  |
-| phaseq_q1v_ouro2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:23 |  | [q1 score pilot ouro d2] done wall_hours=0.165 jobs=268 failed=0 |
-| phaseq_q1_ouro2_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro2 |  |
-| phaseq_q1_ouro2_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro2 |  |
-| phaseq_q1v_ouro3 | lanes_oqa.json | q1 | completed | 4510677 | 1 | 01-01 15:26 |  | [q1 score pilot ouro d3] done wall_hours=0.138 jobs=268 failed=0 |
-| phaseq_q1_ouro3_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro3 |  |
-| phaseq_q1_ouro3_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro3 |  |
-| phaseq_q1v_ouro4 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:27 |  | [q1 score pilot ouro d4] done wall_hours=0.181 jobs=268 failed=0 |
-| phaseq_q1_ouro4_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro4 |  |
-| phaseq_q1_ouro4_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro4 |  |
-| phaseq_q2_dory | lanes_oqa.json | q2 | queued |  |  |  |  |  |
-| phaseq_q2_ouro | lanes_oqa.json | q2 | queued |  |  |  |  |  |
-| phaseq_q1r_tml1 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q1r_tml2 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q1r_tml3 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q1r_tml4 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q1r_tml5 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q1r_dory1 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
-| phaseq_q3_gate_dory | lanes_oqb.json | q3 | queued |  |  |  |  |  |
-| phaseq_q3_dev_dory | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
-| phaseq_q3_gate_ouro | lanes_oqb.json | q3 | queued |  |  |  |  |  |
-| phaseq_q3_dev_ouro | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
-| phaseq_q3_blind_dory_s0 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
-| phaseq_q3_blind_dory_s1 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
-| phaseq_q3_blind_ouro_s0 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
-| phaseq_q3_blind_ouro_s1 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
-| phaseq_q3_spans_dory_dev | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dev_dory,phaseq_q3_gate_dory |  |
-| phaseq_q3_spans_dory_blind | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dory_b10,phasep_p3_dory_b25,phasep_p3_dory_b50,phasep_p3_dory_rest,phaseq_q3_gate_dory |  |
-| phaseq_q3_spans_ouro_dev | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dev_ouro,phaseq_q3_gate_ouro |  |
-| phaseq_q3_spans_ouro_blind | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_ouro_b10,phasep_p3_ouro_b25,phasep_p3_ouro_b50,phasep_p3_ouro_rest,phaseq_q3_gate_ouro |  |
-| phaser_a_ouro_pilot | lanes_ora.json | r | queued |  |  |  |  |  |
-| phaser_a_ouro_syn_p1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_syn_p2 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_syn_p3 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_syn_p4 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p1_s0 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p1_s1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p2_s0 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p2_s1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p3_s0 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p3_s1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p4_s0 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_a_ouro_nat_p4_s1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
-| phaser_b_r5_ouro_dev | lanes_orb.json | r | held (validity: P0 intervention gate for ouro depth 3 (p0_backend.intervention_ok('ouro', 3)) not yet passed) |  |  |  | phasep_p3_dev_ouro,phaseq_q3_spans_ouro_dev |  |
-| phaser_b_r5_ouro_blind | lanes_orb.json | r | held (validity: R5 pilot gate (outputs/phase_r/rb/r5_gate_ouro.json) not yet passed) |  |  |  | phaser_b_r5_ouro_dev,phasep_p3_ouro_b10,phasep_p3_ouro_b25,phasep_p3_ouro_b50,phasep_p3_ouro_rest |  |
+| od_o4w_ouro1_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4w_ouro4_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4c_ouro1_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
+| od_o4c_ouro4_b10 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
+| od_o5_ouro1_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
+| od_o5_ouro4_b10 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b10,od_o4w_ouro4_b10 |  |
+| od_o4w_ouro1_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4w_ouro4_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4c_ouro1_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35,od_o4c_ouro1_b10,od_o4c_ouro4_b10 |  |
+| od_o4c_ouro4_b35 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35,od_o4c_ouro1_b10,od_o4c_ouro4_b10 |  |
+| od_o5_ouro1_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35 |  |
+| od_o5_ouro4_b35 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b35,od_o4w_ouro4_b35 |  |
+| od_o4w_ouro1_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4w_ouro4_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4c_ouro1_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85,od_o4c_ouro1_b35,od_o4c_ouro4_b35 |  |
+| od_o4c_ouro4_b85 | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85,od_o4c_ouro1_b35,od_o4c_ouro4_b35 |  |
+| od_o5_ouro1_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85 |  |
+| od_o5_ouro4_b85 | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_b85,od_o4w_ouro4_b85 |  |
+| od_o4w_ouro1_ball | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4w_ouro4_ball | lanes_od.json | o4 | queued |  |  |  | od_o4c_ouro1_pd,od_o4c_ouro4_pd |  |
+| od_o4c_ouro1_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball,od_o4c_ouro1_b85,od_o4c_ouro4_b85 |  |
+| od_o4c_ouro4_ball | lanes_od.json | o4 | queued |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball,od_o4c_ouro1_b85,od_o4c_ouro4_b85 |  |
+| od_o5_ouro1_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball |  |
+| od_o5_ouro4_ball | lanes_od.json | o5 | queued |  |  |  | od_o4w_ouro1_ball,od_o4w_ouro4_ball |  |
 
 ## Coverage (unique keys; ids and text stay private under outputs/phase_o)
 
@@ -320,7 +230,7 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | c/o2_ouro_d1.jsonl | 2882 |  |  |
 | keys | c/o2_ouro_d2.jsonl | 2882 |  |  |
 | keys | c/o2_ouro_d3.jsonl | 2882 |  |  |
-| keys | c/o2_ouro_d4.jsonl | 2554 |  |  |
+| keys | c/o2_ouro_d4.jsonl | 2882 |  |  |
 | keys | c/o2_tml_d1.jsonl | 2882 |  |  |
 | keys | c/o2_tml_d3.jsonl | 2882 |  |  |
 | keys | c/o2_tml_d5.jsonl | 2882 |  |  |
@@ -329,8 +239,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | c/o3_ouro_d1.jsonl | 2580 |  |  |
 | keys | c/o3_ouro_d4.jsonl | 850 |  |  |
 | keys | c/o3_ouro_d4.s0.jsonl | 600 |  |  |
-| keys | c/o3_ouro_d4.s1.jsonl | 676 |  |  |
-| keys | c/o3_ouro_d4.s2.jsonl | 334 |  |  |
+| keys | c/o3_ouro_d4.s1.jsonl | 750 |  |  |
+| keys | c/o3_ouro_d4.s2.jsonl | 380 |  |  |
 | keys | c/o3_tml_d1.jsonl | 2580 |  |  |
 | keys | c/o3_tml_d5.jsonl | 2580 |  |  |
 | keys | c/o3val_dory_d1.jsonl | 200 |  |  |
@@ -358,6 +268,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | o0/gen/w_nat_ouro_p3.jsonl | 128 |  |  |
 | keys | o0/gen/w_nat_ouro_p4.jsonl | 457 |  |  |
 | keys | o0/gen/w_pilot_ouro_p3.jsonl | 64 |  |  |
+| keys | o4/gen/c_blind_tml_r1.jsonl | 184 |  |  |
+| keys | o4/gen/c_blind_tml_r5.jsonl | 184 |  |  |
 | keys | o4/gen/c_dev_dory_r1.jsonl | 476 |  |  |
 | keys | o4/gen/c_dev_dory_r1_repeat.jsonl | 48 |  |  |
 | keys | o4/gen/c_dev_dory_r4.jsonl | 476 |  |  |
@@ -376,6 +288,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | o4/gen/c_pilot_ouro_r4.jsonl | 96 |  |  |
 | keys | o4/gen/c_pilot_tml_r1.jsonl | 48 |  |  |
 | keys | o4/gen/c_pilot_tml_r5.jsonl | 48 |  |  |
+| keys | o4/gen/w_blind_tml_p1.jsonl | 173 |  |  |
+| keys | o4/gen/w_blind_tml_p5.jsonl | 99 |  |  |
 | keys | o4/gen/w_dev_dory_p1.jsonl | 41 |  |  |
 | keys | o4/gen/w_dev_dory_p4.jsonl | 41 |  |  |
 | keys | o4/gen/w_dev_ouro_p1.jsonl | 41 |  |  |
@@ -390,8 +304,10 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | o4/gen/w_pilot_tml_p5.jsonl | 12 |  |  |
 | keys | o5/gen/dory_r1_nat_dev.jsonl | 72 |  |  |
 | keys | o5/gen/dory_r1_syn_dev.jsonl | 402 |  |  |
+| keys | o5/gen/dory_r1_trace_dev.jsonl | 24 |  |  |
 | keys | o5/gen/dory_r4_nat_dev.jsonl | 72 |  |  |
 | keys | o5/gen/dory_r4_syn_dev.jsonl | 402 |  |  |
+| keys | o5/gen/dory_r4_trace_dev.jsonl | 24 |  |  |
 | keys | o5/gen/ouro_r1_nat_dev.jsonl | 72 |  |  |
 | keys | o5/gen/ouro_r1_syn_dev.jsonl | 402 |  |  |
 | keys | o5/gen/ouro_r1_trace_dev.jsonl | 66 |  |  |
@@ -415,9 +331,9 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | job | name | state | GPUs | hours in window | GPU-h | worst-case reserve GPU-h |
 |---|---|---|---|---|---|---|
 | 4491374 | wtg_i_h200x1 | TIMEOUT | 1 | 1.151 | 1.151 | 0.0 |
-| 4495595 | wtg_i_h200x4 | RUNNING | 4 | 5.16 | 20.642 | 39.28 |
+| 4495595 | wtg_i_h200x4 | RUNNING | 4 | 5.663 | 22.653 | 37.27 |
 | 4496750 | wtg_i_h200x1 | TIMEOUT | 1 | 3.084 | 3.084 | 0.0 |
-| 4498484 | wtg_i_h200x1 | RUNNING | 1 | 5.16 | 5.16 | 10.7 |
+| 4498484 | wtg_i_h200x1 | RUNNING | 1 | 5.663 | 5.663 | 10.2 |
 | 4498655 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
 | 4498711 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
 | 4499350 | wtg_i_h100x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
@@ -433,8 +349,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | 4509330 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 2.92 |
 | 4509814 | wtg_i_h200x4 | PENDING | 4 | 0.0 | 0.0 | 96.0 |
 | 4510275 | wtg_i_h200x8 | PENDING | 8 | 0.0 | 0.0 | 192.0 |
-| 4510677 | wtg_i_h200x1 | RUNNING | 1 | 2.065 | 2.065 | 21.94 |
-| 4510678 | wtg_i_h200x1 | RUNNING | 1 | 0.763 | 0.763 | 23.24 |
+| 4510677 | wtg_i_h200x1 | RUNNING | 1 | 2.568 | 2.568 | 21.43 |
+| 4510678 | wtg_i_h200x1 | RUNNING | 1 | 1.266 | 1.266 | 22.73 |
 
 ## Outstanding lanes and exact resume commands
 
@@ -462,159 +378,79 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 - `oc_o3mid_ouro2_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro2_s1 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 1/2 --dtype bf16 --model ouro --depth 2'`
 - `oc_o3mid_ouro3_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s0 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 0/2 --dtype bf16 --model ouro --depth 3'`
 - `oc_o3mid_ouro3_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s1 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 1/2 --dtype bf16 --model ouro --depth 3'`
-- `oc_o2_ouro4` (running): `bash script/run_hf_ouro.sh {gpu} oc_o2_ouro4 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 4'`
-- `oc_o3_ouro4_b4_s1` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s1 'o3_run.py --task gen --set blind --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'`
-- `oc_o3_ouro4_b4_s2` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s2 'o3_run.py --task gen --set blind --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3x_ouro4` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3x_ouro4 'o3_run.py --task ext --set blind --block 4 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3syn_ouro4_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s0 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 0/3 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3syn_ouro4_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s1 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3syn_ouro4_s2` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s2 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'`
-- `od_o4w_tml1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_b10 'o4_gen.py --task w --which blind --per 10'`
-- `od_o4w_tml5_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_b10 'o4_gen.py --task w --which blind --per 10'`
-- `od_o4c_tml1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_tml5_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_tml1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
-- `od_o5_tml5_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
-- `od_o4w_tml1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_b35 'o4_gen.py --task w --which blind --per 35'`
-- `od_o4w_tml5_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_b35 'o4_gen.py --task w --which blind --per 35'`
-- `od_o4c_tml1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_tml5_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_tml1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
-- `od_o5_tml5_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
-- `od_o4w_tml1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_b85 'o4_gen.py --task w --which blind --per 85'`
-- `od_o4w_tml5_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_b85 'o4_gen.py --task w --which blind --per 85'`
-- `od_o4c_tml1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_tml5_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_tml1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
-- `od_o5_tml5_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
-- `od_o4w_tml1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_ball 'o4_gen.py --task w --which blind'`
-- `od_o4w_tml5_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_ball 'o4_gen.py --task w --which blind'`
-- `od_o4c_tml1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_tml5_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_tml1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
-- `od_o5_tml5_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
-- `od_o4w_dory1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b10 'o4_gen.py --task w --which blind --per 10'`
-- `od_o4w_dory4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b10 'o4_gen.py --task w --which blind --per 10'`
-- `od_o4c_dory1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_dory4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_dory1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
-- `od_o5_dory4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
-- `od_o4w_dory1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b35 'o4_gen.py --task w --which blind --per 35'`
-- `od_o4w_dory4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b35 'o4_gen.py --task w --which blind --per 35'`
-- `od_o4c_dory1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_dory4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_dory1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
-- `od_o5_dory4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
-- `od_o4w_dory1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b85 'o4_gen.py --task w --which blind --per 85'`
-- `od_o4w_dory4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b85 'o4_gen.py --task w --which blind --per 85'`
-- `od_o4c_dory1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_dory4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_dory1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
-- `od_o5_dory4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
-- `od_o4w_dory1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_ball 'o4_gen.py --task w --which blind'`
-- `od_o4w_dory4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_ball 'o4_gen.py --task w --which blind'`
-- `od_o4c_dory1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_dory4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_dory1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
-- `od_o5_dory4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
-- `od_o4w_ouro1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b10 'o4_ouro.py --depth 1 --task w --which blind --per 10'`
-- `od_o4w_ouro4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b10 'o4_ouro.py --depth 4 --task w --which blind --per 10'`
-- `od_o4c_ouro1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b10 'o4_ouro.py --depth 1 --task c --which blind --per 10 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_ouro4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b10 'o4_ouro.py --depth 4 --task c --which blind --per 10 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_ouro1_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b10 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 10' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 10' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 10'`
-- `od_o5_ouro4_b10` (held (lane D stage b10: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b10 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 10' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 10' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 10'`
-- `od_o4w_ouro1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b35 'o4_ouro.py --depth 1 --task w --which blind --per 35'`
-- `od_o4w_ouro4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b35 'o4_ouro.py --depth 4 --task w --which blind --per 35'`
-- `od_o4c_ouro1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b35 'o4_ouro.py --depth 1 --task c --which blind --per 35 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_ouro4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b35 'o4_ouro.py --depth 4 --task c --which blind --per 35 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_ouro1_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b35 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 35' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 35' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 35'`
-- `od_o5_ouro4_b35` (held (lane D stage b35: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b35 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 35' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 35' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 35'`
-- `od_o4w_ouro1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b85 'o4_ouro.py --depth 1 --task w --which blind --per 85'`
-- `od_o4w_ouro4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b85 'o4_ouro.py --depth 4 --task w --which blind --per 85'`
-- `od_o4c_ouro1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b85 'o4_ouro.py --depth 1 --task c --which blind --per 85 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_ouro4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b85 'o4_ouro.py --depth 4 --task c --which blind --per 85 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_ouro1_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b85 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 85' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 85' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 85'`
-- `od_o5_ouro4_b85` (held (lane D stage b85: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b85 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 85' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 85' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 85'`
-- `od_o4w_ouro1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_ball 'o4_ouro.py --depth 1 --task w --which blind'`
-- `od_o4w_ouro4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_ball 'o4_ouro.py --depth 4 --task w --which blind'`
-- `od_o4c_ouro1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_ball 'o4_ouro.py --depth 1 --task c --which blind  --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o4c_ouro4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_ball 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
-- `od_o5_ouro1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_ball 'o5_gen.py --model ouro --depth 1 --set nat --which blind' 'o5_gen.py --model ouro --depth 1 --set syn --which blind' 'o5_gen.py --model ouro --depth 1 --set trace --which blind'`
-- `od_o5_ouro4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_ball 'o5_gen.py --model ouro --depth 4 --set nat --which blind' 'o5_gen.py --model ouro --depth 4 --set syn --which blind' 'o5_gen.py --model ouro --depth 4 --set trace --which blind'`
-- `phasep_p0_readfix_ouro` (running): `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} phasep_p0_readfix_ouro 'p0_validate.py --task readfix --model ouro --depth 4' 'p0_validate.py --task readfix --model ouro --depth 1' 'p0_validate.py --task readfix --model ouro --depth 3' 'p0_validate.py --task verdict'`
-- `phasep_p3_dev_dory` (running): `bash script/run_hf.sh {gpu} phasep_p3_dev_dory 'p3_run.py --model dory --task run --set dev'`
-- `phasep_p3_dory_b10` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b10 'p3_run.py --model dory --task run --set blind --blocks b10'`
-- `phasep_p3_dory_b25` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b25 'p3_run.py --model dory --task run --set blind --blocks b25'`
-- `phasep_p3_dory_b50` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b50 'p3_run.py --model dory --task run --set blind --blocks b50'`
-- `phasep_p3_dory_rest` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_rest 'p3_run.py --model dory --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
-- `phasep_p4_dory` (queued): `bash script/run_hf.sh {gpu} phasep_p4_dory 'p4_run.py --model dory --set pilot --limit 2' 'p4_run.py --model dory --set blind'`
-- `phasep_p5_dory_s0` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s0 'p5_run.py --model dory --set pilot --limit 1 --cap 48' 'p5_run.py --model dory --set blind --shard 0/4'`
-- `phasep_p5_dory_s1` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s1 'p5_run.py --model dory --set blind --shard 1/4'`
-- `phasep_p5_dory_s2` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s2 'p5_run.py --model dory --set blind --shard 2/4'`
-- `phasep_p5_dory_s3` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s3 'p5_run.py --model dory --set blind --shard 3/4'`
-- `phasep_p3_dev_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_dev_ouro 'p3_run.py --model ouro --task run --set dev'`
-- `phasep_p3_ouro_b10` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b10 'p3_run.py --model ouro --task run --set blind --blocks b10'`
-- `phasep_p3_ouro_b25` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b25 'p3_run.py --model ouro --task run --set blind --blocks b25'`
-- `phasep_p3_ouro_b50` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b50 'p3_run.py --model ouro --task run --set blind --blocks b50'`
-- `phasep_p3_ouro_rest` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
-- `phasep_p4_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p4_ouro 'p4_run.py --model ouro --set pilot --limit 2' 'p4_run.py --model ouro --set blind'`
-- `phasep_p5_ouro_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s0 'p5_run.py --model ouro --set pilot --limit 1 --cap 48' 'p5_run.py --model ouro --set blind --shard 0/4'`
-- `phasep_p5_ouro_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s1 'p5_run.py --model ouro --set blind --shard 1/4'`
-- `phasep_p5_ouro_s2` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s2 'p5_run.py --model ouro --set blind --shard 2/4'`
-- `phasep_p5_ouro_s3` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s3 'p5_run.py --model ouro --set blind --shard 3/4'`
-- `phaseq_q1_dory2` (running): `bash script/run_i.sh {gpu} {port} dory 2 phaseq_q1_dory2 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1_dory4` (running): `bash script/run_i.sh {gpu} {port} dory 4 phaseq_q1_dory4 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1_ouro1_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro1_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32'`
-- `phaseq_q1_ouro1_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro1_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 1 --dtype fp32'`
-- `phaseq_q1_ouro2_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro2_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 2 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 2 --dtype fp32'`
-- `phaseq_q1_ouro2_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro2_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 2 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 2 --dtype fp32'`
-- `phaseq_q1_ouro3_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro3_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 3 --dtype fp32'`
-- `phaseq_q1_ouro3_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro3_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32'`
-- `phaseq_q1_ouro4_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32'`
-- `phaseq_q1_ouro4_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32'`
-- `phaseq_q2_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'`
-- `phaseq_q2_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'`
-- `phaseq_q1r_tml1` (queued): `bash script/run_i.sh {gpu} {port} tml 1 phaseq_q1r_tml1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1r_tml2` (queued): `bash script/run_i.sh {gpu} {port} tml 2 phaseq_q1r_tml2 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1r_tml3` (queued): `bash script/run_i.sh {gpu} {port} tml 3 phaseq_q1r_tml3 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1r_tml4` (queued): `bash script/run_i.sh {gpu} {port} tml 4 phaseq_q1r_tml4 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1r_tml5` (queued): `bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1r_tml5 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q1r_dory1` (queued): `bash script/run_i.sh {gpu} {port} dory 1 phaseq_q1r_dory1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
-- `phaseq_q3_gate_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate'`
-- `phaseq_q3_dev_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_dev_dory 'q3_run.py --model dory --task run --set dev --controls all'`
-- `phaseq_q3_gate_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate'`
-- `phaseq_q3_dev_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_dev_ouro 'q3_run.py --model ouro --task run --set dev --controls all'`
-- `phaseq_q3_blind_dory_s0` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s0 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 0/2'`
-- `phaseq_q3_blind_dory_s1` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s1 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 1/2'`
-- `phaseq_q3_blind_ouro_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s0 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 0/2'`
-- `phaseq_q3_blind_ouro_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s1 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 1/2'`
-- `phaseq_q3_spans_dory_dev` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_dev 'q3_run.py --model dory --task spans --set dev'`
-- `phaseq_q3_spans_dory_blind` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_blind 'q3_run.py --model dory --task spans --set blind'`
-- `phaseq_q3_spans_ouro_dev` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_dev 'q3_run.py --model ouro --task spans --set dev'`
-- `phaseq_q3_spans_ouro_blind` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_blind 'q3_run.py --model ouro --task spans --set blind'`
-- `phaser_a_ouro_pilot` (queued): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_pilot 'r_ouro_seed.py --task pilot --depth 4'`
-- `phaser_a_ouro_syn_p1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p1 'r_ouro_seed.py --task gen --depth 1'`
-- `phaser_a_ouro_syn_p2` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p2 'r_ouro_seed.py --task gen --depth 2'`
-- `phaser_a_ouro_syn_p3` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p3 'r_ouro_seed.py --task gen --depth 3'`
-- `phaser_a_ouro_syn_p4` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p4 'r_ouro_seed.py --task gen --depth 4'`
-- `phaser_a_ouro_nat_p1_s0` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p1_s0 'r_ouro_seed.py --task gen --set nat --depth 1 --shard 0/2'`
-- `phaser_a_ouro_nat_p1_s1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p1_s1 'r_ouro_seed.py --task gen --set nat --depth 1 --shard 1/2'`
-- `phaser_a_ouro_nat_p2_s0` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p2_s0 'r_ouro_seed.py --task gen --set nat --depth 2 --shard 0/2'`
-- `phaser_a_ouro_nat_p2_s1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p2_s1 'r_ouro_seed.py --task gen --set nat --depth 2 --shard 1/2'`
-- `phaser_a_ouro_nat_p3_s0` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p3_s0 'r_ouro_seed.py --task gen --set nat --depth 3 --shard 0/2'`
-- `phaser_a_ouro_nat_p3_s1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p3_s1 'r_ouro_seed.py --task gen --set nat --depth 3 --shard 1/2'`
-- `phaser_a_ouro_nat_p4_s0` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p4_s0 'r_ouro_seed.py --task gen --set nat --depth 4 --shard 0/2'`
-- `phaser_a_ouro_nat_p4_s1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_nat_p4_s1 'r_ouro_seed.py --task gen --set nat --depth 4 --shard 1/2'`
-- `phaser_b_r5_ouro_dev` (held (validity: P0 intervention gate for ouro depth 3 (p0_backend.intervention_ok('ouro', 3)) not yet passed)): `bash script/run_hf_ouro.sh {gpu} phaser_b_r5_ouro_dev 'r5_run.py --model ouro --task pilot' 'r5_run.py --model ouro --task run --set dev'`
-- `phaser_b_r5_ouro_blind` (held (validity: R5 pilot gate (outputs/phase_r/rb/r5_gate_ouro.json) not yet passed)): `bash script/run_hf_ouro.sh {gpu} phaser_b_r5_ouro_blind 'r5_run.py --model ouro --task run --set blind'`
+- `od_o5_tml1_b10` (queued): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
+- `od_o5_tml5_b10` (queued): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
+- `od_o5_tml1_b35` (queued): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
+- `od_o5_tml5_b35` (queued): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
+- `od_o4c_tml1_b85` (running): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_tml5_b85` (running): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_tml1_b85` (queued): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
+- `od_o5_tml5_b85` (queued): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
+- `od_o4w_tml5_ball` (running): `bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_ball 'o4_gen.py --task w --which blind'`
+- `od_o4c_tml1_ball` (queued): `bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_tml5_ball` (queued): `bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_tml1_ball` (queued): `bash script/run_i.sh {gpu} {port} tml 1 od_o5_tml1_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
+- `od_o5_tml5_ball` (queued): `bash script/run_i.sh {gpu} {port} tml 5 od_o5_tml5_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
+- `od_o4w_dory1_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b10 'o4_gen.py --task w --which blind --per 10'`
+- `od_o4w_dory4_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b10 'o4_gen.py --task w --which blind --per 10'`
+- `od_o4c_dory1_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_dory4_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b10 'o4_gen.py --task c --which blind --per 10 --cuts 128' 'o4_gen.py --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_dory1_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
+- `od_o5_dory4_b10` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b10 'o5_gen.py --set nat --which blind --per 10' 'o5_gen.py --set syn --which blind --per 10' 'o5_gen.py --set trace --which blind --per 10'`
+- `od_o4w_dory1_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b35 'o4_gen.py --task w --which blind --per 35'`
+- `od_o4w_dory4_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b35 'o4_gen.py --task w --which blind --per 35'`
+- `od_o4c_dory1_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_dory4_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b35 'o4_gen.py --task c --which blind --per 35 --cuts 128' 'o4_gen.py --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_dory1_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
+- `od_o5_dory4_b35` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b35 'o5_gen.py --set nat --which blind --per 35' 'o5_gen.py --set syn --which blind --per 35' 'o5_gen.py --set trace --which blind --per 35'`
+- `od_o4w_dory1_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_b85 'o4_gen.py --task w --which blind --per 85'`
+- `od_o4w_dory4_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_b85 'o4_gen.py --task w --which blind --per 85'`
+- `od_o4c_dory1_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_dory4_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_b85 'o4_gen.py --task c --which blind --per 85 --cuts 128' 'o4_gen.py --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_dory1_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
+- `od_o5_dory4_b85` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_b85 'o5_gen.py --set nat --which blind --per 85' 'o5_gen.py --set syn --which blind --per 85' 'o5_gen.py --set trace --which blind --per 85'`
+- `od_o4w_dory1_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_ball 'o4_gen.py --task w --which blind'`
+- `od_o4w_dory4_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_ball 'o4_gen.py --task w --which blind'`
+- `od_o4c_dory1_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_dory4_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_ball 'o4_gen.py --task c --which blind  --cuts 128' 'o4_gen.py --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_dory1_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 1 od_o5_dory1_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
+- `od_o5_dory4_ball` (queued): `bash script/run_i.sh {gpu} {port} dory 4 od_o5_dory4_ball 'o5_gen.py --set nat --which blind' 'o5_gen.py --set syn --which blind' 'o5_gen.py --set trace --which blind'`
+- `od_o4w_ouro1_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b10 'o4_ouro.py --depth 1 --task w --which blind --per 10'`
+- `od_o4w_ouro4_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b10 'o4_ouro.py --depth 4 --task w --which blind --per 10'`
+- `od_o4c_ouro1_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b10 'o4_ouro.py --depth 1 --task c --which blind --per 10 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_ouro4_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b10 'o4_ouro.py --depth 4 --task c --which blind --per 10 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 10 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_ouro1_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b10 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 10' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 10' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 10'`
+- `od_o5_ouro4_b10` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b10 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 10' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 10' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 10'`
+- `od_o4w_ouro1_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b35 'o4_ouro.py --depth 1 --task w --which blind --per 35'`
+- `od_o4w_ouro4_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b35 'o4_ouro.py --depth 4 --task w --which blind --per 35'`
+- `od_o4c_ouro1_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b35 'o4_ouro.py --depth 1 --task c --which blind --per 35 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_ouro4_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b35 'o4_ouro.py --depth 4 --task c --which blind --per 35 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 35 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_ouro1_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b35 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 35' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 35' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 35'`
+- `od_o5_ouro4_b35` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b35 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 35' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 35' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 35'`
+- `od_o4w_ouro1_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_b85 'o4_ouro.py --depth 1 --task w --which blind --per 85'`
+- `od_o4w_ouro4_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_b85 'o4_ouro.py --depth 4 --task w --which blind --per 85'`
+- `od_o4c_ouro1_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_b85 'o4_ouro.py --depth 1 --task c --which blind --per 85 --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_ouro4_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_b85 'o4_ouro.py --depth 4 --task c --which blind --per 85 --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind --per 85 --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_ouro1_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_b85 'o5_gen.py --model ouro --depth 1 --set nat --which blind --per 85' 'o5_gen.py --model ouro --depth 1 --set syn --which blind --per 85' 'o5_gen.py --model ouro --depth 1 --set trace --which blind --per 85'`
+- `od_o5_ouro4_b85` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_b85 'o5_gen.py --model ouro --depth 4 --set nat --which blind --per 85' 'o5_gen.py --model ouro --depth 4 --set syn --which blind --per 85' 'o5_gen.py --model ouro --depth 4 --set trace --which blind --per 85'`
+- `od_o4w_ouro1_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_ball 'o4_ouro.py --depth 1 --task w --which blind'`
+- `od_o4w_ouro4_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_ball 'o4_ouro.py --depth 4 --task w --which blind'`
+- `od_o4c_ouro1_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_ball 'o4_ouro.py --depth 1 --task c --which blind  --cuts 128' 'o4_ouro.py --depth 1 --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o4c_ouro4_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_ball 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
+- `od_o5_ouro1_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_ball 'o5_gen.py --model ouro --depth 1 --set nat --which blind' 'o5_gen.py --model ouro --depth 1 --set syn --which blind' 'o5_gen.py --model ouro --depth 1 --set trace --which blind'`
+- `od_o5_ouro4_ball` (queued): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_ball 'o5_gen.py --model ouro --depth 4 --set nat --which blind' 'o5_gen.py --model ouro --depth 4 --set syn --which blind' 'o5_gen.py --model ouro --depth 4 --set trace --which blind'`
 
 ## Live queue
 
 ```
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -624,22 +460,24 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4510275 wtg_i_h200x8 PENDING 0:00 1-00:00:00 gres/gpu:8 
-4510677 wtg_i_h200x1 RUNNING 2:03:59 21:56:01 gres/gpu:1 aisciit05
-4510678 wtg_i_h200x1 RUNNING 45:54 23:14:06 gres/gpu:1 aisciit05
-4495595 wtg_i_h200x4 RUNNING 14:10:53 9:49:07 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 13:17:48 10:42:12 gres/gpu:1 aisciit04
-4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
+4510677 wtg_i_h200x1 RUNNING 2:34:09 21:25:51 gres/gpu:1 aisciit05
+4510678 wtg_i_h200x1 RUNNING 1:16:04 22:43:56 gres/gpu:1 aisciit05
+4495595 wtg_i_h200x4 RUNNING 14:41:03 9:18:57 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 13:47:58 10:12:02 gres/gpu:1 aisciit04
+4510930 wtgq_report PENDING 0:00 1-12:00:00 N/A 
+4510924 wtgp_report PENDING 0:00 1-12:00:00 N/A 
+4510918 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4510890 wtgr_report PENDING 0:00 1-12:00:00 N/A 
 4510670 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4510552 wtgp_report PENDING 0:00 1-12:00:00 N/A 
 4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A 
-4495576 wtgjkl_report RUNNING 1-11:59:26 0:34 N/A compt273
-4510684 wtgr_report RUNNING 39:53 1-11:20:07 N/A compt271
-4504495 wtgm_report RUNNING 3:09:03 1-08:50:57 N/A compt274
-4510550 wtgp_report RUNNING 4:05:07 1-07:54:53 N/A compt339
-4510427 wtgo_report RUNNING 4:40:10 1-07:19:50 N/A compt387
-4505065 wtgi_disp RUNNING 4:50:11 1-07:09:49 N/A compt266
-4484752 cpu-workspace RUNNING 5-06:04:43 5-03:55:17 N/A compt369
+4510684 wtgr_report RUNNING 1:10:03 1-10:49:57 N/A compt271
+4505097 wtgn_report RUNNING 29:01 1-11:30:59 N/A compt301
+4510928 wtgq_report RUNNING 23:00 1-11:37:00 N/A compt375
+4510552 wtgp_report RUNNING 26:00 1-11:34:00 N/A compt304
+4504495 wtgm_report RUNNING 3:39:13 1-08:20:47 N/A compt274
+4510427 wtgo_report RUNNING 5:10:20 1-06:49:40 N/A compt387
+4505065 wtgi_disp RUNNING 5:20:21 1-06:39:39 N/A compt266
+4484752 cpu-workspace RUNNING 5-06:34:53 5-03:25:07 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
