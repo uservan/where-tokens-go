@@ -1,8 +1,8 @@
 # Phase N | Can a recurrent update change the cost of correct reasoning?
 
-Generated 2027-01-01 12:21 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
+Generated 2027-01-01 17:50 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
 
-Lanes: 74 completed, 1 held. Budget: 155.3 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 84.5; N5 reserve 38.4 h.
+Lanes: 74 completed, 1 held. Budget: 187.8 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 84.5; N5 reserve 38.4 h.
 
 ## Primary contrasts (six; two-sided Holm)
 
@@ -51,7 +51,7 @@ Behavior and geometry therefore stand as separate observations. The plan's bar f
 | quantity | GPU-hours |
 |---|---|
 | first-wave ceiling (allocated basis) | 96 |
-| allocated to all wtg_i_* holders since the Phase N start (idle holders included) | 155.3 |
+| allocated to all wtg_i_* holders since the Phase N start (idle holders included) | 187.8 |
 | active Phase N runner hours (all n* lanes) | 84.5 |
 | of which N5 | 46.5 (reserve 38.4) |
 
