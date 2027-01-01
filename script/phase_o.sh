@@ -42,7 +42,7 @@ for f in allf:
         c = json.load(open(f))
     except ValueError as e:
         print(f"INVALID {f}: {e}"); bad += 1; continue
-    if f != "script/lanes_o.json" and any(k in c for k in ("cap", "holders", "group_caps")):
+    if f not in ("script/lanes_o.json", "script/lanes_op.json", "script/lanes_oq.json") and any(k in c for k in ("cap", "holders", "group_caps")):
         print(f"INVALID {f}: lane files must not set cap/holders/group_caps"); bad += 1
     for L in c.get("lanes", []):
         t = L.get("tag")

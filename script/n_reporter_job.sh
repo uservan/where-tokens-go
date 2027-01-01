@@ -28,7 +28,7 @@ while [ ! -f outputs/phase_n/reporter_stop ]; do
         git commit -q -m "Phase N: periodic status and aggregates ($(date +%F' '%H:%M))
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01HcKTsqk82MKp4qnBXhcUsr" && git pull -q --rebase --autostash origin master && git push -q origin master && echo pushed
+Claude-Session: https://claude.ai/code/session_01HcKTsqk82MKp4qnBXhcUsr" && { git pull -q --rebase --autostash origin master || { [ -d .git/rebase-merge ] && git rebase --abort; false; }; } && git push -q origin master && echo pushed
       fi
     ) 9> outputs/phase_jkl/git.lock
   } >> outputs/phase_n/reporter.log 2>&1

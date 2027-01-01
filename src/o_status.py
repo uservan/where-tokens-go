@@ -56,7 +56,8 @@ def start_time():
 
 
 def lane_files(pat="script/lanes_o*.json"):
-    return sorted(glob.glob(pat))
+    # Phase O files only: lanes_op*/lanes_oq*/lanes_or* belong to Phases P/Q/R (same glob for the dispatcher)
+    return sorted(f for f in glob.glob(pat) if not re.match(r"script/lanes_o[pqr]", f))
 
 
 def load_lanes(files):
