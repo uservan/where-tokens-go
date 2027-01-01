@@ -13,9 +13,8 @@ Definitions (index convention of jkl_hf: the state at position j predicts token 
   R         remaining change    M(b,a) - M(a,a)      (coda, architecture and mixed-cache effects included)
             H + R = g_ab exactly (telescoping of the same three numbers).
   path-1    history held at pass 1 throughout: R1 = M(b,1) - M(a,1), H1 = g_ab - R1; interaction = R - R1.
-Never edit the donor in place: cap_history returns a new cache object whose tensors are fresh clones.
+Never edit the donor in place: p0_backend.Backend.rolled deep-copies and reads only from the native donor.
 """
-import copy
 import hashlib
 import json
 import os
@@ -87,109 +86,11 @@ def telescopes(M, m, tol=1e-9):
 
 
 # ------------------------------------------------------------------------------------------------ cache mapping
-def _is_ouro_lists(c):
-    return hasattr(c, "key_cache") and not getattr(c, "layers", None)
-
-
-def _kv(cache, i):
-    if _is_ouro_lists(cache):
-        return cache.key_cache[i], cache.value_cache[i]
-    lay = cache.layers[i]
-    return lay.keys, lay.values
-
-
-def _set_kv(cache, i, k=None, v=None):
-    if _is_ouro_lists(cache):
-        if k is not None:
-            cache.key_cache[i] = k
-        if v is not None:
-            cache.value_cache[i] = v
-        return
-    lay = cache.layers[i]
-    if k is not None:
-        lay.keys = k
-    if v is not None:
-        lay.values = v
-
-
+# The mapping itself is Phase P lane PA's (p0_backend.rollback_ops / prev_pass_ops / edit_kv: donor = the immutable
+# native prefix cache, no cascading writes); lane QB does not carry its own copy.
 def core_layers(m):
     s, e = A.ARCH[m]["core"]
     return range(s, e)
-
-
-def cap_history(cache, m, r, k=None, parts="kv", layers=None, positions=None, conv=False, donor=None, src=None):
-    """-> (NEW cache, info). Deep copy of the native depth-r history `cache` in which core K (parts has 'k') and/or V
-    ('v') of pass p is replaced by a clone of pass donor(p) at the same physical layer and positions.
-    donor default: min(p, k) (P1 mapping). donor(p) == p with src given = same-pass copy from another buffer
-    (unchanged-world / independent-prefill control); identity=True-like maps (donor(p) == p, src None) go through the
-    assignment path too. Sources are ALWAYS read from the untouched original (`src` or `cache`), never from the copy,
-    so adjacent donors (p -> p-1) cannot cascade. layers: restrict to these physical core layers; positions: restrict
-    to these absolute history positions (sliding layers: positions outside the kept window are skipped and counted).
-    TML conv states are left native unless conv=True (reported separately, P1). The donor is never written."""
-    import torch
-    if donor is None:
-        donor = (lambda p: min(p, k))
-    base = cache if src is None else src
-    new = copy.deepcopy(cache)
-    Ls = [l for l in core_layers(m) if layers is None or l in layers]
-    n_slots, skipped, n_maps = 0, 0, 0
-    for p in range(1, r + 1):
-        q = donor(p)
-        if q is None or (q == p and src is None and not getattr(donor, "identity", False)):
-            continue
-        assert 1 <= q <= r, (p, q)
-        n_maps += 1
-        for l in Ls:
-            si, di = A.cache_index(m, l, q), A.cache_index(m, l, p)
-            Ks, Vs = _kv(base, si)
-            if positions is None:
-                _set_kv(new, di, Ks.clone() if "k" in parts else None, Vs.clone() if "v" in parts else None)
-                n_slots += Ks.shape[-2]
-            else:
-                Kd, Vd = _kv(new, di)
-                T = Kd.shape[-2]
-                total = T if _is_ouro_lists(new) else getattr(new.layers[di], "cumulative_length", T)
-                off = total - T
-                sl = [x - off for x in positions if 0 <= x - off < T]
-                skipped += len(positions) - len(sl)
-                if sl:
-                    ix = torch.as_tensor(sl, device=Kd.device, dtype=torch.long)
-                    if "k" in parts:
-                        Kd = Kd.clone()
-                        Kd[..., ix, :] = Ks[..., ix, :]
-                    if "v" in parts:
-                        Vd = Vd.clone()
-                        Vd[..., ix, :] = Vs[..., ix, :]
-                    _set_kv(new, di, Kd if "k" in parts else None, Vd if "v" in parts else None)
-                n_slots += len(sl)
-            if conv and m == "tml":
-                cs_src, cs_dst = base.layers[si].conv_states, new.layers[di].conv_states
-                for j in list(cs_dst):
-                    if cs_src.get(j) is not None:
-                        cs_dst[j] = cs_src[j].clone()
-    return new, dict(n_slots=n_slots, skipped=skipped, n_maps=n_maps)
-
-
-def identity_donor():
-    f = (lambda p: p)
-    f.identity = True
-    return f
-
-
-def cache_fingerprint(cache):
-    """cheap exact-enough fingerprint (float64 sums and a strided sample of every K/V) for donor-immutability checks."""
-    import torch
-    n = len(cache.key_cache) if _is_ouro_lists(cache) else len(cache.layers)
-    fp = []
-    for i in range(n):
-        K, V = _kv(cache, i)
-        for t in (K, V):
-            if t is None or not isinstance(t, torch.Tensor) or t.numel() == 0:
-                fp.append(None)
-                continue
-            f = t.reshape(-1)
-            fp.append((tuple(t.shape), float(f.double().sum()), float(f[::max(1, f.numel() // 257)].double().abs().sum())))
-    return sha(fp)
 
 
 # ------------------------------------------------------------------------------------------------ io
