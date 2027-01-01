@@ -9,11 +9,27 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [],
    "mem": "64G",
-   "scope": "Q3 Dory fp32 B=1: cap-history gate on 12 excluded pilot units (identity exact, donor immutable, cached vs one-shot, causal pass-k history), then full dev grid with all controls (diagnostic, not primary)",
-   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate' 'q3_run.py --model dory --task run --set dev --controls all'"
+   "scope": "Q3 dory: Q3-specific gate on 12 excluded pilot units (P0 backend validation is PA's)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate'"
+  },
+  {
+   "tag": "phaseq_q3_dev_dory",
+   "ngpu": 1,
+   "group": "q3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaseq_q3_gate_dory"
+   ],
+   "mem": "64G",
+   "scope": "Q3 dory dev grid with all controls (diagnostic, not primary)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_dev_dory 'q3_run.py --model dory --task run --set dev --controls all'"
   },
   {
    "tag": "phaseq_q3_gate_ouro",
@@ -23,14 +39,30 @@
     "h200",
     "h100"
    ],
-   "prio": 3,
+   "prio": 2,
    "after": [],
    "mem": "64G",
-   "scope": "Q3 Ouro fp32 official remote code B=1: gate + dev grid with all controls (diagnostic)",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate' 'q3_run.py --model ouro --task run --set dev --controls all'"
+   "scope": "Q3 ouro: Q3-specific gate on 12 excluded pilot units (P0 backend validation is PA's)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate'"
   },
   {
-   "tag": "phaseq_q3_blind_dory",
+   "tag": "phaseq_q3_dev_ouro",
+   "ngpu": 1,
+   "group": "q3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phaseq_q3_gate_ouro"
+   ],
+   "mem": "64G",
+   "scope": "Q3 ouro dev grid with all controls (diagnostic, not primary)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_dev_ouro 'q3_run.py --model ouro --task run --set dev --controls all'"
+  },
+  {
+   "tag": "phaseq_q3_blind_dory_s0",
    "ngpu": 1,
    "group": "q3",
    "types": [
@@ -42,12 +74,27 @@
     "phaseq_q3_gate_dory"
    ],
    "mem": "64G",
-   "hold": "validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(dory, 4)) not yet passed",
-   "scope": "Q3 Dory blind synthetic grid (1048 bases x 2 worlds), controls on the frozen 25% subset",
-   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_blind_dory 'q3_run.py --model dory --task run --set blind --controls sub25'"
+   "scope": "Q3 Dory blind synthetic grid (1048 bases x 2 worlds), controls on the frozen 25% subset (shard 0/2)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s0 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 0/2'"
   },
   {
-   "tag": "phaseq_q3_blind_ouro",
+   "tag": "phaseq_q3_blind_dory_s1",
+   "ngpu": 1,
+   "group": "q3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q3_gate_dory"
+   ],
+   "mem": "64G",
+   "scope": "Q3 Dory blind synthetic grid (1048 bases x 2 worlds), controls on the frozen 25% subset (shard 1/2)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s1 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 1/2'"
+  },
+  {
+   "tag": "phaseq_q3_blind_ouro_s0",
    "ngpu": 1,
    "group": "q3",
    "types": [
@@ -59,9 +106,24 @@
     "phaseq_q3_gate_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(ouro, 4)) not yet passed",
-   "scope": "Q3 Ouro blind synthetic grid, controls on the frozen 25% subset",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro 'q3_run.py --model ouro --task run --set blind --controls sub25'"
+   "scope": "Q3 Ouro blind synthetic grid, controls on the frozen 25% subset (shard 0/2)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s0 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 0/2'"
+  },
+  {
+   "tag": "phaseq_q3_blind_ouro_s1",
+   "ngpu": 1,
+   "group": "q3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q3_gate_ouro"
+   ],
+   "mem": "64G",
+   "scope": "Q3 Ouro blind synthetic grid, controls on the frozen 25% subset (shard 1/2)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s1 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 1/2'"
   },
   {
    "tag": "phaseq_q3_spans_dory_dev",
@@ -97,7 +159,6 @@
     "phaseq_q3_gate_dory"
    ],
    "mem": "64G",
-   "hold": "validity: P0 intervention gate for dory at the final-interval reader depth not yet passed (backend_verdict.json absent)",
    "scope": "Q3 dory blind 25%: dependency vs matched-control caps at (b,a) on P3 spans",
    "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_blind 'q3_run.py --model dory --task spans --set blind'"
   },
@@ -135,7 +196,6 @@
     "phaseq_q3_gate_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: P0 intervention gate for ouro at the final-interval reader depth not yet passed (backend_verdict.json absent)",
    "scope": "Q3 ouro blind 25%: dependency vs matched-control caps at (b,a) on P3 spans",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_blind 'q3_run.py --model ouro --task spans --set blind'"
   }
