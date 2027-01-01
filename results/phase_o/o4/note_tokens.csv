@@ -1,0 +1,16 @@
+model,split,dataset,n,correct_mean,neutral_mean,mean_diff_correct_minus_neutral,max_abs_diff
+tml,dev,asdiv,41,20.59,17.85,2.73,6
+tml,blind,asdiv,159,20.75,18.2,2.55,21
+tml,blind,bbh_ld,3,19.0,15.33,3.67,4
+tml,blind,mawps,6,23.83,18.0,5.83,9
+tml,blind,svamp,5,20.8,17.4,3.4,5
+dory,dev,asdiv,41,20.9,16.37,4.54,8
+dory,blind,asdiv,159,20.91,16.56,4.35,21
+dory,blind,bbh_ld,3,17.0,13.0,4.0,4
+dory,blind,mawps,6,25.0,16.67,8.33,14
+dory,blind,svamp,5,19.8,15.6,4.2,6
+ouro,dev,asdiv,41,22.78,18.29,4.49,8
+ouro,blind,asdiv,159,22.81,18.47,4.34,19
+ouro,blind,bbh_ld,3,20.0,15.0,5.0,5
+ouro,blind,mawps,6,27.33,18.83,8.5,14
+ouro,blind,svamp,5,21.4,17.4,4.0,5

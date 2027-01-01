@@ -119,6 +119,25 @@ def rows_for(m, which="dev"):
     return out
 
 
+def note_tokens():
+    """Per tokenizer: note block token lengths (correct vs neutral) per split and dataset (lane B matched characters)."""
+    import od_ledger as L
+    rows = []
+    for m in ("tml", "dory", "ouro"):
+        tok = tokenizer(m)
+        enc = lambda t: tok(t, add_special_tokens=False)["input_ids"]  # noqa: E731
+        for which in ("dev", "blind"):
+            by = collections.defaultdict(list)
+            for q in L.natural(which):
+                by[q["dataset"]].append([len(enc("\n\n(Unverified note: %s)\n\n" % q[f"note_{a}"].strip())) for a in ("correct", "neutral")])
+            for ds, x in sorted(by.items()):
+                x = np.array(x)
+                rows.append(dict(model=m, split=which, dataset=ds, n=len(x), correct_mean=round(x[:, 0].mean(), 2),
+                                 neutral_mean=round(x[:, 1].mean(), 2), mean_diff_correct_minus_neutral=round((x[:, 0] - x[:, 1]).mean(), 2),
+                                 max_abs_diff=int(np.abs(x[:, 0] - x[:, 1]).max())))
+    return rows
+
+
 def throughput():
     """tokens per wall-second per (model, depth, task) from runner logs (our o4/o5 lanes) and record token counts."""
     rows = []
@@ -146,6 +165,10 @@ def main():
         except FileNotFoundError as e:
             print(f"[o4_validate] {m}: {e}")
     wcsv(VAL, out)
+    try:
+        wcsv("results/phase_o/o4/note_tokens.csv", note_tokens())
+    except FileNotFoundError as e:
+        print(f"[o4_validate] note tokens: {e}")
     # forecast
     tp = throughput()
     L = ["# O4 / O5 throughput and cost forecast (lane D)", "",
