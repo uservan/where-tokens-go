@@ -1,0 +1,9 @@
+model,dataset,prior_n,prior_estimate,prior_lo,prior_hi,new_n,new_estimate,id_overlap_with_prior_panel,note
+tml,arlsat,177,0.0678,0.02762,0.11377,0,,0,dataset-level; different questions
+tml,bbh_ld,135,0.15185,0.1,0.20556,0,,0,dataset-level; different questions
+tml,logiqa2,207,0.1087,0.05528,0.16184,82,0.1372,0,dataset-level; different questions
+tml,reclor,194,0.18428,0.13015,0.2384,0,,0,dataset-level; different questions
+dory,arlsat,177,0.0,,,0,,0,dataset-level; different questions
+dory,bbh_ld,135,0.0463,0.00556,0.08889,0,,0,dataset-level; different questions
+dory,logiqa2,207,0.00483,0.0,0.0119,82,-0.00305,0,dataset-level; different questions
+dory,reclor,194,0.00515,0.0,0.01289,0,,0,dataset-level; different questions

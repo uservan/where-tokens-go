@@ -1,0 +1,16 @@
+panel,model,source,n_ids,status,runtime
+natural,dory,n2,650,available,"dory_vllm_bf16_native (native generation, behavior)"
+natural,dory,n4,320,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
+natural,dory,n5,320,available,dory_fp32_hf_packed (N5 gate pass; packed vs B=1 checked; depth 4 B=1-only in N1)
+natural,ouro,n2,110,interim (n2w2_ouro4 not completed),"ouro_hf_bf16_static_cache (native generation, behavior)"
+natural,ouro,n4,320,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
+natural,tml,n2,650,available,"tml_sglang_bf16_native (native generation, behavior)"
+synthetic,dory,n3,400,available,dory_hf_fp32_readout d1/d4; depth 4 validated at B=1 only (N1 batch gate fails)
+synthetic,dory,n4,400,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
+synthetic,dory,n5,767,available,dory_fp32_hf_packed (N5 gate pass; packed vs B=1 checked; depth 4 B=1-only in N1)
+synthetic,dory,wsyn,960,available,"N2 native synthetic writers; H1 parser (swap recall .895 exploratory, pointer recall unverified); parser errors 0"
+synthetic,ouro,n3,400,available,ouro_hf_fp32_readout d1/d4; depth 4 validated at B=1 only (N1 batch gate fails)
+synthetic,ouro,n4,400,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
+synthetic,ouro,n5,400,available,ouro_fp32_hf_packed_static (N5 gate pass; packed vs B=1 checked; depth 4 B=1-only in N1)
+synthetic,tml,n3,400,diagnostic (TML native serving log-prob readout; TML hook/edit paths not validated; N1 TML gates fail),tml_sglang_native_teacher_forced_readout
+synthetic,tml,wsyn,960,available,"N2 native synthetic writers; H1 parser (swap recall .895 exploratory, pointer recall unverified); parser errors 0"
