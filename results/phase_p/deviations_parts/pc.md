@@ -27,3 +27,14 @@
 - 2027-01-01 17:00 EST: Calipers (dev, frozen rule, committed before any blind arm): 155 / 334 Dory and 159 / 334 Ouro
   dev units have no admissible control set under the joint calipers (each covariate's q90 applied jointly). The
   rule was fixed before calibration and is kept; excluded units are counted and reported.
+- 2027-01-01 17:30 EST: P5 runs on the canonical pre-mention prefix (prompt + derivation, no cue) only in this wave.
+  The natural writer prefix (model's own D trace cut before the first mention) is NOT yet implemented: O4 writers are
+  natural-only and come from a different runtime (vLLM / Ouro bf16), and parent spans inside free text need a separate
+  verified annotation. Untested, not negative. Global k=1 in P5 rolls back the whole prefix history once (generated
+  tokens' own K/V stay native), identical in form to the dependency / control arms; PB's implementation was not yet
+  published as a file, so p0_backend.rollback_ops over all prefix positions is used (same EditOps as P1).
+- 2027-01-01 17:30 EST: P3 discovery on N3's 400 bases is not run in this wave (replication on the O1 ledger first);
+  P4 follows world A only (25 per stratum, lane PA's frozen `p4` flag). All P edits B = 1.
+- 2027-01-01 17:30 EST: P4 / P5 runners passed a 1-item pilot smoke on Dory (p4: eager vs sdpa query JS 0.0; p5:
+  persistence max |diff| 0.0 on every edited row, fixed-first-token arms matched the native first token). P5
+  throughput ~0.09 s / token at B = 1 (Dory): roughly 60+ GPU-h per model for the sub25 blind set (4 shards per model).
