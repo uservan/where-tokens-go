@@ -1,4 +1,4 @@
-# Phase P status — 2027-01-01 13:55 EST
+# Phase P status — 2027-01-01 14:25 EST
 
 Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, script/lanes_opa.json, script/lanes_opc.json. Group caps: {'p0': 4, 'p1': 4, 'p2': 3, 'p3': 4, 'p4': 2, 'p5': 4}. Lanes (19): 9 completed, 10 held.
 
@@ -6,10 +6,10 @@ Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, scr
 
 | quantity | GPU-h |
 |---|---|
-| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 8.4 |
+| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 11.4 |
 | active Phase P lanes | 1.1 |
-| active O lanes | 7.3 |
-| active Q lanes | 0.0 |
+| active O lanes | 10.2 |
+| active Q lanes | 0.2 |
 | active prior lanes | 0.0 |
 | idle holder time | 0.0 |
 
@@ -69,10 +69,12 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 ## Live queue
 
 ```
+4510678 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4510677 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -82,20 +84,21 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4510275 wtg_i_h200x8 PENDING 0:00 1-00:00:00 gres/gpu:8 
-4495595 wtg_i_h200x4 RUNNING 11:06:18 12:53:42 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 10:13:13 13:46:47 gres/gpu:1 aisciit04
-4496750 wtg_i_h200x1 RUNNING 23:00:06 59:54 gres/gpu:1 aisciit05
+4495595 wtg_i_h200x4 RUNNING 11:36:38 12:23:22 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 10:43:33 13:16:27 gres/gpu:1 aisciit04
+4496750 wtg_i_h200x1 RUNNING 23:30:26 29:34 gres/gpu:1 aisciit05
+4510684 wtgr_report PENDING 0:00 1-12:00:00 N/A 
 4510670 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4510552 wtgp_report PENDING 0:00 1-12:00:00 N/A 
 4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A 
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
-4505076 wtgn_report RUNNING 1-09:35:54 2:24:06 N/A compt312
-4495576 wtgjkl_report RUNNING 1-08:54:51 3:05:09 N/A compt273
-4504495 wtgm_report RUNNING 4:28 1-11:55:32 N/A compt274
-4510550 wtgp_report RUNNING 1:00:32 1-10:59:28 N/A compt339
-4510427 wtgo_report RUNNING 1:35:35 1-10:24:25 N/A compt387
-4505065 wtgi_disp RUNNING 1:45:36 1-10:14:24 N/A compt266
-4484752 cpu-workspace RUNNING 5-03:00:08 5-06:59:52 N/A compt369
+4505076 wtgn_report RUNNING 1-10:06:14 1:53:46 N/A compt312
+4495576 wtgjkl_report RUNNING 1-09:25:11 2:34:49 N/A compt273
+4504495 wtgm_report RUNNING 34:48 1-11:25:12 N/A compt274
+4510550 wtgp_report RUNNING 1:30:52 1-10:29:08 N/A compt339
+4510427 wtgo_report RUNNING 2:05:55 1-09:54:05 N/A compt387
+4505065 wtgi_disp RUNNING 2:15:56 1-09:44:04 N/A compt266
+4484752 cpu-workspace RUNNING 5-03:30:28 5-06:29:32 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
