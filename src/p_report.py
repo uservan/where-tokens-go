@@ -17,10 +17,10 @@ from jkl_common import wcsv  # noqa: E402
 RES = "results/phase_p"
 MODELS = ("tml", "dory", "ouro")
 CONTRACT = {
-    "P1": dict(contrast={"native_D_minus_k1", "native D minus k=1"}, measure={"pre_mention_margin", "margin"},
+    "P1": dict(contrast={"native_D_minus_k1", "native D minus k=1"}, measure={"pre_mention_margin", "margin", "margin_nats"},
                desc="native D minus k=1 pre-mention margin (log p correct - log p foil); O1 blind synthetic"),
-    "P3": dict(contrast={"control_edited_minus_relevant_edited", "control-edited minus relevant-edited"},
-               measure={"pre_mention_margin", "margin"},
+    "P3": dict(contrast={"control_edited_minus_relevant_edited", "control-edited minus relevant-edited", "control_minus_relevant_KV"},
+               measure={"pre_mention_margin", "margin", "margin_nats"},
                desc="control-edited margin minus relevant-edited margin (rollback to pass 1); O1 blind synthetic"),
 }
 PRIMARY = [f"{f}-{m}" for f in ("P1", "P3") for m in MODELS]

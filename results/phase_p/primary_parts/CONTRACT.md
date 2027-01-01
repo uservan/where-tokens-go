@@ -83,7 +83,8 @@ every arm.
 
 ## Row strings (checked by src/p_report.py)
 
-- P1 rows: `contrast = native_D_minus_k1`, `measure = pre_mention_margin`.
-- P3 rows: `contrast = control_edited_minus_relevant_edited`, `measure = pre_mention_margin`.
+- P1 rows: `contrast = native_D_minus_k1`; `measure = pre_mention_margin` or `margin_nats`.
+- P3 rows: `contrast = control_edited_minus_relevant_edited` or `control_minus_relevant_KV` (the string lane PC
+  uses); `measure = pre_mention_margin` or `margin_nats`.
 - `estimate`, `lo` and `hi` are in nats; `n` is the number of bases.
 - A row with any other string counts as a contract mismatch and enters Holm as p = 1.
