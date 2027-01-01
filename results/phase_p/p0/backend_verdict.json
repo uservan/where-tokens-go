@@ -17,6 +17,66 @@
   "edited_incr_vs_one_floor_mult": 3.0,
   "positive_control_min_frac": 0.5
  },
- "verdict": {},
- "updated": "2027-01-01 12:54 EST"
+ "verdict": {
+  "dory_p1": {
+   "n_prefixes": 100,
+   "readout_validated": true,
+   "readout_gate_pass_partial": true,
+   "intervention_validated": false,
+   "batch_validated": false,
+   "intervention_gate_pass_partial": false,
+   "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
+  },
+  "dory_p4": {
+   "n_prefixes": 100,
+   "readout_validated": true,
+   "readout_gate_pass_partial": true,
+   "intervention_validated": false,
+   "batch_validated": false,
+   "intervention_gate_pass_partial": false,
+   "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
+  },
+  "ouro_p1": {
+   "n_prefixes": 100,
+   "readout_validated": true,
+   "readout_gate_pass_partial": true,
+   "intervention_validated": false,
+   "batch_validated": false,
+   "intervention_gate_pass_partial": false,
+   "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
+  },
+  "ouro_p3": {
+   "n_prefixes": 100,
+   "readout_validated": true,
+   "readout_gate_pass_partial": true,
+   "intervention_validated": false,
+   "batch_validated": false,
+   "intervention_gate_pass_partial": false,
+   "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
+  },
+  "ouro_p4": {
+   "n_prefixes": 100,
+   "readout_validated": true,
+   "readout_gate_pass_partial": true,
+   "intervention_validated": false,
+   "batch_validated": false,
+   "intervention_gate_pass_partial": false,
+   "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
+  },
+  "tml_p1": {
+   "n_prefixes": 100,
+   "readout_validated": false,
+   "readout_gate_pass_partial": false,
+   "intervention_validated": false,
+   "batch_validated": false
+  },
+  "tml_p5": {
+   "n_prefixes": 100,
+   "readout_validated": false,
+   "readout_gate_pass_partial": false,
+   "intervention_validated": false,
+   "batch_validated": false
+  }
+ },
+ "updated": "2027-01-01 13:24 EST"
 }
