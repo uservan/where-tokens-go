@@ -21,7 +21,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from o3_common import (ARMS, BUDGETS, CAP, DEPTHS, EXT_CAP, GEN, PRIMARY_BUDGET, RES, RUNTIME, SD, SEEDS,  # noqa: E402
+from o3_common import (all_paths, ARMS, BUDGETS, CAP, DEPTHS, EXT_CAP, GEN, PRIMARY_BUDGET, RES, RUNTIME, SD, SEEDS,  # noqa: E402
                        assign_blocks, cost, grade, interaction, load_items, load_jsonl, outcome)
 from jkl_common import wcsv  # noqa: E402
 
@@ -39,8 +39,8 @@ def load_recs(m, depths=None, gen=None):
     R = {}
     gen = gen or GEN
     for P in depths or DEPTHS[m]:
-        ext = {r["parent"]: r for r in load_jsonl(f"{gen}/o3x_{m}_d{P}.jsonl")}
-        for r in load_jsonl(f"{gen}/o3_{m}_d{P}.jsonl"):
+        ext = {r["parent"]: r for p in all_paths("o3x", m, P, gen) for r in load_jsonl(p)}
+        for r in (x for p in all_paths("o3", m, P, gen) for x in load_jsonl(p)):
             pred, v = grade(m, r["kind"], r["out"], r["gold"], r["n_options"])
             r["pred"], r["verdict"] = pred, v
             body = r["out"]

@@ -226,6 +226,106 @@ def test_bootstrap_domain_weighting():
     assert r["lo"] <= 0.5 <= r["hi"]
 
 
+class FakeEngine:
+    """char-level engine: deterministic 'generation' keyed by the seed (identical seed -> identical output)."""
+    m, runtime, end_id = "dory", "fake", ord("#")
+
+    def __init__(self, *a, **k):
+        self.hdr = []
+        self.calls = []
+
+    def enc(self, t):
+        return [ord(ch) for ch in t]
+
+    def dec(self, ids):
+        return "".join(map(chr, ids))
+
+    def prompt_ids(self, text):
+        return self.enc("<u>" + text + "</u>")
+
+    def seq_lp(self, ids, start):
+        return [-0.1 * (i % 3) for i in ids[start:]]
+
+    def gen(self, ids, seed, cap, temperature=0.6, top_p=0.95):
+        return "stop", "7", self.enc("7")
+
+    def gen_many(self, jobs, conc, tag, log=print, **kw):
+        for i, j in enumerate(jobs):
+            self.calls.append((j["seed"], j["ids"]))
+            n = 3000 if j["seed"] % 3 == 0 else 50
+            txt = ("r" * min(n, j["cap"])) if n > j["cap"] else "work#\\boxed{7}"
+            yield i, ("length" if n > j["cap"] else "stop"), self.enc(txt), 0.0
+
+
+def _run(mod, argv):
+    import importlib
+    old = sys.argv
+    sys.argv = ["x"] + argv
+    try:
+        importlib.import_module(mod).main()
+    except SystemExit as e:
+        return e.code
+    finally:
+        sys.argv = old
+    return 0
+
+
+def test_runner_resume_shards_and_ext():
+    import o3_backend
+    import o3_run
+    tmp = tempfile.mkdtemp()
+    led = os.path.join(tmp, "l.jsonl")
+    rows = [row(f"gsm8k-{i}", rank=i, split="blind") for i in range(12)] + [row(f"p-{i}", split="pilot") for i in range(3)]
+    for r in rows:
+        r["sub10"] = True
+    with open(led, "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+    old = C.GEN
+    C.GEN = os.path.join(tmp, "gen")
+    E = FakeEngine()
+    o3_backend.engine = lambda a: E
+    try:
+        args = ["--model", "dory", "--depth", "1", "--ledger", led, "--set", "blind", "--block", "1"]
+        assert _run("o3_run", args + ["--shard", "0/2"]) == 0
+        assert _run("o3_run", args + ["--shard", "1/2"]) == 0
+        recs = [json.loads(l) for p in C.all_paths("o3", "dory", 1) for l in open(p)]
+        assert len(C.all_paths("o3", "dory", 1)) == 2
+        assert len(recs) == 10 * 5 * 2 and len({r["key"] for r in recs}) == 100          # block 1 = 10 per stratum
+        assert {r["arm"] for r in recs} == set(C.ARMS) and {r["seed"] for r in recs} == set(C.SEEDS)
+        # matched seeds: one sampler seed per (qid, seed) across every arm
+        byq = {}
+        for r in recs:
+            byq.setdefault((r["qid"], r["seed"]), set()).add(r["sampler_seed"])
+        assert all(len(v) == 1 for v in byq.values())
+        # every arm shares the clean boundary; note tokens counted
+        cl = {r["qid"]: r["n_prefix"] for r in recs if r["arm"] == "clean"}
+        assert all(r["n_prefix"] == cl[r["qid"]] + r["n_note"] for r in recs)
+        assert all(r["ledger_sha"] == C.ledger_sha(led) for r in recs)
+        n_calls = len(E.calls)
+        assert _run("o3_run", args) == 0 and len(E.calls) == n_calls                     # resume: nothing redone
+        assert _run("o3_run", args[:-1] + ["2"]) == 0 and len(E.calls) == n_calls + 12 * 10 - 100  # block 2 adds the rest
+        # depth 4 reader gets the same sampler seeds (common random numbers across readers)
+        assert _run("o3_run", ["--model", "dory", "--depth", "4", "--ledger", led, "--set", "blind", "--block", "1"]) == 0
+        r4 = {(r["qid"], r["arm"], r["seed"]): r["sampler_seed"] for p in C.all_paths("o3", "dory", 4) for r in map(json.loads, open(p))}
+        assert all(r4[(r["qid"], r["arm"], r["seed"])] == r["sampler_seed"] for r in recs)
+        # 4096 extension of capped sub10 outputs only
+        capped = sum(1 for p in C.all_paths("o3", "dory", 1) for r in map(json.loads, open(p)) if r["finish"] == "length")
+        assert _run("o3_run", ["--model", "dory", "--depth", "1", "--ledger", led, "--set", "blind", "--block", "2", "--task", "ext"]) == 0
+        xs = [json.loads(l) for p in C.all_paths("o3x", "dory", 1) for l in open(p)]
+        assert capped > 0 and len(xs) == capped and all(x["cap"] == C.EXT_CAP - C.CAP and x["n_first"] == C.CAP for x in xs)
+        # O2 runner (world A only for natural), resume
+        assert _run("o2_run", ["--model", "dory", "--depth", "1", "--ledger", led, "--set", "blind"]) == 0
+        o2 = [json.loads(l) for l in open(C.out_path("o2", "dory", 1))]
+        assert len(o2) == 12 and all(len(r["recs"]) == 6 for r in o2)
+        assert _run("o2_run", ["--model", "dory", "--depth", "1", "--ledger", led, "--set", "blind"]) == 0
+        assert len(open(C.out_path("o2", "dory", 1)).readlines()) == 12
+        # missing ledger refuses (never "all done" on an empty run)
+        assert _run("o3_run", ["--model", "dory", "--depth", "1", "--ledger", os.path.join(tmp, "none.jsonl")]) == 4
+    finally:
+        C.GEN = old
+
+
 if __name__ == "__main__":
     fs = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for f in fs:

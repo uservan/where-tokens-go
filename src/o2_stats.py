@@ -20,7 +20,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from o3_common import DEPTHS, GEN, RES, load_items, load_jsonl  # noqa: E402
+from o3_common import DEPTHS, GEN, RES, all_paths, load_items, load_jsonl  # noqa: E402
 from jkl_common import wcsv  # noqa: E402
 
 OUT = f"{RES}/o2"
@@ -84,7 +84,7 @@ def main(argv=None):
     GEN, RES = os.environ.get("O_GEN", GEN), os.environ.get("O_RES", RES)
     OUT = f"{RES}/o2"
     from o3_stats import DJ
-    items = load_items(a.ledger)
+    items = load_items(a.ledger, worlds=True)
     Q = {it["qid"]: it for it in items}
     rows, curves = [], []
     leak = collections.Counter()
@@ -92,7 +92,7 @@ def main(argv=None):
         U = {}   # (qid, world) -> {P: unit rows}
         F = {}
         for P in DEPTHS[m]:
-            for r in load_jsonl(f"{GEN}/o2_{m}_d{P}.jsonl"):
+            for r in (x for p in all_paths("o2", m, P, GEN) for x in load_jsonl(p)):
                 if r["split"] != a.split or r["qid"] not in Q:
                     continue
                 U.setdefault((r["qid"], r.get("world")), {})[P] = unit_rows(r)

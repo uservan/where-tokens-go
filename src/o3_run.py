@@ -23,12 +23,13 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from o3_common import (ARMS, CAP, CFG, EXT_CAP, GEN, SD, SEEDS, assign_blocks, done_keys, gen_seed, h256, key,  # noqa: E402
-                       load_items, load_jsonl, note_text, o3_prefix, sha, sub10, suffix_seed)
+from o3_common import (ARMS, CAP, CFG, EXT_CAP, GEN, SD, SEEDS, all_paths, assign_blocks, done_keys, gen_seed, h256,  # noqa: E402
+                       in_shard, key, ledger_sha, load_items, load_jsonl, note_text, o3_prefix, out_path, require_ledger,
+                       sha, sub10, suffix_seed)
 
 
-def path(kind, m, P):
-    return f"{GEN}/{kind}_{m}_d{P}.jsonl"
+def path(kind, m, P, shard=None):
+    return out_path(kind, m, P, shard)
 
 
 def role(m, P):
@@ -37,6 +38,7 @@ def role(m, P):
 
 
 def select(a, items):
+    items = [it for it in items if it["synthetic"] == (a.kind == "synthetic")]
     blk = assign_blocks([it for it in items if it["split"] == "blind"])
     if a.set == "blind":
         Q = [it for it in items if it["split"] == "blind" and (not a.block or blk[it["qid"]][0] <= a.block)]
@@ -51,6 +53,7 @@ def select(a, items):
         Q = [it for v in by.values() for it in v[:a.per]]
     if a.sub10:
         Q = [it for it in Q if sub10(it)]
+    Q = [it for it in Q if in_shard(it["qid"], a.shard)]
     Q.sort(key=lambda it: (it["blk"], h256("o3_order", it["qid"], it.get("world"))))
     return Q[:a.limit] if a.limit else Q
 
@@ -82,19 +85,23 @@ def main():
     ap.add_argument("--blk", type=int, default=512)
     ap.add_argument("--bmax", type=int, default=96)
     ap.add_argument("--ledger", default=None)
+    ap.add_argument("--kind", default="natural", choices=("natural", "synthetic"))
+    ap.add_argument("--shard", default=None, help="i/n: this lane's hash shard of the items (own output file)")
     a = ap.parse_args()
     from o3_backend import engine
     os.makedirs(GEN, exist_ok=True)
     m, P = a.model, a.depth
     arms, seeds = a.arms.split(","), [int(x) for x in a.seeds.split(",")]
     items = load_items(a.ledger)
+    tag = f"o3 {a.task} {a.set} {a.kind} {m} d{P}" + (f" shard {a.shard}" if a.shard else "")
+    require_ledger(items, tag)
+    lsha = ledger_sha(a.ledger)
     E = engine(a)
-    tag = f"o3 {a.task} {a.set} {m} d{P}"
     Q = select(a, items)
     jobs = []
     if a.task == "gen":
-        out = path("o3", m, P)
-        done = done_keys(out)
+        out = path("o3", m, P, a.shard)
+        done = done_keys(path("o3", m, P))
         for it in Q:
             pid = E.prompt_ids(it["prompt_text"])
             qj = []
@@ -112,11 +119,11 @@ def main():
             qj.sort(key=lambda j: j["rank"])   # randomized execution order within question
             jobs += qj
     elif a.task == "ext":
-        out = path("o3x", m, P)
-        done = done_keys(out)
+        out = path("o3x", m, P, a.shard)
+        done = done_keys(path("o3x", m, P))
         want = {it["qid"] for it in Q if sub10(it)}
         byq = {(it["qid"], it.get("world")): it for it in Q}
-        for r in load_jsonl(path("o3", m, P)):
+        for r in (x for p in all_paths("o3", m, P) for x in load_jsonl(p)):
             if r["qid"] not in want or r["finish"] != "length" or r["arm"] not in arms:
                 continue
             k = key("o3x", m, P, r["qid"], r.get("world"), r["arm"], r["seed"], EXT_CAP)
@@ -129,8 +136,8 @@ def main():
                              cap=EXT_CAP - CAP, parent=r["key"], n_first=r["n_gen"],
                              seed=gen_seed("o3ext", r["qid"], r.get("world"), r["seed"])))
     else:   # val: repeat determinism + note lengths on excluded items
-        out = path("o3val", m, P)
-        done = done_keys(out)
+        out = path("o3val", m, P, a.shard)
+        done = done_keys(path("o3val", m, P))
         exc = sorted([it for it in items if it["split"] in ("dev", "pilot", "excluded")],
                      key=lambda it: h256("o3_val", it["qid"]))[:a.limit or 100]
         for it in exc:
@@ -155,7 +162,7 @@ def main():
                        n_prefix=j["n_prefix"], n_note=j["n_note"], prefix_sha=sha(j["ids"][:j["n_prefix"]]),
                        finish=fr, out=E.dec(oids), ids=oids, n_gen=len(oids), closed=E.end_id in oids,
                        n_reason=oids.index(E.end_id) if E.end_id in oids else len(oids), sec=sec,
-                       exec_rank=j.get("rank"), cap=j["cap"])
+                       exec_rank=j.get("rank"), cap=j["cap"], ledger_sha=lsha, shard=a.shard)
             for x in ("parent", "n_first", "lens"):
                 if x in j:
                     rec[x] = j[x]

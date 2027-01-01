@@ -21,15 +21,15 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from o3_common import (CFG, GEN, SEEDS, assign_blocks, boundary_ok, done_keys, gen_seed, h256, key, load_items,  # noqa: E402
-                       o2_branches, sub20)
+from o3_common import (CFG, GEN, SEEDS, assign_blocks, boundary_ok, done_keys, gen_seed, h256, in_shard, key,  # noqa: E402
+                       ledger_sha, load_items, o2_branches, out_path, require_ledger, sub20)
 
 SHORT = 16
 N_VAL = 100
 
 
-def path(kind, m, P):
-    return f"{GEN}/{kind}_{m}_d{P}.jsonl"
+def path(kind, m, P, shard=None):
+    return out_path(kind, m, P, shard)
 
 
 def select(a, items):
@@ -41,6 +41,7 @@ def select(a, items):
     else:
         Q = [it for it in items if it["split"] == a.set]
     Q.sort(key=lambda it: h256("o2_order", it["qid"], it.get("world")))
+    Q = [it for it in Q if in_shard(it["qid"], a.shard)]
     return Q[:a.limit] if a.limit else Q
 
 
@@ -116,15 +117,18 @@ def main():
     ap.add_argument("--conc", type=int, default=32)
     ap.add_argument("--dtype", default="fp32")
     ap.add_argument("--ledger", default=None)
+    ap.add_argument("--shard", default=None)
     a = ap.parse_args()
     from o3_backend import engine
     os.makedirs(GEN, exist_ok=True)
     m, P = a.model, a.depth
     items = load_items(a.ledger, worlds=True)
+    tag = f"o2 {a.task} {a.set} {m} d{P}" + (f" shard {a.shard}" if a.shard else "")
+    require_ledger(items, tag)
+    lsha = ledger_sha(a.ledger)
     E = engine(a)
-    tag = f"o2 {a.task} {a.set} {m} d{P}"
     if a.task == "val":
-        out = path("val", m, P)
+        out = path("val", m, P, a.shard)
         exc = [it for it in items if it["split"] in ("dev", "pilot", "excluded") and it.get("foil") and it.get("cue")]
         exc.sort(key=lambda it: h256("o2_val", it["qid"], it.get("world")))
         exc = exc[:a.limit or N_VAL]
@@ -132,7 +136,7 @@ def main():
         fn = lambda j: dict(key=j["k"], cfg=CFG, task="val", model=m, depth=P, runtime=E.runtime, qid=j["it"]["qid"],  # noqa: E731
                             world=j["it"].get("world"), dataset=j["it"]["dataset"], **val_site(E, j["it"]))
     else:
-        out = path("o2", m, P)
+        out = path("o2", m, P, a.shard)
         Q = [it for it in select(a, items) if it.get("foil") and it.get("cue")]
         jobs = [dict(k=key("o2", m, P, it["qid"], it.get("world")), it=it) for it in Q]
 
@@ -143,8 +147,8 @@ def main():
                         base=it["base"], dataset=it["dataset"], domain=it["domain"], stratum=it["stratum"],
                         split=it["split"], world=it.get("world"), pair=it.get("pair"), synthetic=it["synthetic"],
                         difficulty=it.get("difficulty"), sub20=sub20(it), value=it["value"], foil=it["foil"],
-                        n_prompt=npr, recs=recs, free=free, sec=round(time.time() - t0, 2))
-    done = done_keys(out)
+                        n_prompt=npr, recs=recs, free=free, sec=round(time.time() - t0, 2), ledger_sha=lsha)
+    done = done_keys(path("val" if a.task == "val" else "o2", m, P))
     jobs = [j for j in jobs if j["k"] not in done]
     print(f"[{tag}] todo={len(jobs)} runtime={E.runtime}", flush=True)
     t0 = time.time()

@@ -78,7 +78,45 @@ def frac(tag, qid):
 
 
 def done_keys(path):
-    return {r["key"] for r in load_jsonl(path) if "key" in r}
+    """keys already written to `path` or to any shard file of the same stem (<stem>.s<i>.jsonl)."""
+    import glob
+    stem = path[:-len(".jsonl")]
+    out = set()
+    for p in [path] + sorted(glob.glob(stem + ".s*.jsonl")):
+        out |= {r["key"] for r in load_jsonl(p) if "key" in r}
+    return out
+
+
+def out_path(kind, m, P, shard=None):
+    """per-shard output files: concurrent lanes never append to the same file."""
+    s = "" if not shard else ".s" + shard.split("/")[0]
+    os.makedirs(GEN, exist_ok=True)
+    return f"{GEN}/{kind}_{m}_d{P}{s}.jsonl"
+
+
+def all_paths(kind, m, P, gen=None):
+    import glob
+    g = gen or GEN
+    return [f"{g}/{kind}_{m}_d{P}.jsonl"] * os.path.exists(f"{g}/{kind}_{m}_d{P}.jsonl") + sorted(glob.glob(f"{g}/{kind}_{m}_d{P}.s*.jsonl"))
+
+
+def in_shard(qid, shard):
+    if not shard:
+        return True
+    i, n = map(int, shard.split("/"))
+    return int(h256("o_shard", qid)[:8], 16) % n == i
+
+
+def ledger_sha(path=None):
+    import glob
+    ps = [path] if path else [p for p in sorted(glob.glob(LEDGER_GLOB)) if "exploratory" not in p and "pilot" not in p]
+    return hashlib.sha256(b"".join(open(p, "rb").read() for p in ps)).hexdigest()[:16] if ps else None
+
+
+def require_ledger(items, tag):
+    if not items:
+        print(f"[{tag}] REFUSED: frozen O1 ledger missing or empty ({LEDGER_GLOB})", flush=True)
+        raise SystemExit(4)
 
 
 def lane_done(tag):
