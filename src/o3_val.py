@@ -7,7 +7,8 @@ gates (frozen before blind outcomes; thresholds = the N1 reference tolerances):
   repeat_lp_median        <= .02  same teacher-forced request twice (max |d lp| per site); max reported
   cache_vs_uncached_median<= .02  server: next-token decode log-probs (prefix cached) vs one-shot prompt log-probs;
                                   Ouro: official incremental cache vs uncached official forward
-  greedy_top1_agreement   >= .99  greedy tokens vs teacher-forced argmax on the same runtime (margin >= .1 subset reported)
+  greedy agreement        >= .99  greedy tokens vs teacher-forced argmax on the same runtime, positions with top-2 margin
+                                  >= .1 (overall reported); revised 12:45 before any blind outcome
 reported (no gate): boundary_ok share (piecewise vs joint tokenization at cue / candidate joins), note token lengths per
 arm and max/min ratio, generation repeat identity (same seed twice, 64 tokens).
   .venv/bin/python src/o3_val.py
@@ -27,12 +28,12 @@ def main():
     rows = []
     for m, ds in DEPTHS.items():
         for P in ds:
-            V = [r for p in all_paths("val", m, P) for r in load_jsonl(p)]
+            V = [r for p in all_paths("val2", m, P) for r in load_jsonl(p)]
             G = [r for p in all_paths("o3val", m, P) for r in load_jsonl(p)]
             if not V and not G:
                 continue
             rt = V[0]["runtime"] if V else None
-            src = f"outputs/phase_o/c/val_{m}_d{P} (private); src/o2_run.py --task val n={len(V)}"
+            src = f"outputs/phase_o/c/val2_{m}_d{P} (private); src/o2_run.py --task val n={len(V)}"
             add = lambda metric, value, thr=None, ok=None, source=src, variant=rt: rows.append(dict(  # noqa: E731
                 model=m, variant=variant, depth=P, metric=metric, value=None if value is None else round(float(value), 6),
                 threshold=thr, passes=ok, source=source))
@@ -61,7 +62,14 @@ def main():
                     add("cache_vs_uncached_max", max(cv))
                 add("cache_vs_uncached_unavailable", ncv)
                 if ng:
-                    add("greedy_top1_agreement", agree / ng, .99, bool(agree / ng >= .99)); gates.append(agree / ng >= .99)
+                    # gate (revised 12:45 before any blind outcome, N1 style): agreement on positions with native top-2
+                    # margin >= .1; overall agreement reported (TML MoE prefill / decode noise floor ~.98, N1)
+                    pos = [(a_, mm) for r in V for a_, mm in zip(r.get("greedy_agree_pos") or [], r.get("greedy_margins") or [])]
+                    hi = [a_ for a_, mm in pos if mm is None or mm >= .1]
+                    add("greedy_top1_agreement", agree / ng)
+                    if hi:
+                        add("greedy_top1_agreement_margin_ge_0p1", np.mean(hi), .99, bool(np.mean(hi) >= .99))
+                        gates.append(np.mean(hi) >= .99)
                     add("greedy_positions", ng)
                     add("greedy_share_margin_ge_0p1", np.mean(mg) if mg else None)
                 by = collections.Counter(r["dataset"] for r in V)

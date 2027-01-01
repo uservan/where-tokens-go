@@ -50,10 +50,13 @@ def main():
             if P in (S, D):
                 o3 = ["o3_run.py --task val", "o3_run.py --task gen --set pilot", "o3_run.py --task gen --set pilot --kind synthetic --per 2"]
                 tasks += o3
+            if True:   # re-validation with the fixed val task (v1 prompt check read BatchEncoding keys), every model x depth
+                out.append(lane(f"oc_v2_{m}{P}", m, P, "o2", 1, [], f"O2 {m} d{P}: validation v2", ["o2_run.py --task val"], "v", rel))
             out.append(lane(v, m, P, "o2", 1, [], f"O2/O3 {m} d{P}: 100-site validation, O2 pilot" +
                             (", O3 pilot (natural + synthetic, 8 per stratum)" if P in (S, D) else ""), tasks, "v", rel))
             # O2 dev + blind (natural + synthetic, worlds A/B): cheap, all depths
-            out.append(lane(f"oc_o2_{m}{P}", m, P, "o2", 2, [v], f"O2 {m} d{P}: dev then blind readout",
+            vv = [v, f"oc_v2_{m}{P}"]
+            out.append(lane(f"oc_o2_{m}{P}", m, P, "o2", 2, vv, f"O2 {m} d{P}: dev then blind readout",
                             ["o2_run.py --task score --set dev", "o2_run.py --task score --set blind"], "o2", rel))
             if P in (S, D):
                 n = SHARDS.get((m, P), 1)

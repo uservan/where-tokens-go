@@ -1,6 +1,19 @@
 {
  "lanes": [
   {
+   "tag": "oc_v2_tml1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 tml d1: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_v2_tml1 'o2_run.py --task val'",
+   "stage": "v"
+  },
+  {
    "tag": "oc_v_tml1",
    "ngpu": 1,
    "group": "o2",
@@ -22,7 +35,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_tml1"
+    "oc_v_tml1",
+    "oc_v2_tml1"
    ],
    "scope": "O2 tml d1: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o2_tml1 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -142,6 +156,19 @@
    "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_tml3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 tml d3: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_v2_tml3 'o2_run.py --task val'",
+   "stage": "v"
+  },
+  {
    "tag": "oc_v_tml3",
    "ngpu": 1,
    "group": "o2",
@@ -163,7 +190,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_tml3"
+    "oc_v_tml3",
+    "oc_v2_tml3"
    ],
    "scope": "O2 tml d3: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_o2_tml3 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -187,6 +215,19 @@
    "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_tml5",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 tml d5: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_v2_tml5 'o2_run.py --task val'",
+   "stage": "v"
+  },
+  {
    "tag": "oc_v_tml5",
    "ngpu": 1,
    "group": "o2",
@@ -208,7 +249,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_tml5"
+    "oc_v_tml5",
+    "oc_v2_tml5"
    ],
    "scope": "O2 tml d5: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o2_tml5 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -328,6 +370,20 @@
    "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_dory1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 dory d1: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_v2_dory1 'o2_run.py --task val'",
+   "stage": "v"
+  },
+  {
    "tag": "oc_v_dory1",
    "ngpu": 1,
    "group": "o2",
@@ -351,7 +407,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_dory1"
+    "oc_v_dory1",
+    "oc_v2_dory1"
    ],
    "scope": "O2 dory d1: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o2_dory1 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -478,6 +535,20 @@
    "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_dory2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 dory d2: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_v2_dory2 'o2_run.py --task val'",
+   "stage": "v"
+  },
+  {
    "tag": "oc_v_dory2",
    "ngpu": 1,
    "group": "o2",
@@ -501,7 +572,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_dory2"
+    "oc_v_dory2",
+    "oc_v2_dory2"
    ],
    "scope": "O2 dory d2: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_o2_dory2 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -524,6 +596,20 @@
    "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_o3mid_dory2 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral'",
    "stage": "mid",
    "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v2_dory4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 dory d4: validation v2",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_v2_dory4 'o2_run.py --task val'",
+   "stage": "v"
   },
   {
    "tag": "oc_v_dory4",
@@ -549,7 +635,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_dory4"
+    "oc_v_dory4",
+    "oc_v2_dory4"
    ],
    "scope": "O2 dory d4: dev then blind readout",
    "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o2_dory4 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
@@ -676,6 +763,21 @@
    "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_ouro1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 ouro d1: validation v2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v2_ouro1 'o2_run.py --task val --dtype fp32 --model ouro --depth 1'",
+   "stage": "v",
+   "mem": "64G"
+  },
+  {
    "tag": "oc_v_ouro1",
    "ngpu": 1,
    "group": "o2",
@@ -700,7 +802,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_ouro1"
+    "oc_v_ouro1",
+    "oc_v2_ouro1"
    ],
    "scope": "O2 ouro d1: dev then blind readout",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro1 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 1' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 1'",
@@ -835,6 +938,21 @@
    "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_ouro2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 ouro d2: validation v2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v2_ouro2 'o2_run.py --task val --dtype fp32 --model ouro --depth 2'",
+   "stage": "v",
+   "mem": "64G"
+  },
+  {
    "tag": "oc_v_ouro2",
    "ngpu": 1,
    "group": "o2",
@@ -859,7 +977,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_ouro2"
+    "oc_v_ouro2",
+    "oc_v2_ouro2"
    ],
    "scope": "O2 ouro d2: dev then blind readout",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro2 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 2' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 2'",
@@ -904,6 +1023,21 @@
    "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_ouro3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 ouro d3: validation v2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v2_ouro3 'o2_run.py --task val --dtype fp32 --model ouro --depth 3'",
+   "stage": "v",
+   "mem": "64G"
+  },
+  {
    "tag": "oc_v_ouro3",
    "ngpu": 1,
    "group": "o2",
@@ -928,7 +1062,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_ouro3"
+    "oc_v_ouro3",
+    "oc_v2_ouro3"
    ],
    "scope": "O2 ouro d3: dev then blind readout",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro3 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 3' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 3'",
@@ -973,6 +1108,21 @@
    "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
   },
   {
+   "tag": "oc_v2_ouro4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2 ouro d4: validation v2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v2_ouro4 'o2_run.py --task val --dtype fp32 --model ouro --depth 4'",
+   "stage": "v",
+   "mem": "64G"
+  },
+  {
    "tag": "oc_v_ouro4",
    "ngpu": 1,
    "group": "o2",
@@ -997,7 +1147,8 @@
    ],
    "prio": 2,
    "after": [
-    "oc_v_ouro4"
+    "oc_v_ouro4",
+    "oc_v2_ouro4"
    ],
    "scope": "O2 ouro d4: dev then blind readout",
    "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro4 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 4'",

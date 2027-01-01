@@ -70,7 +70,7 @@ def val_site(E, it):
     tok = E.tok
     msgs = [{"role": "user", "content": it["prompt_text"]}]
     ref = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
-    if isinstance(ref, dict):
+    if hasattr(ref, "keys"):   # BatchEncoding (transformers >= 4.5x) is not a dict subclass
         ref = ref["input_ids"]
     ref = list(ref) + (E.think if E.m == "ouro" else [])
     pid = E.prompt_ids(it["prompt_text"])
@@ -98,7 +98,8 @@ def val_site(E, it):
     if g:
         lp, top = E.seq_lp_top(ctx + g, len(ctx), 2)
         o["greedy_n"] = len(g)
-        o["greedy_top1_agree"] = sum(int(t[0][0] == x) for t, x in zip(top, g) if t)
+        o["greedy_agree_pos"] = [int(bool(t) and t[0][0] == x) for t, x in zip(top, g)]
+        o["greedy_top1_agree"] = sum(o["greedy_agree_pos"])
         o["greedy_margins"] = [round(t[0][1] - t[1][1], 4) if len(t) > 1 else None for t in top]
         o["greedy_lp"] = [round(x, 5) for x in lp]
     return o
@@ -128,7 +129,7 @@ def main():
     lsha = ledger_sha(a.ledger)
     E = engine(a)
     if a.task == "val":
-        out = path("val", m, P, a.shard)
+        out = path("val2", m, P, a.shard)   # v2: BatchEncoding-safe prompt check, per-position agreement
         # 100 excluded sites (never blind; scoring mechanics only): all pilot natural, then dev natural up to 50, then
         # pilot synthetic (worlds A/B) to 100; stable hash order within each group
         ok = [it for it in items if it.get("foil") and it.get("cue")]
@@ -153,7 +154,7 @@ def main():
                         split=it["split"], world=it.get("world"), pair=it.get("pair"), synthetic=it["synthetic"],
                         difficulty=it.get("difficulty"), sub20=sub20(it), value=it["value"], foil=it["foil"],
                         n_prompt=npr, recs=recs, free=free, sec=round(time.time() - t0, 2), ledger_sha=lsha)
-    done = done_keys(path("val" if a.task == "val" else "o2", m, P))
+    done = done_keys(path("val2" if a.task == "val" else "o2", m, P))
     jobs = [j for j in jobs if j["k"] not in done]
     print(f"[{tag}] todo={len(jobs)} runtime={E.runtime}", flush=True)
     t0 = time.time()
