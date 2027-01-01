@@ -1,0 +1,14 @@
+dataset,domain,role,available,pool,pool_eval,training_split,historical,duplicate_o1,anchor_ineligible,eligible,pilot,selected,dev,blind,target,deficit,exploratory_historical,exploratory_training,top_ineligible_reasons,access
+gsm8k,arithmetic,primary,True,8792,1319,7371,1421,0,0,0,0,0,0,0,200,200,200,200,,local openai/gsm8k main (MIT)
+asdiv,arithmetic,primary,True,2305,2305,0,108,3,1920,274,8,200,41,159,200,0,16,0,final_step=1000; formula:formula_shape=544; no_valid_step:no_unit=189; nonnumeric_gold=138; no_valid_step:value_visible=19; formula:unknown_in_formula=13,"local EleutherAI/asdiv (full ASDiv, CC BY-NC 4.0)"
+svamp,arithmetic,primary,True,1000,300,201,727,21,45,6,1,5,0,5,200,195,101,25,final_step=40; no_valid_step:no_unit=4; no_valid_step:value_visible=1,local ChilleD/SVAMP (MIT); its train split is treated as a training split (Phase N convention)
+math500,arithmetic,primary,True,500,500,0,500,0,0,0,0,0,0,0,200,200,0,0,,local HuggingFaceH4/MATH-500 (MIT)
+logiqa,logic,primary,True,1302,1302,0,709,0,593,0,0,0,0,0,200,200,0,0,no_solver_formalization=593,local lucasmccabe/logiqa (LogiQA English)
+reclor,logic,primary,True,5138,500,4074,1064,0,0,0,0,0,0,0,200,200,0,0,,"local metaeval/reclor (research use, non-commercial); test split unlabeled -> not used"
+mawps,arithmetic,backup,True,2649,1560,1073,0,57,1512,7,1,6,0,6,200,194,0,13,final_step=1506; no_valid_step:no_unit=4; no_valid_step:non_terminating=1; verifier2_unsupported=1,local MU-NLPC/Calc-mawps (MIT)
+multiarith,arithmetic,backup,False,0,0,0,0,0,0,0,0,0,0,0,200,200,0,0,,not local (no download: MAWPS/Calc-MAWPS already covers the family; public copies lack equations)
+olympiadbench,arithmetic,backup,True,674,674,0,674,0,0,0,0,0,0,0,200,200,0,0,,local Hothan/OlympiadBench OE_TO_maths_en_COMP
+minerva,arithmetic,backup,True,272,272,0,212,0,60,0,0,0,0,0,200,200,0,0,no_reference_solution=60,local math-ai/minervamath (no reference solutions in this release)
+arlsat,logic,backup,True,461,461,0,428,0,33,0,0,0,0,0,200,200,0,0,no_solver_formalization=33,local olegbask/AR-LSAT (MIT)
+bbh_ld,logic,backup,True,750,750,0,742,0,3,5,2,3,0,3,200,197,200,0,answer_fixed_before_any_anchor=3,"local lukaemon/bbh logical_deduction_{three,five,seven}_objects (MIT)"
+logiqa2,logic,backup,True,3141,3141,0,696,1031,1414,0,0,0,0,0,200,200,0,0,no_solver_formalization=1414,local csitfun/LogiQA2.0 (CC BY-NC-SA 4.0)

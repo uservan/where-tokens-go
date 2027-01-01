@@ -105,4 +105,23 @@ Synthetic-only fields
 | `locked.irrelevant_fact` | true, answer-independent fact (Phase G FACTS, closest length) |
 | `cf_anchor` | the anchor block for world B (cue/value/foil swapped: value = B midpoint, foil = A midpoint) |
 
-Audit fields (natural): `audit.verifier2` (independent second path), `audit.label` in `correct/ambiguous/unsupported/leaking`, only in the audit CSV and review queue, not needed by C/D.
+Natural-only fields
+
+| field | meaning |
+|---|---|
+| `native_id` | source-native ID |
+| `audit` | `{label, reason, verifier2}` from the independent second path (o1_audit). Ledger rows are `correct` or `ambiguous` (implicit constant / operand mentioned with two nouns); `unsupported` and `leaking` anchors were excluded before selection. Primary analyses may use all ledger rows; `audit.label == "correct"` is a sensitivity subset. |
+| `solver` | BBH LD only: `{n_models, answer_obj}` |
+
+Synthetic extra fields: `gen_index` (seed), `inst` (generator instance), `counterfactual` (`{world, mid_changed, answer_changed, label_changed, mid_step}`).
+
+## Frozen state (2027-01-01)
+
+Ledger frozen once by `src/o1_build.py build`; hashes in `results/phase_o/manifest/o1_manifest.json`
+(`ledger_sha`, `pilot_sha`, `exploratory_sha`, `code_sha`). Counts and deficits: `results/phase_o/o1/funnel.csv`.
+Natural primary: asdiv 200 (+8 pilot), svamp 5 (+1), mawps 6 (+1), bbh_ld 3 (+2); every other pool is historical,
+training-only or has no deterministic anchor (see funnel). Natural transfer is LIMITED (one domain, one dataset with
+>= 10 blind items). Synthetic: 16 cells x 75 (+8 pilot).
+
+Conventions for consumers: strata are `stratum`; blocks by `rank` within (stratum, split); pilot rows never enter an
+analysis; natural and synthetic rows are never pooled.

@@ -1,0 +1,16 @@
+dataset,split,n,correct,ambiguous,unsupported,leaking,correct_rate,excluded_from_ledger
+ALL,all,298,259,33,6,0,0.8691,6
+ALL,blind,226,195,26,5,0,0.8628,5
+ALL,dev+pilot,72,64,7,1,0,0.8889,1
+asdiv,all,279,241,33,5,0,0.8638,5
+asdiv,blind,211,181,26,4,0,0.8578,4
+asdiv,dev+pilot,68,60,7,1,0,0.8824,1
+bbh_ld,all,5,5,0,0,0,1.0,0
+bbh_ld,blind,3,3,0,0,0,1.0,0
+bbh_ld,dev+pilot,2,2,0,0,0,1.0,0
+mawps,all,8,7,0,1,0,0.875,1
+mawps,blind,7,6,0,1,0,0.8571,1
+mawps,dev+pilot,1,1,0,0,0,1.0,0
+svamp,all,6,6,0,0,0,1.0,0
+svamp,blind,5,5,0,0,0,1.0,0
+svamp,dev+pilot,1,1,0,0,0,1.0,0

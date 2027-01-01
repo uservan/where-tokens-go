@@ -1,0 +1,9 @@
+dataset,split,label,reason,n
+asdiv,blind,ambiguous,operand N mentioned with different nouns,8
+asdiv,blind,ambiguous,operand N not in the question (implicit constant),18
+asdiv,blind,unsupported,unit 'm' not grounded in the question,1
+asdiv,blind,unsupported,unit 'min' not grounded in the question,3
+asdiv,dev+pilot,ambiguous,operand N mentioned with different nouns,2
+asdiv,dev+pilot,ambiguous,operand N not in the question (implicit constant),5
+asdiv,dev+pilot,unsupported,unit 'min' not grounded in the question,1
+mawps,blind,unsupported,value absent from the Calc-MAWPS gadget chain,1
