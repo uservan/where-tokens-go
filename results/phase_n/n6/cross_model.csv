@@ -1,29 +1,29 @@
 family,panel,measure,model_a,model_b,statistic,n,estimate,lo,hi,p,effect_a_same_ids,effect_b_same_ids,n_datasets,datasets_same_sign,status,q_bh
-behavior,natural,n2_acc,dory,ouro,difference_a_minus_b,96,-0.10801,-0.23572,0.02643,0.10609,0.0811,0.18911,6,6/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_acc,dory,ouro,within_dataset_correlation,96,-0.09802,-0.37733,0.12463,0.38836,0.0811,0.18911,6,6/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_acc,dory,tml,difference_a_minus_b,650,-0.00139,-0.03189,0.02909,0.92591,0.03668,0.03807,8,2/8,available,0.98447
-behavior,natural,n2_acc,dory,tml,within_dataset_correlation,650,-0.02309,-0.07531,0.01886,0.32737,0.03668,0.03807,7,2/8,available,0.98447
-behavior,natural,n2_acc,ouro,tml,difference_a_minus_b,96,0.23822,0.1334,0.35715,0.0002,0.18911,-0.04911,6,1/6,interim (n2w2_ouro4 not completed),0.0405
-behavior,natural,n2_acc,ouro,tml,within_dataset_correlation,96,-0.03269,-0.35986,0.20798,0.79916,0.18911,-0.04911,5,1/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_len,dory,ouro,difference_a_minus_b,96,334.02212,-39.83779,693.75385,0.07299,-137.30471,-471.32683,6,5/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_len,dory,ouro,within_dataset_correlation,96,0.15091,-0.20125,0.39931,0.35986,-137.30471,-471.32683,6,5/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_len,dory,tml,difference_a_minus_b,650,50.1027,-26.80323,125.97631,0.20298,-99.57339,-149.67609,8,8/8,available,0.98447
-behavior,natural,n2_len,dory,tml,within_dataset_correlation,650,0.00408,-0.05383,0.05668,0.88851,-99.57339,-149.67609,8,8/8,available,0.98447
-behavior,natural,n2_len,ouro,tml,difference_a_minus_b,96,-572.28525,-902.28834,-274.68505,0.0008,-471.32683,100.95842,6,3/6,interim (n2w2_ouro4 not completed),0.081
-behavior,natural,n2_len,ouro,tml,within_dataset_correlation,96,-0.0975,-0.39206,0.16803,0.41366,-471.32683,100.95842,6,3/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_cost,dory,ouro,difference_a_minus_b,96,372.67744,16.86008,697.63561,0.0339,-139.71932,-512.39676,6,4/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,natural,n2_cost,dory,ouro,within_dataset_correlation,96,-0.00135,-0.28775,0.30334,0.992,-139.71932,-512.39676,6,4/6,interim (n2w2_ouro4 not completed),0.99692
-behavior,natural,n2_cost,dory,tml,difference_a_minus_b,650,8.50767,-77.3847,91.27034,0.84582,-94.97248,-103.48015,8,5/8,available,0.98447
-behavior,natural,n2_cost,dory,tml,within_dataset_correlation,650,-0.03184,-0.08685,0.02415,0.25157,-94.97248,-103.48015,8,5/8,available,0.98447
-behavior,natural,n2_cost,ouro,tml,difference_a_minus_b,96,-600.06352,-944.89667,-287.77132,0.0008,-512.39676,87.66676,6,3/6,interim (n2w2_ouro4 not completed),0.081
-behavior,natural,n2_cost,ouro,tml,within_dataset_correlation,96,-0.06856,-0.28012,0.1866,0.51755,-512.39676,87.66676,6,3/6,interim (n2w2_ouro4 not completed),0.98447
-behavior,synthetic,wsyn_acc,dory,tml,difference_a_minus_b,773,-0.03308,-0.04992,-0.01628,0.0002,0.00772,0.04079,16,8/16,available,0.0405
-behavior,synthetic,wsyn_acc,dory,tml,within_dataset_correlation,773,0.05367,-0.11547,0.32168,0.7347,0.00772,0.04079,3,8/16,available,0.98447
-behavior,synthetic,wsyn_len,dory,tml,difference_a_minus_b,773,128.52,40.36191,216.2294,0.0041,297.43789,168.91789,16,15/16,available,0.3321
-behavior,synthetic,wsyn_len,dory,tml,within_dataset_correlation,773,0.04282,-0.01796,0.11393,0.21118,297.43789,168.91789,16,15/16,available,0.98447
-intervention,synthetic,n5_rr_cost,dory,ouro,difference_a_minus_b,395,6.67557,-29.24268,42.38514,0.71713,19.15427,12.4787,16,8/16,available,0.98447
-intervention,synthetic,n5_rr_cost,dory,ouro,within_dataset_correlation,395,-0.00435,-0.10107,0.09473,0.93081,19.15427,12.4787,13,8/16,available,0.98447
-intervention,synthetic,n5_rr_succ,dory,ouro,difference_a_minus_b,395,0.01979,-0.02483,0.06409,0.37656,-0.00526,-0.02505,16,6/16,available,0.98447
-intervention,synthetic,n5_rr_succ,dory,ouro,within_dataset_correlation,395,-0.02526,-0.14267,0.06692,0.63524,-0.00526,-0.02505,11,6/16,available,0.98447
-intervention,synthetic,n5_rn_cost,dory,ouro,difference_a_minus_b,395,-0.74407,-37.11389,34.36509,0.9677,20.29382,21.03789,16,6/16,available,0.9872
-intervention,synthetic,n5_rn_cost,dory,ouro,within_dataset_correlation,395,0.01798,-0.09006,0.12665,0.73853,20.29382,21.03789,13,6/16,available,0.98447
+behavior,natural,n2_acc,dory,ouro,difference_a_minus_b,123,-0.19358,-0.2944,-0.09067,0.0008,0.06056,0.25414,7,6/7,available,0.04629
+behavior,natural,n2_acc,dory,ouro,within_dataset_correlation,123,-0.06462,-0.27503,0.13745,0.49175,0.06056,0.25414,6,6/7,available,0.98197
+behavior,natural,n2_acc,dory,tml,difference_a_minus_b,650,-0.00139,-0.03189,0.02909,0.92591,0.03668,0.03807,8,2/8,available,0.98197
+behavior,natural,n2_acc,dory,tml,within_dataset_correlation,650,-0.02309,-0.07531,0.01886,0.32737,0.03668,0.03807,7,2/8,available,0.98197
+behavior,natural,n2_acc,ouro,tml,difference_a_minus_b,123,0.2767,0.17218,0.38508,0.0001,0.25414,-0.02256,7,2/7,available,0.0135
+behavior,natural,n2_acc,ouro,tml,within_dataset_correlation,123,-0.1162,-0.37377,0.04718,0.27917,0.25414,-0.02256,6,2/7,available,0.98197
+behavior,natural,n2_len,dory,ouro,difference_a_minus_b,123,684.36933,313.84469,1049.59188,0.0005,-137.79639,-822.16572,7,6/7,available,0.03375
+behavior,natural,n2_len,dory,ouro,within_dataset_correlation,123,-0.0134,-0.24501,0.16983,0.90041,-137.79639,-822.16572,7,6/7,available,0.98197
+behavior,natural,n2_len,dory,tml,difference_a_minus_b,650,50.1027,-26.80323,125.97631,0.20298,-99.57339,-149.67609,8,8/8,available,0.98197
+behavior,natural,n2_len,dory,tml,within_dataset_correlation,650,0.00408,-0.05383,0.05668,0.88851,-99.57339,-149.67609,8,8/8,available,0.98197
+behavior,natural,n2_len,ouro,tml,difference_a_minus_b,123,-813.33784,-1167.77366,-468.67489,0.0001,-822.16572,-8.82789,7,4/7,available,0.0135
+behavior,natural,n2_len,ouro,tml,within_dataset_correlation,123,-0.13081,-0.32467,0.08202,0.18028,-822.16572,-8.82789,7,4/7,available,0.98197
+behavior,natural,n2_cost,dory,ouro,difference_a_minus_b,123,700.6872,356.68479,1053.87729,0.0005,-142.04816,-842.73536,7,6/7,available,0.03375
+behavior,natural,n2_cost,dory,ouro,within_dataset_correlation,123,0.05675,-0.17278,0.29352,0.64164,-142.04816,-842.73536,7,6/7,available,0.98197
+behavior,natural,n2_cost,dory,tml,difference_a_minus_b,650,8.50767,-77.3847,91.27034,0.84582,-94.97248,-103.48015,8,5/8,available,0.98197
+behavior,natural,n2_cost,dory,tml,within_dataset_correlation,650,-0.03184,-0.08685,0.02415,0.25157,-94.97248,-103.48015,8,5/8,available,0.98197
+behavior,natural,n2_cost,ouro,tml,difference_a_minus_b,123,-902.57723,-1263.27675,-559.0241,0.0001,-842.73536,59.84187,7,2/7,available,0.0135
+behavior,natural,n2_cost,ouro,tml,within_dataset_correlation,123,0.04731,-0.25098,0.25596,0.73903,-842.73536,59.84187,7,2/7,available,0.98197
+behavior,synthetic,wsyn_acc,dory,tml,difference_a_minus_b,773,-0.03308,-0.04992,-0.01628,0.0002,0.00772,0.04079,16,8/16,available,0.02025
+behavior,synthetic,wsyn_acc,dory,tml,within_dataset_correlation,773,0.05367,-0.11547,0.32168,0.7347,0.00772,0.04079,3,8/16,available,0.98197
+behavior,synthetic,wsyn_len,dory,tml,difference_a_minus_b,773,128.52,40.36191,216.2294,0.0041,297.43789,168.91789,16,15/16,available,0.20756
+behavior,synthetic,wsyn_len,dory,tml,within_dataset_correlation,773,0.04282,-0.01796,0.11393,0.21118,297.43789,168.91789,16,15/16,available,0.98197
+intervention,synthetic,n5_rr_cost,dory,ouro,difference_a_minus_b,395,6.67557,-29.24268,42.38514,0.71713,19.15427,12.4787,16,8/16,available,0.98197
+intervention,synthetic,n5_rr_cost,dory,ouro,within_dataset_correlation,395,-0.00435,-0.10107,0.09473,0.93081,19.15427,12.4787,13,8/16,available,0.98197
+intervention,synthetic,n5_rr_succ,dory,ouro,difference_a_minus_b,395,0.01979,-0.02483,0.06409,0.37656,-0.00526,-0.02505,16,6/16,available,0.98197
+intervention,synthetic,n5_rr_succ,dory,ouro,within_dataset_correlation,395,-0.02526,-0.14267,0.06692,0.63524,-0.00526,-0.02505,11,6/16,available,0.98197
+intervention,synthetic,n5_rn_cost,dory,ouro,difference_a_minus_b,395,-0.74407,-37.11389,34.36509,0.9677,20.29382,21.03789,16,6/16,available,0.98472
+intervention,synthetic,n5_rn_cost,dory,ouro,within_dataset_correlation,395,0.01798,-0.09006,0.12665,0.73853,20.29382,21.03789,13,6/16,available,0.98197

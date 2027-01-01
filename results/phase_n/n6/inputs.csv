@@ -2,7 +2,7 @@ panel,model,source,n_ids,status,runtime
 natural,dory,n2,650,available,"dory_vllm_bf16_native (native generation, behavior)"
 natural,dory,n4,320,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
 natural,dory,n5,320,available,dory_fp32_hf_packed (N5 gate pass; packed vs B=1 checked; depth 4 B=1-only in N1)
-natural,ouro,n2,110,interim (n2w2_ouro4 not completed),"ouro_hf_bf16_static_cache (native generation, behavior)"
+natural,ouro,n2,132,available,"ouro_hf_bf16_static_cache (native generation, behavior)"
 natural,ouro,n4,320,available,n4_fp32_hooks (N4 gates pass); depth 4 B=1 only
 natural,tml,n2,650,available,"tml_sglang_bf16_native (native generation, behavior)"
 synthetic,dory,n3,400,available,dory_hf_fp32_readout d1/d4; depth 4 validated at B=1 only (N1 batch gate fails)

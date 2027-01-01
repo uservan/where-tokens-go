@@ -359,7 +359,8 @@
    "hopper": true,
    "h200": true,
    "pool": "h",
-   "cmd": "SCRIPT=h1_audit.py bash script/g_annot_lane.sh glm {gpus} {port} h1aud_glm"
+   "cmd": "SCRIPT=h1_audit.py bash script/g_annot_lane.sh glm {gpus} {port} h1aud_glm",
+   "max_launch": 12
   },
   {
    "tag": "g3aud_qwen2",
@@ -462,7 +463,8 @@
    "tag": "g3aud_glm",
    "ngpu": 4,
    "hopper": true,
-   "cmd": "bash script/g_annot_lane.sh glm {gpus} {port} g3aud_glm"
+   "cmd": "bash script/g_annot_lane.sh glm {gpus} {port} g3aud_glm",
+   "max_launch": 12
   },
   {
    "tag": "v2d1locate",
@@ -612,7 +614,8 @@
    "tag": "glm_audit",
    "ngpu": 4,
    "hopper": true,
-   "cmd": "bash script/annot_lane.sh glm {gpus} {port} glm_audit outputs/prob_v3/c3/audit_labels_glm.jsonl '--subset 0.1' outputs/prob_v2/raw/tml_d1_sample.jsonl outputs/prob_v2/raw/tml_d5_sample.jsonl outputs/prob_v2/raw/dory_d1_sample.jsonl outputs/prob_v2/raw/dory_d4_sample.jsonl outputs/prob_v2c/raw/tml_d1_sample.jsonl outputs/prob_v2c/raw/tml_d5_sample.jsonl outputs/prob_v2c/raw/dory_d1_sample.jsonl outputs/prob_v2c/raw/dory_d4_sample.jsonl"
+   "cmd": "bash script/annot_lane.sh glm {gpus} {port} glm_audit outputs/prob_v3/c3/audit_labels_glm.jsonl '--subset 0.1' outputs/prob_v2/raw/tml_d1_sample.jsonl outputs/prob_v2/raw/tml_d5_sample.jsonl outputs/prob_v2/raw/dory_d1_sample.jsonl outputs/prob_v2/raw/dory_d4_sample.jsonl outputs/prob_v2c/raw/tml_d1_sample.jsonl outputs/prob_v2c/raw/tml_d5_sample.jsonl outputs/prob_v2c/raw/dory_d1_sample.jsonl outputs/prob_v2c/raw/dory_d4_sample.jsonl",
+   "max_launch": 12
   },
   {
    "tag": "d1_last_SS",

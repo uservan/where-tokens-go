@@ -89,7 +89,7 @@ while True:
             t = L["tag"]
             if L.get("hold") or done(t) or t in live or not all(done(x) for x in L.get("after", [])):
                 continue
-            if state.get(t, {}).get("n_launch", 0) >= cfg.get("max_launch", 6):
+            if state.get(t, {}).get("n_launch", 0) >= L.get("max_launch", cfg.get("max_launch", 6)):  # per-lane override
                 continue  # quarantined: relaunched too often (no hot resubmission loop); see STATUS
             g = L.get("group")
             if strict and g in gcap and gused.get(g, 0) + L["ngpu"] > gcap[g]:
@@ -113,7 +113,9 @@ while True:
             j, gs = pick
             port = 41000 + (int(hashlib.sha1(t.encode()).hexdigest(), 16) % 1500) * 4 + gs[0]
             cmd = L["cmd"].format(gpu=gs[0], gpus=",".join(map(str, gs)), port=port)
-            subprocess.Popen(f"nohup srun --jobid={j} --overlap --job-name={t} --ntasks=1 --cpus-per-task=8 bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
+            # steps otherwise get the default ~2G/CPU (16G): multi-GPU servers (GLM TP=4) were OOM-killed in Slurm
+            mem = f" --mem={L['mem']}" if "mem" in L else (" --mem=0" if L["ngpu"] >= 4 else "")
+            subprocess.Popen(f"nohup srun --jobid={j} --overlap --job-name={t} --ntasks=1 --cpus-per-task={8 * max(1, min(L['ngpu'], 4))}{mem} bash -c {json.dumps(cmd)} > /dev/null 2>&1 &", shell=True)
             state[t] = {"job": j, "gpus": gs, "group": g, "t": time.strftime("%m-%d %H:%M"),
                         "n_launch": state.get(t, {}).get("n_launch", 0) + 1, "host_type": names[j], "ts": time.time()}
             live[t] = state[t]

@@ -307,7 +307,8 @@
     "h200"
    ],
    "group": "phase_i",
-   "prio": 1
+   "prio": 1,
+   "max_launch": 12
   }
  ]
 }

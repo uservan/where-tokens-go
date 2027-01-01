@@ -179,33 +179,33 @@ natural,dory,n5_u0,uncertainty,obqa,science,40,0.44085,0.37171,0.51209,available
 natural,dory,n5_u0,uncertainty,sciq,science,40,0.45454,0.39993,0.50503,available
 natural,dory,n5_u0,uncertainty,svamp,arithmetic,40,0.23007,0.18239,0.27904,available
 natural,dory,n5_u0,uncertainty,ALL,weighted,320,0.28722,0.261,0.31545,available
-natural,ouro,n2_acc,accuracy,arc,science,17,0.35294,0.16667,0.5625,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,asdiv,arithmetic,19,0.22368,0.05882,0.42105,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,logiqa1,logic,7,0.28571,0.0,0.5625,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,logiqa2,logic,7,0.25,0.0,0.57143,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,mmlupro,general,10,0.1,-0.05556,0.3,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,obqa,science,13,0.17308,-0.125,0.47727,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,sciq,science,20,0.1875,-0.00962,0.39706,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,svamp,arithmetic,17,0.23529,0.07143,0.4375,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_acc,accuracy,ALL,weighted,110,0.2088,0.13051,0.29476,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,arc,science,17,-1125.5,-1810.55428,-555.04501,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,asdiv,arithmetic,19,-454.86842,-1009.18545,-66.15898,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,logiqa1,logic,7,-935.21429,-1651.75,-223.5625,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,logiqa2,logic,7,-1209.5,-2607.4125,18.15,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,mmlupro,general,10,19.5,-428.55,486.59937,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,obqa,science,13,-823.59615,-1760.45966,-27.59297,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,sciq,science,20,-699.525,-1361.07625,-172.54666,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,svamp,arithmetic,17,-892.76471,-1542.05,-347.18795,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_cost,composite,ALL,weighted,110,-652.38686,-916.19273,-404.55354,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,arc,science,17,-916.86765,-1482.20125,-482.45804,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,asdiv,arithmetic,19,-180.94737,-339.9881,-46.48823,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,logiqa1,logic,7,-854.92857,-1294.07109,-373.41667,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,logiqa2,logic,7,-1176.32143,-2602.8125,259.56719,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,mmlupro,general,10,-414.325,-1107.43661,155.04562,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,obqa,science,13,-652.09615,-1440.43856,12.03323,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,sciq,science,20,-603.9125,-1235.47366,-126.44656,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,svamp,arithmetic,17,-369.77941,-782.73935,19.59816,interim (n2w2_ouro4 not completed)
-natural,ouro,n2_len,length,ALL,weighted,110,-607.40137,-877.32325,-348.47874,interim (n2w2_ouro4 not completed)
+natural,ouro,n2_acc,accuracy,arc,science,22,0.40909,0.23684,0.59212,available
+natural,ouro,n2_acc,accuracy,asdiv,arithmetic,19,0.22368,0.05882,0.42105,available
+natural,ouro,n2_acc,accuracy,logiqa1,logic,9,0.33333,0.08333,0.61364,available
+natural,ouro,n2_acc,accuracy,logiqa2,logic,13,0.30769,0.125,0.51786,available
+natural,ouro,n2_acc,accuracy,mmlupro,general,12,0.14583,-0.02778,0.34375,available
+natural,ouro,n2_acc,accuracy,obqa,science,17,0.32353,0.04545,0.58333,available
+natural,ouro,n2_acc,accuracy,sciq,science,21,0.22619,0.02174,0.4375,available
+natural,ouro,n2_acc,accuracy,svamp,arithmetic,19,0.26316,0.09091,0.46429,available
+natural,ouro,n2_acc,accuracy,ALL,weighted,132,0.25734,0.183,0.33629,available
+natural,ouro,n2_cost,composite,arc,science,22,-1368.04545,-2038.18738,-784.93829,available
+natural,ouro,n2_cost,composite,asdiv,arithmetic,19,-454.86842,-1009.18545,-66.15898,available
+natural,ouro,n2_cost,composite,logiqa1,logic,9,-1209.86111,-2203.99792,-349.16667,available
+natural,ouro,n2_cost,composite,logiqa2,logic,13,-1145.61538,-2072.98177,-337.62841,available
+natural,ouro,n2_cost,composite,mmlupro,general,12,-264.66667,-1072.26198,358.59375,available
+natural,ouro,n2_cost,composite,obqa,science,17,-1452.19118,-2341.41958,-579.35898,available
+natural,ouro,n2_cost,composite,sciq,science,21,-865.64286,-1563.39712,-278.43159,available
+natural,ouro,n2_cost,composite,svamp,arithmetic,19,-1009.19737,-1638.27158,-455.60263,available
+natural,ouro,n2_cost,composite,ALL,weighted,132,-850.76608,-1142.43034,-592.57227,available
+natural,ouro,n2_len,length,arc,science,22,-1033.05682,-1580.37738,-599.59027,available
+natural,ouro,n2_len,length,asdiv,arithmetic,19,-180.94737,-339.9881,-46.48823,available
+natural,ouro,n2_len,length,logiqa1,logic,9,-1147.41667,-2083.08214,-446.47188,available
+natural,ouro,n2_len,length,logiqa2,logic,13,-1329.51923,-2234.22262,-451.84389,available
+natural,ouro,n2_len,length,mmlupro,general,12,-626.1875,-1466.4675,74.73565,available
+natural,ouro,n2_len,length,obqa,science,17,-1293.04412,-2137.47354,-490.09958,available
+natural,ouro,n2_len,length,sciq,science,21,-774.58333,-1459.73222,-201.79202,available
+natural,ouro,n2_len,length,svamp,arithmetic,19,-417.84211,-799.89554,-56.89426,available
+natural,ouro,n2_len,length,ALL,weighted,132,-799.4029,-1078.09632,-546.64343,available
 natural,ouro,n4_conc20,concentration,arc,science,35,0.54447,0.51643,0.57217,available
 natural,ouro,n4_conc20,concentration,asdiv,arithmetic,34,0.55518,0.52027,0.59138,available
 natural,ouro,n4_conc20,concentration,logiqa1,logic,32,0.6176,0.58979,0.64358,available
