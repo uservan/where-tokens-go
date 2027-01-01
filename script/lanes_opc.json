@@ -96,6 +96,22 @@
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dory_rest 'p3_run.py --model dory --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'"
   },
   {
+   "tag": "phasep_p45_smoke_dory",
+   "ngpu": 1,
+   "group": "p4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P4 / P5 runner smoke on 1 excluded pilot item each (minutes; catches crashes before blind)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p45_smoke_dory 'p4_run.py --model dory --set pilot --limit 1' 'p5_run.py --model dory --set pilot --limit 1 --cap 48'"
+  },
+  {
    "tag": "phasep_p4_dory",
    "ngpu": 1,
    "group": "p4",
@@ -268,6 +284,22 @@
    "mem": "64G",
    "note": "P3 blind block rest (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'"
+  },
+  {
+   "tag": "phasep_p45_smoke_ouro",
+   "ngpu": 1,
+   "group": "p4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P4 / P5 runner smoke on 1 excluded pilot item each (minutes; catches crashes before blind)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p45_smoke_ouro 'p4_run.py --model ouro --set pilot --limit 1' 'p5_run.py --model ouro --set pilot --limit 1 --cap 48'"
   },
   {
    "tag": "phasep_p4_ouro",
