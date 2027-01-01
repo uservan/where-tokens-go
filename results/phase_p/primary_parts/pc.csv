@@ -1,4 +1,4 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
 P3-tml,tml,control_minus_relevant_KV,margin_nats,0,,,,1.0,unavailable,none
-P3-dory,dory,control_minus_relevant_KV,margin_nats,0,,,,1.0,unavailable,dory_hf_fp32_jkl_runner_kv
-P3-ouro,ouro,control_minus_relevant_KV,margin_nats,0,,,,1.0,unavailable,ouro_hf_fp32_jkl_runner_kv
+P3-dory,dory,control_minus_relevant_KV,margin_nats,0,,,,1.0,unavailable,dory_hf_fp32_B1_p0backend
+P3-ouro,ouro,control_minus_relevant_KV,margin_nats,0,,,,1.0,unavailable,ouro_hf_fp32_B1_p0backend

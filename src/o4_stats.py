@@ -27,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from o4_common import (BUDGETS, DEPTHS, MAIN_CUT, PRIMARY_BUDGET, RES, RUNTIME, SD, SUB_CUTS, SUFFIX_SEEDS,  # noqa: E402
-                       WRITER_SEED, cell_from_writer, cont_path, has_proposal, item_cells, items, lane_done, load_jsonl,
+                       WRITER_SEED, cell_from_writer, cont_path, has_answer_proposal, item_cells, items, lane_done, load_jsonl,
                        p_cell, p_writer, success, writer_gap, writer_path)
 
 PRIMARY_PARTS = "results/phase_o/primary_parts/d.csv"
@@ -218,7 +218,7 @@ def main():
                 pre = {qid: {P: prefix_text(W[(qid, P)], cut, tok) for P in (S, D)} for qid in units}
                 subsets = {"all": units,
                            "both_live": [u for u in units if all(x == "live" for x in st[u].values())]}
-                subsets["no_candidate_answer"] = [u for u in subsets["both_live"] if not any(has_proposal(t) for t in pre[u].values())]
+                subsets["no_candidate_answer"] = [u for u in subsets["both_live"] if not any(has_answer_proposal(t) for t in pre[u].values())]
                 subsets["no_prior_anchor"] = [u for u in subsets["both_live"]
                                               if not any(anchor_in(t, Q[u]["anchor_value"]) for t in pre[u].values())]
                 coverage.append(dict(model=m, split=which, cut=cut, design=sub, complete_items=len(units),

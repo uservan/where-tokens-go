@@ -12,7 +12,7 @@ exactly (o3_common.o2_branches: prompt ids + header + derivation + sep + cue | "
 History = pre[:-1] prefilled natively at depth r (BACKEND_API: "for a pre-mention probe, put the cue's last token at the
 end of ids"); the query token pre[-1] and the candidate tokens are current (recomputed, never in the edited history).
 
-Per unit and native depth r: native margin (no edit), then every k < r via q3_core.cap_history (copy, donor read-only).
+Per unit and native depth r: native margin (no edit), then every k < r via p0_backend rollback_ops + Backend.rolled (copy, donor read-only).
 --controls (final interval a -> b only): K-only / V-only caps at (b, a); identity map through the assignment path at b;
 adjacent donors p -> p-1 at b; same-world independent re-prefill donor at b (unchanged-world control: should be 0 up
 to recompute noise); current-position bypass of one recurrent update (middle core layer, pass b) with the native past.

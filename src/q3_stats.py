@@ -21,6 +21,7 @@ import q3_core as C  # noqa: E402
 from i_boot import Joint, add_bh, summarize  # noqa: E402
 
 RUNTIME = {"dory": "dory_hf_fp32_B1", "ouro": "ouro_hf_official_fp32_B1", "tml": "none_validated"}
+EXPECTED_BASES = 1048   # O1 blind synthetic bases (Q0 manifest: 1200 synthetic minus 152 dev); fewer -> interim
 PRIMARY_COLS = ["test", "model", "contrast", "measure", "n", "estimate", "lo", "hi", "p", "status", "runtime"]
 
 
@@ -80,7 +81,7 @@ def primary(rows, m, a, b, nboot=10000):
     out = []
     U = units(rows, m, a, b)
     for meas in ("H", "R"):
-        base = dict(test="Q3", model=m, contrast=f"{a}->{b}", measure=f"mean {meas}",
+        base = dict(test=f"Q3-{meas}-{m}", model=m, contrast=f"{a}->{b}", measure=f"mean {meas}",
                     runtime=RUNTIME.get(m, ""))
         if not U:
             out.append(dict(base, n=0, estimate=None, lo=None, hi=None, p=None, status="unavailable"))
@@ -88,6 +89,15 @@ def primary(rows, m, a, b, nboot=10000):
         J = joint(U, nboot)
         e = est(J, U, meas)
         out.append(dict(base, **e, status="available"))
+    # H + R = g_ab identity per case (CONTRACT: required before `available`)
+    res = [abs(C.decompose(cellmap(r), a, b)["resid"]) for r in rows if C.decompose(cellmap(r), a, b)]
+    out.append(dict(test=f"Q3-HR-identity-{m}", model=m, contrast=f"{a}->{b}", measure="max |H+R-g| per unit",
+                    n=len(res), estimate=max(res) if res else None, lo=None, hi=None, p=None,
+                    status="diagnostic", runtime=RUNTIME.get(m, "")))
+    if res and max(res) > 1e-9:
+        for r in out[:-1]:
+            if r["status"] == "available":
+                r["status"] = "diagnostic"
     return out
 
 
@@ -203,7 +213,11 @@ def main(which="blind"):
         rows = load(m, which)
         a, b = C.FINAL[m]
         pr = primary(rows, m, a, b)
+        n_exp = EXPECTED_BASES
+        n_have = len(units(rows, m, a, b))
         for r in pr:
+            if r["status"] == "available" and n_have < n_exp:
+                r["status"] = "interim"
             if r["status"] == "available" and which != "blind":
                 r["status"] = "diagnostic"
             if r["status"] == "available" and any(not x.get("donor_immutable", True) for x in rows):
@@ -213,8 +227,8 @@ def main(which="blind"):
     add_bh(sec)
     tag = "" if which == "blind" else f"_{which}"
     if which == "blind":
-        write_csv(f"{C.RES}/primary_parts/qb.csv", [r for r in prim if r["test"] == "Q3"] +
-                  [r for r in prim if r["test"] != "Q3"], PRIMARY_COLS)
+        write_csv(f"{C.RES}/primary_parts/qb.csv", [r for r in prim if "identity" not in r["test"]], PRIMARY_COLS)
+        write_csv(f"{C.RES}/q3/hr_identity.csv", [r for r in prim if "identity" in r["test"]], PRIMARY_COLS)
     write_csv(f"{C.RES}/q3/decomposition{tag}.csv", sec,
               ["model", "interval", "measure", "scope", "n", "estimate", "lo", "hi", "p", "q_bh"])
     plot(sec, f"{C.RES}/q3/gain_decomposition{tag}.png")

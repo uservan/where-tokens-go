@@ -48,6 +48,19 @@ LOG = "outputs/phase_i/logs/i.log"
 RUNTIME = {"dory": "dory_vllm_bf16_native", "tml": "tml_sglang_bf16_native", "ouro": "ouro_hf_bf16_static_cache"}
 
 
+_BOXED_VALUE = __import__("re").compile(r"\\boxed\{\s*(?:\(?[A-J]\)?|[^{}]*\d[^{}]*)\s*\}")
+
+
+def has_answer_proposal(text):
+    """Explicit candidate answer in text: N2's proposal patterns, except that a \\boxed{} is a proposal only when it
+    holds a value (a digit or an option letter); empty / placeholder boxes such as \\boxed{} or \\boxed{?} that
+    writers copy from the instruction are not (lane D dev finding, 2027-01-01, before blind outcomes)."""
+    import n2_common as N
+    if _BOXED_VALUE.search(text):
+        return True
+    return any(rx.search(text) for rx in N.PROPOSAL[1:])
+
+
 def key(task, model, qid, writer=None, reader=None, seed=None, cut=None, arm=None, budget=None):
     return sha([CFG, REV.get(model), task, model, qid, writer, reader, seed, cut, arm, budget])
 

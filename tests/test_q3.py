@@ -150,8 +150,10 @@ def test_stats():
     rrow = [r for r in pr if r["measure"] == "mean R"][0]
     check("R CI covers -0.2", rrow["lo"] <= -0.2 <= rrow["hi"])
     check("status available, p valid", hrow["status"] == "available" and 0 < hrow["p"] <= 1)
+    check("contract test names", hrow["test"] == "Q3-H-dory" and any(r["test"] == "Q3-HR-identity-dory" and
+                                                                     r["estimate"] < 1e-9 for r in pr))
     un = S.primary([], "tml", 4, 5, nboot=100)
-    check("unavailable rows keep p=None and status unavailable", all(r["status"] == "unavailable" for r in un))
+    check("unavailable rows keep p=None and status unavailable", all(r["status"] == "unavailable" for r in un if "identity" not in r["test"]))
 
 
 def test_spans_stats():

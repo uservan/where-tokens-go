@@ -32,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from n2_common import HEADER, SD, has_proposal, sha  # noqa: E402,F401
 from jkl_common import REV, load_jsonl  # noqa: E402,F401
+from o4_common import has_answer_proposal  # noqa: E402
 
 CFG = "phase-o5-v1"
 OUT = "outputs/phase_o/o5"
@@ -163,7 +164,7 @@ def localize(q, reasoning):
             if not ops or not any(_has_num(ln, o) or _has_num(prev, o) for o in ops):
                 return None, "first_mention_without_operands"
             end = pos + len(ln)
-            if has_proposal(reasoning[:end]):
+            if has_answer_proposal(reasoning[:end]):
                 return None, "answer_proposal_before_anchor"
             if end >= len(reasoning.rstrip()):
                 return None, "anchor_at_reasoning_end"

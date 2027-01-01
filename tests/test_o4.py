@@ -181,6 +181,12 @@ def test_ledger_orders():
         assert len(L.synthetic("blind", [p])) == 1 and len(L.natural("dev", [p])) == 1
 
 
+def test_answer_proposal():
+    assert not C.has_answer_proposal("Put the final answer in \\boxed{}. Maybe \\boxed{?} or \\boxed{...}")
+    assert C.has_answer_proposal("so \\boxed{93}") and C.has_answer_proposal("\\boxed{B}")
+    assert C.has_answer_proposal("the answer is 12") and not C.has_answer_proposal("we need the answer as a number")
+
+
 def test_anchor_in():
     from o4_stats import anchor_in
     assert anchor_in("so she has 1,200 apples", "1200")
