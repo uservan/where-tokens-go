@@ -1,0 +1,202 @@
+"""Phase Q lane QB, Q3 analysis (frozen before blind outcomes): primary H / R rows, secondary decomposition tables, plots.
+
+Primary (plan "Analysis and handoff"): per model, mean H and mean R on the final native interval (q3_core.FINAL),
+synthetic blind units, worlds averaged within problem (base), equal weight per family x length stratum (i_boot.Joint
+datasets = stratum), paired base-cluster bootstrap 10,000 draws seed 417 (one draw matrix shared by every contrast of a
+model), centered two-sided plus-one p. Holm over the six Q3 primaries is done by lane QA's report (unavailable -> p=1
+there only). Secondary: every adjacent interval, path-1 (history at pass 1), interaction, |g| shares, signs, absolute
+margins, per family / per length, K vs V, controls; BH within the lane.
+  PYTHONPATH=src .venv/bin/python src/q3_stats.py            -> results/phase_q/{primary_parts/qb.csv, q3/*.csv, *.png}
+"""
+import collections
+import csv
+import glob
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import q3_core as C  # noqa: E402
+from i_boot import Joint, add_bh, summarize  # noqa: E402
+
+RUNTIME = {"dory": "dory_hf_fp32_B1", "ouro": "ouro_hf_official_fp32_B1", "tml": "none_validated"}
+PRIMARY_COLS = ["test", "model", "contrast", "measure", "n", "estimate", "lo", "hi", "p", "status", "runtime"]
+
+
+def load(m, which="blind"):
+    rows = []
+    for p in sorted(glob.glob(f"{C.OUT}/{m}_{which}*.jsonl")):
+        rows += C.load_jsonl(p)
+    seen, out = set(), []
+    for r in rows:
+        if r["key"] in seen:
+            continue
+        seen.add(r["key"])
+        out.append(r)
+    return out
+
+
+def cellmap(r):
+    return {tuple(map(int, k.split(","))): v["m"] for k, v in r["cells"].items()}
+
+
+def units(rows, m, a, b, fn=None):
+    """-> {base: dict(stratum, family, length, worlds, vals: dict measure -> world-averaged value)}."""
+    by = collections.defaultdict(list)
+    for r in rows:
+        if r.get("model", m) != m:
+            continue
+        d = C.decompose(cellmap(r), a, b)
+        if d is None:
+            continue
+        if fn:
+            d.update(fn(r, d) or {})
+        by[r["base"]].append((r, d))
+    U = {}
+    for base, lst in by.items():
+        r0 = lst[0][0]
+        keys = set.intersection(*[set(k for k, v in d.items() if isinstance(v, (int, float))) for _, d in lst])
+        vals = {k: float(np.mean([d[k] for _, d in lst])) for k in keys}
+        U[base] = dict(stratum=r0["stratum"], family=r0["family"], length=r0["length"],
+                       worlds=sorted(r["world"] for r, _ in lst), vals=vals)
+    return U
+
+
+def joint(U, nboot=10000):
+    return Joint(sorted(U), lambda u: U[u]["stratum"], lambda u: u, b=nboot)
+
+
+def est(J, U, meas, subset=None):
+    vals = {u: x["vals"].get(meas) for u, x in U.items() if subset is None or subset(x)}
+    pt, bs, n, nds = J.stat(vals)
+    lo, hi, p = summarize(pt, bs)
+    return dict(n=n, estimate=pt, lo=lo, hi=hi, p=p)
+
+
+def primary(rows, m, a, b, nboot=10000):
+    out = []
+    U = units(rows, m, a, b)
+    for meas in ("H", "R"):
+        base = dict(test="Q3", model=m, contrast=f"{a}->{b}", measure=f"mean {meas}",
+                    runtime=RUNTIME.get(m, ""))
+        if not U:
+            out.append(dict(base, n=0, estimate=None, lo=None, hi=None, p=None, status="unavailable"))
+            continue
+        J = joint(U, nboot)
+        e = est(J, U, meas)
+        out.append(dict(base, **e, status="available"))
+    return out
+
+
+def secondary(rows, m, nboot=10000):
+    out = []
+    for a, b in C.intervals(m):
+        def ctl(r, d, b=b, a=a):
+            c, o = r.get("ctrl") or {}, {}
+            mb = d["m_b"]
+            for nm, v in c.items():
+                o[f"ctl_{nm}"] = mb - v["m"]       # effect of the control edit on M(b,b)
+            if f"k_only_{b},{a}" in c and f"v_only_{b},{a}" in c:
+                hk, hv = mb - c[f"k_only_{b},{a}"]["m"], mb - c[f"v_only_{b},{a}"]["m"]
+                o.update(H_K=hk, H_V=hv, H_KV_inter=d["H"] - hk - hv)
+            o.update(absH=abs(d["H"]), absR=abs(d["R"]), absg=abs(d["g"]), H_pos=float(d["H"] > 0),
+                     R_pos=float(d["R"] > 0), g_pos=float(d["g"] > 0), win_a=float(d["m_a"] > 0),
+                     win_b=float(d["m_b"] > 0), cross_up=float(d["m_a"] <= 0 < d["m_b"]),
+                     cross_down=float(d["m_a"] > 0 >= d["m_b"]))
+            for i, x in enumerate(d.get("ladder") or []):
+                o[f"ladder_{i + 2}"] = x
+            return o
+        U = units(rows, m, a, b, ctl)
+        if not U:
+            continue
+        J = joint(U, nboot)
+        meas = sorted(set().union(*[set(x["vals"]) for x in U.values()]) - {"a", "b", "resid"})
+        for ms in meas:
+            for scope, sub in [("all", None)] + [(f"family={f}", (lambda x, f=f: x["family"] == f))
+                                                 for f in sorted({x["family"] for x in U.values()})] + \
+                    [(f"length={L}", (lambda x, L=L: x["length"] == L)) for L in sorted({x["length"] for x in U.values()})]:
+                if scope != "all" and ms not in ("H", "R", "g", "R1", "H1", "inter"):
+                    continue
+                e = est(J, U, ms, sub)
+                if e["n"]:
+                    out.append(dict(model=m, interval=f"{a}->{b}", measure=ms, scope=scope, **e))
+        # share of |g| from |H| (ratio of means; never per-item division by a near-zero gain)
+        sh = [x["vals"]["absH"] / (x["vals"]["absH"] + x["vals"]["absR"]) for x in U.values()
+              if x["vals"]["absH"] + x["vals"]["absR"] > 1e-6]
+        out.append(dict(model=m, interval=f"{a}->{b}", measure="absH_share_median", scope="all", n=len(sh),
+                        estimate=float(np.median(sh)) if sh else None, lo=None, hi=None, p=None))
+    return out
+
+
+def fmt(x):
+    return "" if x is None else (f"{x:.5g}" if isinstance(x, float) else x)
+
+
+def write_csv(path, rows, cols):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: fmt(r.get(k)) for k in cols})
+
+
+def plot(sec, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ms = [m for m in C.MODELS if any(r["model"] == m for r in sec)]
+    if not ms:
+        return
+    fig, axes = plt.subplots(1, len(ms), figsize=(4.2 * len(ms), 3.4), squeeze=False)
+    for ax, m in zip(axes[0], ms):
+        ivs = [f"{a}->{b}" for a, b in C.intervals(m)]
+        g = lambda iv, ms_: next((r for r in sec if r["model"] == m and r["interval"] == iv and r["measure"] == ms_  # noqa: E731
+                                  and r["scope"] == "all"), None)
+        x = np.arange(len(ivs))
+        for j, (ms_, col) in enumerate((("H", "#4C72B0"), ("R", "#DD8452"), ("g", "#555555"))):
+            ys = [g(iv, ms_) for iv in ivs]
+            v = [y["estimate"] if y else np.nan for y in ys]
+            lo = [y["estimate"] - y["lo"] if y and y["lo"] is not None else 0 for y in ys]
+            hi = [y["hi"] - y["estimate"] if y and y["hi"] is not None else 0 for y in ys]
+            ax.bar(x + (j - 1) * .27, v, .26, yerr=[lo, hi], color=col, label={"H": "H historical release",
+                   "R": "R remaining change", "g": "g = H + R"}[ms_], capsize=2)
+        ax.axhline(0, color="k", lw=.6)
+        ax.set_xticks(x, ivs)
+        ax.set_title(m)
+        ax.set_ylabel("margin change (nats)")
+    axes[0][0].legend(fontsize=7, frameon=False)
+    fig.suptitle("Q3 gain decomposition (synthetic, pre-mention; 95% base-cluster CI)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def main(which="blind"):
+    prim, sec = [], []
+    for m in C.MODELS:
+        rows = load(m, which)
+        a, b = C.FINAL[m]
+        pr = primary(rows, m, a, b)
+        for r in pr:
+            if r["status"] == "available" and which != "blind":
+                r["status"] = "diagnostic"
+            if r["status"] == "available" and any(not x.get("donor_immutable", True) for x in rows):
+                r["status"] = "diagnostic"
+        prim += pr
+        sec += secondary(rows, m) if rows else []
+    add_bh(sec)
+    tag = "" if which == "blind" else f"_{which}"
+    if which == "blind":
+        write_csv(f"{C.RES}/primary_parts/qb.csv", [r for r in prim if r["test"] == "Q3"] +
+                  [r for r in prim if r["test"] != "Q3"], PRIMARY_COLS)
+    write_csv(f"{C.RES}/q3/decomposition{tag}.csv", sec,
+              ["model", "interval", "measure", "scope", "n", "estimate", "lo", "hi", "p", "q_bh"])
+    plot(sec, f"{C.RES}/q3/gain_decomposition{tag}.png")
+    print(f"[q3_stats] {which}: primary {len(prim)} rows, secondary {len(sec)} rows")
+    return prim, sec
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "blind")

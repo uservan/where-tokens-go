@@ -1,0 +1,31 @@
+{
+ "_comment": "Phase Q lane QB (Q3 historical release vs remaining change, Q4 link to later behaviour). Group caps q3/q4 live in script/lanes_oq.json (lane QA). Holds are validity holds only.",
+ "lanes": [
+  {
+   "tag": "phaseq_q3_gate_dory",
+   "ngpu": 1, "group": "q3", "types": ["h200", "h100"], "prio": 3, "after": [], "mem": "64G",
+   "scope": "Q3 Dory fp32 B=1: cap-history gate on 12 excluded pilot units (identity exact, donor immutable, cached vs one-shot, causal pass-k history), then full dev grid with all controls (diagnostic, not primary)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate' 'q3_run.py --model dory --task run --set dev --controls all'"
+  },
+  {
+   "tag": "phaseq_q3_gate_ouro",
+   "ngpu": 1, "group": "q3", "types": ["h200", "h100"], "prio": 3, "after": [], "mem": "64G",
+   "scope": "Q3 Ouro fp32 official remote code B=1: gate + dev grid with all controls (diagnostic)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate' 'q3_run.py --model ouro --task run --set dev --controls all'"
+  },
+  {
+   "tag": "phaseq_q3_blind_dory",
+   "ngpu": 1, "group": "q3", "types": ["h200", "h100"], "prio": 3, "after": ["phaseq_q3_gate_dory"], "mem": "64G",
+   "hold": "validity: Phase P lane PA P0 validation for dory depths 1/2/4 not yet passed (results/phase_p/validation_parts/pa.csv absent)",
+   "scope": "Q3 Dory blind synthetic grid (1048 bases x 2 worlds), controls on the frozen 25% subset",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q3_blind_dory 'q3_run.py --model dory --task run --set blind --controls sub25'"
+  },
+  {
+   "tag": "phaseq_q3_blind_ouro",
+   "ngpu": 1, "group": "q3", "types": ["h200", "h100"], "prio": 3, "after": ["phaseq_q3_gate_ouro"], "mem": "64G",
+   "hold": "validity: Phase P lane PA P0 validation for ouro depths 1-4 not yet passed (results/phase_p/validation_parts/pa.csv absent)",
+   "scope": "Q3 Ouro blind synthetic grid, controls on the frozen 25% subset",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro 'q3_run.py --model ouro --task run --set blind --controls sub25'"
+  }
+ ]
+}
