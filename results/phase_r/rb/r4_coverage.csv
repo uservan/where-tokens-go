@@ -1,4 +1,4 @@
 analysis,model,interval_units,tau,tau_source,tau_n,tau_state
-R4,dory,0,0.02,fallback_q1_repeat_gate_0.02,0,fallback (not frozen)
+R4,dory,0,0.20277492403984065,q1_dev_repeat_q95x2,690,frozen_now
 R4,ouro,0,0.02,fallback_q1_repeat_gate_0.02,0,fallback (not frozen)
 R4,tml,0,,"unavailable: no validated TML HF / hook path (Phase N, P0); native-score-only, no state measures",,

@@ -1,2 +1,11 @@
-note
-unavailable: no Q1 rows yet (outputs/phase_q/q1/q1_*.jsonl); R3 binds automatically when Q1 lands
+model,split,kind,interval,a,b,contrast,metric,n,estimate,lo,hi,p
+dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,js,2,0.017317,-0.00298,0.037654,0.407305
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,js,4,-0.002239,-0.003339,-0.001098,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,m_b,2,-8.165068,-9.236765,-7.384578,0.000107
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,m_b,4,-8.090699,-9.134641,-7.397912,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,WC-WW,js,5,-0.0031,-0.017072,0.016388,0.602531
+dory,dev,synthetic,2->4 (2-pass interval),2,4,CW-CC,js,5,-0.008607,-0.015212,-0.003306,0.005323
+dory,dev,synthetic,2->4 (2-pass interval),2,4,WW-CC,js,34,0.004936,-0.013265,0.011861,0.458554
+dory,dev,synthetic,2->4 (2-pass interval),2,4,WC-WW,m_b,5,2.732898,0.887961,3.615836,0.007632
+dory,dev,synthetic,2->4 (2-pass interval),2,4,CW-CC,m_b,5,-7.418884,-7.879345,-6.938378,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,WW-CC,m_b,34,-7.762989,-8.350203,-7.358996,0.0001

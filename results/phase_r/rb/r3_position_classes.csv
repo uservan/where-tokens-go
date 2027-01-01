@@ -1,2 +1,37 @@
-note
-unavailable: no Q1 rows yet (outputs/phase_q/q1/q1_*.jsonl); R3 binds automatically when Q1 lands
+model,split,kind,interval,a,b,group,metric,units,n,estimate,lo,hi,p
+dory,blind,synthetic,2->4 (2-pass interval),2,4,confident_wrong,js,1,1,5.9e-05,5.9e-05,5.9e-05,0.000142
+dory,blind,synthetic,2->4 (2-pass interval),2,4,confident_wrong,g,1,1,0.247345,0.247345,0.247345,0.000142
+dory,blind,synthetic,2->4 (2-pass interval),2,4,confident_wrong,m_b,1,1,-0.079746,-0.079746,-0.079746,0.000142
+dory,blind,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,js,5,5,1.5e-05,1.2e-05,3.4e-05,0.049725
+dory,blind,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,g,5,5,-0.396668,-1.39452,0.336635,0.309655
+dory,blind,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,m_b,5,5,13.231194,9.205514,16.63063,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,correct_other,js,25,24,0.003549,0.001582,0.005993,0.0007
+dory,blind,synthetic,2->4 (2-pass interval),2,4,correct_other,g,25,24,-0.135297,-0.536814,0.343497,0.535646
+dory,blind,synthetic,2->4 (2-pass interval),2,4,correct_other,m_b,25,24,6.360244,5.31361,7.588548,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,wrong_other,js,3,3,0.000124,4e-05,0.000153,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,wrong_other,g,3,3,0.420505,0.038753,0.484401,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,wrong_other,m_b,3,3,-0.55435,-0.734472,-0.336898,0.0001
+dory,blind,natural,2->4 (2-pass interval),2,4,low_entropy_correct,js,1,1,8.6e-05,8.6e-05,8.6e-05,0.000143
+dory,blind,natural,2->4 (2-pass interval),2,4,low_entropy_correct,g,1,1,-0.905409,-0.905409,-0.905409,0.000143
+dory,blind,natural,2->4 (2-pass interval),2,4,low_entropy_correct,m_b,1,1,8.948683,8.948683,8.948683,0.000143
+dory,blind,natural,2->4 (2-pass interval),2,4,correct_other,js,2,2,4.8e-05,4.4e-05,5.3e-05,0.000104
+dory,blind,natural,2->4 (2-pass interval),2,4,correct_other,g,2,2,0.227481,0.108382,0.346581,0.000104
+dory,blind,natural,2->4 (2-pass interval),2,4,correct_other,m_b,2,2,11.805366,7.534935,16.075798,0.000104
+dory,dev,synthetic,2->4 (2-pass interval),2,4,confident_wrong,js,10,10,4.1e-05,2e-05,6.8e-05,0.0002
+dory,dev,synthetic,2->4 (2-pass interval),2,4,confident_wrong,g,10,10,1.318743,-0.008416,1.818239,0.030597
+dory,dev,synthetic,2->4 (2-pass interval),2,4,confident_wrong,m_b,10,10,0.037652,-2.037546,1.115559,0.943306
+dory,dev,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,js,66,44,4.9e-05,3.3e-05,6.8e-05,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,g,66,44,0.104928,-0.108735,0.384226,0.39676
+dory,dev,synthetic,2->4 (2-pass interval),2,4,low_entropy_correct,m_b,66,44,7.370292,6.500246,8.478869,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,correct_other,js,199,121,0.010893,0.004696,0.019947,0.006499
+dory,dev,synthetic,2->4 (2-pass interval),2,4,correct_other,g,199,121,0.617187,0.427622,0.847286,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,correct_other,m_b,199,121,6.75489,6.162442,7.088991,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,wrong_other,js,29,28,0.016942,0.00023,0.020217,0.0001
+dory,dev,synthetic,2->4 (2-pass interval),2,4,wrong_other,g,29,28,0.228137,0.001018,0.36103,0.025397
+dory,dev,synthetic,2->4 (2-pass interval),2,4,wrong_other,m_b,29,28,-0.552852,-0.872445,-0.363279,0.0006
+dory,dev,natural,2->4 (2-pass interval),2,4,low_entropy_correct,js,11,11,3.4e-05,1.3e-05,6.3e-05,0.013099
+dory,dev,natural,2->4 (2-pass interval),2,4,low_entropy_correct,g,11,11,0.22658,-0.333287,0.936856,0.468253
+dory,dev,natural,2->4 (2-pass interval),2,4,low_entropy_correct,m_b,11,11,11.87902,8.681898,15.469182,0.0001
+dory,dev,natural,2->4 (2-pass interval),2,4,correct_other,js,30,30,0.000475,0.000238,0.000857,0.008799
+dory,dev,natural,2->4 (2-pass interval),2,4,correct_other,g,30,30,0.120315,-0.20157,0.445491,0.465453
+dory,dev,natural,2->4 (2-pass interval),2,4,correct_other,m_b,30,30,10.200742,9.351678,11.010188,0.0001

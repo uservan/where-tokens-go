@@ -26,8 +26,8 @@ Raw vs standardized late - early c and r with overlap and excluded support in re
 
 ### Verdicts
 - dory gen_h2/synthetic/blind: late 2->4 vs first 1->2: net late-vs-early change dominated by the error_mix term (-0.010, BH q 0.000); other terms: correction 0.000, regression 0.002.
-- dory gen_i7mc/natural/all: late 2->4 vs first 1->2: net late-vs-early change dominated by the correction term (-0.014, BH q 0.477); other terms: error_mix -0.008, regression 0.008.
-- dory gen_i7syn/synthetic/all: late 2->4 vs first 1->2: net late-vs-early change dominated by the error_mix term (-0.016, BH q 0.032); other terms: correction -0.006, regression 0.002.
+- dory gen_i7mc/natural/all: late 2->4 vs first 1->2: net late-vs-early change dominated by the correction term (-0.014, BH q 0.467); other terms: error_mix -0.008, regression 0.008.
+- dory gen_i7syn/synthetic/all: late 2->4 vs first 1->2: net late-vs-early change dominated by the error_mix term (-0.016, BH q 0.027); other terms: correction -0.006, regression 0.002.
 - ouro gen_ouro_nat/natural/all: late 3->4 vs first 1->2: net late-vs-early change dominated by the error_mix term (-0.182, BH q 0.000); other terms: correction -0.163, regression -0.028.
 - ouro gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2: net late-vs-early change dominated by the error_mix term (-0.753, BH q 0.000); other terms: correction 0.054, regression 0.028.
 - tml gen_h2/synthetic/blind: late 3->5 vs first 1->3: net late-vs-early change dominated by the error_mix term (-0.037, BH q 0.000); other terms: correction -0.003, regression 0.000.

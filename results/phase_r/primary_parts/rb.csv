@@ -1,25 +1,25 @@
-test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
-R3-trans-tml,tml,final interval WC - WW,query next-token JS (nats),0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R3-motion-tml,tml,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R4-dz-tml,tml,late - early (no validated TML HF / hook path),per-pass |dz| at first diverging token,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R4-small-tml,tml,"final interval, small |dz| (no validated TML HF / hook path)",mean pre-softcap gap change,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R6-H-tml,tml,late - early (no validated TML HF / hook path),per-pass H,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R6-R-tml,tml,late - early (no validated TML HF / hook path),per-pass R,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R6-g-tml,tml,late - early (no validated TML HF / hook path),per-pass g,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R5-dep-tml,tml,all cells (no validated TML intervention path),control - relevant capped margin,0,,,,,unavailable,tml_sglang_bf16_native (scores only)
-R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R5-dep-dory,dory,all cells,control - relevant capped margin,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend
-R3-trans-ouro,ouro,final interval WC - WW,query next-token JS (nats),0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R3-motion-ouro,ouro,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R4-dz-ouro,ouro,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R4-small-ouro,ouro,"final interval 3->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R5-dep-ouro,ouro,all cells,control - relevant capped margin,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R6-H-ouro,ouro,late - early (per-pass),per-pass H,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R6-R-ouro,ouro,late - early (per-pass),per-pass R,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
-R6-g-ouro,ouro,late - early (per-pass),per-pass g,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend)
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime,q_bh
+R3-trans-tml,tml,final interval WC - WW,query next-token JS (nats),0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R3-motion-tml,tml,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R4-dz-tml,tml,late - early (no validated TML HF / hook path),per-pass |dz| at first diverging token,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R4-small-tml,tml,"final interval, small |dz| (no validated TML HF / hook path)",mean pre-softcap gap change,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R6-H-tml,tml,late - early (no validated TML HF / hook path),per-pass H,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R6-R-tml,tml,late - early (no validated TML HF / hook path),per-pass R,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R6-g-tml,tml,late - early (no validated TML HF / hook path),per-pass g,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R5-dep-tml,tml,all cells (no validated TML intervention path),control - relevant capped margin,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
+R3-trans-dory,dory,final interval WC - WW [dev only],query next-token JS (nats),5,-0.0031,-0.017072,0.016388,0.602531,interim,dory Q1 vLLM native + HF fp32 P0 backend,0.60253
+R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R5-dep-dory,dory,all cells,control - relevant capped margin,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+R3-trans-ouro,ouro,final interval WC - WW,query next-token JS (nats),0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R3-motion-ouro,ouro,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R4-dz-ouro,ouro,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R4-small-ouro,ouro,"final interval 3->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R5-dep-ouro,ouro,all cells,control - relevant capped margin,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R6-H-ouro,ouro,late - early (per-pass),per-pass H,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R6-R-ouro,ouro,late - early (per-pass),per-pass R,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
+R6-g-ouro,ouro,late - early (per-pass),per-pass g,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
