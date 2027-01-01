@@ -1,0 +1,11 @@
+model,depth,reader,pilot_continuations,mean_new_tokens,capped_share,pilot_wall_hours,tokens_per_gpu_hour,o2_sec_per_item,natural_b1_items,natural_b1_gpu_h,natural_b2_items,natural_b2_gpu_h,natural_b3_items,natural_b3_gpu_h,natural_b4_items,natural_b4_gpu_h,synthetic_b1_items,synthetic_b1_gpu_h,synthetic_b2_items,synthetic_b2_gpu_h,synthetic_b3_items,synthetic_b3_gpu_h
+tml,1,S,440,529.9,0.023,0.012,19428583,0.07,24,0.01,25,0.01,50,0.01,74,0.02,160,0.04,400,0.11,488,0.13
+tml,3,mid,0,,,0.0,,0.12,24,,25,,50,,74,,160,,400,,488,
+tml,5,D,440,440.6,0.016,0.032,6058438,0.23,24,0.02,25,0.02,50,0.04,74,0.05,160,0.12,400,0.29,488,0.35
+dory,1,S,440,1518.3,0.466,0.014,47717500,0.11,24,0.01,25,0.01,50,0.02,74,0.02,160,0.05,400,0.13,488,0.16
+dory,2,mid,0,,,0.0,,0.23,24,,25,,50,,74,,160,,400,,488,
+dory,4,D,218,907.6,0.078,0.008,13448875,0.19,24,0.02,25,0.02,50,0.03,74,0.05,160,0.11,400,0.27,488,0.33
+ouro,1,S,0,,,0.0,,,24,,25,,50,,74,,160,,400,,488,
+ouro,2,mid,0,,,0.0,,,24,,25,,50,,74,,160,,400,,488,
+ouro,3,mid,0,,,0.0,,,24,,25,,50,,74,,160,,400,,488,
+ouro,4,D,0,,,0.0,,,24,,25,,50,,74,,160,,400,,488,

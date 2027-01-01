@@ -60,7 +60,7 @@ def main():
                             ["o2_run.py --task score --set dev", "o2_run.py --task score --set blind"], "o2", rel))
             if P in (S, D):
                 n = SHARDS.get((m, P), 1)
-                prev = [v]
+                prev = [v, f"oc_v2_{m}{P}"]
                 for b in (1, 2, 3, 4):
                     tags = []
                     for i in range(n):
@@ -88,7 +88,7 @@ def main():
                 n = SHARDS.get((m, P), 1)
                 for i in range(n):
                     sh = f" --shard {i}/{n}" if n > 1 else ""
-                    out.append(lane(f"oc_o3mid_{m}{P}" + (f"_s{i}" if n > 1 else ""), m, P, "o3", 4, [v],
+                    out.append(lane(f"oc_o3mid_{m}{P}" + (f"_s{i}" if n > 1 else ""), m, P, "o3", 4, [v, f"oc_v2_{m}{P}"],
                                     f"O3 {m} mid reader d{P}: correct / neutral, natural blind" + (f" shard {i}/{n}" if n > 1 else ""),
                                     [f"o3_run.py --task gen --set blind --block 4 --arms correct,neutral{sh}"], "mid", rel))
     json.dump(dict(lanes=out), open("script/lanes_oc.json", "w"), indent=1)
