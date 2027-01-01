@@ -2,6 +2,8 @@
 
 All GPU work runs as dispatcher lanes in script/lanes_n5.json. Every runner resumes by key (outputs/phase_n/n5/<block>_<model>.jsonl), so relaunching a lane only completes the missing items.
 
+**Final state 2027-01-01:** every lane in the table is completed (dev, core, nat, dose, bgate). n5_bench_ouro is held as superseded by n5_det_ouro. The table below is the 2026-12-31 07:10 snapshot. Final verdict: results/phase_n/verdict_parts/n5.md.
+
 | lane | what | state 2026-12-31 07:10 |
 |---|---|---|
 | n5_det_dory / n5_det_ouro | determinism / integrity gate and dev pilot (M7 dev items) | done, gate pass |

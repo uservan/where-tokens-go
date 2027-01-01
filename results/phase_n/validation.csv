@@ -557,9 +557,9 @@ n1,tml,sglang_native_hooks,5,gate_persistence,,,True,n1_stats native gate
 n1,tml,sglang_native_hooks,5,gate_batch_identity_in_batch,,,False,n1_stats native gate
 n1,tml,sglang_native_hooks,5,gate_complete,,,True,n1_stats native gate
 n1,tml,sglang_native_hooks,5,gate_all,,,False,n1_stats native gate
-n2,tml,tml_sglang_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)
-n2,dory,dory_vllm_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)
-n2,ouro,ouro_hf_bf16_static_cache,S/D,native_serving_behavior_runtime,Phase I gate_pass all depths,behavior only (no hooks),True,Phase I/JKL native serving; results/phase_i/i1/validation.json (ouro)
+n2,tml,tml_sglang_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,native SGLang serving = N1 reference runtime (n1/tml_native_summary.json gate_reference pass at 1/3/5; engine c1-vs-c32 greedy .996-.997); JKL L1 serving runtime
+n2,dory,dory_vllm_bf16_native,S/D,native_serving_behavior_runtime,validated in earlier phases,behavior only (no hooks),True,native vLLM serving = N1 reference runtime (n1/backends.json); JKL L1 serving runtime
+n2,ouro,ouro_hf_bf16_static_cache,S/D,native_serving_behavior_runtime,Phase I gate_pass all depths,behavior only (no hooks),True,"official forward, Phase I gate_pass all depths (results/phase_i/i1/validation.json)"
 n3_n4,dory,n4_fp32_hooks,1;4,hook_vs_unhooked_max,0.0,==0,True,outputs/phase_n/n4/gate_dory.json
 n3_n4,dory,n4_fp32_hooks,1;4,zero_noise_max,0.0,==0,True,outputs/phase_n/n4/gate_dory.json
 n3_n4,dory,n4_fp32_hooks,1;4,future_state_max,0.0,==0,True,outputs/phase_n/n4/gate_dory.json

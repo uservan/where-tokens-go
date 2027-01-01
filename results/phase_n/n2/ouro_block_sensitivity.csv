@@ -1,0 +1,4 @@
+model,split,subset,contrast,measure,blind_ids_with_both_writers,block1_blind_ids,excluded_incomplete_crossing,n,estimate,lo,hi,p,n_by_dataset
+ouro,blind,primary_all_included,D_writer_minus_S_writer,p_correct@1024,162,65,30,132,0.25734,0.18417,0.33431,0.0001,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19
+ouro,blind,block1_only_selection_free,D_writer_minus_S_writer,p_correct@1024,162,65,30,65,0.18919,0.09935,0.28651,0.0003,arc:10;asdiv:9;logiqa1:7;logiqa2:7;mmlupro:9;obqa:6;sciq:8;svamp:9
+ouro,blind,block2_included_only,D_writer_minus_S_writer,p_correct@1024,162,65,30,67,0.34594,0.20239,0.50045,0.0001,arc:12;asdiv:10;logiqa1:2;logiqa2:6;mmlupro:3;obqa:11;sciq:13;svamp:10

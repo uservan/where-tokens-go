@@ -11,3 +11,5 @@ Appended by script/phase_n.sh (one line per invocation).
 - 2026-12-31 21:53:45 EST `bash script/phase_n.sh analyze` on compt312 (Slurm job 4505076)
 - 2027-01-01 02:30:06 EST `bash script/phase_n.sh analyze` on compt312 (Slurm job 4505076)
 - 2027-01-01 07:05:37 EST `bash script/phase_n.sh analyze` on compt312 (Slurm job 4505076)
+- 2027-01-01 11:40:28 EST `bash script/phase_n.sh analyze` on compt312 (Slurm job 4505076)
+- 2027-01-01 11:54:43 EST `bash script/phase_n.sh analyze` on compt369 (Slurm job 4484752)

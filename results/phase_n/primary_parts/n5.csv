@@ -1,4 +1,4 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
 N5-dory,dory,rollback32_minus_random32,fp_suffix_tokens@2048,767,17.01879,2.59819,31.16314,0.0181,available,dory_fp32_hf_packed
 N5-ouro,ouro,rollback32_minus_random32,fp_suffix_tokens@2048,400,12.37375,-17.06509,41.90344,0.41326,available,ouro_fp32_hf_packed_static
-N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not yet run),TML HF (not validated)
+N5-tml,tml,rollback32_minus_random32,fp_suffix_tokens@2048,0,,,,,unavailable (not run: no validated edit path; N1 fails HF bf16 and SGLang native hooks),TML HF (not validated)

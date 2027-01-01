@@ -1,8 +1,8 @@
-# Phase N status — 2027-01-01 07:06 EST
+# Phase N status — 2027-01-01 11:55 EST
 
 Plan: docs/phase-n-cross-model-evidence.md. Lane files: script/lanes_n.json, script/lanes_n1.json, script/lanes_n2.json, script/lanes_n3.json, script/lanes_n4.json, script/lanes_n5.json. Lanes (75): 74 completed, 1 held.
 
-**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **121.6 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 84.5 (N5 46.5; reserve 38.4). Details: [costs.csv](costs.csv).
+**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **155.3 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 84.5 (N5 46.5; reserve 38.4). Details: [costs.csv](costs.csv).
 
 Status meanings: completed = every task exited 0 ('[i] TAG all done'); running = live Slurm step; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times; held = not released; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -3048,12 +3048,12 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | 4488430 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
 | 4488676 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
 | 4491372 | wtg_i_h200x1 | TIMEOUT | aisciit04 | 1 | 23.796 | 23.796 | 285.553 |
-| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 18.113 | 18.113 | 217.361 |
+| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 22.931 | 22.931 | 275.175 |
 | 4493787 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 22.795 | 22.795 | 182.362 |
-| 4495595 | wtg_i_h200x4 | RUNNING | aisciit01 | 4 | 4.281 | 17.124 | 205.482 |
-| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 16.178 | 16.178 | 194.131 |
-| 4498484 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 3.396 | 3.396 | 40.754 |
-| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 26.774 | 0.0 | 107.097 |
+| 4495595 | wtg_i_h200x4 | RUNNING | aisciit01 | 4 | 9.099 | 36.395 | 436.74 |
+| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 20.995 | 20.995 | 251.945 |
+| 4498484 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 8.214 | 8.214 | 98.568 |
+| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 31.592 | 0.0 | 126.368 |
 
 ## Outstanding lanes and exact resume commands
 
@@ -3066,8 +3066,8 @@ Every runner skips keys already written. `bash script/phase_n.sh resume` checks 
 ```
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -3076,18 +3076,19 @@ Every runner skips keys already written. `bash script/phase_n.sh resume` checks 
 4509328 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
-4491374 wtg_i_h200x1 RUNNING 18:07:21 5:52:39 gres/gpu:1 aisciit04
-4495595 wtg_i_h200x4 RUNNING 4:17:24 19:42:36 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 3:24:19 20:35:41 gres/gpu:1 aisciit04
-4496750 wtg_i_h200x1 RUNNING 16:11:12 7:48:48 gres/gpu:1 aisciit05
+4510275 wtg_i_h200x8 PENDING 0:00 1-00:00:00 gres/gpu:8 
+4491374 wtg_i_h200x1 RUNNING 22:56:12 1:03:48 gres/gpu:1 aisciit04
+4495595 wtg_i_h200x4 RUNNING 9:06:15 14:53:45 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 8:13:10 15:46:50 gres/gpu:1 aisciit04
+4496750 wtg_i_h200x1 RUNNING 21:00:03 2:59:57 gres/gpu:1 aisciit05
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 1-06:57:21 5:02:39 N/A compt266
-4496363 wtgm_report RUNNING 1-05:16:12 6:43:48 N/A compt361
-4505076 wtgn_report RUNNING 1-02:47:00 9:13:00 N/A compt312
-4495576 wtgjkl_report RUNNING 1-02:05:57 9:54:03 N/A compt273
-4484752 cpu-workspace RUNNING 4-20:11:14 5-13:48:46 N/A compt369
+4495575 wtgi_disp RUNNING 1-11:46:12 13:48 N/A compt266
+4496363 wtgm_report RUNNING 1-10:05:03 1:54:57 N/A compt361
+4505076 wtgn_report RUNNING 1-07:35:51 4:24:09 N/A compt312
+4495576 wtgjkl_report RUNNING 1-06:54:48 5:05:12 N/A compt273
+4484752 cpu-workspace RUNNING 5-01:00:05 5-08:59:55 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
