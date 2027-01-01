@@ -20,10 +20,10 @@ q1,dory,1,dev,345,0,0.0,pass
 q1,dory,1,blind,2269,0,0.0,pass
 q1,dory,2,pilot,268,268,1.0,pass
 q1,dory,2,dev,345,345,1.0,pass
-q1,dory,2,blind,2269,1109,0.4888,pass
+q1,dory,2,blind,2269,1768,0.7792,pass
 q1,dory,4,pilot,268,268,1.0,pass
 q1,dory,4,dev,345,345,1.0,pass
-q1,dory,4,blind,2269,1078,0.4751,pass
+q1,dory,4,blind,2269,1732,0.7633,pass
 q2_state,dory,all gated,dev,79,0,0.0,pending
 q2_state,dory,all gated,blind,604,0,0.0,pending
 q1,ouro,1,pilot,268,268,1.0,pass
