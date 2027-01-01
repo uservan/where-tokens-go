@@ -29,7 +29,7 @@ from i_boot import Joint, add_bh, row  # noqa: E402
 OUT = "outputs/phase_p/p3"
 RES = "results/phase_p/p3"
 PRIMARY = "results/phase_p/primary_parts/pc.csv"
-RUNTIME = {"dory": "dory_hf_fp32_jkl_runner_kv", "ouro": "ouro_hf_fp32_jkl_runner_kv", "tml": "none"}
+RUNTIME = {"dory": "dory_hf_fp32_B1_p0backend", "ouro": "ouro_hf_fp32_B1_p0backend", "tml": "none"}
 FIELDS = ["test", "model", "contrast", "measure", "n", "estimate", "lo", "hi", "p", "status", "runtime"]
 
 

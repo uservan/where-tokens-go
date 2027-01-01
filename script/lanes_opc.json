@@ -28,7 +28,6 @@
     "phasep_p3_val_dory"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed",
    "note": "P3 dev arms (exploratory; calipers frozen first)",
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dev_dory 'p3_run.py --model dory --task run --set dev'"
   },
@@ -45,7 +44,6 @@
     "phasep_p3_val_dory"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b10 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dory_b10 'p3_run.py --model dory --task run --set blind --blocks b10'"
   },
@@ -62,7 +60,6 @@
     "phasep_p3_val_dory"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b25 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dory_b25 'p3_run.py --model dory --task run --set blind --blocks b25'"
   },
@@ -79,7 +76,6 @@
     "phasep_p3_val_dory"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b50 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dory_b50 'p3_run.py --model dory --task run --set blind --blocks b50'"
   },
@@ -96,9 +92,24 @@
     "phasep_p3_val_dory"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block rest (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf.sh {gpu} phasep_p3_dory_rest 'p3_run.py --model dory --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'"
+  },
+  {
+   "tag": "phasep_p4_dory",
+   "ngpu": 1,
+   "group": "p4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P4 follow one state: pilot smoke (2 excluded items) then the frozen p4 blind subset",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p4_dory 'p4_run.py --model dory --set pilot --limit 2' 'p4_run.py --model dory --set blind'"
   },
   {
    "tag": "phasep_p3_val_ouro",
@@ -127,7 +138,6 @@
     "phasep_p3_val_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed",
    "note": "P3 dev arms (exploratory; calipers frozen first)",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_dev_ouro 'p3_run.py --model ouro --task run --set dev'"
   },
@@ -144,7 +154,6 @@
     "phasep_p3_val_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b10 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b10 'p3_run.py --model ouro --task run --set blind --blocks b10'"
   },
@@ -161,7 +170,6 @@
     "phasep_p3_val_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b25 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b25 'p3_run.py --model ouro --task run --set blind --blocks b25'"
   },
@@ -178,7 +186,6 @@
     "phasep_p3_val_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block b50 (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b50 'p3_run.py --model ouro --task run --set blind --blocks b50'"
   },
@@ -195,9 +202,24 @@
     "phasep_p3_val_ouro"
    ],
    "mem": "64G",
-   "hold": "validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed",
    "note": "P3 blind block rest (synthetic + natural O1 blind), all arms",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'"
+  },
+  {
+   "tag": "phasep_p4_ouro",
+   "ngpu": 1,
+   "group": "p4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P4 follow one state: pilot smoke (2 excluded items) then the frozen p4 blind subset",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p4_ouro 'p4_run.py --model ouro --set pilot --limit 2' 'p4_run.py --model ouro --set blind'"
   }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "cfg": "phase-p3-v1",
+ "model": "dory",
+ "rule": "per span type and covariate: dev q90 of |diff| to the nearest same-type candidate (ntok: integer tokens, rec: |log((rec_c+1)/(rec_t+1))|, sal: |log(sal_c/sal_t)|)",
+ "q": 0.9,
+ "n_dev_units": 334,
+ "calipers": {
+  "operator": {
+   "ntok": 0.0,
+   "rec": 0.1405,
+   "sal": 0.0834,
+   "n_dev_components": 304
+  },
+  "state": {
+   "ntok": 5.0,
+   "rec": 2.5903,
+   "sal": 0.5484,
+   "n_dev_components": 302
+  },
+  "number": {
+   "ntok": 1.0,
+   "rec": 0.624,
+   "sal": 0.7165,
+   "n_dev_components": 52
+  }
+ },
+ "dev_sets_distribution": {
+  "0": 155,
+  "1": 99,
+  "2": 51,
+  "3": 21,
+  "4": 5,
+  "5": 3
+ },
+ "n_ctrl": 5,
+ "created": "2027-01-01T13:24:50"
+}

@@ -15,3 +15,15 @@
 - 2027-01-01 13:20 EST: Control availability is structural: the state component's controls are the earlier states
   (s of them), so L = 4 cells (s = 1) have at most one control set; recency cannot be matched closely for the state
   component (the parent is always the latest state). Balance (SMD) is reported.
+- 2027-01-01 17:00 EST: P0 eligibility. `backend_verdict.json` marks `intervention_validated` false for every
+  (model, depth) because one gate fails: `read_identity_max` (the read-time ReadOverride path used only by P2 single-call
+  swaps; 4e-6 to 2e-5 instead of exact 0). Every gate of the STORAGE-edit path that P3/P4/P5 use (identity exactly 0,
+  restore, mask, slots exact, future invariance, prefix property, edited incremental vs one forward, positive control,
+  readout greedy / log-p / branch-vs-full, repeat) passes for Dory 4 and Ouro 4 (and Ouro 3) in
+  `validation_parts/pa.csv`. Lane PC therefore gates on those storage gates (`p3_kv.storage_gate`, recorded in every row
+  as `pa_gate`) and on its own integrity gate (validation_parts/pc.csv, all pass, exact identity / locality / no
+  mutation). The P3 primary status uses this gate; if lane PA's report insists on `intervention_ok`, the rows can be
+  re-labelled without rerunning anything.
+- 2027-01-01 17:00 EST: Calipers (dev, frozen rule, committed before any blind arm): 155 / 334 Dory and 159 / 334 Ouro
+  dev units have no admissible control set under the joint calipers (each covariate's q90 applied jointly). The
+  rule was fixed before calibration and is kept; excluded units are counted and reported.

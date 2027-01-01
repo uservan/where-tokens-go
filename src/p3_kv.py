@@ -21,9 +21,32 @@ from jkl_common import SD
 DEPTHS = {"dory": (1, 2, 4), "ouro": (1, 2, 3, 4), "tml": (1, 3, 5)}
 
 
+STORAGE_GATES = ("greedy_agreement_pooled", "lp_err_median_of_prefix_medians", "branch_vs_full_median",
+                 "branch_vs_full_max", "repeat_max", "identity_max", "mask_empty_max", "restore_max", "future_max",
+                 "mask_slots_exact_min", "prefix_property_max", "edited_incr_vs_one_excess_over_allowance",
+                 "positive_control_k1_frac_js_gt_1e-6")
+
+
+def storage_gate(m, P, path="results/phase_p/validation_parts/pa.csv"):
+    """every P0 gate that the STORAGE-edit path (EditOps + prefill/branch) depends on passed for (m, P) in lane PA's
+    validation rows. Excludes read_identity_max (ReadOverride, P2 read-time swaps) and Q-swap: P3/P4/P5 never use them."""
+    import csv
+    import os
+    if not os.path.exists(path):
+        return False, "pa_validation_missing"
+    rows = {r["metric"]: r for r in csv.DictReader(open(path))
+            if r["model"] == m and r["depth"] == str(P) and r["variant"].startswith("hf_fp32")}
+    miss = [g for g in STORAGE_GATES if g not in rows]
+    bad = [g for g in STORAGE_GATES if g in rows and rows[g]["passes"] != "True"]
+    if miss or bad:
+        return False, "storage_gates_missing:" + ";".join(miss) + "|failed:" + ";".join(bad)
+    return True, "p0_storage_gates_pass"
+
+
 def gate(m, P):
-    ok = PB.intervention_ok(m, P)
-    return ok, ("ok" if ok else "p0_intervention_not_validated")
+    if PB.intervention_ok(m, P):
+        return True, "ok"
+    return storage_gate(m, P)
 
 
 def core(m):

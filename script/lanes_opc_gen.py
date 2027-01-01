@@ -36,6 +36,11 @@ def lanes():
                           mem="64G", hold=GATE + "; calipers + P3 FROZEN.md committed",
                           note=f"P3 blind block {b} (synthetic + natural O1 blind), all arms",
                           cmd=HF[m] % (t, q(f"p3_run.py --model {m} --task run --set blind --blocks {blk}"))))
+        t = f"phasep_p4_{m}"
+        L.append(dict(tag=t, ngpu=1, group="p4", types=["h200", "h100"], prio=3, after=[f"phasep_p3_val_{m}"], mem="96G",
+                      note="P4 follow one state: pilot smoke (2 excluded items) then the frozen p4 blind subset",
+                      cmd=HF[m] % (t, q(f"p4_run.py --model {m} --set pilot --limit 2",
+                                        f"p4_run.py --model {m} --set blind"))))
     return L
 
 

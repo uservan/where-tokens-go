@@ -39,19 +39,11 @@ class Boot:
 
 
 def avg_rank(x):
-    """average ranks (ties share the mean rank)."""
+    """average ranks (ties share the mean rank), vectorized."""
     x = np.asarray(x, float)
-    o = np.argsort(x, kind="mergesort")
-    r = np.empty(len(x))
-    xs = x[o]
-    i = 0
-    while i < len(x):
-        j = i
-        while j + 1 < len(x) and xs[j + 1] == xs[i]:
-            j += 1
-        r[o[i:j + 1]] = (i + j) / 2 + 1
-        i = j + 1
-    return r
+    _, inv, cnt = np.unique(x, return_inverse=True, return_counts=True)
+    cum = np.cumsum(cnt)
+    return (cum - (cnt - 1) / 2.0)[inv]
 
 
 def spearman(x, y):
