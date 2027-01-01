@@ -10,6 +10,37 @@
 - 2027-01-01 16:55 EST: P0 outcome (all seven lanes complete, 100/100 prefixes each, 0 failures). There are two deviations from the frozen gates, both recorded openly:
   1. **Read-override identity failed its frozen "== 0" gate at every Dory/Ouro depth (max 4e-6 to 2e-5).** The frozen test compared a ONE-token read-override branch with the first token of an EIGHT-token native branch. That is a kernel-shape mismatch, the same fp32 noise as the future-invariance check (which passed at <= 1e-4). It is not evidence of a read-path bug: the CPU fixture shows exact equality at the same length. Post-outcome restructuring: `intervention_validated` now covers the STORAGE edit path and the Q swap (every gate passed). The read-time override gets its own flag, `read_override_validated`, set only after a re-test against a same-length native branch (== 0), plus one-token read vs storage k = 1 (<= 1e-5), on the same 100 prefixes (lanes phasep_p0_readfix_dory / _ouro). The original failing rows stay in validation_parts/pa.csv. P1, P3 and the P2 storage arms use only the storage path. P2 single-call read swaps must wait for `read_override_ok(m, P)`.
   2. **TML native SGLang readout passes the reference gate but fails the frozen strict gates.** Greedy agreement is .9955 / .9977 and the median |lp error| is 3e-5 / 1e-5. The strict gates fail: exact repeat (server nondeterminism; nonzero on 42% / 30% of prefixes, p90 .008, max .035 / .037 nats) and branch-vs-full max (.67 / .31; median .0007 / .0002). `readout_validated` stays False. A separate report-only flag, `readout_reference_gate`, is True. Any TML readout must therefore carry this scoring noise (it is a serving engine without bit-exact repeats). TML primaries are unavailable regardless, because there is no intervention path.
+- 2027-01-01 17:00 EST: read-override re-test complete. On 100 prefixes at each of Dory 1/4 and Ouro 1/3/4: identity vs a same-length native branch = 0.0, and one-token read k=1 vs storage k=1 = 0.0. `read_override_validated` = True.
+- 2027-01-01 17:05 EST: the Phase P reporter job 4510550 (started 12:54 with the pre-fix script) left stalled autostash rebases at 12:54 and 16:59. Both times another lane's uncommitted edits sat in the autostash until lane PA restored them from the stash (checked file by file: restored only where the working tree still equalled the stash base). A third stall at 16:52:45 came from a process outside lane PA and was restored the same way. 4510550 was cancelled (lane PA's own job). Its afterany successor runs the fixed script, which aborts a failed rebase and so restores the autostash immediately.
+
+<!-- deviations_parts/pb.md -->
+# Lane PB deviations (P1, P2; timestamped)
+
+- 2027-01-01 17:05 EST: P1/P2 outcomes use lane PA's p0_backend path. Lane PB's own engine (src/p1_engine.py) was
+  built first, against tiny fixtures, while P0 was pending. It now serves as the independent cross-check in the gate
+  and as the P2 attention recorder. It is never a second source of outcomes.
+- 2027-01-01 17:05 EST: Query convention follows CONTRACT.md: the query is the last cue/probe token, and the cue
+  (except its last token) is part of the edited history. The plan's "actual next-token JS" is recorded on a separate
+  text prefix (ctx, without the cue/probe) under the same edits, because with the cue in the history the query
+  predicts the candidate rather than real text.
+- 2027-01-01 17:05 EST: N3 candidates carry the common delimiter "." (Phase N3 scored bare values), per the plan's
+  "common delimiter". The no-delimiter margin is reported as a sensitivity.
+- 2027-01-01 17:05 EST: Previous-pass-only is defined as the lag-1 map (pass p <- p-1 for every p >= 2), not as "only
+  the last pass".
+- 2027-01-01 17:05 EST: P2 on N3 uses only the counterfactual mid-step cut of each world, to keep 34 arms affordable.
+  P1 on N3 uses every pre-mention cut.
+- 2027-01-01 17:05 EST: Alternate-world donors (P2) need the two worlds' histories to have identical token and prompt
+  lengths. Units that fail this have alt_ok = False and no alt arms. The swap covers core layers only, at every pass
+  including pass 1.
+- 2027-01-01 17:05 EST: An extra secondary P2 arm, QK1 (query and history keys from pass 1 at one call), was added
+  beyond the plan's list.
+- 2027-01-01 17:05 EST: P2 attention mass and output norm come from a pass-through wrapper around transformers' sdpa
+  function. It is bitwise pass-through (gate) and matches eager attention weights on fixtures within 1e-4.
+- 2027-01-01 17:05 EST: TML P1/P2 are unavailable because no TML intervention path passed N1/P0. The TML convolution
+  controls were therefore not run.
+- 2027-01-01 17:05 EST: Earlier (about 16:50), PA's read-override identity check failed (2e-5 Dory / 4e-6 Ouro), which
+  kept intervention_validated False. Lane PB does not use read overrides. Lane PB still waited for PA's verdict, which
+  passed at 16:53 for dory 1/4 and ouro 1/3/4.
 
 <!-- deviations_parts/pc.md -->
 # Phase P lane PC deviations (timestamped)

@@ -1,4 +1,4 @@
-# Phase P report — 2027-01-01 16:57 EST
+# Phase P report — 2027-01-01 17:04 EST
 
 Plan: docs/phase-p-kv-information-flow.md. Assembled by src/p_report.py from results/phase_p/*_parts (lanes PA, PB, PC). Status / telemetry: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv). Earlier-phase inventory: [inventory.md](inventory.md). Backend: [p0/BACKEND_API.md](p0/BACKEND_API.md).
 
@@ -37,7 +37,7 @@ P0 validated one trusted intervention path: HF fp32 per-pass K/V STORAGE edits f
 
 Numbers: validation_parts/pa.csv. Flags: p0/backend_verdict.json.
 
-**Read-time override (single-call read swaps, P2).** This path is pending a same-length re-test: the frozen test had a shape mismatch, see deviations_parts/pa.md. Use `read_override_ok`.
+**Read-time override (single-call read swaps, P2).** This path is validated after a re-test at 17:00. The frozen test had a shape mismatch (see deviations_parts/pa.md). On the same 100 prefixes per (model, depth), the override identity against a same-length native branch is exactly 0, and the one-token read override with k = 1 equals the storage edit exactly (0.0). Use `read_override_ok`.
 
 **TML.** It has no intervention path, so it is readout only. Native SGLang passes the reference gate (greedy .9955 / .9977, median lp error 3e-5 / 1e-5) but fails the frozen exact-repeat and branch-max gates because of server nondeterminism (max .035 nats repeat). `readout_validated` is False and `readout_reference_gate` is True.
 
@@ -45,21 +45,20 @@ Numbers: validation_parts/pa.csv. Flags: p0/backend_verdict.json.
 
 | model | depth | readout | intervention (storage, B = 1) | read override |
 |---|---|---|---|---|
-| dory | 1 | validated | validated | pending re-test |
-| dory | 4 | validated | validated | pending re-test |
-| ouro | 1 | validated | validated | pending re-test |
-| ouro | 3 | validated | validated | pending re-test |
-| ouro | 4 | validated | validated | pending re-test |
+| dory | 1 | validated | validated | validated |
+| dory | 4 | validated | validated | validated |
+| ouro | 1 | validated | validated | validated |
+| ouro | 3 | validated | validated | validated |
+| ouro | 4 | validated | validated | validated |
 | tml | 1 | reference gate only | none (unavailable) | none |
 | tml | 5 | reference gate only | none (unavailable) | none |
 
 ## Validation
 
-171 rows in [validation.csv](validation.csv); failing rows:
+180 rows in [validation.csv](validation.csv); failing rows:
 
 - dory hf_fp32 d1 read_identity_max = 1.0609626770019531e-05 (threshold <= 0.0; validation_parts/pa.csv)
 - dory hf_fp32 d4 read_identity_max = 2.002716064453125e-05 (threshold <= 0.0; validation_parts/pa.csv)
-- dory hf_fp32 d4 readfix_n_prefixes = 73 (threshold >= 100; validation_parts/pa.csv)
 - ouro hf_fp32 d1 read_identity_max = 5.0067901611328125e-06 (threshold <= 0.0; validation_parts/pa.csv)
 - ouro hf_fp32 d3 read_identity_max = 5.662441253662109e-06 (threshold <= 0.0; validation_parts/pa.csv)
 - ouro hf_fp32 d4 read_identity_max = 3.933906555175781e-06 (threshold <= 0.0; validation_parts/pa.csv)
