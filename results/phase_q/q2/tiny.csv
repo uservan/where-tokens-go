@@ -3,7 +3,7 @@ dory,synthetic,dev,2->4,low_js,share_g_pos,58,0.65451,0.53628,0.76869,0.0001,boo
 dory,synthetic,dev,2->4,low_js,mean_g,58,0.21572,-0.03596,0.4738,0.10059,bool_12:5;bool_16:5;bool_8:3;modaff_12:8;modaff_16:10;modaff_8:5;pointer_12:3;pointer_16:4;pointer_8:4;swap_12:4;swap_16:5;swap_8:2
 dory,natural,dev,2->4,low_js,share_g_pos,14,0.5,0.23077,0.77778,0.0008,asdiv:14
 dory,natural,dev,2->4,low_js,mean_g,14,-0.14967,-0.48386,0.17613,0.35896,asdiv:14
-dory,synthetic,blind,2->4,low_js,share_g_pos,48,0.69167,0.54924,0.81277,0.0001,bool_12:4;bool_16:4;bool_8:2;modaff_12:5;modaff_16:8;modaff_8:5;pointer_12:2;pointer_16:2;pointer_8:2;swap_12:8;swap_16:4;swap_8:2
-dory,synthetic,blind,2->4,low_js,mean_g,48,0.25476,-0.05117,0.50917,0.07799,bool_12:4;bool_16:4;bool_8:2;modaff_12:5;modaff_16:8;modaff_8:5;pointer_12:2;pointer_16:2;pointer_8:2;swap_12:8;swap_16:4;swap_8:2
-dory,natural,blind,2->4,low_js,share_g_pos,8,0.85714,0.66667,1.0,0.0001,asdiv:7;svamp:1
-dory,natural,blind,2->4,low_js,mean_g,8,0.38826,0.23031,0.52833,0.0001,asdiv:7;svamp:1
+dory,synthetic,blind,2->4,low_js,share_g_pos,87,0.60024,0.50753,0.72934,0.0001,bool_12:7;bool_16:7;bool_8:5;modaff_12:9;modaff_16:14;modaff_8:9;pointer_12:3;pointer_16:4;pointer_4:1;pointer_8:2;swap_12:10;swap_16:10;swap_8:6
+dory,synthetic,blind,2->4,low_js,mean_g,87,0.22661,-0.02473,0.48365,0.07849,bool_12:7;bool_16:7;bool_8:5;modaff_12:9;modaff_16:14;modaff_8:9;pointer_12:3;pointer_16:4;pointer_4:1;pointer_8:2;swap_12:10;swap_16:10;swap_8:6
+dory,natural,blind,2->4,low_js,share_g_pos,14,0.84615,0.5,0.96154,0.0001,asdiv:13;svamp:1
+dory,natural,blind,2->4,low_js,mean_g,14,0.54406,0.16415,0.9752,0.0143,asdiv:13;svamp:1

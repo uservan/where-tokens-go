@@ -1,7 +1,7 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime,p_for_holm,p_holm
-Q3-H-tml,tml,final native interval,mean H,,,,,,unavailable,,1.0,1.0
-Q3-R-tml,tml,final native interval,mean R,,,,,,unavailable,,1.0,1.0
-Q3-H-dory,dory,final native interval,mean H,,,,,,unavailable,,1.0,1.0
-Q3-R-dory,dory,final native interval,mean R,,,,,,unavailable,,1.0,1.0
-Q3-H-ouro,ouro,final native interval,mean H,,,,,,unavailable,,1.0,1.0
-Q3-R-ouro,ouro,final native interval,mean R,,,,,,unavailable,,1.0,1.0
+Q3-H-tml,tml,4->5,mean H,0,,,,,unavailable,none_validated,1.0,1.0
+Q3-R-tml,tml,4->5,mean R,0,,,,,unavailable,none_validated,1.0,1.0
+Q3-H-dory,dory,2->4,mean H,0,,,,,unavailable,dory_hf_fp32_B1,1.0,1.0
+Q3-R-dory,dory,2->4,mean R,0,,,,,unavailable,dory_hf_fp32_B1,1.0,1.0
+Q3-H-ouro,ouro,3->4,mean H,0,,,,,unavailable,ouro_hf_official_fp32_B1,1.0,1.0
+Q3-R-ouro,ouro,3->4,mean R,0,,,,,unavailable,ouro_hf_official_fp32_B1,1.0,1.0

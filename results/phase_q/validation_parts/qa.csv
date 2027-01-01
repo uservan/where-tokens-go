@@ -84,8 +84,8 @@ dory,dory_vllm_bf16_native,2,q1_greedy_top1_agreement_margin_ge_0p1,0.998706,0.9
 dory,dory_vllm_bf16_native,2,q1_greedy_share_margin_ge_0p1,0.96625,,,outputs/phase_q/q1/val_dory_d2 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,2,q1_gate_all,,,True,src/q1_run.py --task gate
 dory,dory_vllm_bf16_native,2,q1_vs_o2_pre_margin_absdiff_median,0.0,0.02,True,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
-dory,dory_vllm_bf16_native,2,q1_query_top256_tail_median,3.6e-05,,,src/q1_run.py (top-256 next-token list)
-dory,dory_vllm_bf16_native,2,q1_query_top256_tail_p95,0.001044,,,src/q1_run.py
+dory,dory_vllm_bf16_native,2,q1_query_top256_tail_median,3.5e-05,,,src/q1_run.py (top-256 next-token list)
+dory,dory_vllm_bf16_native,2,q1_query_top256_tail_p95,0.001046,,,src/q1_run.py
 dory,dory_vllm_bf16_native,2,q1_shared_candidate_prefix_lp_maxdiff_p95,0.0,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
 dory,dory_vllm_bf16_native,2,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 dory,dory_vllm_bf16_native,4,q1_sites,100.0,,,outputs/phase_q/q1/val_dory_d4 (private); src/q1_run.py --task val
@@ -102,7 +102,7 @@ dory,dory_vllm_bf16_native,4,q1_greedy_share_margin_ge_0p1,0.97,,,outputs/phase_
 dory,dory_vllm_bf16_native,4,q1_gate_all,,,True,src/q1_run.py --task gate
 dory,dory_vllm_bf16_native,4,q1_vs_o2_pre_margin_absdiff_median,0.0,0.02,True,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
 dory,dory_vllm_bf16_native,4,q1_query_top256_tail_median,3.4e-05,,,src/q1_run.py (top-256 next-token list)
-dory,dory_vllm_bf16_native,4,q1_query_top256_tail_p95,0.001282,,,src/q1_run.py
+dory,dory_vllm_bf16_native,4,q1_query_top256_tail_p95,0.001286,,,src/q1_run.py
 dory,dory_vllm_bf16_native,4,q1_shared_candidate_prefix_lp_maxdiff_p95,0.0,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
 dory,dory_vllm_bf16_native,4,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 ouro,ouro_hf_fp32_official_uncached,1,q1_sites,100.0,,,outputs/phase_q/q1/val_ouro_d1 (private); src/q1_run.py --task val
