@@ -63,18 +63,18 @@ for m, (S, D) in SD.items():
         per = f"--per {N}" if N else ""
         wtb = {P: f"od_o4w_{m}{P}_{st}" for P in (S, D)}
         for P in (S, D):
-            add(wtb[P], "o4", 2, [f"od_o4c_{m}{S}_pd", f"od_o4c_{m}{D}_pd"], m, P, [o4(m, P, "w", f"--which blind {per}")], st,
+            add(wtb[P], "o4", 1, [f"od_o4c_{m}{S}_pd", f"od_o4c_{m}{D}_pd"], m, P, [o4(m, P, "w", f"--which blind {per}")], st,
                 f"O4 {m} p{P}: blind writers, ranks < {N or 'all'} per stratum")
         cts = []
         for P in (S, D):
             tag = f"od_o4c_{m}{P}_{st}"
             cts.append(tag)
-            add(tag, "o4", 2, list(wtb.values()) + prev_c, m, P,
+            add(tag, "o4", 1, list(wtb.values()) + prev_c, m, P,
                 [o4(m, P, "c", f"--which blind {per} --cuts 128"),
                  o4(m, P, "c", f"--which blind {per} --cuts 128,256,512 --arms correct,neutral,sham")], st,
                 f"O4 {m} reader p{P}: blind block ranks < {N or 'all'}: cut 128 correct/neutral; sub20 cuts 256/512 + sham")
         for P in (S, D):
-            add(f"od_o5_{m}{P}_{st}", "o5", 3, list(wtb.values()), m, P,
+            add(f"od_o5_{m}{P}_{st}", "o5", 2, list(wtb.values()), m, P,
                 [o5(m, P, f"--set nat --which blind {per}"), o5(m, P, f"--set syn --which blind {per}"),
                  o5(m, P, f"--set trace --which blind {per}")], st,
                 f"O5 {m} reader p{P}: blind sub25 ranks < {N or 'all'}: canonical nat / syn, natural-trace edits")
