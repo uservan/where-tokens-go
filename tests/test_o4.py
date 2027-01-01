@@ -219,6 +219,62 @@ def test_native_formats():
         assert end[0] not in note, m
 
 
+def test_stats_end_to_end():
+    """Full o4_stats.main on a fake ledger / fake generations: primary sign, subsets, closure carry, outputs."""
+    import random
+    import o4_stats as T
+
+    class Tok:
+        def decode(self, ids, skip_special_tokens=False):
+            return " ".join(map(str, ids))
+    rng = random.Random(0)
+    with tempfile.TemporaryDirectory() as td:
+        Q = [dict(item(i, ds=("svamp", "asdiv", "bbh_ld")[i % 3], dom="logic" if i % 3 == 2 else "arithmetic",
+                       sub20=i % 5 == 0), kind="svamp", split="blind", stratum=None) for i in range(60)]
+        for q in Q:
+            q["stratum"] = q["dataset"]
+        paths = {}
+        T.items = lambda which: [dict(q) for q in Q] if which == "blind" else []
+        T.writer_path = lambda m, P, which: paths.setdefault(("w", m, P, which), f"{td}/w_{m}_{P}_{which}.jsonl")
+        T.cont_path = lambda m, R, which: paths.setdefault(("c", m, R, which), f"{td}/c_{m}_{R}_{which}.jsonl")
+        T.tokenizer = lambda m: Tok()
+        T.RES, T.PRIMARY_PARTS, T.VERDICT = f"{td}/res", f"{td}/primary_d.csv", f"{td}/o4.md"
+        T.MODELS = ("dory",)
+        S, D = C.SD["dory"]
+        boxed = lambda v: "x</think>\\boxed{%s}" % v
+        for P in (S, D):
+            with open(T.writer_path("dory", P, "blind"), "w") as fh:
+                for i, q in enumerate(Q):
+                    nr = 60 if (P == D and i == 1) else 1500          # one D writer closes before the cut
+                    fh.write(json.dumps(dict(key=f"w{P}{i}", qid=q["qid"], seed=C.WRITER_SEED, kind="svamp", gold="7",
+                                             n_options=None, out=boxed(7), finish="stop", ids=list(range(nr + 20)),
+                                             n_header=0, n_reason=nr, n_gen=nr + 20, prompt_ids=[1])) + "\n")
+            with open(T.cont_path("dory", P, "blind"), "w") as fh:
+                for i, q in enumerate(Q):
+                    for w in (S, D):
+                        if w == D and i == 1:
+                            continue
+                        for cut, arm in C.plan(q, (128, 256, 512), ("correct", "neutral", "sham")):
+                            for s in C.SUFFIX_SEEDS:
+                                # D writer succeeds always; S writer succeeds with the correct note only
+                                ok = w == D or arm == "correct" or rng.random() < .1
+                                fh.write(json.dumps(dict(qid=q["qid"], writer=w, reader=P, cut=cut, arm=arm, seed=s, kind="svamp",
+                                                         gold="7", n_options=None, out=boxed(7 if ok else 9), finish="stop",
+                                                         n_header=0, n_body=cut, n_gen=300, n_note=12 if arm != "sham" else 0)) + "\n")
+        T.main()
+        import csv
+        pr = list(csv.DictReader(open(T.PRIMARY_PARTS)))
+        assert pr[0]["test"] == "O4-dory" and pr[0]["n"] == "60", pr
+        assert .7 < float(pr[0]["estimate"]) <= 1.0 and float(pr[0]["p"]) < .01
+        rows = list(csv.DictReader(open(f"{td}/res/contrasts.csv")))
+        get = lambda **kw: [r for r in rows if all(r[k] == str(v) for k, v in kw.items())]
+        bl = get(split="blind", cut=128, design="all", subset="both_live", budget=1024, note_charged=False,
+                 contrast="delta_Gneutral_minus_Gcorrect")
+        assert bl and bl[0]["n"] == "59"
+        assert get(split="blind", cut=256, design="sub20", subset="all", budget=1024, note_charged=False, contrast="G_sham")[0]["n"] == "12"
+        assert os.path.exists(f"{td}/o4.md") and pr[0]["status"] == "interim"
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

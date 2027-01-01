@@ -31,6 +31,7 @@ from o4_common import (BUDGETS, DEPTHS, MAIN_CUT, PRIMARY_BUDGET, RES, RUNTIME, 
                        p_cell, p_writer, success, writer_gap, writer_path)
 
 PRIMARY_PARTS = "results/phase_o/primary_parts/d.csv"
+VERDICT = "results/phase_o/verdict_parts/o4.md"
 MODELS = ("tml", "dory", "ouro")
 
 
@@ -178,7 +179,7 @@ def main():
         lanes = []
         if os.path.exists("script/lanes_od.json"):
             lanes = [t for t in json.load(open("script/lanes_od.json"))["lanes"] if t["group"] == "o4" and m in t["tag"]]
-        running = not lanes or not all(lane_done(t["tag"]) for t in lanes if "hold" not in t)
+        running = not lanes or not all(lane_done(t["tag"]) for t in lanes)   # held lanes = incomplete
         for which in ("blind", "dev"):
             try:
                 Q, W, C = load(m, which)
@@ -408,8 +409,8 @@ def write_verdict(t_run, primary, contrasts, coverage, verdict):
                 "negative (gap widens)" if p["p"] < .05 else "no reliable change")
             L.append(f"- O4-{p['model']}: {sig}; raw p={p['p']} ({p['status']}; Holm over the six O3/O4 primaries is applied by "
                      "lane A's report).")
-    os.makedirs("results/phase_o/verdict_parts", exist_ok=True)
-    with open("results/phase_o/verdict_parts/o4.md", "w") as fh:
+    os.makedirs(os.path.dirname(VERDICT), exist_ok=True)
+    with open(VERDICT, "w") as fh:
         fh.write("\n".join(L) + "\n")
 
 

@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+O4-tml,tml,G(neutral)-G(correct),"p_success@1024 D-writer minus S-writer, readers equal",0,,,,,unavailable (no complete blind items),tml_sglang_bf16_native
+O4-dory,dory,G(neutral)-G(correct),"p_success@1024 D-writer minus S-writer, readers equal",0,,,,,unavailable (no complete blind items),dory_vllm_bf16_native
+O4-ouro,ouro,G(neutral)-G(correct),"p_success@1024 D-writer minus S-writer, readers equal",0,,,,,unavailable (no complete blind items),ouro_hf_bf16_static_cache

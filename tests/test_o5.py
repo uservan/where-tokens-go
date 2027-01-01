@@ -115,6 +115,51 @@ def test_jobs_seeds_resume():
             G.out_path = C_out
 
 
+def test_stats_end_to_end():
+    import csv
+    import o5_stats as T
+    rows = []
+    for i in range(30):
+        rows.append(dict(NAT, id=f"o1-svamp-{i}", dataset=("svamp", "asdiv")[i % 2], stratum=("svamp", "asdiv")[i % 2], group=f"g{i}", rank=i))
+        rows.append(dict(SYN, id=f"o1s-modaff-8-{i}", group=f"p{i}", rank=i))
+    with tempfile.TemporaryDirectory() as td:
+        p = f"{td}/o1_ledger.jsonl"
+        with open(p, "w") as fh:
+            for r in rows:
+                fh.write(json.dumps(r) + "\n")
+        real_load = L.load
+        L.load = lambda paths=None: real_load([p])
+        T.out_path = lambda m, R, s, w: f"{td}/{m}_{R}_{s}_{w}.jsonl"
+        T.RES, T.VERDICT, T.MODELS = f"{td}/res", f"{td}/o5.md", ("dory",)
+        try:
+            enc = lambda t: [ord(c) for c in t]
+            for R in C.SD["dory"]:
+                for set_ in ("nat", "syn"):
+                    _, jobs = G.build_jobs("dory", R, set_, "blind", 0, enc, lambda t: [1], [])
+                    with open(T.out_path("dory", R, set_, "blind"), "w") as fh:
+                        for j in jobs:
+                            q = j["q"]
+                            if set_ == "syn":
+                                ans = "D" if j["arm"] == "swap" else ("B" if j["arm"] != "deleted" else "A")
+                            else:
+                                ans = "5" if j["arm"] in ("intact", "superseded") else "4"
+                            out = ("so 7 then" if j["arm"] == "intact" else "") + "</think>\\boxed{%s}" % ans
+                            fh.write(json.dumps(G.rec("dory", R, "blind", j, "stop", out, [0] * 50, -1, 0)) + "\n")
+            T.main()
+            res = list(csv.DictReader(open(f"{td}/res/contrasts.csv")))
+            get = lambda **kw: [r for r in res if all(r[k] == str(v) for k, v in kw.items())]
+            r = get(model="dory", split="blind", set="nat", budget=1024, contrast="deleted_minus_intact_readers")[0]
+            assert float(r["estimate"]) == -1.0 and r["n"] == "30"
+            r = get(model="dory", split="blind", set="nat", budget=1024, contrast="deleted_minus_superseded_readers")[0]
+            assert float(r["estimate"]) == -1.0
+            r = get(model="dory", split="blind", set="syn", budget=1024, contrast="swap_follow_r4")[0]
+            assert float(r["estimate"]) == 1.0
+            r = get(model="dory", split="blind", set="nat", budget=1024, contrast="regen_r1_intact")[0]
+            assert float(r["estimate"]) == 1.0
+        finally:
+            L.load = real_load
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

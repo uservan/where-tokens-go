@@ -27,6 +27,7 @@ from o4_stats import DomJoint, anchor_in  # noqa: E402
 MODELS = ("tml", "dory", "ouro")
 ARMS = {"nat": NAT_ARMS, "syn": SYN_ARMS, "trace": TRACE_ARMS}
 SMALL = 10
+VERDICT = "results/phase_o/verdict_parts/o5.md"
 
 
 def graded(m, r):
@@ -226,8 +227,8 @@ def verdict(t_run, res, cov):
                          f"(BH q={q}); {'necessity supported' if q is not None and q < .05 and r[0]['estimate'] < 0 else 'no reliable necessity effect'} (secondary).")
     if not any_:
         L.append("- O5: untested so far (no blind continuations).")
-    os.makedirs("results/phase_o/verdict_parts", exist_ok=True)
-    with open("results/phase_o/verdict_parts/o5.md", "w") as fh:
+    os.makedirs(os.path.dirname(VERDICT), exist_ok=True)
+    with open(VERDICT, "w") as fh:
         fh.write("\n".join(L) + "\n")
 
 
