@@ -211,8 +211,52 @@ def main():
         w.writerows(prim_rows)
     fig(allrows)
     validation()
+    verdict(allrows, prim_rows)
     print(json.dumps(prim_rows, indent=1))
     return 0
+
+
+def verdict(rows, prim):
+    """results/phase_p/verdict_parts/p1.md (sections ### P1 and ### Verdicts), regenerated from the tables."""
+    def fmt(r):
+        return f"{r['estimate']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}], p={r['p']:.4f}, q={r.get('q_bh', float('nan')):.4f}, n={r['n']}"
+    L = ["### P1", "",
+         "Current computation vs historical KV (lane PB). Estimate = mean over bases of [margin(native D) - margin(arm)],",
+         "margin = log p(correct) - log p(foil) at the pre-mention query (nats); positive = the arm's history loses margin.",
+         "Mixed states (current passes reading shallower history) may be out of distribution; the residual is not",
+         "'pure current-token compute'. Path: lane PA p0_backend, HF fp32, B = 1. TML unavailable (no validated path).", "",
+         "| test | status | n | estimate [95% CI] | p |", "|---|---|---|---|---|"]
+    for r in prim:
+        est = "" if r["estimate"] in ("", None) else f"{r['estimate']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}]"
+        L.append(f"| {r['test']} | {r['status']} | {r['n']} | {est} | {r['p']} |")
+    key = ("native_D_minus_k1", "native_D_minus_k2", "native_D_minus_k3", "native_D_minus_prev", "native_D_minus_q_only",
+           "native_D_minus_r_only", "D_minus_S", "editedD_k1_minus_S")
+    for pop in sorted({(r["model"], r["depth"], r["population"]) for r in rows}):
+        sel = [r for r in rows if (r["model"], r["depth"], r["population"]) == pop and r["kind"] == "contrast"
+               and r["measure"] in ("margin", "firstdiv", "win") and r["contrast"] in key]
+        if not sel:
+            continue
+        L += ["", f"**{pop[0]} D={pop[1]} {pop[2]}**", "", "| contrast | margin | first-div margin | win rate |",
+              "|---|---|---|---|"]
+        for c in key:
+            cells = []
+            for ms in ("margin", "firstdiv", "win"):
+                x = [r for r in sel if r["contrast"] == c and r["measure"] == ms]
+                cells.append(fmt(x[0]) if x else "")
+            if any(cells):
+                L.append(f"| {c} | " + " | ".join(cells) + " |")
+    L += ["", "### Verdicts", ""]
+    for r in prim:
+        if r["status"] == "unavailable":
+            L.append(f"- {r['test']}: unavailable (untested, not negative).")
+        elif r["estimate"] in ("", None):
+            L.append(f"- {r['test']}: pending (no blind rows yet).")
+        else:
+            sig = "positive" if r["lo"] > 0 else ("negative" if r["hi"] < 0 else "null (CI includes 0)")
+            L.append(f"- {r['test']} ({r['status']}): {sig}; estimate {r['estimate']:+.3f} nats "
+                     f"[{r['lo']:+.3f}, {r['hi']:+.3f}], raw p={r['p']} (Holm over six in p_report).")
+    os.makedirs(f"{RES}/verdict_parts", exist_ok=True)
+    open(f"{RES}/verdict_parts/p1.md", "w").write("\n".join(L) + "\n")
 
 
 def validation():

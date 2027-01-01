@@ -141,6 +141,28 @@ def analyze(m, D, st, pop, rows, need_both):
     return out
 
 
+def verdict(rows):
+    f = lambda r: f"{r['estimate']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}] q={r.get('q_bh', float('nan')):.3f}"  # noqa: E731
+    L = ["### P2", "", "K vs V vs Q crossing (lane PB; secondary, BH within lane). effect = native - arm on margin;",
+         "interaction = KV - K - V + native. Attention mass = query-row mass on verified dependencies (mean over core layers).", ""]
+    want = [("effect", "native_minus_g_K1", "margin"), ("effect", "native_minus_g_V1", "margin"),
+            ("effect", "native_minus_g_KV1", "margin"), ("interaction", "global_KV_minus_K_minus_V_plus_native", "margin"),
+            ("effect", "native_minus_g_KValt", "margin"), ("effect", "g_K1_minus_native", "dep_pD"),
+            ("effect", "g_V1_minus_native", "dep_pD")] + [
+        ("effect", f"native_minus_l{s}_{a}", "margin") for s in SITES for a in ("K1", "V1", "KV1", "Q1", "Qid", "KVid")]
+    for pop in sorted({(r["model"], r["population"]) for r in rows}):
+        L += [f"**{pop[0]} {pop[1]}**", "", "| contrast | measure | estimate [95% CI] |", "|---|---|---|"]
+        for k, c, ms in want:
+            x = [r for r in rows if (r["model"], r["population"]) == pop and r["kind"] == k and r["contrast"] == c
+                 and r["measure"] == ms]
+            if x:
+                L.append(f"| {c} | {ms} | {f(x[0])} |")
+        L.append("")
+    L += ["### Verdicts", "", "- P2 is secondary; see the table (interim until every lane finishes). TML untested."]
+    os.makedirs(f"{RES}/verdict_parts", exist_ok=True)
+    open(f"{RES}/verdict_parts/p2.md", "w").write("\n".join(L) + "\n")
+
+
 def main():
     os.makedirs(RESP, exist_ok=True)
     allrows = []
@@ -171,6 +193,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(allrows)
+    verdict(allrows)
     print(f"[p2_stats] {len(allrows)} rows -> {RESP}/p2_stats.csv")
     return 0
 
