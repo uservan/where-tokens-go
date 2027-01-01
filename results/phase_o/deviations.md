@@ -55,6 +55,55 @@
   results/phase_n is not touched. Phase N's primary.csv still says interim. The corrected status lives in
   results/phase_o/o0/n5_primary_side_by_side.csv.
 
+<!-- deviations_parts/b.md -->
+## Lane B (O1 shared ledger) deviations
+
+- 2027-01-01 12:29: the O1 ledger was frozen once (`src/o1_build.py build`; ledger_sha f9093b4250e423cf, code_sha e946b450d7ad966a). No Phase O outcome existed. No model was run for O1. Selection never used any model's correctness, CoT length, confidence or treatment response.
+- **Natural shortfall (true deficits, not relabelled).** The target was 1,200 fresh natural items (200 per pool). Realised: **214 non-pilot items (173 blind)**: asdiv 200, svamp 5, mawps 6, bbh_ld 3. Reasons, per `results/phase_o/o1/funnel.csv`:
+  - gsm8k test (all 1,319) and math500 (all 500) are historical. Every qid occurs in earlier outputs (`outputs/phase_o/manifest/o1_prior_qids.txt`).
+  - olympiadbench (674/674) and bbh_ld (742/750) are historical. BBH LD stems repeat across items, so shared-passage overlap removes them.
+  - svamp has 727 historical items (G1 used 400, N used 200) plus number-masked variants of ASDiv.
+  - minerva has no reference solutions in the local release.
+  - logiqa, reclor, arlsat and logiqa2 are natural-language arguments with no deterministic formalization. Under the rule "no guessing missing reasoning", every such item is ineligible.
+  - The multiarith backup is not local. It was not downloaded: public copies carry no equations, so a derivation would have to be searched for.
+  - **Natural transfer is therefore LIMITED**: one domain and one dataset have at least 10 blind items (asdiv). The manifest records `transfer_limited: true`. Natural and synthetic samples are never pooled.
+- Training splits (gsm8k train, svamp "train", Calc-MAWPS train, reclor train, logiqa train) and historical items appear only in `o1_ledger_exploratory.jsonl`. That file has 755 rows: gsm8k historical 200 and train 200, bbh_ld historical 200, svamp historical 101 and train 25, asdiv historical 16, mawps train 13.
+  - SVAMP "train" follows the Phase N convention (ChilleD split = training split), although SVAMP itself is an evaluation set. This is conservative.
+- Backups were used in their prespecified order (mawps, multiarith, olympiadbench, minerva; arlsat, bbh_ld, logiqa2). Each backup keeps its own stratum and its own deficit. No pool was filled from another.
+- Overlap tests go beyond the plan's list:
+  - exact normalized text;
+  - number-masked exact text (number-changed variants, the ASDiv/SVAMP/MAWPS family);
+  - shared passage (>= 100 chars);
+  - word 8-gram Jaccard >= .5 on number-masked text.
+
+  They run against every earlier natural manifest (G-N, exclusion logs `*_overlap.jsonl` excluded), every earlier-used qid, and across O1 pools in frozen order. BBH LD uses prior IDs and exact text only (templated sentences; Phase I precedent).
+- Candidate-level natural anchor rules (deterministic; `src/o1_arith.py`, `src/o1_logic.py`):
+  - **Arithmetic.** The earliest step of the reference derivation is taken (svamp/mawps equation tree post-order; asdiv formula, including ';'-chains; gsm8k calculator annotations, exploratory only). The step must:
+    - be nonfinal, with a dependent later step;
+    - have a terminating value that is not the answer and is not visible in the question or the derivation;
+    - have a positive value and a non-compound unit;
+    - have a plausible foil that is not visible;
+    - pass all note checks.
+
+    Values are exact (`fractions.Fraction`).
+  - **Units are heuristic** for svamp/mawps/asdiv (`unit_source = np_heuristic`: noun phrase after the operand mention, plus combination rules). Only gsm8k has reference-text units. A unit is a label, not a verified quantity.
+  - **Logic.** Sound propagation order, checked by enumerating all permutations: a unique model that matches the gold, and zero models under negation. The anchor position differs from the queried one. The answer must still be undetermined when the anchor is derived.
+- The independent second path (`src/o1_audit.py`: Python `ast` over the raw reference, the Calc-MAWPS gadget chain, grounding, unit-in-question, leakage; BBH: token-level re-parse plus brute force) was run as a **pre-selection filter**, not only as a report. 6 of 298 candidates (unsupported: 4 ASDiv "min"/"m" units not in the question, 1 ASDiv, 1 MAWPS value absent from the gadget chain) were excluded before hash selection. Ledger rows are `correct` (198) or `ambiguous` (28: implicit constants such as 60 min/h or 1000 m/km, or an operand mentioned with two nouns). The plan asked for an audit of 200 blinded anchors. All 226 blind-hashed candidates (298 with dev) were audited instead.
+  - No human labels exist. The private review queue is `outputs/phase_o/review/o1_review_queue.jsonl`, with a `human_label` field.
+- The pilot takes the first 8 dev-hashed eligible items per stratum in hash order (natural stratum = dataset; synthetic = family_length). Pilot rows are excluded from every analysis. Natural pilots are short: asdiv 8, svamp 1, mawps 1, bbh_ld 2.
+- Notes: one sentence each, `Note: ...`.
+  - correct/wrong are `expr = value unit.` and differ only in the value (wrong uses the foil).
+  - neutral is `Note: The problem gives <n> <noun phrase>.` (a visible quantity, preferring non-operands). Fallback: a full declarative question sentence. For logic and synthetic items it is a visible premise or rule line.
+  - irrelevant is a true identity with the same operator on numbers absent from the problem (`... in general.`). For logic/synthetic it is a definitional true fact (Phase G FACTS).
+  - Length is matched in characters. The max/min ratio is <= 1.5 for 191/200 asdiv and 1,326/1,328 synthetic rows. Tokenizer lengths are reported in `o1/note_tokens.csv`.
+  - Swap notes are char-matched but not token-matched (irrelevant note ~25 vs correct ~41 tokens). Lanes C/D must apply their own token-length check.
+- The O2 "after one downstream step" cut reveals the final answer for 181/200 asdiv items (`anchor.next_is_final`). ASDiv anchors are mostly the first step of two-step problems.
+- Synthetic: 16 cells x 75 (+8 pilot) from the unchanged Phase H generator. The seed range is 1000001 and up. Exclusions cover G2, H, JKL, M7 and N (problem text and trajectories). Every state of both worlds was re-derived by the Phase N independent verifier.
+  - The bool family has no equal-length alternative (`locked.alternative = null`): only two values exist.
+  - modaff value/foil token lengths differ in 20% of rows for Dory/Ouro (1- vs 2-digit). Use per-token margins or the length-matched subset.
+- The pilot is drawn from the dev hash region. The dev-hashed share including the pilot is ~21% (natural 53/226, synthetic 280/1,328). Without the pilot, the dev split is 13.7% of non-pilot rows (synthetic 152/1,200; asdiv 41/200).
+- Tokenizer checks (CPU, tokenizers only; `src/o1_tokcheck.py`): for TML, Dory and Ouro, `tokens(o2.pre)` is an exact prefix of `tokens(o2.pre + " " + candidate + terminator)` for every row, for both value and foil. No GPU was needed for O1.
+
 <!-- deviations_parts/c.md -->
 ## Lane C (O2, O3) deviations
 
@@ -65,6 +114,12 @@
 - 2027-01-01: the note block is "\n\n(Unverified note: <ledger note>)\n\n". It is byte-identical to lane D's O4 (o4_common.NOTE_WRAP), so ledger notes that begin with "Note:" read "(Unverified note: Note: ...)". It was kept identical across lanes rather than edited.
 - 2027-01-01: Ouro runtimes. O2 scoring uses one uncached official forward per sequence, fp32 and B = 1 (the N1-validated HF fp32 path at every depth, including depth 4). O3 generation uses the Phase I / N2 bf16 static-cache continuous-batching sampler (ouro_hf.decode_pool), the path N2 used at depth 4. N1's depth-4 batch gate failure (batch_vs_single lp max .0142 > 1e-2) concerns fp32 edit scoring, and it is carried as a caveat for Ouro depth-4 generation.
 - 2027-01-01: BH is applied within each of the O2 and O3 secondary files separately (two lane-C families), not over their union.
+- 2027-01-01 12:40: lane B caveats on the frozen ledger (a0cc498, sha f9093b4250e423cf). (1) Natural blind = ASDiv 159, MAWPS 6, SVAMP 5, BBH-LD 3, so the O3 natural primaries rest on ASDiv arithmetic; logic transfer is untestable (3 blind items). This is a true deficit, not relabelled. (2) For most ASDiv items the downstream step is the final one (`next_is_final`). The O2 mention/NEXT probe then predicts the final answer, and the "down" cut shows it. o2_stats reports those cuts split by `next_is_final`. (5) Arithmetic anchor units come from an NP heuristic: the values are verified, the units are not. Candidates are scored with the ledger terminator as given.
+- 2027-01-01 12:40: per-tokenizer note lengths (src/o3_notelen.py -> results/phase_o/o3/note_tokens_c.csv, all ledger items). Notes are matched in characters, not tokens. Natural neutral notes average 16-18 tokens against 21-23 for correct notes. The neutral/correct ratio falls outside [0.8, 1.25] for 71% (Dory), 60% (Ouro) and 14% (TML) of natural items. Wrong notes match correct notes exactly. Synthetic irrelevant notes are shorter (25% of items off). The ledger is frozen, so notes are not edited. The primary (correct - neutral) therefore carries a small length difference. It is reported with note-inclusive budgets (the note tokens are charged) and a sensitivity row restricted to items whose neutral and correct notes differ by <= 25% in the model's own tokens.
+- 2027-01-01 12:40: the 100 validation sites per model are pilot natural, dev natural (up to 50) and pilot synthetic items, not the exploratory ledger that lane B suggested. The lanes were already running, and these items are excluded from the blind analysis. Validation touches only scoring mechanics, and no validation outcome enters any estimate.
+- 2027-01-01 12:45: validation v1 had a bug. Its prompt-ID check compared against `list(BatchEncoding)`, which gives the keys, so it reported 0.0. The ids are in fact identical (checked by hand on TML). Validation is re-run as v2 (`val2_*`, lanes oc_v2_*) for every model and depth, and v1 files are kept unused. Gate revision (before any blind outcome): greedy agreement is gated on positions with native top-2 margin >= .1, with the overall agreement reported. TML native SGLang overall agreement was .986 at depth 1. This is the MoE prefill/decode noise floor N1 measured (re_none_argmax_agree_mean .979). Same-seed generation repeats are identical for only 6% of TML pilot pairs, because SGLang seeded sampling is not reproducible under concurrent batching. So "matched seeds" are matched sampler seeds, not identical random streams, for TML (and likely Dory/vLLM; measured per model in validation_parts/c.csv). This weakens the variance reduction but not the validity of the within-question randomization.
+- 2027-01-01 12:55: Dory tokenizes ".\n" as one token. Piecewise encoding of derivation | "\n" + cue (and derivation | note block) therefore splits it, at 20% of validation joins (boundary_ok_share .797). Every candidate join (cue | value/foil + terminator) matches joint tokenization at 100% for all three tokenizers. The split context is identical across depths, candidates and the four note arms, so no within-item contrast is affected. Only clean vs noted arms differ in that one join.
+- 2027-01-01 12:55: all lane C stages released after the validity gates (frozen ledger a0cc498, lane C analysis code and block manifest committed at 36f1f9b / 03c1588 before any blind outcome; validation v2 passes for every completed model x depth; each blind lane also waits on its own model x depth pilot and v2 validation lanes). No budget hold (user instruction 12:10). Forecast: results/phase_o/o3/forecast.md.
 
 <!-- deviations_parts/d.md -->
 ### Lane D (O4, O5) deviations
@@ -78,3 +133,7 @@
 - O4 / O5 Ouro depth 4 generation uses the Phase N2 batched bf16 static-cache sampler (ouro_hf.decode_pool). N1 validated Ouro depth 4 "for B = 1 only" on the fp32 EDIT path (batch lp max .0142 > 1e-2); generation has no edits, and the same sampler produced the accepted N2 Ouro results. Batch-vs-single differences only perturb samples, they do not bias arms (every arm shares the path).
 - O5 "neutral placeholder" = the ledger's masked statement (cue + " [MASK]" + terminator). "Deletion of an equally long superseded fact" = deletion of the earlier derivation line whose character length is closest to the anchor statement (ratio within [0.5, 2]; items without one are ineligible for that arm and counted in funnel.csv). Synthetic "incorrect substitution" uses locked.alternative (neither world's midpoint); the paired-world midpoint swap (B midpoint, = ledger foil) is its own arm with world B's gold as the propagated consequence. Fixed bridge: "\nLet me continue.\n".
 - O5 natural-trace localization is heuristic: the solver-verified value's first occurrence in an O4 writer's reasoning must sit on a line showing an operand of the anchor expression (that line or the one before), the value must not occur in the question, and no explicit answer proposal may precede it. Logic anchors (non-numeric) are ineligible. The writer's correctness is never used.
+- 2027-01-01 12:40 ledger realized (lane B, a0cc498, sha f9093b4250e423cf): natural blind = 173 items (ASDiv 159, MAWPS 6, SVAMP 5, BBH-LD 3), dev 41 (ASDiv only), far below the 960 planned; lane B flags transfer_limited. The O4 natural primaries therefore rest almost entirely on ASDiv (one arithmetic dataset; logic = 3 BBH-LD items); leave-one-dataset/domain-out is reported but has little power. Units on arithmetic anchors are NP-heuristic (values verified, units not). For most ASDiv items the downstream step after the anchor is the final step, so the correct note removes most remaining work.
+- Notes are matched by characters, not tokens. Per tokenizer the wrapped correct note is about 2.5-4.5 tokens longer than the neutral note on average (max 21; results/phase_o/o4/note_tokens.csv). The primary excludes the note from the budget (plan); the equal total-token-allowance analysis (note charged) is reported alongside (contrasts.csv note_charged=True).
+- Natural O5 canonical prefixes: 47 of 48 blind sub25 natural anchors are the first derivation step (empty derivation), so the length-matched superseded-deletion control is ineligible for them (funnel.csv) and the natural "deleted" arm is the question plus the bridge only. Synthetic: locked.alternative is missing for the bool family, so synthetic "incorrect" is ineligible there (swap remains).
+- O4 dev validation uses the full dev split (41 items) rather than a 10-per-stratum subset.

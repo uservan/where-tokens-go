@@ -1,9 +1,20 @@
-test,model,dataset,n,estimate,status,source
-O0-N2-ouro(cumulative),ouro,arc,23,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,asdiv,20,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,logiqa1,22,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,logiqa2,19,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,mmlupro,21,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,obqa,17,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,sciq,21,,secondary (historical),o0/n2_coverage.csv
-O0-N2-ouro(cumulative),ouro,svamp,19,,secondary (historical),o0/n2_coverage.csv
+test,model,dataset,n,estimate,lo,hi,p,status,source
+O3-tml,tml,asdiv,35,0.01429,-0.02857,0.05714,0.75972,secondary,evidence_parts/c.csv
+O3-tml,tml,bbh_ld,3,0.0,0.0,0.0,1.0,secondary,evidence_parts/c.csv
+O3-tml,tml,mawps,6,-0.16667,-0.5,0.0,0.60094,secondary,evidence_parts/c.csv
+O3-tml,tml,svamp,5,0.0,0.0,0.0,1.0,secondary,evidence_parts/c.csv
+O3-dory,dory,asdiv,35,0.02857,-0.08571,0.14286,0.72563,secondary,evidence_parts/c.csv
+O3-dory,dory,bbh_ld,3,0.5,0.0,1.0,0.07399,secondary,evidence_parts/c.csv
+O3-dory,dory,mawps,6,-0.08333,-0.33333,0.16667,0.77132,secondary,evidence_parts/c.csv
+O3-dory,dory,svamp,5,0.2,0.0,0.4,0.16528,secondary,evidence_parts/c.csv
+O3-ouro,ouro,asdiv,5,-0.1,-0.4,0.2,0.76992,secondary,evidence_parts/c.csv
+O3-ouro,ouro,bbh_ld,1,0.0,0.0,0.0,1.0,secondary,evidence_parts/c.csv
+O3-ouro,ouro,mawps,4,0.25,0.0,0.5,0.12699,secondary,evidence_parts/c.csv
+O0-N2-ouro(cumulative),ouro,arc,33,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,asdiv,30,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,logiqa1,30,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,logiqa2,28,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,mmlupro,30,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,obqa,27,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,sciq,31,,,,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,svamp,29,,,,,secondary (historical),o0/n2_coverage.csv

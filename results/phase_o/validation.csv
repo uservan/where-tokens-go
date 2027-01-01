@@ -32,3 +32,208 @@ ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_core_ouro_s1,Tru
 ouro,ouro_fp32_hf_packed_static,4,o0_n5_n5_bench_ouro_feeds_no_estimator,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
 ouro,ouro_hf_bf16_static_cache,1/4,o0_n2_planner_seed_prefix_key_identity_with_N2,"sampler seeds, prompt ids and keys of replanned N2 rows identical",all identical,True,tests/test_o_o0.py (test_planner_against_n2),validation_parts/a.csv
 ouro,ouro_hf_bf16_static_cache,1/3/4,o0_runtime_gate,Phase I gate_pass at depths 1-4,gate_pass,True,results/phase_i/i1/validation.json (checked by o0_ouro.py before every task),validation_parts/a.csv
+all,o1_ledger,,natural_nonpilot_items,214,1200,False,results/phase_o/o1/funnel.csv,validation_parts/b.csv
+all,o1_ledger,,natural_blind_items,173,960,False,results/phase_o/o1/funnel.csv,validation_parts/b.csv
+all,o1_ledger,,synthetic_nonpilot_items,1200,1200,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,natural_transfer_datasets_ge10_blind,1,4,False,o1_manifest.json,validation_parts/b.csv
+all,o1_ledger,,natural_transfer_domains_ge10_blind,1,2,False,o1_manifest.json,validation_parts/b.csv
+all,o1_ledger,,anchor_primary_verified_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,natural_second_path_correct_or_ambiguous_share,1.0,1.0,True,src/o1_audit.py,validation_parts/b.csv
+all,o1_ledger,,natural_second_path_correct_share_candidates,0.8691275167785235,report,n/a,results/phase_o/o1/audit.csv,validation_parts/b.csv
+all,o1_ledger,,natural_candidates_excluded_by_second_path,6,report,n/a,results/phase_o/o1/audit.csv,validation_parts/b.csv
+all,o1_ledger,,note_check_syntax_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,note_check_unit_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,note_check_plausible_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,note_check_no_leak_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,note_char_len_ratio_le_1.5_share_natural,0.9027,report,n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,note_char_len_ratio_le_1.5_share_synthetic,0.9985,report,n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,groups_straddling_splits,0,0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,duplicate_ids,0,0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,dev_share_nonpilot,0.1365,~0.2 (+pilot),n/a,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+all,o1_ledger,,synthetic_cf_mid_and_answer_changed_share,1.0,1.0,True,n_panel_verify.verify_instance,validation_parts/b.csv
+all,o1_ledger,,o2_pre_is_prefix_of_statement_share,1.0,1.0,True,outputs/phase_o/manifest/o1_ledger.jsonl (private); src/o1_build.py,validation_parts/b.csv
+tml,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+tml,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+dory,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+dory,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+ouro,tokenizer,,o2_pre_token_prefix_ok_value,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+ouro,tokenizer,,o2_pre_token_prefix_ok_foil,1.0,1.0,True,results/phase_o/o1/boundary.csv; src/o1_tokcheck.py,validation_parts/b.csv
+tml,tml_sglang_bf16_native,1,sites,100.0,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,repeat_lp_median,0.004,0.02,True,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,repeat_lp_max,2.053894,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,cache_vs_uncached_median,0.001458,0.02,True,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,cache_vs_uncached_p95,0.293472,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,cache_vs_uncached_max,2.387004,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,greedy_top1_agreement,0.9875,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,greedy_top1_agreement_margin_ge_0p1,0.997455,0.99,True,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,greedy_positions,800.0,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,greedy_share_margin_ge_0p1,0.9825,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,datasets,20.0,,,outputs/phase_o/c/val2_tml_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,gen_repeat_identical_share,0.06,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_mean_neutral,21.92,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_mean_correct,23.57,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_mean_wrong,23.57,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_mean_irrelevant,21.8,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_maxmin_ratio_median,1.176471,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_maxmin_ratio_max,1.705882,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,note_tokens_share_ratio_gt_1p5,0.13,,,outputs/phase_o/c/o3val_tml_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,1,gate_all,,,True,o3_val gate,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,sites,100.0,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,repeat_lp_median,0.0,0.02,True,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,repeat_lp_max,1.716692,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,cache_vs_uncached_median,1e-06,0.02,True,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,cache_vs_uncached_p95,0.082491,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,cache_vs_uncached_max,1.206759,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,greedy_top1_agreement,0.99125,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,greedy_top1_agreement_margin_ge_0p1,0.997442,0.99,True,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,greedy_positions,800.0,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,greedy_share_margin_ge_0p1,0.9775,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,datasets,20.0,,,outputs/phase_o/c/val2_tml_d3 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,3,gate_all,,,True,o3_val gate,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,sites,100.0,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,repeat_lp_median,1.6e-05,0.02,True,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,repeat_lp_max,1.389807,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,cache_vs_uncached_median,5e-06,0.02,True,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,cache_vs_uncached_p95,0.122926,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,cache_vs_uncached_max,1.883104,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,greedy_top1_agreement,0.99,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,greedy_top1_agreement_margin_ge_0p1,0.994917,0.99,True,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,greedy_positions,800.0,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,greedy_share_margin_ge_0p1,0.98375,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,datasets,20.0,,,outputs/phase_o/c/val2_tml_d5 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,gen_repeat_identical_share,0.0,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_mean_neutral,21.92,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_mean_correct,23.57,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_mean_wrong,23.57,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_mean_irrelevant,21.8,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_maxmin_ratio_median,1.176471,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_maxmin_ratio_max,1.705882,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,note_tokens_share_ratio_gt_1p5,0.13,,,outputs/phase_o/c/o3val_tml_d5 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+tml,tml_sglang_bf16_native,5,gate_all,,,True,o3_val gate,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,sites,100.0,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,boundary_ok_share,0.796813,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,repeat_lp_median,0.000607,0.02,True,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,repeat_lp_max,0.43683,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,cache_vs_uncached_median,0.001467,0.02,True,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,cache_vs_uncached_p95,0.188771,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,cache_vs_uncached_max,0.443327,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,greedy_top1_agreement,0.99,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,greedy_top1_agreement_margin_ge_0p1,0.997413,0.99,True,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,greedy_positions,800.0,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,greedy_share_margin_ge_0p1,0.96625,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,datasets,20.0,,,outputs/phase_o/c/val2_dory_d1 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,gen_repeat_identical_share,0.98,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_mean_neutral,20.34,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_mean_correct,22.82,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_mean_wrong,22.8,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_mean_irrelevant,20.17,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_maxmin_ratio_median,1.285948,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_maxmin_ratio_max,1.8125,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,note_tokens_share_ratio_gt_1p5,0.14,,,outputs/phase_o/c/o3val_dory_d1 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,1,gate_all,,,True,o3_val gate,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,sites,100.0,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,boundary_ok_share,0.796813,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,repeat_lp_median,0.001072,0.02,True,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,repeat_lp_max,0.438679,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,cache_vs_uncached_median,0.000375,0.02,True,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,cache_vs_uncached_p95,0.143569,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,cache_vs_uncached_max,0.264618,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,greedy_top1_agreement,0.99375,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,greedy_top1_agreement_margin_ge_0p1,0.997399,0.99,True,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,greedy_positions,800.0,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,greedy_share_margin_ge_0p1,0.96125,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,datasets,20.0,,,outputs/phase_o/c/val2_dory_d2 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,2,gate_all,,,True,o3_val gate,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,sites,100.0,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,boundary_ok_share,0.796813,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,repeat_lp_median,0.0,0.02,True,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,repeat_lp_max,0.543901,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,cache_vs_uncached_median,0.000677,0.02,True,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,cache_vs_uncached_p95,0.138211,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,cache_vs_uncached_max,0.341623,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,greedy_top1_agreement,0.995,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,greedy_top1_agreement_margin_ge_0p1,0.998711,0.99,True,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,greedy_positions,800.0,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,greedy_share_margin_ge_0p1,0.97,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,datasets,20.0,,,outputs/phase_o/c/val2_dory_d4 (private); src/o2_run.py --task val n=100,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,gen_repeat_identical_share,1.0,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_mean_neutral,20.34,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_mean_correct,22.82,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_mean_wrong,22.8,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_mean_irrelevant,20.17,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_maxmin_ratio_median,1.285948,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_maxmin_ratio_max,1.8125,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,note_tokens_share_ratio_gt_1p5,0.14,,,outputs/phase_o/c/o3val_dory_d4 (private); src/o3_run.py --task val n=200,validation_parts/c.csv
+dory,dory_vllm_bf16_native,4,gate_all,,,True,o3_val gate,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,sites,126.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,repeat_lp_median,0.0,0.02,True,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,repeat_lp_max,0.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,cache_vs_uncached_median,6e-06,0.02,True,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,cache_vs_uncached_p95,2.2e-05,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,cache_vs_uncached_max,4.5e-05,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,greedy_top1_agreement,1.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,greedy_top1_agreement_margin_ge_0p1,1.0,0.99,True,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,greedy_positions,1008.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,greedy_share_margin_ge_0p1,0.972222,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,datasets,20.0,,,outputs/phase_o/c/val2_ouro_d1 (private); src/o2_run.py --task val n=126,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,1,gate_all,,,True,o3_val gate,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,sites,107.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,repeat_lp_median,0.0,0.02,True,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,repeat_lp_max,0.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,cache_vs_uncached_median,6e-06,0.02,True,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,cache_vs_uncached_p95,2.6e-05,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,cache_vs_uncached_max,6.2e-05,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,greedy_top1_agreement,1.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,greedy_top1_agreement_margin_ge_0p1,1.0,0.99,True,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,greedy_positions,856.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,greedy_share_margin_ge_0p1,0.949766,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,datasets,18.0,,,outputs/phase_o/c/val2_ouro_d2 (private); src/o2_run.py --task val n=107,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,2,gate_all,,,True,o3_val gate,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,sites,37.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,prompt_ids_equal,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,roundtrip_ok,1.0,1.0,True,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,boundary_ok_share,1.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,repeat_lp_median,0.0,0.02,True,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,repeat_lp_max,0.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,cache_vs_uncached_median,6e-06,0.02,True,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,cache_vs_uncached_p95,2.1e-05,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,cache_vs_uncached_max,3.6e-05,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,cache_vs_uncached_unavailable,0.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,greedy_top1_agreement,1.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,greedy_top1_agreement_margin_ge_0p1,1.0,0.99,True,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,greedy_positions,296.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,greedy_share_margin_ge_0p1,0.986486,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,datasets,4.0,,,outputs/phase_o/c/val2_ouro_d3 (private); src/o2_run.py --task val n=37,validation_parts/c.csv
+ouro,ouro_hf_fp32_official_uncached,3,gate_all,,,True,o3_val gate,validation_parts/c.csv
+tml,o4_note,,note_len_ratio_max,1.3,,,outputs/phase_o/o4/gen (dev); src/o4_validate.py median=1.176 n=41,validation_parts/d.csv
+dory,o4_note,,note_len_ratio_max,1.5333333333333334,,,outputs/phase_o/o4/gen (dev); src/o4_validate.py median=1.312 n=41,validation_parts/d.csv
+ouro,o4_note,,note_len_ratio_max,1.4705882352941178,,,outputs/phase_o/o4/gen (dev); src/o4_validate.py median=1.278 n=41,validation_parts/d.csv

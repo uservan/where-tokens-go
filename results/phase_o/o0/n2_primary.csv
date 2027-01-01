@@ -1,6 +1,9 @@
 set,writers,readers,n_target,contrast,budget,n,estimate,lo,hi,p,n_by_dataset,q_bh
-initial_132,1v4,1/4,132,writer_4_minus_1_p_correct,1024,132,0.25734,0.18417,0.33431,0.0001,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19,0.0001
-incremental,1v4,1/4,30,writer_4_minus_1_p_correct,1024,30,-0.19685,-0.23985,-0.15865,0.0001,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,0.0001
-cumulative,1v4,1/4,162,writer_4_minus_1_p_correct,1024,162,0.19299,0.13411,0.25338,0.0001,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.0001
-incremental_b0_repair,1v4,1/4,30,writer_4_minus_1_p_correct,1024,30,-0.19685,-0.23985,-0.15865,0.0001,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,0.0001
-n2_blocks12_repaired_162,1v4,1/4,162,writer_4_minus_1_p_correct,1024,162,0.19299,0.13411,0.25338,0.0001,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.0001
+initial_132,1v4,1/4,132,writer_4_minus_1_p_correct,1024,132,0.25734,0.18417,0.33431,0.0001,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19,0.00013
+incremental,1v4,1/4,110,writer_4_minus_1_p_correct,1024,106,0.1924,0.11847,0.27003,0.0001,arc:11;asdiv:11;logiqa1:21;logiqa2:15;mmlupro:18;obqa:10;sciq:10;svamp:10,0.00013
+cumulative,1v4,1/4,242,writer_4_minus_1_p_correct,1024,238,0.22511,0.1734,0.27731,0.0001,arc:33;asdiv:30;logiqa1:30;logiqa2:28;mmlupro:30;obqa:27;sciq:31;svamp:29,0.00013
+incremental_b0_repair,1v4,1/4,30,writer_4_minus_1_p_correct,1024,30,-0.19685,-0.23985,-0.15865,0.0001,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,0.00013
+n2_blocks12_repaired_162,1v4,1/4,162,writer_4_minus_1_p_correct,1024,162,0.19299,0.13411,0.25338,0.0001,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.00013
+s20_common_all_three_writers,3v4,1/4,34,writer_4_minus_3_p_correct,1024,34,0.0625,0.0,0.14583,0.18328,arc:3;asdiv:5;logiqa1:6;logiqa2:3;mmlupro:3;obqa:2;sciq:10;svamp:2,0.18328
+s20_common_all_three_writers,1v3,1/4,34,writer_3_minus_1_p_correct,1024,34,0.16424,0.06319,0.26354,0.0002,arc:3;asdiv:5;logiqa1:6;logiqa2:3;mmlupro:3;obqa:2;sciq:10;svamp:2,0.00023
+s20_common_all_three_writers,1v4,1/4,34,writer_4_minus_1_p_correct,1024,34,0.22674,0.11563,0.34028,0.0001,arc:3;asdiv:5;logiqa1:6;logiqa2:3;mmlupro:3;obqa:2;sciq:10;svamp:2,0.00013

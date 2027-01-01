@@ -1,6 +1,9 @@
 set,writers,readers,n_target,n_complete,by_dataset
 initial_132,1v4,1/4,132,132,"{""arc"": 22, ""asdiv"": 19, ""logiqa1"": 9, ""logiqa2"": 13, ""mmlupro"": 12, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
-incremental,1v4,1/4,30,30,"{""arc"": 1, ""asdiv"": 1, ""logiqa1"": 13, ""logiqa2"": 6, ""mmlupro"": 9}"
-cumulative,1v4,1/4,162,162,"{""arc"": 23, ""asdiv"": 20, ""logiqa1"": 22, ""logiqa2"": 19, ""mmlupro"": 21, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
+incremental,1v4,1/4,110,106,"{""arc"": 11, ""asdiv"": 11, ""logiqa1"": 21, ""logiqa2"": 15, ""mmlupro"": 18, ""obqa"": 10, ""sciq"": 10, ""svamp"": 10}"
+cumulative,1v4,1/4,242,238,"{""arc"": 33, ""asdiv"": 30, ""logiqa1"": 30, ""logiqa2"": 28, ""mmlupro"": 30, ""obqa"": 27, ""sciq"": 31, ""svamp"": 29}"
 incremental_b0_repair,1v4,1/4,30,30,"{""arc"": 1, ""asdiv"": 1, ""logiqa1"": 13, ""logiqa2"": 6, ""mmlupro"": 9}"
 n2_blocks12_repaired_162,1v4,1/4,162,162,"{""arc"": 23, ""asdiv"": 20, ""logiqa1"": 22, ""logiqa2"": 19, ""mmlupro"": 21, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
+s20_common_all_three_writers,3v4,1/4,34,34,"{""arc"": 3, ""asdiv"": 5, ""logiqa1"": 6, ""logiqa2"": 3, ""mmlupro"": 3, ""obqa"": 2, ""sciq"": 10, ""svamp"": 2}"
+s20_common_all_three_writers,1v3,1/4,34,34,"{""arc"": 3, ""asdiv"": 5, ""logiqa1"": 6, ""logiqa2"": 3, ""mmlupro"": 3, ""obqa"": 2, ""sciq"": 10, ""svamp"": 2}"
+s20_common_all_three_writers,1v4,1/4,34,34,"{""arc"": 3, ""asdiv"": 5, ""logiqa1"": 6, ""logiqa2"": 3, ""mmlupro"": 3, ""obqa"": 2, ""sciq"": 10, ""svamp"": 2}"
