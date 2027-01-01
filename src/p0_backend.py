@@ -234,6 +234,11 @@ def intervention_ok(m, P, batched=False):
     return bool(v.get("intervention_validated")) and (not batched or bool(v.get("batch_validated")))
 
 
+def read_override_ok(m, P):
+    """read-time override path (ReadOverride) validated separately from the storage path."""
+    return bool(verdict().get(f"{m}_p{P}", {}).get("read_override_validated"))
+
+
 def readout_ok(m, P):
     return bool(verdict().get(f"{m}_p{P}", {}).get("readout_validated"))
 

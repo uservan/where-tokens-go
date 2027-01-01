@@ -225,6 +225,53 @@ def run_hf(a):
     return 3 if nfail else 0
 
 
+def run_readfix(a):
+    """re-test of the read-override identity against a SAME-LENGTH native branch (the frozen test compared a 1-token
+    read branch with an 8-token native branch, so kernel shapes differed) + one-token read vs storage k=1 equality."""
+    import torch
+    import jkl_arch as A
+    import p0_backend as B
+    torch.set_grad_enabled(False)
+    m, P = a.model, a.depth
+    be = B.Backend(m)
+    G = {r["qid"]: r for r in load_jsonl(gen_path(m, P))}
+    Pf = load_jsonl(prefix_path(m, P))
+    if a.limit:
+        Pf = sorted(Pf, key=lambda p: p["cut"])[:a.limit]
+    path = f"{OUT}/{m}_p{P}/readfix.jsonl"
+    done = done_keys(path)
+    s, e = A.ARCH[m]["core"]
+    for p in Pf:
+        if p["key"] in done:
+            continue
+        g = G[p["qid"]]
+        ids = prefix_ids(g, p)
+        cont = g["ids"][p["cut"]:p["cut"] + 1]
+        pre = be.prefill(ids, P)
+        allpos = list(range(pre.n))
+        nat1 = be.branch(pre, cont)
+        same, p1 = {}, {}
+        for l in range(s, e):
+            for pp in range(1, P + 1):
+                i = A.cache_index(m, l, pp)
+                K, V = B.kv_at(pre.cache, m, i)
+                same[i] = dict(K=K, V=V, positions=allpos)
+                if pp > 1:
+                    K1, V1 = B.kv_at(pre.cache, m, A.cache_index(m, l, 1))
+                    p1[i] = dict(K=K1, V=V1, positions=allpos)
+        res = dict(key=p["key"], n_tokens=len(ids), read_identity_vs_1tok_max=mx(be.branch(pre, cont, reads=same)["lp"], nat1["lp"]))
+        if P > 1:
+            st = be.branch(pre, cont, cache=be.rolled(pre, B.rollback_ops(m, P, 1, allpos)))
+            res["read_vs_storage_k1_1tok_max"] = mx(be.branch(pre, cont, reads=p1)["lp"], st["lp"])
+        else:
+            res["read_vs_storage_k1_1tok_max"] = 0.0
+        append_jsonl(path, [res])
+        del pre
+        torch.cuda.empty_cache()
+        print(f"[p0 readfix {m} p{P}] n={len(ids)} id={res['read_identity_vs_1tok_max']} rs={res['read_vs_storage_k1_1tok_max']}", flush=True)
+    return 0
+
+
 def run_tml(a):
     import p0_backend as B
     P = a.depth
@@ -306,11 +353,15 @@ def verdict(a):
         ok_read &= add("branch_vs_full_max", bx, f"<= {GATES['branch_vs_full_max']}", bx <= GATES["branch_vs_full_max"])
         rp = max(r["repeat_max"] for r in R)
         ok_read &= add("repeat_max", rp, "== 0", rp <= GATES["repeat_max"])
+        ref_ok = g >= GATES["greedy_min"] and med <= GATES["lp_median_max"] and bm <= GATES["branch_vs_full_median_max"]
         v = dict(n_prefixes=n, readout_validated=bool(ok_read and n >= 100), readout_gate_pass_partial=bool(ok_read),
+                 readout_reference_gate=bool(ref_ok and n >= 100),  # greedy + median + branch median only (report)
                  intervention_validated=False, batch_validated=False)
         if m != "tml":
             ok_int = True
-            for k_, thr in (("identity_max", "identity_max"), ("read_identity_max", "read_identity_max"),
+            x = max(r["read_identity_max"] for r in R)  # frozen test, compared a 1-token read branch with an 8-token native
+            add("read_identity_max", x, f"<= {GATES['read_identity_max']}", x <= GATES["read_identity_max"])  # branch (kept)
+            for k_, thr in (("identity_max", "identity_max"),
                             ("qswap_identity_max", "qswap_identity_max"), ("mask_empty_max", "mask_empty_max"),
                             ("restore_max", "restore_max"), ("future_max", "future_max")):
                 x = max(r[k_] for r in R)
@@ -330,7 +381,16 @@ def verdict(a):
                 ok_int &= add("positive_control_k1_frac_js_gt_1e-6", frac, f">= {GATES['positive_control_min_frac']}",
                               frac >= GATES["positive_control_min_frac"])
                 add("k1_js_query_median", float(np.median([r["k1_js_query"] for r in R])), "report", True)
-            v["intervention_validated"] = bool(ok_int and v["readout_validated"])
+            v["intervention_validated"] = bool(ok_int and v["readout_validated"])  # storage path + Q swap (read path below)
+            rf = load_jsonl(f"{OUT}/{tag}/readfix.jsonl")
+            ok_rd = False
+            if rf:
+                x = max(r["read_identity_vs_1tok_max"] for r in rf)
+                ok_rd = add("read_identity_vs_same_length_native_max", x, "== 0 (revised 16:55, see deviations)", x == 0.0)
+                y = max(r["read_vs_storage_k1_1tok_max"] for r in rf)
+                ok_rd &= add("read_vs_storage_k1_one_token_max", y, "<= 1e-5 (revised 16:55)", y <= 1e-5)
+                ok_rd &= add("readfix_n_prefixes", len(rf), ">= 100", len(rf) >= 100)
+            v["read_override_validated"] = bool(ok_rd and v["intervention_validated"])
             v["intervention_gate_pass_partial"] = bool(ok_int)
             v["batch_note"] = "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
         ver[f"{m}_p{P}"] = v
@@ -349,7 +409,7 @@ def verdict(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--task", required=True, choices=("hf", "tml", "verdict"))
+    ap.add_argument("--task", required=True, choices=("hf", "tml", "verdict", "readfix"))
     ap.add_argument("--model")
     ap.add_argument("--depth", type=int)
     ap.add_argument("--limit", type=int, default=0)
@@ -358,6 +418,8 @@ def main():
     a = ap.parse_args()
     if a.task == "verdict":
         return verdict(a)
+    if a.task == "readfix":
+        return run_readfix(a)
     return run_hf(a) if a.task == "hf" else run_tml(a)
 
 

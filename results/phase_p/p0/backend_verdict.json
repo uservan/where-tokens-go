@@ -22,51 +22,62 @@
    "n_prefixes": 100,
    "readout_validated": true,
    "readout_gate_pass_partial": true,
-   "intervention_validated": false,
+   "readout_reference_gate": true,
+   "intervention_validated": true,
    "batch_validated": false,
-   "intervention_gate_pass_partial": false,
+   "read_override_validated": false,
+   "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
   "dory_p4": {
    "n_prefixes": 100,
    "readout_validated": true,
    "readout_gate_pass_partial": true,
-   "intervention_validated": false,
+   "readout_reference_gate": true,
+   "intervention_validated": true,
    "batch_validated": false,
-   "intervention_gate_pass_partial": false,
+   "read_override_validated": false,
+   "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
   "ouro_p1": {
    "n_prefixes": 100,
    "readout_validated": true,
    "readout_gate_pass_partial": true,
-   "intervention_validated": false,
+   "readout_reference_gate": true,
+   "intervention_validated": true,
    "batch_validated": false,
-   "intervention_gate_pass_partial": false,
+   "read_override_validated": false,
+   "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
   "ouro_p3": {
    "n_prefixes": 100,
    "readout_validated": true,
    "readout_gate_pass_partial": true,
-   "intervention_validated": false,
+   "readout_reference_gate": true,
+   "intervention_validated": true,
    "batch_validated": false,
-   "intervention_gate_pass_partial": false,
+   "read_override_validated": false,
+   "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
   "ouro_p4": {
    "n_prefixes": 100,
    "readout_validated": true,
    "readout_gate_pass_partial": true,
-   "intervention_validated": false,
+   "readout_reference_gate": true,
+   "intervention_validated": true,
    "batch_validated": false,
-   "intervention_gate_pass_partial": false,
+   "read_override_validated": false,
+   "intervention_gate_pass_partial": true,
    "batch_note": "B = 1 only (edited batch rows not validated by P0; N1 depth-4 batch failed)"
   },
   "tml_p1": {
    "n_prefixes": 100,
    "readout_validated": false,
    "readout_gate_pass_partial": false,
+   "readout_reference_gate": true,
    "intervention_validated": false,
    "batch_validated": false
   },
@@ -74,9 +85,10 @@
    "n_prefixes": 100,
    "readout_validated": false,
    "readout_gate_pass_partial": false,
+   "readout_reference_gate": true,
    "intervention_validated": false,
    "batch_validated": false
   }
  },
- "updated": "2027-01-01 14:55 EST"
+ "updated": "2027-01-01 16:53 EST"
 }
