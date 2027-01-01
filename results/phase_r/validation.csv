@@ -1,0 +1,14 @@
+lane,model,variant,depth,metric,value,threshold,passes,source
+ra,all,R2,-,max |g - Daccuracy| (e*c-(1-e)*r identity),1.1102230246251565e-16,1e-09,True,results/phase_r/r2/transitions.csv
+ra,all,R2,-,max midpoint decomposition reconstruction error,1.1102230246251565e-16,1e-12,True,results/phase_r/decomposition.csv
+ra,tml,gen_i7mc,1->2,|Daccuracy - Phase I I7 adjacent.csv|,3e-06,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,tml,gen_i7mc,2->3,|Daccuracy - Phase I I7 adjacent.csv|,3e-06,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,tml,gen_i7mc,3->4,|Daccuracy - Phase I I7 adjacent.csv|,3e-06,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,tml,gen_i7mc,4->5,|Daccuracy - Phase I I7 adjacent.csv|,3e-06,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,dory,gen_i7mc,1->2,|Daccuracy - Phase I I7 adjacent.csv|,0.0,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,dory,gen_i7mc,2->4,|Daccuracy - Phase I I7 adjacent.csv|,3e-06,0.0001,True,results/phase_i/i7/adjacent.csv
+ra,-,gen_h2,-,same-depth cross-seed baseline rows,96,>0,True,results/phase_r/r2/sampling_baselines.csv
+ra,-,gen_i7mc,-,same-depth cross-seed baseline rows,68,>0,True,results/phase_r/r2/sampling_baselines.csv
+ra,-,gen_i7syn,-,same-depth cross-seed baseline rows,68,>0,True,results/phase_r/r2/sampling_baselines.csv
+ra,ouro,gen_ouro_*,-,same-depth cross-seed baseline,,2 seeds,False,single Ouro seed in Phase I; lane RA seed-9102 lanes (script/lanes_ora.json)
+rb,all,-,-,no validation inputs yet,,,,Q1 / Q2 / Q3 / P4 outputs pending
