@@ -1,24 +1,24 @@
-# Phase O status — 2027-01-01 16:26 EST
+# Phase O status — 2027-01-01 16:59 EST
 
-Plan: docs/phase-o-intermediate-results.md. Lane files: script/lanes_o.json, script/lanes_oa.json, script/lanes_oc.json, script/lanes_od.json, script/lanes_op.json, script/lanes_opa.json, script/lanes_opc.json, script/lanes_oq.json, script/lanes_oqa.json, script/lanes_oqb.json, script/lanes_ora.json, script/lanes_orb.json. Lanes (265): 114 completed, 102 held, 4 quarantined, 38 queued, 7 running.
+Plan: docs/phase-o-intermediate-results.md. Lane files: script/lanes_o.json, script/lanes_oa.json, script/lanes_oc.json, script/lanes_od.json, script/lanes_op.json, script/lanes_opa.json, script/lanes_opc.json, script/lanes_oq.json, script/lanes_oqa.json, script/lanes_oqb.json, script/lanes_ora.json, script/lanes_orb.json. Lanes (287): 120 completed, 86 held, 4 quarantined, 70 queued, 7 running.
 
 ## Budget (first wave, from 2027-01-01T11:49:59)
 
 | quantity | GPU-h |
 |---|---|
-| **allocated** to every wtg_i_* holder (GPUs x wall time, idle included) | **29.0 / 96** |
-| active Phase O runners | 27.4 |
+| **allocated** to every wtg_i_* holder (GPUs x wall time, idle included) | **32.9 / 96** |
+| active Phase O runners | 31.3 |
 | active non-Phase-O lanes (I-N) on the same holders | 0.0 |
 | idle holder time (allocated - all active) | 1.6 |
-| remaining headroom, allocated basis | 67.0 |
-| worst-case remaining of RUNNING holders (walltime x GPUs) | 99.0 |
+| remaining headroom, allocated basis | 63.1 |
+| worst-case remaining of RUNNING holders (walltime x GPUs) | 95.2 |
 | headroom after that reservation | -32.0 |
 | pending holders' full limits (reservation if they all start) | 515.7 |
 | Phase O lanes' worst-case remaining (active basis) | 4.4 |
 | O0 active / cap (active basis) | 5.7 / 20 |
-| O2-O4 active / reserve | 18.5 / 48 |
+| O2-O4 active / reserve | 21.1 / 48 |
 
-GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated basis) is exhausted after 9.6 more wall hours (about 2027-01-02 02:00); it allows 67.0 more GPU-hours in total, whether used or idle. Holders are kept and replenished continuously by user decision (2027-01-01 ~12:00; deviations_parts/a.md), so idle holder time counts against the ceiling. By user instruction (2027-01-01 12:10) the 96 GPU-h ceiling and the 20 GPU-h O0 cap are REPORTED ONLY, not gates: every runnable lane runs whenever GPUs are free. Over-ceiling use is shown here, never hidden. Details: [costs.csv](costs.csv).
+GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated basis) is exhausted after 9.0 more wall hours (about 2027-01-02 02:00); it allows 63.1 more GPU-hours in total, whether used or idle. Holders are kept and replenished continuously by user decision (2027-01-01 ~12:00; deviations_parts/a.md), so idle holder time counts against the ceiling. By user instruction (2027-01-01 12:10) the 96 GPU-h ceiling and the 20 GPU-h O0 cap are REPORTED ONLY, not gates: every runnable lane runs whenever GPUs are free. Over-ceiling use is shown here, never hidden. Details: [costs.csv](costs.csv).
 
 | lane | file | group | status | job | launches | started | after | last progress |
 |---|---|---|---|---|---|---|---|---|
@@ -97,7 +97,7 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | oc_o3_ouro1_b1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 13:50 | oc_v_ouro1,oc_v2_ouro1 | [o3 gen blind natural ouro d1] done wall_hours=0.099 tokens=159231 jobs=240 failed=0 |
 | oc_o3_ouro1_b2 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 13:57 | oc_o3_ouro1_b1 | [o3 gen blind natural ouro d1] done wall_hours=0.100 tokens=123413 jobs=250 failed=0 |
 | oc_o3_ouro1_b3 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 15:59 | oc_o3_ouro1_b2 | [o3 gen blind natural ouro d1] done wall_hours=0.150 tokens=290092 jobs=500 failed=0 |
-| oc_o3_ouro1_b4 | lanes_oc.json | o3 | running | 4510677 | 1 | 01-01 16:10 | oc_o3_ouro1_b3 | [o3 gen blind natural ouro d1] 500/832 9.0m |
+| oc_o3_ouro1_b4 | lanes_oc.json | o3 | completed | 4510677 | 1 | 01-01 16:10 | oc_o3_ouro1_b3 | [o3 gen blind natural ouro d1] done wall_hours=0.540 tokens=437772 jobs=832 failed=0 |
 | oc_o3dev_ouro1 | lanes_oc.json | o3 | completed | 4510677 | 1 | 01-01 16:01 | oc_o3_ouro1_b1 | [o3 gen dev natural ouro d1] done wall_hours=0.122 tokens=212482 jobs=410 failed=0 |
 | oc_o3x_ouro1 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro1_b4 |  |
 | oc_o3syn_ouro1 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro1_b4 |  |
@@ -120,13 +120,13 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | oc_o3_ouro4_b2_s0 | lanes_oc.json | o3 | completed | 4510677 | 2 | 01-01 14:56 | oc_o3_ouro4_b1_s0,oc_o3_ouro4_b1_s1,oc_o3_ouro4_b1_s2 | [o3 gen blind natural ouro d4 shard 0/3] done wall_hours=0.062 tokens=13707 jobs=22 failed=0 |
 | oc_o3_ouro4_b2_s1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 14:47 | oc_o3_ouro4_b1_s0,oc_o3_ouro4_b1_s1,oc_o3_ouro4_b1_s2 | [o3 gen blind natural ouro d4 shard 1/3] done wall_hours=0.243 tokens=55716 jobs=140 failed=0 |
 | oc_o3_ouro4_b2_s2 | lanes_oc.json | o3 | completed | 4510677 | 1 | 01-01 15:01 | oc_o3_ouro4_b1_s0,oc_o3_ouro4_b1_s1,oc_o3_ouro4_b1_s2 | [o3 gen blind natural ouro d4 shard 2/3] done wall_hours=0.078 tokens=10551 jobs=50 failed=0 |
-| oc_o3_ouro4_b3_s0 | lanes_oc.json | o3 | running | 4495595 | 1 | 01-01 16:03 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 0/3] todo=200 runtime=ouro_hf_bf16_official_static_cache |
+| oc_o3_ouro4_b3_s0 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:03 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 0/3] done wall_hours=0.383 tokens=73737 jobs=200 failed=0 |
 | oc_o3_ouro4_b3_s1 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:04 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 1/3] done wall_hours=0.320 tokens=76975 jobs=190 failed=0 |
 | oc_o3_ouro4_b3_s2 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:10 | oc_o3_ouro4_b2_s0,oc_o3_ouro4_b2_s1,oc_o3_ouro4_b2_s2 | [o3 gen blind natural ouro d4 shard 2/3] done wall_hours=0.194 tokens=55453 jobs=110 failed=0 |
-| oc_o3_ouro4_b4_s0 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 |  |
-| oc_o3_ouro4_b4_s1 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 |  |
-| oc_o3_ouro4_b4_s2 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 |  |
-| oc_o3dev_ouro4 | lanes_oc.json | o3 | running | 4510678 | 1 | 01-01 16:14 | oc_o3_ouro4_b1_s0 | [o3 gen dev natural ouro d4] todo=410 runtime=ouro_hf_bf16_official_static_cache |
+| oc_o3_ouro4_b4_s0 | lanes_oc.json | o3 | completed | 4495595 | 1 | 01-01 16:27 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 0/3] done wall_hours=0.426 tokens=108686 jobs=240 failed=0 |
+| oc_o3_ouro4_b4_s1 | lanes_oc.json | o3 | running | 4495595 | 1 | 01-01 16:27 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 1/3] todo=340 runtime=ouro_hf_bf16_official_static_cache |
+| oc_o3_ouro4_b4_s2 | lanes_oc.json | o3 | running | 4510677 | 1 | 01-01 16:43 | oc_o3_ouro4_b3_s0,oc_o3_ouro4_b3_s1,oc_o3_ouro4_b3_s2 | [o3 gen blind natural ouro d4 shard 2/3] todo=160 runtime=ouro_hf_bf16_official_static_cache |
+| oc_o3dev_ouro4 | lanes_oc.json | o3 | completed | 4510678 | 1 | 01-01 16:14 | oc_o3_ouro4_b1_s0 | [o3 gen dev natural ouro d4] done wall_hours=0.650 tokens=166915 jobs=410 failed=0 |
 | oc_o3x_ouro4 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b4_s0,oc_o3_ouro4_b4_s1,oc_o3_ouro4_b4_s2 |  |
 | oc_o3syn_ouro4_s0 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b4_s0,oc_o3_ouro4_b4_s1,oc_o3_ouro4_b4_s2 |  |
 | oc_o3syn_ouro4_s1 | lanes_oc.json | o3 | queued |  |  |  | oc_o3_ouro4_b4_s0,oc_o3_ouro4_b4_s1,oc_o3_ouro4_b4_s2 |  |
@@ -222,18 +222,30 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | phasep_p0_val_ouro_p3 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:15 | phasep_p0_val_ouro_p1 | [p0 val ouro p3] done failed=0 hours=0.11 |
 | phasep_p0_val_tml_p1 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:02 |  | [p0 val tml p1] done hours=0.01 |
 | phasep_p0_val_tml_p5 | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 13:05 | phasep_p0_val_tml_p1 | [p0 val tml p5] done hours=0.01 |
+| phasep_p0_readfix_dory | lanes_opa.json | p0 | completed | 4510678 | 1 | 01-01 16:53 |  | [p0 readfix dory p1] n=321 id=0.0 rs=0.0 |
+| phasep_p0_readfix_ouro | lanes_opa.json | p0 | running | 4495595 | 1 | 01-01 16:53 |  | [p0 readfix ouro p3] n=1295 id=0.0 rs=0.0 |
 | phasep_p3_val_dory | lanes_opc.json | p3 | completed | 4495595 | 1 | 01-01 13:22 |  |  |
-| phasep_p3_dev_dory | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed) |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_b10 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_b25 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_b50 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_dory |  |
-| phasep_p3_dory_rest | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_dory |  |
+| phasep_p3_dev_dory | lanes_opc.json | p3 | running | 4510678 | 1 | 01-01 16:58 | phasep_p3_val_dory |  |
+| phasep_p3_dory_b10 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p3_dory_b25 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p3_dory_b50 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p3_dory_rest | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p4_dory | lanes_opc.json | p4 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p5_dory_s0 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p5_dory_s1 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p5_dory_s2 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
+| phasep_p5_dory_s3 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
 | phasep_p3_val_ouro | lanes_opc.json | p3 | completed | 4495595 | 1 | 01-01 13:23 |  |  |
-| phasep_p3_dev_ouro | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed) |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b10 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b25 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_b50 | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_ouro |  |
-| phasep_p3_ouro_rest | lanes_opc.json | p3 | held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed) |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p3_dev_ouro | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p3_ouro_b10 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p3_ouro_b25 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p3_ouro_b50 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p3_ouro_rest | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p4_ouro | lanes_opc.json | p4 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p5_ouro_s0 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p5_ouro_s1 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p5_ouro_s2 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
+| phasep_p5_ouro_s3 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_ouro |  |
 | phaseq_q1v_tml1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 14:04 |  | [q1 score pilot tml d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d1.json missing or failed |
 | phaseq_q1_tml1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:20 | phaseq_q1v_tml1 | [q1 score blind tml d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d1.json missing or failed |
 | phaseq_q1v_tml2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 14:07 |  | [q1 score pilot tml d2] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d2.json missing or failed |
@@ -243,13 +255,13 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | phaseq_q1v_tml4 | lanes_oqa.json | q1 | completed | 4496750 | 1 | 01-01 14:44 |  | [q1 score pilot tml d4] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d4.json missing or failed |
 | phaseq_q1_tml4 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:23 | phaseq_q1v_tml4 | [q1 score blind tml d4] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d4.json missing or failed |
 | phaseq_q1v_tml5 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:03 |  | [q1 score pilot tml d5] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d5.json missing or failed |
-| phaseq_q1_tml5 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:25 | phaseq_q1v_tml5 |  |
+| phaseq_q1_tml5 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:25 | phaseq_q1v_tml5 | [q1 score blind tml d5] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_tml_d5.json missing or failed |
 | phaseq_q1v_dory1 | lanes_oqa.json | q1 | completed | 4510677 | 1 | 01-01 15:07 |  | [q1 score pilot dory d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_dory_d1.json missing or failed |
 | phaseq_q1_dory1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 16:25 | phaseq_q1v_dory1 | [q1 score blind dory d1] VALIDATION-BLOCKED: gate outputs/phase_q/q1/gate_dory_d1.json missing or failed |
 | phaseq_q1v_dory2 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:07 |  | [q1 score pilot dory d2] done wall_hours=0.230 jobs=268 failed=0 |
-| phaseq_q1_dory2 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory2 |  |
+| phaseq_q1_dory2 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory2 | [q1 score blind dory d2] 200/2269 failed=0 10.1m |
 | phaseq_q1v_dory4 | lanes_oqa.json | q1 | completed | 4510677 | 1 | 01-01 15:09 |  | [q1 score pilot dory d4] done wall_hours=0.225 jobs=268 failed=0 |
-| phaseq_q1_dory4 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory4 |  |
+| phaseq_q1_dory4 | lanes_oqa.json | q1 | running | 4495595 | 1 | 01-01 16:26 | phaseq_q1v_dory4 | [q1 score blind dory d4] 200/2269 failed=0 10.4m |
 | phaseq_q1v_ouro1 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:21 |  | [q1 score pilot ouro d1] done wall_hours=0.049 jobs=268 failed=0 |
 | phaseq_q1_ouro1_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro1 |  |
 | phaseq_q1_ouro1_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro1 |  |
@@ -262,16 +274,26 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | phaseq_q1v_ouro4 | lanes_oqa.json | q1 | completed | 4495595 | 1 | 01-01 15:27 |  | [q1 score pilot ouro d4] done wall_hours=0.181 jobs=268 failed=0 |
 | phaseq_q1_ouro4_s0 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro4 |  |
 | phaseq_q1_ouro4_s1 | lanes_oqa.json | q1 | queued |  |  |  | phaseq_q1v_ouro4 |  |
-| phaseq_q2_dory | lanes_oqa.json | q2 | held (validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for dory; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths) |  |  |  |  |  |
-| phaseq_q2_ouro | lanes_oqa.json | q2 | held (validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for ouro; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths) |  |  |  |  |  |
+| phaseq_q2_dory | lanes_oqa.json | q2 | queued |  |  |  |  |  |
+| phaseq_q2_ouro | lanes_oqa.json | q2 | queued |  |  |  |  |  |
+| phaseq_q1r_tml1 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
+| phaseq_q1r_tml2 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
+| phaseq_q1r_tml3 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
+| phaseq_q1r_tml4 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
+| phaseq_q1r_tml5 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
+| phaseq_q1r_dory1 | lanes_oqa.json | q1 | queued |  |  |  |  |  |
 | phaseq_q3_gate_dory | lanes_oqb.json | q3 | queued |  |  |  |  |  |
+| phaseq_q3_dev_dory | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
 | phaseq_q3_gate_ouro | lanes_oqb.json | q3 | queued |  |  |  |  |  |
-| phaseq_q3_blind_dory | lanes_oqb.json | q3 | held (validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(dory, 4)) not yet passed) |  |  |  | phaseq_q3_gate_dory |  |
-| phaseq_q3_blind_ouro | lanes_oqb.json | q3 | held (validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(ouro, 4)) not yet passed) |  |  |  | phaseq_q3_gate_ouro |  |
+| phaseq_q3_dev_ouro | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
+| phaseq_q3_blind_dory_s0 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
+| phaseq_q3_blind_dory_s1 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_dory |  |
+| phaseq_q3_blind_ouro_s0 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
+| phaseq_q3_blind_ouro_s1 | lanes_oqb.json | q3 | queued |  |  |  | phaseq_q3_gate_ouro |  |
 | phaseq_q3_spans_dory_dev | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dev_dory,phaseq_q3_gate_dory |  |
-| phaseq_q3_spans_dory_blind | lanes_oqb.json | q3 | held (validity: P0 intervention gate for dory at the final-interval reader depth not yet passed (backend_verdict.json absent)) |  |  |  | phasep_p3_dory_b10,phasep_p3_dory_b25,phasep_p3_dory_b50,phasep_p3_dory_rest,phaseq_q3_gate_dory |  |
+| phaseq_q3_spans_dory_blind | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dory_b10,phasep_p3_dory_b25,phasep_p3_dory_b50,phasep_p3_dory_rest,phaseq_q3_gate_dory |  |
 | phaseq_q3_spans_ouro_dev | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_dev_ouro,phaseq_q3_gate_ouro |  |
-| phaseq_q3_spans_ouro_blind | lanes_oqb.json | q3 | held (validity: P0 intervention gate for ouro at the final-interval reader depth not yet passed (backend_verdict.json absent)) |  |  |  | phasep_p3_ouro_b10,phasep_p3_ouro_b25,phasep_p3_ouro_b50,phasep_p3_ouro_rest,phaseq_q3_gate_ouro |  |
+| phaseq_q3_spans_ouro_blind | lanes_oqb.json | q3 | queued |  |  |  | phasep_p3_ouro_b10,phasep_p3_ouro_b25,phasep_p3_ouro_b50,phasep_p3_ouro_rest,phaseq_q3_gate_ouro |  |
 | phaser_a_ouro_pilot | lanes_ora.json | r | queued |  |  |  |  |  |
 | phaser_a_ouro_syn_p1 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
 | phaser_a_ouro_syn_p2 | lanes_ora.json | r | held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json)) |  |  |  | phaser_a_ouro_pilot |  |
@@ -298,17 +320,17 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | keys | c/o2_ouro_d1.jsonl | 2882 |  |  |
 | keys | c/o2_ouro_d2.jsonl | 2882 |  |  |
 | keys | c/o2_ouro_d3.jsonl | 2882 |  |  |
-| keys | c/o2_ouro_d4.jsonl | 2118 |  |  |
+| keys | c/o2_ouro_d4.jsonl | 2554 |  |  |
 | keys | c/o2_tml_d1.jsonl | 2882 |  |  |
 | keys | c/o2_tml_d3.jsonl | 2882 |  |  |
 | keys | c/o2_tml_d5.jsonl | 2882 |  |  |
 | keys | c/o3_dory_d1.jsonl | 2170 |  |  |
 | keys | c/o3_dory_d4.jsonl | 2580 |  |  |
-| keys | c/o3_ouro_d1.jsonl | 2359 |  |  |
-| keys | c/o3_ouro_d4.jsonl | 516 |  |  |
-| keys | c/o3_ouro_d4.s0.jsonl | 312 |  |  |
-| keys | c/o3_ouro_d4.s1.jsonl | 410 |  |  |
-| keys | c/o3_ouro_d4.s2.jsonl | 220 |  |  |
+| keys | c/o3_ouro_d1.jsonl | 2580 |  |  |
+| keys | c/o3_ouro_d4.jsonl | 850 |  |  |
+| keys | c/o3_ouro_d4.s0.jsonl | 600 |  |  |
+| keys | c/o3_ouro_d4.s1.jsonl | 676 |  |  |
+| keys | c/o3_ouro_d4.s2.jsonl | 334 |  |  |
 | keys | c/o3_tml_d1.jsonl | 2580 |  |  |
 | keys | c/o3_tml_d5.jsonl | 2580 |  |  |
 | keys | c/o3val_dory_d1.jsonl | 200 |  |  |
@@ -393,9 +415,9 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | job | name | state | GPUs | hours in window | GPU-h | worst-case reserve GPU-h |
 |---|---|---|---|---|---|---|
 | 4491374 | wtg_i_h200x1 | TIMEOUT | 1 | 1.151 | 1.151 | 0.0 |
-| 4495595 | wtg_i_h200x4 | RUNNING | 4 | 4.604 | 18.416 | 41.51 |
+| 4495595 | wtg_i_h200x4 | RUNNING | 4 | 5.16 | 20.642 | 39.28 |
 | 4496750 | wtg_i_h200x1 | TIMEOUT | 1 | 3.084 | 3.084 | 0.0 |
-| 4498484 | wtg_i_h200x1 | RUNNING | 1 | 4.604 | 4.604 | 11.26 |
+| 4498484 | wtg_i_h200x1 | RUNNING | 1 | 5.16 | 5.16 | 10.7 |
 | 4498655 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
 | 4498711 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
 | 4499350 | wtg_i_h100x1 | PENDING | 1 | 0.0 | 0.0 | 24.0 |
@@ -411,8 +433,8 @@ GPUs allocated right now: 7. At this allocation the 96 GPU-h ceiling (allocated 
 | 4509330 | wtg_i_h200x1 | PENDING | 1 | 0.0 | 0.0 | 2.92 |
 | 4509814 | wtg_i_h200x4 | PENDING | 4 | 0.0 | 0.0 | 96.0 |
 | 4510275 | wtg_i_h200x8 | PENDING | 8 | 0.0 | 0.0 | 192.0 |
-| 4510677 | wtg_i_h200x1 | RUNNING | 1 | 1.508 | 1.508 | 22.49 |
-| 4510678 | wtg_i_h200x1 | RUNNING | 1 | 0.207 | 0.207 | 23.79 |
+| 4510677 | wtg_i_h200x1 | RUNNING | 1 | 2.065 | 2.065 | 21.94 |
+| 4510678 | wtg_i_h200x1 | RUNNING | 1 | 0.763 | 0.763 | 23.24 |
 
 ## Outstanding lanes and exact resume commands
 
@@ -434,7 +456,6 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 - `oc_o3mid_dory2` (queued): `bash script/run_i.sh {gpu} {port} dory 2 oc_o3mid_dory2 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral'`
 - `oc_o3x_dory4` (queued): `bash script/run_i.sh {gpu} {port} dory 4 oc_o3x_dory4 'o3_run.py --task ext --set blind --block 4'`
 - `oc_o3syn_dory4` (queued): `bash script/run_i.sh {gpu} {port} dory 4 oc_o3syn_dory4 'o3_run.py --task gen --set blind --kind synthetic --block 4'`
-- `oc_o3_ouro1_b4` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro1_b4 'o3_run.py --task gen --set blind --block 4 --dtype bf16 --model ouro --depth 1'`
 - `oc_o3x_ouro1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3x_ouro1 'o3_run.py --task ext --set blind --block 4 --dtype bf16 --model ouro --depth 1'`
 - `oc_o3syn_ouro1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro1 'o3_run.py --task gen --set blind --kind synthetic --block 4 --dtype bf16 --model ouro --depth 1'`
 - `oc_o3mid_ouro2_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro2_s0 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 0/2 --dtype bf16 --model ouro --depth 2'`
@@ -442,11 +463,8 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 - `oc_o3mid_ouro3_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s0 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 0/2 --dtype bf16 --model ouro --depth 3'`
 - `oc_o3mid_ouro3_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s1 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 1/2 --dtype bf16 --model ouro --depth 3'`
 - `oc_o2_ouro4` (running): `bash script/run_hf_ouro.sh {gpu} oc_o2_ouro4 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 4'`
-- `oc_o3_ouro4_b3_s0` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b3_s0 'o3_run.py --task gen --set blind --block 3 --shard 0/3 --dtype bf16 --model ouro --depth 4'`
-- `oc_o3_ouro4_b4_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s0 'o3_run.py --task gen --set blind --block 4 --shard 0/3 --dtype bf16 --model ouro --depth 4'`
-- `oc_o3_ouro4_b4_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s1 'o3_run.py --task gen --set blind --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'`
-- `oc_o3_ouro4_b4_s2` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s2 'o3_run.py --task gen --set blind --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'`
-- `oc_o3dev_ouro4` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3dev_ouro4 'o3_run.py --task gen --set dev --dtype bf16 --model ouro --depth 4'`
+- `oc_o3_ouro4_b4_s1` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s1 'o3_run.py --task gen --set blind --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'`
+- `oc_o3_ouro4_b4_s2` (running): `bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s2 'o3_run.py --task gen --set blind --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3x_ouro4` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3x_ouro4 'o3_run.py --task ext --set blind --block 4 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3syn_ouro4_s0` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s0 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 0/3 --dtype bf16 --model ouro --depth 4'`
 - `oc_o3syn_ouro4_s1` (queued): `bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s1 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'`
@@ -523,17 +541,27 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 - `od_o4c_ouro4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_ball 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128' 'o4_ouro.py --depth 4 --task c --which blind  --cuts 128,256,512 --arms correct,neutral,sham'`
 - `od_o5_ouro1_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro1_ball 'o5_gen.py --model ouro --depth 1 --set nat --which blind' 'o5_gen.py --model ouro --depth 1 --set syn --which blind' 'o5_gen.py --model ouro --depth 1 --set trace --which blind'`
 - `od_o5_ouro4_ball` (held (lane D stage ball: waiting for frozen O1 ledger / dev validation)): `bash script/run_hf_ouro.sh {gpu} od_o5_ouro4_ball 'o5_gen.py --model ouro --depth 4 --set nat --which blind' 'o5_gen.py --model ouro --depth 4 --set syn --which blind' 'o5_gen.py --model ouro --depth 4 --set trace --which blind'`
-- `phasep_p3_dev_dory` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed)): `bash script/run_hf.sh {gpu} phasep_p3_dev_dory 'p3_run.py --model dory --task run --set dev'`
-- `phasep_p3_dory_b10` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf.sh {gpu} phasep_p3_dory_b10 'p3_run.py --model dory --task run --set blind --blocks b10'`
-- `phasep_p3_dory_b25` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf.sh {gpu} phasep_p3_dory_b25 'p3_run.py --model dory --task run --set blind --blocks b25'`
-- `phasep_p3_dory_b50` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf.sh {gpu} phasep_p3_dory_b50 'p3_run.py --model dory --task run --set blind --blocks b50'`
-- `phasep_p3_dory_rest` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf.sh {gpu} phasep_p3_dory_rest 'p3_run.py --model dory --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
-- `phasep_p3_dev_ouro` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed)): `bash script/run_hf_ouro.sh {gpu} phasep_p3_dev_ouro 'p3_run.py --model ouro --task run --set dev'`
-- `phasep_p3_ouro_b10` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b10 'p3_run.py --model ouro --task run --set blind --blocks b10'`
-- `phasep_p3_ouro_b25` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b25 'p3_run.py --model ouro --task run --set blind --blocks b25'`
-- `phasep_p3_ouro_b50` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b50 'p3_run.py --model ouro --task run --set blind --blocks b50'`
-- `phasep_p3_ouro_rest` (held (validity: lane PA P0 intervention gate (p0_backend.intervention_ok) and lane PC val not yet passed; calipers + P3 FROZEN.md committed)): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
-- `phaseq_q1_tml5` (running): `bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1_tml5 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phasep_p0_readfix_ouro` (running): `JKL_DTYPE=fp32 bash script/run_hf_ouro.sh {gpu} phasep_p0_readfix_ouro 'p0_validate.py --task readfix --model ouro --depth 4' 'p0_validate.py --task readfix --model ouro --depth 1' 'p0_validate.py --task readfix --model ouro --depth 3' 'p0_validate.py --task verdict'`
+- `phasep_p3_dev_dory` (running): `bash script/run_hf.sh {gpu} phasep_p3_dev_dory 'p3_run.py --model dory --task run --set dev'`
+- `phasep_p3_dory_b10` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b10 'p3_run.py --model dory --task run --set blind --blocks b10'`
+- `phasep_p3_dory_b25` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b25 'p3_run.py --model dory --task run --set blind --blocks b25'`
+- `phasep_p3_dory_b50` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_b50 'p3_run.py --model dory --task run --set blind --blocks b50'`
+- `phasep_p3_dory_rest` (queued): `bash script/run_hf.sh {gpu} phasep_p3_dory_rest 'p3_run.py --model dory --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
+- `phasep_p4_dory` (queued): `bash script/run_hf.sh {gpu} phasep_p4_dory 'p4_run.py --model dory --set pilot --limit 2' 'p4_run.py --model dory --set blind'`
+- `phasep_p5_dory_s0` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s0 'p5_run.py --model dory --set pilot --limit 1 --cap 48' 'p5_run.py --model dory --set blind --shard 0/4'`
+- `phasep_p5_dory_s1` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s1 'p5_run.py --model dory --set blind --shard 1/4'`
+- `phasep_p5_dory_s2` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s2 'p5_run.py --model dory --set blind --shard 2/4'`
+- `phasep_p5_dory_s3` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s3 'p5_run.py --model dory --set blind --shard 3/4'`
+- `phasep_p3_dev_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_dev_ouro 'p3_run.py --model ouro --task run --set dev'`
+- `phasep_p3_ouro_b10` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b10 'p3_run.py --model ouro --task run --set blind --blocks b10'`
+- `phasep_p3_ouro_b25` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b25 'p3_run.py --model ouro --task run --set blind --blocks b25'`
+- `phasep_p3_ouro_b50` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b50 'p3_run.py --model ouro --task run --set blind --blocks b50'`
+- `phasep_p3_ouro_rest` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
+- `phasep_p4_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p4_ouro 'p4_run.py --model ouro --set pilot --limit 2' 'p4_run.py --model ouro --set blind'`
+- `phasep_p5_ouro_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s0 'p5_run.py --model ouro --set pilot --limit 1 --cap 48' 'p5_run.py --model ouro --set blind --shard 0/4'`
+- `phasep_p5_ouro_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s1 'p5_run.py --model ouro --set blind --shard 1/4'`
+- `phasep_p5_ouro_s2` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s2 'p5_run.py --model ouro --set blind --shard 2/4'`
+- `phasep_p5_ouro_s3` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s3 'p5_run.py --model ouro --set blind --shard 3/4'`
 - `phaseq_q1_dory2` (running): `bash script/run_i.sh {gpu} {port} dory 2 phaseq_q1_dory2 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
 - `phaseq_q1_dory4` (running): `bash script/run_i.sh {gpu} {port} dory 4 phaseq_q1_dory4 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
 - `phaseq_q1_ouro1_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro1_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32'`
@@ -544,16 +572,26 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 - `phaseq_q1_ouro3_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro3_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32'`
 - `phaseq_q1_ouro4_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32'`
 - `phaseq_q1_ouro4_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32'`
-- `phaseq_q2_dory` (held (validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for dory; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths)): `bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'`
-- `phaseq_q2_ouro` (held (validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for ouro; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths)): `bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'`
-- `phaseq_q3_gate_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate' 'q3_run.py --model dory --task run --set dev --controls all'`
-- `phaseq_q3_gate_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate' 'q3_run.py --model ouro --task run --set dev --controls all'`
-- `phaseq_q3_blind_dory` (held (validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(dory, 4)) not yet passed)): `bash script/run_hf.sh {gpu} phaseq_q3_blind_dory 'q3_run.py --model dory --task run --set blind --controls sub25'`
-- `phaseq_q3_blind_ouro` (held (validity: P0 intervention gate (results/phase_p/p0/backend_verdict.json, intervention_ok(ouro, 4)) not yet passed)): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro 'q3_run.py --model ouro --task run --set blind --controls sub25'`
+- `phaseq_q2_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'`
+- `phaseq_q2_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'`
+- `phaseq_q1r_tml1` (queued): `bash script/run_i.sh {gpu} {port} tml 1 phaseq_q1r_tml1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q1r_tml2` (queued): `bash script/run_i.sh {gpu} {port} tml 2 phaseq_q1r_tml2 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q1r_tml3` (queued): `bash script/run_i.sh {gpu} {port} tml 3 phaseq_q1r_tml3 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q1r_tml4` (queued): `bash script/run_i.sh {gpu} {port} tml 4 phaseq_q1r_tml4 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q1r_tml5` (queued): `bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1r_tml5 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q1r_dory1` (queued): `bash script/run_i.sh {gpu} {port} dory 1 phaseq_q1r_dory1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'`
+- `phaseq_q3_gate_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_gate_dory 'q3_run.py --model dory --task gate'`
+- `phaseq_q3_dev_dory` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_dev_dory 'q3_run.py --model dory --task run --set dev --controls all'`
+- `phaseq_q3_gate_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_gate_ouro 'q3_run.py --model ouro --task gate'`
+- `phaseq_q3_dev_ouro` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_dev_ouro 'q3_run.py --model ouro --task run --set dev --controls all'`
+- `phaseq_q3_blind_dory_s0` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s0 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 0/2'`
+- `phaseq_q3_blind_dory_s1` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_blind_dory_s1 'q3_run.py --model dory --task run --set blind --controls sub25 --shard 1/2'`
+- `phaseq_q3_blind_ouro_s0` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s0 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 0/2'`
+- `phaseq_q3_blind_ouro_s1` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_blind_ouro_s1 'q3_run.py --model ouro --task run --set blind --controls sub25 --shard 1/2'`
 - `phaseq_q3_spans_dory_dev` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_dev 'q3_run.py --model dory --task spans --set dev'`
-- `phaseq_q3_spans_dory_blind` (held (validity: P0 intervention gate for dory at the final-interval reader depth not yet passed (backend_verdict.json absent))): `bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_blind 'q3_run.py --model dory --task spans --set blind'`
+- `phaseq_q3_spans_dory_blind` (queued): `bash script/run_hf.sh {gpu} phaseq_q3_spans_dory_blind 'q3_run.py --model dory --task spans --set blind'`
 - `phaseq_q3_spans_ouro_dev` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_dev 'q3_run.py --model ouro --task spans --set dev'`
-- `phaseq_q3_spans_ouro_blind` (held (validity: P0 intervention gate for ouro at the final-interval reader depth not yet passed (backend_verdict.json absent))): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_blind 'q3_run.py --model ouro --task spans --set blind'`
+- `phaseq_q3_spans_ouro_blind` (queued): `bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_blind 'q3_run.py --model ouro --task spans --set blind'`
 - `phaser_a_ouro_pilot` (queued): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_pilot 'r_ouro_seed.py --task pilot --depth 4'`
 - `phaser_a_ouro_syn_p1` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p1 'r_ouro_seed.py --task gen --depth 1'`
 - `phaser_a_ouro_syn_p2` (held (validity: awaiting lane RA 8-item Ouro pilot review (results/phase_r/pilot/ouro_pilot.json))): `bash script/run_hf_ouro.sh {gpu} phaser_a_ouro_syn_p2 'r_ouro_seed.py --task gen --depth 2'`
@@ -575,8 +613,8 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 ```
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -586,22 +624,22 @@ Runners skip keys already written. `bash script/phase_o.sh resume` checks the di
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
 4510275 wtg_i_h200x8 PENDING 0:00 1-00:00:00 gres/gpu:8 
-4510677 wtg_i_h200x1 RUNNING 1:30:37 22:29:23 gres/gpu:1 aisciit05
-4510678 wtg_i_h200x1 RUNNING 12:32 23:47:28 gres/gpu:1 aisciit05
-4495595 wtg_i_h200x4 RUNNING 13:37:31 10:22:29 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 12:44:26 11:15:34 gres/gpu:1 aisciit04
+4510677 wtg_i_h200x1 RUNNING 2:03:59 21:56:01 gres/gpu:1 aisciit05
+4510678 wtg_i_h200x1 RUNNING 45:54 23:14:06 gres/gpu:1 aisciit05
+4495595 wtg_i_h200x4 RUNNING 14:10:53 9:49:07 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 13:17:48 10:42:12 gres/gpu:1 aisciit04
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4510890 wtgr_report PENDING 0:00 1-12:00:00 N/A 
 4510670 wtgm_report PENDING 0:00 1-12:00:00 N/A 
 4510552 wtgp_report PENDING 0:00 1-12:00:00 N/A 
 4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A 
-4495576 wtgjkl_report RUNNING 1-11:26:04 33:56 N/A compt273
-4510684 wtgr_report RUNNING 6:31 1-11:53:29 N/A compt271
-4504495 wtgm_report RUNNING 2:35:41 1-09:24:19 N/A compt274
-4510550 wtgp_report RUNNING 3:31:45 1-08:28:15 N/A compt339
-4510427 wtgo_report RUNNING 4:06:48 1-07:53:12 N/A compt387
-4505065 wtgi_disp RUNNING 4:16:49 1-07:43:11 N/A compt266
-4484752 cpu-workspace RUNNING 5-05:31:21 5-04:28:39 N/A compt369
+4495576 wtgjkl_report RUNNING 1-11:59:26 0:34 N/A compt273
+4510684 wtgr_report RUNNING 39:53 1-11:20:07 N/A compt271
+4504495 wtgm_report RUNNING 3:09:03 1-08:50:57 N/A compt274
+4510550 wtgp_report RUNNING 4:05:07 1-07:54:53 N/A compt339
+4510427 wtgo_report RUNNING 4:40:10 1-07:19:50 N/A compt387
+4505065 wtgi_disp RUNNING 4:50:11 1-07:09:49 N/A compt266
+4484752 cpu-workspace RUNNING 5-06:04:43 5-03:55:17 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
