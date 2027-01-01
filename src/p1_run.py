@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from p1_common import (OUT, SD, Builder, append, done_keys, frozen_layers, in_shard, key, n3_items,  # noqa: E402
                        o1_items, p1_arms, p2_arms)
 
+BLOCKS = {"b10": (0, 10), "b25": (10, 35), "b50": (35, 85), "rest": (85, 10 ** 9)}
 TH = dict(cross_median=1e-4, cross_max=2e-3, ref_median=0.002, ref_p99=0.02)
 
 
@@ -78,6 +79,9 @@ def select(a):
         # balanced: rank-major across strata (blocks of 10/25/50 per stratum fill evenly if a lane is interrupted)
         U = sorted(by.values(), key=lambda u: (u[0]["split"], u[0]["rank"] or 0, u[0]["stratum"], u[0]["qid"]))
         uid = lambda u: u[0]["qid"]  # noqa: E731
+        if getattr(a, "blocks", None):  # frozen ledger rank blocks per stratum (CONTRACT / lanes_op.json pairing)
+            lo, hi = BLOCKS[a.blocks]
+            U = [u for u in U if lo <= (u[0]["rank"] or 0) < hi]
     U = [u for u in U if in_shard(uid(u), a.shard)]
     return (U[:a.limit] if a.limit else U), uid
 
@@ -287,7 +291,8 @@ def out_path_(task, m, D, a):
     sp = f"_{a.split}" if getattr(a, "split", None) else ""
     kd = f"_{a.kind}" if getattr(a, "kind", None) else ""
     sh = "" if not getattr(a, "shard", None) else "_s" + a.shard.replace("/", "of")
-    return f"{OUT}/{task}/{m}_d{D}_{a.set}{sp}{kd}{sh}.jsonl"
+    bl = f"_{a.blocks}" if getattr(a, "blocks", None) else ""
+    return f"{OUT}/{task}/{m}_d{D}_{a.set}{sp}{kd}{bl}{sh}.jsonl"
 
 
 # ---------------------------------------------------------------------------------------------------- gate
@@ -404,6 +409,7 @@ def parser():
     ap.add_argument("--shard", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n_n3", type=int, default=16)
+    ap.add_argument("--blocks", default=None, choices=(None, "b10", "b25", "b50", "rest"))
     ap.add_argument("--no_pa_check", action="store_true", help="pilot split only (excluded items)")
     return ap
 

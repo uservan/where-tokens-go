@@ -1,0 +1,465 @@
+{
+ "_comment": "Phase P lane PB (P1/P2). Groups p1/p2 (caps in lanes_op.json). Blind blocks paired with O/P block prio (b10=2, b25=3, b50/rest=4); runners refuse unless lane PB gate and p0_backend.intervention_ok pass; resume by key.",
+ "lanes": [
+  {
+   "tag": "phasep_p1_gate_dory",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "mem": "64G",
+   "note": "lane PB gate (excluded items: PA path vs PB engine vs in-forward reference, identity/repeat/alias/pass-through/pe) + pilot P1/P2 on O1 pilot rows (throughput; excluded)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_gate_dory 'p1_run.py --model dory --task gate' 'p1_run.py --model dory --set o1 --split pilot' 'p2_run.py --model dory --set o1 --split pilot'"
+  },
+  {
+   "tag": "phasep_p1_dory_b10",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b10 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_b10 'p1_run.py --model dory --set o1 --split blind --blocks b10'"
+  },
+  {
+   "tag": "phasep_p2_dory_b10",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b10, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_b10 'p2_run.py --model dory --set o1 --split blind --blocks b10'"
+  },
+  {
+   "tag": "phasep_p1_dory_b25",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b25 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_b25 'p1_run.py --model dory --set o1 --split blind --blocks b25'"
+  },
+  {
+   "tag": "phasep_p2_dory_b25",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b25, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_b25 'p2_run.py --model dory --set o1 --split blind --blocks b25'"
+  },
+  {
+   "tag": "phasep_p1_dory_b50",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b50 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_b50 'p1_run.py --model dory --set o1 --split blind --blocks b50'"
+  },
+  {
+   "tag": "phasep_p2_dory_b50",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b50, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_b50 'p2_run.py --model dory --set o1 --split blind --blocks b50'"
+  },
+  {
+   "tag": "phasep_p1_dory_rest",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block rest (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_rest 'p1_run.py --model dory --set o1 --split blind --blocks rest'"
+  },
+  {
+   "tag": "phasep_p2_dory_rest",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block rest, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_rest 'p2_run.py --model dory --set o1 --split blind --blocks rest'"
+  },
+  {
+   "tag": "phasep_p1_dory_dev",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 dev (synthetic + natural), secondary",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_dev 'p1_run.py --model dory --set o1 --split dev'"
+  },
+  {
+   "tag": "phasep_p2_dory_dev",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 dev, secondary",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_dev 'p2_run.py --model dory --set o1 --split dev'"
+  },
+  {
+   "tag": "phasep_p1_dory_n3_s0of2",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 N3 discovery (400 bases x 2 worlds x every pre-mention cut)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_n3_s0of2 'p1_run.py --model dory --set n3 --shard 0/2'"
+  },
+  {
+   "tag": "phasep_p1_dory_n3_s1of2",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P1 N3 discovery (400 bases x 2 worlds x every pre-mention cut)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p1_dory_n3_s1of2 'p1_run.py --model dory --set n3 --shard 1/2'"
+  },
+  {
+   "tag": "phasep_p2_dory_n3",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_dory"
+   ],
+   "mem": "64G",
+   "note": "P2 N3 discovery (mid-step cut, both worlds)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p2_dory_n3 'p2_run.py --model dory --set n3'"
+  },
+  {
+   "tag": "phasep_p1_gate_ouro",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "mem": "64G",
+   "note": "lane PB gate (excluded items: PA path vs PB engine vs in-forward reference, identity/repeat/alias/pass-through/pe) + pilot P1/P2 on O1 pilot rows (throughput; excluded)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_gate_ouro 'p1_run.py --model ouro --task gate' 'p1_run.py --model ouro --set o1 --split pilot' 'p2_run.py --model ouro --set o1 --split pilot'"
+  },
+  {
+   "tag": "phasep_p1_ouro_b10",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b10 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b10 'p1_run.py --model ouro --set o1 --split blind --blocks b10'"
+  },
+  {
+   "tag": "phasep_p2_ouro_b10",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b10, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b10 'p2_run.py --model ouro --set o1 --split blind --blocks b10'"
+  },
+  {
+   "tag": "phasep_p1_ouro_b25",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b25 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b25 'p1_run.py --model ouro --set o1 --split blind --blocks b25'"
+  },
+  {
+   "tag": "phasep_p2_ouro_b25",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b25, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b25 'p2_run.py --model ouro --set o1 --split blind --blocks b25'"
+  },
+  {
+   "tag": "phasep_p1_ouro_b50",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block b50 (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b50 'p1_run.py --model ouro --set o1 --split blind --blocks b50'"
+  },
+  {
+   "tag": "phasep_p2_ouro_b50",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block b50, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b50 'p2_run.py --model ouro --set o1 --split blind --blocks b50'"
+  },
+  {
+   "tag": "phasep_p1_ouro_rest",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 blind block rest (synthetic primary + natural), all P1 arms + native S",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_rest 'p1_run.py --model ouro --set o1 --split blind --blocks rest'"
+  },
+  {
+   "tag": "phasep_p2_ouro_rest",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 blind block rest, K/V/Q crossing arms + attention recorder",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_rest 'p2_run.py --model ouro --set o1 --split blind --blocks rest'"
+  },
+  {
+   "tag": "phasep_p1_ouro_dev",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 O1 dev (synthetic + natural), secondary",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_dev 'p1_run.py --model ouro --set o1 --split dev'"
+  },
+  {
+   "tag": "phasep_p2_ouro_dev",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 O1 dev, secondary",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_dev 'p2_run.py --model ouro --set o1 --split dev'"
+  },
+  {
+   "tag": "phasep_p1_ouro_n3_s0of2",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 N3 discovery (400 bases x 2 worlds x every pre-mention cut)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_n3_s0of2 'p1_run.py --model ouro --set n3 --shard 0/2'"
+  },
+  {
+   "tag": "phasep_p1_ouro_n3_s1of2",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 N3 discovery (400 bases x 2 worlds x every pre-mention cut)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_n3_s1of2 'p1_run.py --model ouro --set n3 --shard 1/2'"
+  },
+  {
+   "tag": "phasep_p2_ouro_n3",
+   "ngpu": 1,
+   "group": "p2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P2 N3 discovery (mid-step cut, both worlds)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_n3 'p2_run.py --model ouro --set n3'"
+  },
+  {
+   "tag": "phasep_p1_ouro3",
+   "ngpu": 1,
+   "group": "p1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 5,
+   "after": [
+    "phasep_p1_gate_ouro"
+   ],
+   "mem": "64G",
+   "note": "P1 Ouro secondary D=3 (gate at d3, then O1 blind all blocks)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro3 'p1_run.py --model ouro --depth 3 --task gate' 'p1_run.py --model ouro --depth 3 --set o1 --split blind'"
+  }
+ ]
+}
