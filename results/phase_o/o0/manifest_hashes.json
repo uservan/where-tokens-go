@@ -1,0 +1,91 @@
+{
+ "frozen": "2027-01-01T11:59:56-0500",
+ "n_blind": 650,
+ "blind_sha": "7358ac427d30bb0d",
+ "n_initial": 132,
+ "initial_sha": "e19bdd8be405163f",
+ "n_missing": 518,
+ "blocks": {
+  "b0": {
+   "n": 30,
+   "sha": "191b95c1a349a52b",
+   "by_dataset": {
+    "arc": 1,
+    "asdiv": 1,
+    "logiqa1": 13,
+    "logiqa2": 6,
+    "mmlupro": 9
+   }
+  },
+  "b1": {
+   "n": 80,
+   "sha": "9d1b8c31cff3e4d8",
+   "by_dataset": {
+    "arc": 10,
+    "asdiv": 10,
+    "logiqa1": 10,
+    "logiqa2": 10,
+    "mmlupro": 10,
+    "obqa": 10,
+    "sciq": 10,
+    "svamp": 10
+   }
+  },
+  "b2": {
+   "n": 120,
+   "sha": "6fe39ed1fd9b2973",
+   "by_dataset": {
+    "arc": 15,
+    "asdiv": 15,
+    "logiqa1": 15,
+    "logiqa2": 15,
+    "mmlupro": 15,
+    "obqa": 15,
+    "sciq": 15,
+    "svamp": 15
+   }
+  },
+  "b3": {
+   "n": 200,
+   "sha": "e82c649e3241f1f1",
+   "by_dataset": {
+    "arc": 25,
+    "asdiv": 25,
+    "logiqa1": 25,
+    "logiqa2": 25,
+    "mmlupro": 25,
+    "obqa": 25,
+    "sciq": 25,
+    "svamp": 25
+   }
+  },
+  "b4": {
+   "n": 88,
+   "sha": "820743f859e8c31b",
+   "by_dataset": {
+    "arc": 15,
+    "asdiv": 6,
+    "logiqa1": 4,
+    "logiqa2": 13,
+    "mmlupro": 7,
+    "obqa": 20,
+    "sciq": 13,
+    "svamp": 10
+   }
+  },
+  "s20": {
+   "n": 128,
+   "sha": "b5efcdd9b80a8c8c",
+   "by_dataset": {
+    "arc": 16,
+    "asdiv": 14,
+    "logiqa1": 15,
+    "logiqa2": 15,
+    "mmlupro": 12,
+    "obqa": 23,
+    "sciq": 20,
+    "svamp": 13
+   }
+  }
+ }
+}

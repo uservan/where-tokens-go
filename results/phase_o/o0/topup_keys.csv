@@ -1,0 +1,7 @@
+block,n_ids,writers,readers,expected_keys_known,present,pending_known,writers_missing,ids_complete,ids_pending
+b0,30,1/4,1/4,300,240,60,0,0,30
+b1,80,1/4,1/4,160,0,160,160,0,80
+b2,120,1/4,1/4,240,0,240,240,0,120
+b3,200,1/4,1/4,400,0,400,400,0,200
+b4,88,1/4,1/4,176,0,176,176,0,88
+s20,128,3,1/4,128,0,128,128,0,128
