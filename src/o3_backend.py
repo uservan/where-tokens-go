@@ -106,8 +106,8 @@ class OuroEngine:
         return lp, [[(int(a), float(b)) for a, b in zip(ii, vv)] for ii, vv in zip(i.tolist(), v.tolist())]
 
     def cached_lp(self, ids, start):
-        """static-cache incremental scoring (ouro_hf.option_lps cached=True) for the cache-vs-uncached check."""
-        return self.O.option_lps(self.model, ids[:start], [], [ids[start:]], True, self.P)[0]
+        """official incremental cache (UniversalTransformerCache, model dtype) for the cache-vs-uncached check."""
+        return self.O.official_cache_lps(self.model, ids[:start], [], [ids[start:]])[0]
 
     def gen(self, ids, seed, cap, temperature=TEMP, top_p=TOP_P):
         """short uncached B = 1 generation (O2 free answers). temperature 0 = greedy."""

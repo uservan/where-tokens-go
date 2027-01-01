@@ -139,7 +139,7 @@ def main():
         out = path("o3val", m, P, a.shard)
         done = done_keys(path("o3val", m, P))
         exc = sorted([it for it in items if it["split"] in ("dev", "pilot", "excluded")],
-                     key=lambda it: h256("o3_val", it["qid"]))[:a.limit or 100]
+                     key=lambda it: (it["split"] != "pilot", h256("o3_val", it["qid"])))[:a.limit or 100]
         for it in exc:
             pid = E.prompt_ids(it["prompt_text"])
             for rep in (0, 1):

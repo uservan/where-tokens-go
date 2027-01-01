@@ -130,7 +130,7 @@ def main():
     if a.task == "val":
         out = path("val", m, P, a.shard)
         exc = [it for it in items if it["split"] in ("dev", "pilot", "excluded") and it.get("foil") and it.get("cue")]
-        exc.sort(key=lambda it: h256("o2_val", it["qid"], it.get("world")))
+        exc.sort(key=lambda it: (it["split"] != "pilot", h256("o2_val", it["qid"], it.get("world"))))   # pilot first
         exc = exc[:a.limit or N_VAL]
         jobs = [dict(k=key("val", m, P, it["qid"], it.get("world")), it=it) for it in exc]
         fn = lambda j: dict(key=j["k"], cfg=CFG, task="val", model=m, depth=P, runtime=E.runtime, qid=j["it"]["qid"],  # noqa: E731

@@ -1,0 +1,1351 @@
+{
+ "lanes": [
+  {
+   "tag": "oc_v_tml1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 tml d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_v_tml1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_tml1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_tml1"
+   ],
+   "scope": "O2 tml d1: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o2_tml1 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml1_b1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_tml1"
+   ],
+   "scope": "O3 tml reader d1: natural blind blocks <= 1",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3_tml1_b1 'o3_run.py --task gen --set blind --block 1'",
+   "stage": "b1",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml1_b2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_tml1_b1"
+   ],
+   "scope": "O3 tml reader d1: natural blind blocks <= 2",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3_tml1_b2 'o3_run.py --task gen --set blind --block 2'",
+   "stage": "b2",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml1_b3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml1_b2"
+   ],
+   "scope": "O3 tml reader d1: natural blind blocks <= 3",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3_tml1_b3 'o3_run.py --task gen --set blind --block 3'",
+   "stage": "b3",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml1_b4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml1_b3"
+   ],
+   "scope": "O3 tml reader d1: natural blind blocks <= 4",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3_tml1_b4 'o3_run.py --task gen --set blind --block 4'",
+   "stage": "b4",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_tml1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml1_b1"
+   ],
+   "scope": "O3 tml d1: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3dev_tml1 'o3_run.py --task gen --set dev'",
+   "stage": "dev",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_tml1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_tml1_b4"
+   ],
+   "scope": "O3 tml d1: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3x_tml1 'o3_run.py --task ext --set blind --block 4'",
+   "stage": "ext",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_tml1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_tml1_b4"
+   ],
+   "scope": "O3 tml d1: synthetic world A blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 oc_o3syn_tml1 'o3_run.py --task gen --set blind --kind synthetic --block 4'",
+   "stage": "syn",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_tml3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 tml d3: 100-site validation, O2 pilot",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_v_tml3 'o2_run.py --task val' 'o2_run.py --task score --set pilot'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_tml3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_tml3"
+   ],
+   "scope": "O2 tml d3: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_o2_tml3 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_tml3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_tml3"
+   ],
+   "scope": "O3 tml mid reader d3: correct / neutral, natural blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 oc_o3mid_tml3 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral'",
+   "stage": "mid",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_tml5",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 tml d5: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_v_tml5 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_tml5",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_tml5"
+   ],
+   "scope": "O2 tml d5: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o2_tml5 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml5_b1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_tml5"
+   ],
+   "scope": "O3 tml reader d5: natural blind blocks <= 1",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3_tml5_b1 'o3_run.py --task gen --set blind --block 1'",
+   "stage": "b1",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml5_b2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_tml5_b1"
+   ],
+   "scope": "O3 tml reader d5: natural blind blocks <= 2",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3_tml5_b2 'o3_run.py --task gen --set blind --block 2'",
+   "stage": "b2",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml5_b3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml5_b2"
+   ],
+   "scope": "O3 tml reader d5: natural blind blocks <= 3",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3_tml5_b3 'o3_run.py --task gen --set blind --block 3'",
+   "stage": "b3",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_tml5_b4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml5_b3"
+   ],
+   "scope": "O3 tml reader d5: natural blind blocks <= 4",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3_tml5_b4 'o3_run.py --task gen --set blind --block 4'",
+   "stage": "b4",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_tml5",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_tml5_b1"
+   ],
+   "scope": "O3 tml d5: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3dev_tml5 'o3_run.py --task gen --set dev'",
+   "stage": "dev",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_tml5",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_tml5_b4"
+   ],
+   "scope": "O3 tml d5: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3x_tml5 'o3_run.py --task ext --set blind --block 4'",
+   "stage": "ext",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_tml5",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_tml5_b4"
+   ],
+   "scope": "O3 tml d5: synthetic world A blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 oc_o3syn_tml5 'o3_run.py --task gen --set blind --kind synthetic --block 4'",
+   "stage": "syn",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_dory1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 dory d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_v_dory1 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_dory1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_dory1"
+   ],
+   "scope": "O2 dory d1: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o2_dory1 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory1_b1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_dory1"
+   ],
+   "scope": "O3 dory reader d1: natural blind blocks <= 1",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3_dory1_b1 'o3_run.py --task gen --set blind --block 1'",
+   "stage": "b1",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory1_b2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_dory1_b1"
+   ],
+   "scope": "O3 dory reader d1: natural blind blocks <= 2",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3_dory1_b2 'o3_run.py --task gen --set blind --block 2'",
+   "stage": "b2",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory1_b3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory1_b2"
+   ],
+   "scope": "O3 dory reader d1: natural blind blocks <= 3",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3_dory1_b3 'o3_run.py --task gen --set blind --block 3'",
+   "stage": "b3",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory1_b4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory1_b3"
+   ],
+   "scope": "O3 dory reader d1: natural blind blocks <= 4",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3_dory1_b4 'o3_run.py --task gen --set blind --block 4'",
+   "stage": "b4",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_dory1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory1_b1"
+   ],
+   "scope": "O3 dory d1: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3dev_dory1 'o3_run.py --task gen --set dev'",
+   "stage": "dev",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_dory1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_dory1_b4"
+   ],
+   "scope": "O3 dory d1: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3x_dory1 'o3_run.py --task ext --set blind --block 4'",
+   "stage": "ext",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_dory1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_dory1_b4"
+   ],
+   "scope": "O3 dory d1: synthetic world A blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 oc_o3syn_dory1 'o3_run.py --task gen --set blind --kind synthetic --block 4'",
+   "stage": "syn",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_dory2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 dory d2: 100-site validation, O2 pilot",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_v_dory2 'o2_run.py --task val' 'o2_run.py --task score --set pilot'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_dory2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_dory2"
+   ],
+   "scope": "O2 dory d2: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_o2_dory2 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_dory2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_dory2"
+   ],
+   "scope": "O3 dory mid reader d2: correct / neutral, natural blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 oc_o3mid_dory2 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral'",
+   "stage": "mid",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_dory4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 dory d4: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_v_dory4 'o2_run.py --task val' 'o2_run.py --task score --set pilot' 'o3_run.py --task val' 'o3_run.py --task gen --set pilot' 'o3_run.py --task gen --set pilot --kind synthetic'",
+   "stage": "v",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_dory4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_dory4"
+   ],
+   "scope": "O2 dory d4: dev then blind readout",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o2_dory4 'o2_run.py --task score --set dev' 'o2_run.py --task score --set blind'",
+   "stage": "o2",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory4_b1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_dory4"
+   ],
+   "scope": "O3 dory reader d4: natural blind blocks <= 1",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3_dory4_b1 'o3_run.py --task gen --set blind --block 1'",
+   "stage": "b1",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory4_b2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_dory4_b1"
+   ],
+   "scope": "O3 dory reader d4: natural blind blocks <= 2",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3_dory4_b2 'o3_run.py --task gen --set blind --block 2'",
+   "stage": "b2",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory4_b3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory4_b2"
+   ],
+   "scope": "O3 dory reader d4: natural blind blocks <= 3",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3_dory4_b3 'o3_run.py --task gen --set blind --block 3'",
+   "stage": "b3",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_dory4_b4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory4_b3"
+   ],
+   "scope": "O3 dory reader d4: natural blind blocks <= 4",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3_dory4_b4 'o3_run.py --task gen --set blind --block 4'",
+   "stage": "b4",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_dory4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_dory4_b1"
+   ],
+   "scope": "O3 dory d4: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3dev_dory4 'o3_run.py --task gen --set dev'",
+   "stage": "dev",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_dory4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_dory4_b4"
+   ],
+   "scope": "O3 dory d4: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3x_dory4 'o3_run.py --task ext --set blind --block 4'",
+   "stage": "ext",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_dory4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_dory4_b4"
+   ],
+   "scope": "O3 dory d4: synthetic world A blind",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 oc_o3syn_dory4 'o3_run.py --task gen --set blind --kind synthetic --block 4'",
+   "stage": "syn",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_ouro1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 ouro d1: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro1 'o2_run.py --task val --dtype fp32 --model ouro --depth 1' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 1' 'o3_run.py --task val --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 1' 'o3_run.py --task gen --set pilot --kind synthetic --dtype bf16 --model ouro --depth 1'",
+   "stage": "v",
+   "mem": "64G",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_ouro1",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro1"
+   ],
+   "scope": "O2 ouro d1: dev then blind readout",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro1 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 1' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 1'",
+   "stage": "o2",
+   "mem": "64G",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro1_b1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro1"
+   ],
+   "scope": "O3 ouro reader d1: natural blind blocks <= 1",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro1_b1 'o3_run.py --task gen --set blind --block 1 --dtype bf16 --model ouro --depth 1'",
+   "stage": "b1",
+   "mem": "64G",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro1_b2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_ouro1_b1"
+   ],
+   "scope": "O3 ouro reader d1: natural blind blocks <= 2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro1_b2 'o3_run.py --task gen --set blind --block 2 --dtype bf16 --model ouro --depth 1'",
+   "stage": "b2",
+   "mem": "64G",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro1_b3",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro1_b2"
+   ],
+   "scope": "O3 ouro reader d1: natural blind blocks <= 3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro1_b3 'o3_run.py --task gen --set blind --block 3 --dtype bf16 --model ouro --depth 1'",
+   "stage": "b3",
+   "mem": "64G",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro1_b4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro1_b3"
+   ],
+   "scope": "O3 ouro reader d1: natural blind blocks <= 4",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro1_b4 'o3_run.py --task gen --set blind --block 4 --dtype bf16 --model ouro --depth 1'",
+   "stage": "b4",
+   "mem": "64G",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_ouro1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro1_b1"
+   ],
+   "scope": "O3 ouro d1: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3dev_ouro1 'o3_run.py --task gen --set dev --dtype bf16 --model ouro --depth 1'",
+   "stage": "dev",
+   "mem": "64G",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_ouro1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro1_b4"
+   ],
+   "scope": "O3 ouro d1: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3x_ouro1 'o3_run.py --task ext --set blind --block 4 --dtype bf16 --model ouro --depth 1'",
+   "stage": "ext",
+   "mem": "64G",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_ouro1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro1_b4"
+   ],
+   "scope": "O3 ouro d1: synthetic world A blind",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro1 'o3_run.py --task gen --set blind --kind synthetic --block 4 --dtype bf16 --model ouro --depth 1'",
+   "stage": "syn",
+   "mem": "64G",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_ouro2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 ouro d2: 100-site validation, O2 pilot",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro2 'o2_run.py --task val --dtype fp32 --model ouro --depth 2' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 2'",
+   "stage": "v",
+   "mem": "64G",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_ouro2",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro2"
+   ],
+   "scope": "O2 ouro d2: dev then blind readout",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro2 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 2' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 2'",
+   "stage": "o2",
+   "mem": "64G",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_ouro2_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_ouro2"
+   ],
+   "scope": "O3 ouro mid reader d2: correct / neutral, natural blind shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro2_s0 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 0/2 --dtype bf16 --model ouro --depth 2'",
+   "stage": "mid",
+   "mem": "64G",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_ouro2_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_ouro2"
+   ],
+   "scope": "O3 ouro mid reader d2: correct / neutral, natural blind shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro2_s1 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 1/2 --dtype bf16 --model ouro --depth 2'",
+   "stage": "mid",
+   "mem": "64G",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_ouro3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 ouro d3: 100-site validation, O2 pilot",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro3 'o2_run.py --task val --dtype fp32 --model ouro --depth 3' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 3'",
+   "stage": "v",
+   "mem": "64G",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_ouro3",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro3"
+   ],
+   "scope": "O2 ouro d3: dev then blind readout",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro3 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 3' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 3'",
+   "stage": "o2",
+   "mem": "64G",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_ouro3_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_ouro3"
+   ],
+   "scope": "O3 ouro mid reader d3: correct / neutral, natural blind shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s0 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 0/2 --dtype bf16 --model ouro --depth 3'",
+   "stage": "mid",
+   "mem": "64G",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3mid_ouro3_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_v_ouro3"
+   ],
+   "scope": "O3 ouro mid reader d3: correct / neutral, natural blind shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3mid_ouro3_s1 'o3_run.py --task gen --set blind --block 4 --arms correct,neutral --shard 1/2 --dtype bf16 --model ouro --depth 3'",
+   "stage": "mid",
+   "mem": "64G",
+   "hold": "lane C stage mid: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_v_ouro4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 1,
+   "after": [],
+   "scope": "O2/O3 ouro d4: 100-site validation, O2 pilot, O3 pilot (natural + synthetic, 8 per stratum)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_v_ouro4 'o2_run.py --task val --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set pilot --dtype fp32 --model ouro --depth 4' 'o3_run.py --task val --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --dtype bf16 --model ouro --depth 4' 'o3_run.py --task gen --set pilot --kind synthetic --dtype bf16 --model ouro --depth 4'",
+   "stage": "v",
+   "mem": "64G",
+   "hold": "lane C stage v: waiting for the frozen O1 ledger"
+  },
+  {
+   "tag": "oc_o2_ouro4",
+   "ngpu": 1,
+   "group": "o2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro4"
+   ],
+   "scope": "O2 ouro d4: dev then blind readout",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o2_ouro4 'o2_run.py --task score --set dev --dtype fp32 --model ouro --depth 4' 'o2_run.py --task score --set blind --dtype fp32 --model ouro --depth 4'",
+   "stage": "o2",
+   "mem": "64G",
+   "hold": "lane C stage o2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b1_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro4"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 1 shard 0/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b1_s0 'o3_run.py --task gen --set blind --block 1 --shard 0/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b1",
+   "mem": "64G",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b1_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro4"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 1 shard 1/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b1_s1 'o3_run.py --task gen --set blind --block 1 --shard 1/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b1",
+   "mem": "64G",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b1_s2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_v_ouro4"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 1 shard 2/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b1_s2 'o3_run.py --task gen --set blind --block 1 --shard 2/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b1",
+   "mem": "64G",
+   "hold": "lane C stage b1: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b2_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_ouro4_b1_s0",
+    "oc_o3_ouro4_b1_s1",
+    "oc_o3_ouro4_b1_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 2 shard 0/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b2_s0 'o3_run.py --task gen --set blind --block 2 --shard 0/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b2",
+   "mem": "64G",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b2_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_ouro4_b1_s0",
+    "oc_o3_ouro4_b1_s1",
+    "oc_o3_ouro4_b1_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 2 shard 1/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b2_s1 'o3_run.py --task gen --set blind --block 2 --shard 1/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b2",
+   "mem": "64G",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b2_s2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [
+    "oc_o3_ouro4_b1_s0",
+    "oc_o3_ouro4_b1_s1",
+    "oc_o3_ouro4_b1_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 2 shard 2/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b2_s2 'o3_run.py --task gen --set blind --block 2 --shard 2/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b2",
+   "mem": "64G",
+   "hold": "lane C stage b2: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b3_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b2_s0",
+    "oc_o3_ouro4_b2_s1",
+    "oc_o3_ouro4_b2_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 3 shard 0/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b3_s0 'o3_run.py --task gen --set blind --block 3 --shard 0/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b3",
+   "mem": "64G",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b3_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b2_s0",
+    "oc_o3_ouro4_b2_s1",
+    "oc_o3_ouro4_b2_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 3 shard 1/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b3_s1 'o3_run.py --task gen --set blind --block 3 --shard 1/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b3",
+   "mem": "64G",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b3_s2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b2_s0",
+    "oc_o3_ouro4_b2_s1",
+    "oc_o3_ouro4_b2_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 3 shard 2/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b3_s2 'o3_run.py --task gen --set blind --block 3 --shard 2/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b3",
+   "mem": "64G",
+   "hold": "lane C stage b3: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b4_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b3_s0",
+    "oc_o3_ouro4_b3_s1",
+    "oc_o3_ouro4_b3_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 4 shard 0/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s0 'o3_run.py --task gen --set blind --block 4 --shard 0/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b4",
+   "mem": "64G",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b4_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b3_s0",
+    "oc_o3_ouro4_b3_s1",
+    "oc_o3_ouro4_b3_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 4 shard 1/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s1 'o3_run.py --task gen --set blind --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b4",
+   "mem": "64G",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3_ouro4_b4_s2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b3_s0",
+    "oc_o3_ouro4_b3_s1",
+    "oc_o3_ouro4_b3_s2"
+   ],
+   "scope": "O3 ouro reader d4: natural blind blocks <= 4 shard 2/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3_ouro4_b4_s2 'o3_run.py --task gen --set blind --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "b4",
+   "mem": "64G",
+   "hold": "lane C stage b4: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3dev_ouro4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "oc_o3_ouro4_b1_s0"
+   ],
+   "scope": "O3 ouro d4: dev natural (difficulty strata, precision forecast)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3dev_ouro4 'o3_run.py --task gen --set dev --dtype bf16 --model ouro --depth 4'",
+   "stage": "dev",
+   "mem": "64G",
+   "hold": "lane C stage dev: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3x_ouro4",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro4_b4_s0",
+    "oc_o3_ouro4_b4_s1",
+    "oc_o3_ouro4_b4_s2"
+   ],
+   "scope": "O3 ouro d4: frozen sub10 continued to 4096",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3x_ouro4 'o3_run.py --task ext --set blind --block 4 --dtype bf16 --model ouro --depth 4'",
+   "stage": "ext",
+   "mem": "64G",
+   "hold": "lane C stage ext: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_ouro4_s0",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro4_b4_s0",
+    "oc_o3_ouro4_b4_s1",
+    "oc_o3_ouro4_b4_s2"
+   ],
+   "scope": "O3 ouro d4: synthetic world A blind shard 0/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s0 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 0/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "syn",
+   "mem": "64G",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_ouro4_s1",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro4_b4_s0",
+    "oc_o3_ouro4_b4_s1",
+    "oc_o3_ouro4_b4_s2"
+   ],
+   "scope": "O3 ouro d4: synthetic world A blind shard 1/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s1 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 1/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "syn",
+   "mem": "64G",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  },
+  {
+   "tag": "oc_o3syn_ouro4_s2",
+   "ngpu": 1,
+   "group": "o3",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "oc_o3_ouro4_b4_s0",
+    "oc_o3_ouro4_b4_s1",
+    "oc_o3_ouro4_b4_s2"
+   ],
+   "scope": "O3 ouro d4: synthetic world A blind shard 2/3",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} oc_o3syn_ouro4_s2 'o3_run.py --task gen --set blind --kind synthetic --block 4 --shard 2/3 --dtype bf16 --model ouro --depth 4'",
+   "stage": "syn",
+   "mem": "64G",
+   "hold": "lane C stage syn: waiting for lane C validation + pilot review (no budget hold)"
+  }
+ ]
+}
