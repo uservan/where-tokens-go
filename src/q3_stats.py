@@ -207,7 +207,37 @@ def plot(sec, path):
     plt.close(fig)
 
 
+def validation():
+    """results/phase_q/validation_parts/qb.csv from the Q3 gate files (model, variant, depth, metric, value, threshold,
+    passes, source)."""
+    import json
+    rows = []
+    for m in C.MODELS:
+        f = f"{C.OUT}/gate_{m}.json"
+        if not os.path.exists(f):
+            rows.append(dict(model=m, variant="q3_gate", depth="", metric="gate_run", value="absent", threshold="",
+                             passes=False if m != "tml" else "", source="unavailable" if m == "tml" else f))
+            continue
+        g = json.load(open(f))
+        ds = ",".join(map(str, g["depths"]))
+        for k, thr, ok in (("oneshot_lp_err_median", .02, lambda v: v is not None and v <= .02),
+                           ("oneshot_lp_err_max", .1, lambda v: v is not None and v <= .1),
+                           ("identity_err_max", 0, lambda v: v == 0), ("repeat_err_max", 0, lambda v: v == 0),
+                           ("donor_immutable", True, bool), ("bypass_applied_all", True, bool),
+                           ("bypass_disarmed", True, bool), ("prompt_ids_match_o2_p3", True, bool),
+                           ("gate_pass", True, bool)):
+            rows.append(dict(model=m, variant="q3_gate_p0backend_fp32_B1", depth=ds, metric=k, value=g.get(k),
+                             threshold=thr, passes=ok(g.get(k)), source=f))
+        for r, v in g.get("p0_intervention_ok", {}).items():
+            rows.append(dict(model=m, variant="p0_intervention_ok", depth=r, metric="intervention_validated", value=v,
+                             threshold=True, passes=v, source="results/phase_p/p0/backend_verdict.json"))
+    write_csv(f"{C.RES}/validation_parts/qb.csv", rows,
+              ["model", "variant", "depth", "metric", "value", "threshold", "passes", "source"])
+
+
 def main(which="blind"):
+    if which == "blind":
+        validation()
     prim, sec = [], []
     for m in C.MODELS:
         rows = load(m, which)
