@@ -7,10 +7,22 @@ O3-dory,dory,asdiv,159,-0.01887,-0.08176,0.04403,0.58744,secondary,evidence_part
 O3-dory,dory,bbh_ld,3,0.5,0.0,1.0,0.07399,secondary,evidence_parts/c.csv
 O3-dory,dory,mawps,6,-0.08333,-0.33333,0.16667,0.77132,secondary,evidence_parts/c.csv
 O3-dory,dory,svamp,5,0.2,0.0,0.4,0.16528,secondary,evidence_parts/c.csv
-O3-ouro,ouro,asdiv,85,-0.08235,-0.19412,0.02941,0.16008,secondary,evidence_parts/c.csv
+O3-ouro,ouro,asdiv,159,-0.07233,-0.15409,0.01258,0.09779,secondary,evidence_parts/c.csv
 O3-ouro,ouro,bbh_ld,3,0.0,-0.5,0.5,1.0,secondary,evidence_parts/c.csv
 O3-ouro,ouro,mawps,6,0.08333,-0.16667,0.33333,0.77122,secondary,evidence_parts/c.csv
 O3-ouro,ouro,svamp,5,-0.1,-0.6,0.4,0.84572,secondary,evidence_parts/c.csv
+O4-tml,tml,asdiv,159,0.00157,-0.0173,0.02201,0.93181,available,evidence_parts/d.csv
+O4-tml,tml,bbh_ld,3,0.0,0.0,0.0,1.0,available,evidence_parts/d.csv
+O4-tml,tml,mawps,6,0.0,0.0,0.0,1.0,available,evidence_parts/d.csv
+O4-tml,tml,svamp,5,0.0,0.0,0.0,1.0,available,evidence_parts/d.csv
+O4-dory,dory,asdiv,159,0.00472,-0.03145,0.04088,0.82902,available,evidence_parts/d.csv
+O4-dory,dory,bbh_ld,3,-0.08333,-0.25,0.0,0.56114,available,evidence_parts/d.csv
+O4-dory,dory,mawps,6,0.125,0.0,0.29167,0.18998,available,evidence_parts/d.csv
+O4-dory,dory,svamp,5,-0.05,-0.45,0.3,0.83052,available,evidence_parts/d.csv
+O4-ouro,ouro,asdiv,35,0.05714,-0.03571,0.15,0.26537,interim,evidence_parts/d.csv
+O4-ouro,ouro,bbh_ld,3,-0.25,-0.75,0.0,0.56114,interim,evidence_parts/d.csv
+O4-ouro,ouro,mawps,6,-0.20833,-0.54167,0.125,0.32457,interim,evidence_parts/d.csv
+O4-ouro,ouro,svamp,5,-0.2,-0.25,-0.1,0.0006,interim,evidence_parts/d.csv
 O0-N2-ouro(cumulative),ouro,arc,33,,,,,secondary (historical),o0/n2_coverage.csv
 O0-N2-ouro(cumulative),ouro,asdiv,30,,,,,secondary (historical),o0/n2_coverage.csv
 O0-N2-ouro(cumulative),ouro,logiqa1,30,,,,,secondary (historical),o0/n2_coverage.csv
