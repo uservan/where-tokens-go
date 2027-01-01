@@ -1,0 +1,4 @@
+test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
+P1-tml,tml,native_D_minus_k1,pre_mention_margin,0,,,,,unavailable,none (no validated TML intervention path)
+P1-dory,dory,native_D_minus_k1,pre_mention_margin,0,,,,,interim,dory_hf_fp32_B1
+P1-ouro,ouro,native_D_minus_k1,pre_mention_margin,0,,,,,interim,ouro_hf_fp32_B1

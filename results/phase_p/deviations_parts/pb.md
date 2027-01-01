@@ -1,0 +1,27 @@
+# Lane PB deviations (P1, P2; timestamped)
+
+- 2027-01-01 17:05 EST: P1/P2 outcomes use lane PA's p0_backend path. Lane PB's own engine (src/p1_engine.py) was
+  built first, against tiny fixtures, while P0 was pending. It now serves as the independent cross-check in the gate
+  and as the P2 attention recorder. It is never a second source of outcomes.
+- 2027-01-01 17:05 EST: Query convention follows CONTRACT.md: the query is the last cue/probe token, and the cue
+  (except its last token) is part of the edited history. The plan's "actual next-token JS" is recorded on a separate
+  text prefix (ctx, without the cue/probe) under the same edits, because with the cue in the history the query
+  predicts the candidate rather than real text.
+- 2027-01-01 17:05 EST: N3 candidates carry the common delimiter "." (Phase N3 scored bare values), per the plan's
+  "common delimiter". The no-delimiter margin is reported as a sensitivity.
+- 2027-01-01 17:05 EST: Previous-pass-only is defined as the lag-1 map (pass p <- p-1 for every p >= 2), not as "only
+  the last pass".
+- 2027-01-01 17:05 EST: P2 on N3 uses only the counterfactual mid-step cut of each world, to keep 34 arms affordable.
+  P1 on N3 uses every pre-mention cut.
+- 2027-01-01 17:05 EST: Alternate-world donors (P2) need the two worlds' histories to have identical token and prompt
+  lengths. Units that fail this have alt_ok = False and no alt arms. The swap covers core layers only, at every pass
+  including pass 1.
+- 2027-01-01 17:05 EST: An extra secondary P2 arm, QK1 (query and history keys from pass 1 at one call), was added
+  beyond the plan's list.
+- 2027-01-01 17:05 EST: P2 attention mass and output norm come from a pass-through wrapper around transformers' sdpa
+  function. It is bitwise pass-through (gate) and matches eager attention weights on fixtures within 1e-4.
+- 2027-01-01 17:05 EST: TML P1/P2 are unavailable because no TML intervention path passed N1/P0. The TML convolution
+  controls were therefore not run.
+- 2027-01-01 17:05 EST: Earlier (about 16:50), PA's read-override identity check failed (2e-5 Dory / 4e-6 Ouro), which
+  kept intervention_validated False. Lane PB does not use read overrides. Lane PB still waited for PA's verdict, which
+  passed at 16:53 for dory 1/4 and ouro 1/3/4.
