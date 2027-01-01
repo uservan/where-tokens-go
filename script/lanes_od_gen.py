@@ -53,6 +53,10 @@ for m, (S, D) in SD.items():
              o5(m, P, "--set nat --which dev"), o5(m, P, "--set syn --which dev"),
              o5(m, P, "--set trace --which dev")], "pd",
             f"O4/O5 {m} reader p{P}: pilot + dev continuations, repeat check, O5 dev")
+    if m != "ouro":   # dev trace edits rerun after the answer-proposal fix (ouro dev trace already had eligible items)
+        for P in (S, D):
+            add(f"od_o5tr_{m}{P}_dev", "o5", 1, list(wt.values()), m, P, [o5(m, P, "--set trace --which dev")], "pd",
+                f"O5 {m} reader p{P}: dev natural-trace edits (rerun with has_answer_proposal)")
     prev_c = []
     for N in BLOCKS:
         st = f"b{N or 'all'}"
