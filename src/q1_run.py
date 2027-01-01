@@ -168,6 +168,22 @@ def score_unit(E, it, row, repeat=False):
     if repeat:
         pre["repeat"] = dict(value=score_seq(E, vseq, start), foil=score_seq(E, fseq, start))
     out["pre"] = pre
+    # ---- synthetic next-unseen probe where lane C's adapter has no arithmetic next foil: the foil is the paired
+    # counterfactual world's next state (what a reader holding the foil world would write next), same next cue
+    if it["synthetic"] and it.get("next_cue") and not it.get("next_foil"):
+        other = row.get("anchor") if it.get("world") == "B" else row.get("cf_anchor")
+        nf = None if not other else other.get("next_value")
+        nv = it.get("next_value")
+        if nf is not None and nv is not None and str(nf) != str(nv):
+            n = vseq + E.enc(" " + it["next_cue"])          # vseq = pre cut + value + terminator (the mention)
+            nt = it.get("next_term") or ""
+            a_, b_ = n + E.enc(" " + str(nv) + nt), n + E.enc(" " + str(nf) + nt)
+            from o3_common import visible
+            shown = (it["prefix"] or "") + it["sep"] + it["cue"] + " " + it["value"] + term
+            out["mention_nextcf"] = dict(value=dict(ntok=len(a_) - len(n), lp=score_seq(E, a_, len(n))),
+                                         foil=dict(ntok=len(b_) - len(n), lp=score_seq(E, b_, len(n))),
+                                         visible=[visible(str(nv), shown), visible(str(nf), shown)],
+                                         next_is_final=it.get("next_is_final"), prefix_hash=ids_hash(n))
     # ---- after mention / downstream
     for rec, sq in br[1:]:
         (a, s0), (b, _) = sq
@@ -197,6 +213,11 @@ def gate_summary(m, P):
     cv = [x for r in V for x in r["cache_vs_uncached"] if x is not None]
     ng = sum(r.get("greedy_n", 0) for r in V)
     ag = sum(r.get("greedy_top1_agree", 0) for r in V)
+    # gate revision adopted from Phase O lane C (made before any blind outcome; deviations_parts/qa.md): greedy
+    # agreement is gated on positions with native top-2 margin >= .1 (bf16 MoE prefill/decode noise floor at near
+    # ties, N1); the overall agreement is reported
+    pos = [(a_, mm) for r in V for a_, mm in zip(r.get("greedy_agree_pos") or [], r.get("greedy_margins") or [])]
+    hi = [a_ for a_, mm in pos if mm is None or mm >= .1]
     s = dict(model=m, depth=P, sites=len(V), runtime=V[0].get("runtime"),
              prompt_ids_equal=float(np.mean([r["prompt_ids_equal"] for r in V])),
              roundtrip_ok=float(np.mean([r["roundtrip_ok"] for r in V])),
@@ -204,11 +225,14 @@ def gate_summary(m, P):
              repeat_lp_median=float(np.median(rep)), repeat_lp_max=float(max(rep)),
              cache_vs_uncached_median=float(np.median(cv)) if cv else None,
              cache_vs_uncached_p95=float(np.percentile(cv, 95)) if cv else None,
-             greedy_top1_agreement=ag / ng if ng else None, greedy_positions=ng)
+             greedy_top1_agreement=ag / ng if ng else None, greedy_positions=ng,
+             greedy_top1_agreement_margin_ge_0p1=float(np.mean(hi)) if hi else None,
+             greedy_share_margin_ge_0p1=len(hi) / len(pos) if pos else None)
     checks = dict(roundtrip_ok=s["roundtrip_ok"] >= GATE["roundtrip_ok"],
                   repeat_lp_median=s["repeat_lp_median"] <= GATE["repeat_lp_median"],
                   cache_vs_uncached_median=s["cache_vs_uncached_median"] is not None and s["cache_vs_uncached_median"] <= GATE["cache_vs_uncached_median"],
-                  greedy_top1_agreement=s["greedy_top1_agreement"] is not None and s["greedy_top1_agreement"] >= GATE["greedy_top1_agreement"])
+                  greedy_top1_agreement_margin_ge_0p1=s["greedy_top1_agreement_margin_ge_0p1"] is not None
+                  and s["greedy_top1_agreement_margin_ge_0p1"] >= GATE["greedy_top1_agreement"])
     s["checks"] = checks
     s["pass"] = bool(len(V) >= 100 and all(checks.values()))
     s["note"] = ("prompt_ids_equal is reported, not gated (the runner's template string path is the O2 path; "

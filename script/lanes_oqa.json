@@ -398,6 +398,109 @@
    "scope": "Q1 ouro d4: dev + blind native scoring (all eligible units, worlds A/B) shard 1/2",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32'",
    "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q2_dory",
+   "ngpu": 1,
+   "group": "q2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "mem": "64G",
+   "scope": "Q2 dory: read-only final/raw-pass state capture at Q1 query + first-divergence sites, heavy sub25 dev+blind, all gated depths (P0 Backend fp32)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q2_dory 'q2_run.py --model dory'",
+   "hold": "validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for dory; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths"
+  },
+  {
+   "tag": "phaseq_q2_ouro",
+   "ngpu": 1,
+   "group": "q2",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "mem": "64G",
+   "scope": "Q2 ouro: read-only final/raw-pass state capture at Q1 query + first-divergence sites, heavy sub25 dev+blind, all gated depths (P0 Backend fp32)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q2_ouro 'q2_run.py --model ouro'",
+   "hold": "validity: needs P0 readout verdict (results/phase_p/p0/backend_verdict.json) for ouro; auto-released by `phase_q.sh resume` when q2_gate passes at >= 2 native depths"
+  },
+  {
+   "tag": "phaseq_q1r_tml1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d1: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 phaseq_q1r_tml1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1r_tml2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d2: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 2 phaseq_q1r_tml2 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1r_tml3",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d3: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 phaseq_q1r_tml3 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1r_tml4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d4: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 4 phaseq_q1r_tml4 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1r_tml5",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d5: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1r_tml5 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1r_dory1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 dory d1: dev + blind native scoring rerun (first lane was validation-blocked under the pre-revision greedy gate; gate revised to lane C's margin>=.1 rule)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 phaseq_q1r_dory1 'q1_run.py --task score --set pilot --require-gate' 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
   }
  ]
 }

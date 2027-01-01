@@ -57,7 +57,7 @@ def unit_metrics(r):
                tail=pre["query"]["tail"], n_prefix=pre["n_prefix"], prefix_hash=pre["prefix_hash"],
                ntok_v=pre["value"]["ntok"], ntok_f=pre["foil"]["ntok"],
                value_visible=(pre.get("visible") or [None, None])[0])
-    for c in ("mention_recall", "mention_next", "down_recall"):
+    for c in ("mention_recall", "mention_next", "mention_nextcf", "down_recall"):
         out[c] = margin(r.get(c))
     if r.get("mention_next"):
         out["next_visible"] = (r["mention_next"].get("visible") or [None])[0]
@@ -135,6 +135,7 @@ def main(argv=None):
                         x = D[P][u]
                         mrows.append(dict(uid=u, model=m, depth=P, **meta[u], m=x["m"], lc=x["lc"], lf=x["lf"],
                                           m_lm=x["m_lm"], mention_recall=x["mention_recall"], mention_next=x["mention_next"],
+                                          mention_nextcf=x["mention_nextcf"],
                                           down_recall=x["down_recall"], g_div=x["g_div"], div_pos=x["div_pos"],
                                           prefix_hash=x["prefix_hash"], n_prefix=x["n_prefix"], runtime=x["runtime"]))
             if split != a.set:
@@ -150,7 +151,7 @@ def main(argv=None):
                 lab = dict(model=m, kind=kind, set=split)
                 # depth curves (per-depth means with CIs) for every cut
                 for P in ds:
-                    for c in ("m", "lc", "lf", "share", "m_lm", "mention_recall", "mention_next", "down_recall", "H"):
+                    for c in ("m", "lc", "lf", "share", "m_lm", "mention_recall", "mention_next", "mention_nextcf", "down_recall", "H"):
                         vals = base_mean({u: D[P][u].get(c) for u in U if u in D[P]}, base_of)
                         r = B.row(dict(lab, depth=P, measure=c), vals)
                         summ.append(r)
@@ -182,7 +183,7 @@ def main(argv=None):
                 for pa, pb in zip(ds, ds[1:]):
                     both = [u for u in U if u in D[pa] and u in D[pb]]
                     il = dict(lab, interval=f"{pa}->{pb}")
-                    for c in ("m", "m_lm", "mention_recall", "mention_next", "down_recall", "g_div", "lc", "lf"):
+                    for c in ("m", "m_lm", "mention_recall", "mention_next", "mention_nextcf", "down_recall", "g_div", "lc", "lf"):
                         g = {u: (D[pb][u][c] - D[pa][u][c]) if D[pb][u].get(c) is not None and D[pa][u].get(c) is not None else None
                              for u in both}
                         meas = {"m": "g", "lc": "d_lc", "lf": "d_lf"}.get(c, f"g_{c}")
