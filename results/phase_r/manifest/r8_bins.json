@@ -1,0 +1,198 @@
+{
+ "gen_h2|tml|synthetic": {
+  "log_len": {
+   "cut": [
+    6.120941845266281,
+    6.618347234371275
+   ],
+   "n_dev": 3546,
+   "frozen_at": "2027-01-01T13:36:51"
+  },
+  "cell_difficulty": {
+   "acc_dev_depth1": {
+    "bool_4": 0.8943661971830986,
+    "pointer_4": 1.0,
+    "swap_4": 0.98,
+    "pointer_8": 1.0,
+    "pointer_16": 0.9930555555555556,
+    "bool_8": 0.875,
+    "swap_8": 0.9634146341463414,
+    "modaff_4": 0.9814814814814815,
+    "bool_12": 0.9102564102564102,
+    "pointer_12": 1.0,
+    "bool_16": 0.9041095890410958,
+    "swap_12": 0.9428571428571428,
+    "modaff_8": 0.9733333333333334,
+    "modaff_16": 0.9318181818181818,
+    "modaff_12": 0.9661016949152542,
+    "swap_16": 0.9285714285714286
+   },
+   "cut": [
+    0.9318181818181818,
+    0.98
+   ],
+   "label": {
+    "bool_4": "hard",
+    "pointer_4": "easy",
+    "swap_4": "medium",
+    "pointer_8": "easy",
+    "pointer_16": "easy",
+    "bool_8": "hard",
+    "swap_8": "medium",
+    "modaff_4": "easy",
+    "bool_12": "hard",
+    "pointer_12": "easy",
+    "bool_16": "hard",
+    "swap_12": "medium",
+    "modaff_8": "medium",
+    "modaff_16": "hard",
+    "modaff_12": "medium",
+    "swap_16": "hard"
+   },
+   "frozen_at": "2027-01-01T13:36:51"
+  }
+ },
+ "gen_h2|dory|synthetic": {
+  "log_len": {
+   "cut": [
+    7.536141514014588,
+    7.8933187513709955
+   ],
+   "n_dev": 3546,
+   "frozen_at": "2027-01-01T13:36:52"
+  },
+  "cell_difficulty": {
+   "acc_dev_depth1": {
+    "pointer_4": 0.9888888888888889,
+    "swap_4": 0.9866666666666667,
+    "bool_4": 1.0,
+    "modaff_4": 1.0,
+    "bool_12": 0.967948717948718,
+    "bool_8": 0.99375,
+    "swap_8": 0.9939024390243902,
+    "bool_16": 0.9726027397260274,
+    "pointer_8": 1.0,
+    "pointer_16": 1.0,
+    "swap_12": 0.9571428571428572,
+    "pointer_12": 0.9876543209876543,
+    "modaff_8": 0.9933333333333333,
+    "swap_16": 0.9047619047619048,
+    "modaff_16": 0.9166666666666666,
+    "modaff_12": 0.9661016949152542
+   },
+   "cut": [
+    0.9726027397260274,
+    0.99375
+   ],
+   "label": {
+    "pointer_4": "medium",
+    "swap_4": "medium",
+    "bool_4": "easy",
+    "modaff_4": "easy",
+    "bool_12": "hard",
+    "bool_8": "medium",
+    "swap_8": "easy",
+    "bool_16": "hard",
+    "pointer_8": "easy",
+    "pointer_16": "easy",
+    "swap_12": "hard",
+    "pointer_12": "medium",
+    "modaff_8": "medium",
+    "swap_16": "hard",
+    "modaff_16": "hard",
+    "modaff_12": "hard"
+   },
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_i7syn|tml|synthetic": {
+  "log_len": {
+   "cut": [
+    6.025811289063394,
+    6.642504755816101
+   ],
+   "n_dev": 365,
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_i7syn|dory|synthetic": {
+  "log_len": {
+   "cut": [
+    7.507647195245074,
+    7.918886663050707
+   ],
+   "n_dev": 219,
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_i7mc|tml|natural": {
+  "log_len": {
+   "cut": [
+    5.883347747056619,
+    7.057276181332299
+   ],
+   "n_dev": 315,
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_i7mc|dory|natural": {
+  "log_len": {
+   "cut": [
+    8.04665601921596,
+    8.788754139974635
+   ],
+   "n_dev": 189,
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_ouro_nat|ouro|natural": {
+  "log_len": {
+   "cut": [
+    6.614277873963979,
+    8.300847447322468
+   ],
+   "n_dev": 248,
+   "frozen_at": "2027-01-01T13:36:52"
+  }
+ },
+ "gen_ouro_syn|ouro|synthetic": {
+  "log_len": {
+   "cut": [
+    7.050989447068045,
+    8.04044688130311
+   ],
+   "n_dev": 388,
+   "frozen_at": "2027-01-01T13:36:53"
+  }
+ },
+ "pre_q1|tml|synthetic": {},
+ "pre_q1|tml|natural": {},
+ "pre_q1|dory|synthetic": {},
+ "pre_q1|dory|natural": {},
+ "pre_q1|ouro|synthetic": {},
+ "pre_q1|ouro|natural": {},
+ "pre_o2|tml|synthetic": {
+  "abs_m": {
+   "cut": [
+    3.8073811694630417,
+    12.171044269283362
+   ],
+   "n_dev": 456,
+   "frozen_at": "2027-01-01T13:36:53"
+  }
+ },
+ "pre_o2|tml|natural": {
+  "abs_m": {
+   "cut": [
+    14.747616224556017,
+    17.982120727502735
+   ],
+   "n_dev": 123,
+   "frozen_at": "2027-01-01T13:36:53"
+  }
+ },
+ "pre_o2|dory|synthetic": {},
+ "pre_o2|dory|natural": {},
+ "pre_o2|ouro|synthetic": {},
+ "pre_o2|ouro|natural": {}
+}

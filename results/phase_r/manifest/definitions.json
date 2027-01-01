@@ -1,0 +1,113 @@
+{
+ "plan": "docs/phase-r-diminishing-returns.md",
+ "baseline_commit": "c6b2194",
+ "o1_ledger_sha": "f9093b4250e423cf",
+ "constants": {
+  "TIE_EPS": 1e-08,
+  "B": 10000,
+  "SEED": 417,
+  "DEPTHS": {
+   "tml": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "dory": [
+    1,
+    2,
+    4
+   ],
+   "ouro": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "N_VALIDATED": {
+   "tml": [
+    1,
+    3,
+    5
+   ],
+   "dory": [
+    1,
+    2,
+    4
+   ],
+   "ouro": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "RULES": [
+   "strict",
+   "exclude",
+   "q1",
+   "half"
+  ]
+ },
+ "endpoint": {
+  "primary": "O1 correct-candidate-wins on the identical pre-mention prefix: m = log p(value+term) - log p(foil+term) (full forced sequences, fixed terminator); correct iff m > TIE_EPS (strict); ties |m| <= TIE_EPS reported",
+  "sensitivities": [
+   "exclude: drop unit-world pairs with a tie at either depth of the interval",
+   "q1: Q1 convention m > 0 (no tie band)",
+   "half: O2 win-rate convention, ties count 1/2"
+  ],
+  "sources": [
+   "pre_q1 (Phase Q1 rows, gated native depths; primary when present)",
+   "pre_o2 (Phase O lane C O2 rows, identical prefixes; interim / pilot diagnostic)"
+  ],
+  "separate_from": "free-generation final-answer correctness (gen_* cohorts)"
+ },
+ "transitions": "CC/CW/WC/WW over common IDs; worlds (pre) / seeds (gen) averaged within problem; same-seed pairing primary, all cross-seed pairings and same-depth independent-seed churn as sampling baselines",
+ "rates": "e = P(W_a); c = P(WC)/P(W_a); r = P(CW)/P(C_a); g = e*c - (1-e)*r == P(WC) - P(CW) == acc_b - acc_a; undefined rates (zero denominators) are missing; rates are ratios of stratum-equal-weighted means",
+ "decomposition": "Dg = De*(cbar+rbar) + ebar*Dc - (1-ebar)*Dr with arithmetic midpoints; early = first adjacent native interval, late = last; Ouro sensitivity 2->3 vs 3->4; consecutive interval pairs secondary; irregular intervals (Dory 2->4, TML 1->3 / 3->5 in gen_h2) decomposed on raw g only, per-added-pass slopes (g / passes) reported separately and labelled",
+ "weighting": "stratum = family x length (synthetic) or dataset (natural), equal weight; cluster = base / passage group",
+ "bootstrap": "src/i_boot.Joint, 10,000 draws, seed 417, centered two-sided plus-one p; BH across model x endpoint within lane RA primary rows; no Holm-six for Phase R",
+ "splits": {
+  "gen_h2": "blind main, dev separate (Phase H split)",
+  "pre_q1": "blind main, dev separate",
+  "pre_o2": "blind / dev interim, pilot diagnostic",
+  "gen_i7syn": "all (historical)",
+  "gen_i7mc": "all (historical)",
+  "gen_ouro_nat": "all (historical)",
+  "gen_ouro_syn": "all (historical)"
+ },
+ "r7": {
+  "strata": [
+   "family",
+   "length (solver-required steps, synthetic)",
+   "n_steps / step_index (O1 anchor, pre cohorts)",
+   "domain / dataset (natural)",
+   "dev_difficulty (gen_i7mc: depth-1 seed-9103 correctness, an independent seed; gen_h2: dev-split depth-1 accuracy of the family x length cell, tertiles)",
+   "pre vs post mention (pre cohorts: pre / mention_recall / mention_next accuracy by depth)"
+  ],
+  "outcomes": [
+   "late rescue (W at penultimate -> C at final depth)",
+   "late regression (C -> W)",
+   "never correct",
+   "always correct",
+   "first stable correct depth",
+   "oracle any-depth accuracy (descriptive only)"
+  ],
+  "costs": "accuracy per 1k generated tokens, per 1k pass-tokens (depth x tokens), logged seconds, I7 matched-batch decode throughput (GPU-seconds estimate, TML / Dory); reported separately, never combined"
+ },
+ "r8": {
+  "cells": "gold-free starting-state cells at the interval start depth: pre = tertiles of |m| (x tertiles of query entropy when Q1 rows exist); gen = seed agreement of the two answers (when 2 seeds) x tertiles of mean log generated length; x difficulty stratum (synthetic length; gen_i7mc dev_difficulty)",
+  "cutpoints": "tertiles over dev-split units pooled over depths, frozen in r8_bins.json the first time dev units exist for the cohort x model, never recomputed",
+  "standardization": "c and r of early and late intervals re-weighted to the pooled starting mass of cells populated in both intervals; overlap share, excluded support and raw vs standardized reported; no extrapolation to empty cells; descriptive composition adjustment, not causal"
+ },
+ "code_at_freeze": {
+  "src/r_common.py": "cb2e1cda3accd27d",
+  "src/r_cohorts.py": "f074c3aac84b53e9",
+  "src/r12_stats.py": "93e1b21769b87ca8",
+  "src/r78_stats.py": "ff6c970c601d2f7a"
+ },
+ "frozen_at": "2027-01-01T13:36:39",
+ "sha": "dd5c2a5f2834a90d"
+}
