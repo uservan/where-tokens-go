@@ -39,21 +39,32 @@ P5_GLOB = "outputs/phase_p/p5/*.jsonl"
 
 
 def norm(r):
-    """P5 / Q4 record -> internal dict (None if it is not a continuation record)."""
+    """P5 / Q4 record -> internal dict (None if it is not a continuation record). P5 fields: n, correct_512/1024/2048,
+    cost_2048, recalc, label; Q4 fields: margin, first_step."""
     arm = ARM_ALIAS.get(str(r.get("arm")), r.get("arm"))
-    if arm is None or r.get("seed") is None:
+    if arm is None or r.get("seed") is None or r.get("eligible") is False:
         return None
     n = r.get("n_tokens", r.get("n", r.get("len")))
-    ok = r.get("correct", r.get("success"))
-    cat = r.get("correct_at") or {}
+    ok = r.get("correct", r.get("success", r.get("correct_2048")))
+    cat = r.get("correct_at") or {B: r[f"correct_{B}"] for B in BUDGETS if f"correct_{B}" in r}
     if not cat and ok is not None and n is not None:
         cat = {B: bool(ok) and int(n) <= B for B in BUDGETS}
     cat = {int(k): bool(v) for k, v in cat.items()}
-    u = r.get("unit") or (r["qid"] if r.get("world") in (None, "A") else f"{r['qid']}#{r['world']}")
+    u = r.get("unit") or r.get("uid") or (r["qid"] if r.get("world") in (None, "A") else f"{r['qid']}#{r['world']}")
+    rep = r.get("repeat", r.get("recalc"))
     return dict(unit=u, base=r.get("base") or r.get("qid"), stratum=r.get("stratum") or r.get("dataset"),
                 model=r.get("model"), arm=arm, seed=int(r["seed"]), n_tokens=None if n is None else int(n),
                 correct=None if ok is None else bool(ok), correct_at=cat, first_step=r.get("first_step"),
-                repeat=r.get("repeat", r.get("recalc")), margin=r.get("margin"), kind=r.get("kind", "natural"))
+                repeat=None if rep is None else float(rep), margin=r.get("margin"), kind=r.get("kind", "natural"))
+
+
+def merge(a, b):
+    """field-wise merge of two normalized records of the same (unit, arm, seed): non-None values win."""
+    o = dict(a)
+    for k, v in b.items():
+        if v is not None and v != {} and (o.get(k) is None or o.get(k) == {}):
+            o[k] = v
+    return o
 
 
 def cost(x):
@@ -62,14 +73,20 @@ def cost(x):
     return min(x["n_tokens"], CAP) if x["correct"] and x["n_tokens"] <= CAP else CAP
 
 
-def load(m):
-    rows = []
-    for p in sorted(glob.glob(P5_GLOB)) + sorted(glob.glob(f"{C.OUT4}/*.jsonl")):
+def load(m, kind=None):
+    """P5 blind records (lane PC) merged with lane QB's Q4 records by (unit, arm, seed)."""
+    by = {}
+    for p in sorted(glob.glob(P5_GLOB)) + sorted(glob.glob(f"{C.OUT4}/q4_*.jsonl")):
+        if "_pilot" in p or "_dev" in p:
+            continue
         for r in C.load_jsonl(p):
+            if r.get("split") not in (None, "blind"):
+                continue
             x = norm(r)
-            if x and x["model"] == m:
-                rows.append(x)
-    return rows
+            if x and x["model"] == m and (kind is None or x["kind"] == kind):
+                k = (x["unit"], x["arm"], x["seed"])
+                by[k] = merge(by[k], x) if k in by else x
+    return list(by.values())
 
 
 def _rank(v):
@@ -235,10 +252,12 @@ def main():
     import q3_stats as S3
     res = []
     for m in C.MODELS:
-        rows = load(m)
-        res += effects(rows) + association(rows)
+        for kind in ("synthetic", "natural"):          # kept separate (natural = exploratory transfer)
+            rows = load(m, kind)
+            for r in effects(rows) + association(rows):
+                res.append(dict(r, kind=kind))
     add_bh(res)
-    S3.write_csv(f"{C.RES}/q4/effects.csv", res, ["model", "contrast", "measure", "n", "estimate", "lo", "hi", "p", "q_bh"])
+    S3.write_csv(f"{C.RES}/q4/effects.csv", res, ["model", "kind", "contrast", "measure", "n", "estimate", "lo", "hi", "p", "q_bh"])
     plot(res, f"{C.RES}/q4/cost_effects.png")
     print(f"[q4_stats] {len(res)} rows")
     return res

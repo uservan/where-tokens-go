@@ -44,6 +44,18 @@ def main():
     check("tie-aware ranks", list(S._rank([3, 1, 1, 2])) == [3.0, 0.5, 0.5, 2.0])
     check("spearman monotone = 1", abs(S.spearman([1, 2, 3, 4], [10, 20, 30, 40]) - 1) < 1e-12)
     check("spearman constant -> None", S.spearman([1, 1, 1], [1, 2, 3]) is None)
+    p5 = S.norm(dict(uid="u1", qid="q", model="dory", arm="dep", seed=16101, n=900, correct_512=False,
+                     correct_1024=True, correct_2048=True, cost_2048=900, recalc=True, kind="synthetic"))
+    q4 = S.norm(dict(uid="u1", qid="q", model="dory", arm="dep", seed=16101, margin=1.5, first_step=1))
+    mm = S.merge(p5, q4)
+    check("P5 fields parsed (correct_2048, budgets, recalc)", p5["correct"] and p5["correct_at"][512] is False
+          and p5["repeat"] == 1.0 and p5["arm"] == "relevant")
+    check("P5 + Q4 merge keeps both", mm["margin"] == 1.5 and mm["first_step"] == 1 and mm["n_tokens"] == 900)
+    check("ineligible P5 rows dropped", S.norm(dict(eligible=False, arm="dep", seed=1)) is None)
+    import q4_run as Q
+    check("first-step labels", [Q.step_label("After step 5, x = 53.", "53", "0"), Q.step_label("Step 5: x = 0.", "5", "0"),
+                                Q.step_label("Let me think", "53", "0"), Q.step_label("key is hi85", "hi85", "bu62")]
+          == [1, 0, None, 1])
     rows = fixture(True)
     eff = S.effects(rows, nboot=500)
     g = {(r["contrast"], r["measure"]): r for r in eff}

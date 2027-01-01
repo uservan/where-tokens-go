@@ -198,6 +198,34 @@
    "mem": "64G",
    "scope": "Q3 ouro blind 25%: dependency vs matched-control caps at (b,a) on P3 spans",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q3_spans_ouro_blind 'q3_run.py --model ouro --task spans --set blind'"
+  },
+  {
+   "tag": "phaseq_q4_dory",
+   "ngpu": 1,
+   "group": "q4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "mem": "64G",
+   "scope": "Q4 dory: per-arm pre-mention margin (separate copy) and first-step correctness on P5's sub25 blind items, arms and seeds (P5 code reused)",
+   "cmd": "bash script/run_hf.sh {gpu} phaseq_q4_dory 'q4_run.py --model dory --set blind'"
+  },
+  {
+   "tag": "phaseq_q4_ouro",
+   "ngpu": 1,
+   "group": "q4",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [],
+   "mem": "64G",
+   "scope": "Q4 ouro: per-arm pre-mention margin (separate copy) and first-step correctness on P5's sub25 blind items, arms and seeds (P5 code reused)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q4_ouro 'q4_run.py --model ouro --set blind'"
   }
  ]
 }
