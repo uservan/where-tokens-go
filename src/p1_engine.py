@@ -308,8 +308,13 @@ class Engine:
 
 
 def js(lp, lq):
+    """exact JS (nats) between two log-prob vectors, float64. Bitwise-identical inputs -> exactly 0 (float32
+    log(exp(lp)) != lp would otherwise leave ~1e-8 of round-off for an identity arm)."""
+    if torch.equal(lp, lq):
+        return 0.0
+    lp, lq = lp.double(), lq.double()
     p, q = lp.exp(), lq.exp()
-    lm = (0.5 * (p + q)).clamp_min(1e-45).log()
+    lm = torch.logaddexp(lp, lq) - math.log(2.0)
     v = 0.5 * ((p * (lp - lm)).nan_to_num().sum() + (q * (lq - lm)).nan_to_num().sum())
     return max(0.0, float(v))
 

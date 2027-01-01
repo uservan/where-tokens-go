@@ -31,3 +31,10 @@
   tests/test_p1.py::test_builder_o1_matches_o2 in envs/ouro. N3 prompts follow n3_run exactly: template string +
   "<think>\n", tokenized jointly (test_builder_n3_matches_n3_pieces). Prefill, edits and scoring still go through
   p0_backend (Backend.prefill/branch on these ids).
+- 2027-01-01 17:45 EST: Pilot (excluded rows) found identity arms with js_q about 1e-8 while their margins were
+  bitwise equal. The cause was float32 round-off in the JS formula (log(exp(lp)) != lp). js() now returns exactly 0
+  for identical inputs and otherwise computes in float64 (test_js_identity_exact). The fix landed before any blind
+  lane started. Pilot JS fields predate it. Pilot rows are excluded from all analyses.
+- 2027-01-01 17:45 EST: Throughput telemetry (gate/pilot): about 0.22 s per arm and about 3.2 s per P1 cut (11 arms +
+  native S + actual next-token prefix). Forecast: O1 blind P1 about 2.1 GPU-h per model; N3 P1 about 7.5 GPU-h per
+  model (2 shards); P2 about 3x P1 per cut. Telemetry only, no budget hold.

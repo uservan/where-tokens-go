@@ -175,6 +175,15 @@ def test_query_row_and_future_invariance():
     assert float((lq - b1["lq"]).abs().max()) < 1e-4
 
 
+def test_js_identity_exact():
+    from p1_engine import js
+    x = torch.log_softmax(torch.randn(50000), 0)
+    y = x.clone()
+    assert js(x, y) == 0.0
+    z = torch.log_softmax(torch.randn(50000), 0)
+    assert js(x, z) > 0 and abs(js(x, z) - js(z, x)) < 1e-12 and js(x, z) <= 0.6932
+
+
 def test_first_div_and_keys():
     assert first_div([1, 2, 3], [1, 2, 4]) == 2 and first_div([1, 2], [1, 2, 3]) == 2 and first_div([5], [6]) == 0
     assert key("p1", "dory", 4, "n3", "q", "A", 1) != key("p1", "dory", 4, "n3", "q", "B", 1)
