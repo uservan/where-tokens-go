@@ -1,6 +1,6 @@
-# Phase I status — 2027-01-01 11:42 EST
+# Phase I status — 2027-01-01 16:01 EST
 
-Lanes: 33 completed / 1 running / 0 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
+Lanes: 34 completed / 0 running / 0 queued of 34. Runner GPU-hours so far: 64.8 (excludes server start-up). Concurrent Phase I GPU cap: 4.
 
 completed = '[i] TAG all done' logged; running = live Slurm allocation; queued = waiting for dependencies or a free GPU (never reported as completed). Failed task exits are listed; every runner resumes by key.
 
@@ -39,7 +39,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 | ouro_p2 | completed | 4486147 | 2 | 12-28 05:18 |  | [ouro gen nat p2] done gpu_hours=10.88 tokens=1394312 |
 | ouro_p3 | completed | 4486146 | 2 | 12-28 05:50 |  | [ouro gen nat p3] done gpu_hours=15.15 tokens=1158502 |
 | i2aud_qwen | completed | 4486146 | 3 | 12-28 02:54 |  | [i2aud qwen] todo=595 |
-| i2aud_glm | running | 4495595 | 7 | 01-01 11:34 |  | [i2aud glm] todo=595 |
+| i2aud_glm | completed | 4495595 | 7 | 01-01 11:34 |  | [i2aud glm] todo=595 |
 
 ## I8 trajectories (target 900 per model x depth x seed)
 
@@ -130,6 +130,7 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 ## Allocations
 
 ```
+4510678 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1
@@ -143,18 +144,21 @@ completed = '[i] TAG all done' logged; running = live Slurm allocation; queued =
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1
 4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4
 4510275 wtg_i_h200x8 PENDING 0:00 1-00:00:00 gres/gpu:8
-4491374 wtg_i_h200x1 RUNNING 22:43:01 1:16:59 gres/gpu:1
-4495595 wtg_i_h200x4 RUNNING 8:53:04 15:06:56 gres/gpu:4
-4498484 wtg_i_h200x1 RUNNING 7:59:59 16:00:01 gres/gpu:1
-4496750 wtg_i_h200x1 RUNNING 20:46:52 3:13:08 gres/gpu:1
+4510677 wtg_i_h200x1 RUNNING 1:05:27 22:54:33 gres/gpu:1
+4495595 wtg_i_h200x4 RUNNING 13:12:21 10:47:39 gres/gpu:4
+4498484 wtg_i_h200x1 RUNNING 12:19:16 11:40:44 gres/gpu:1
+4510684 wtgr_report PENDING 0:00 1-12:00:00 N/A
+4510670 wtgm_report PENDING 0:00 1-12:00:00 N/A
+4510552 wtgp_report PENDING 0:00 1-12:00:00 N/A
+4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A
-4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A
-4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A
-4495575 wtgi_disp RUNNING 1-11:33:01 26:59 N/A
-4496363 wtgm_report RUNNING 1-09:51:52 2:08:08 N/A
-4505076 wtgn_report RUNNING 1-07:22:40 4:37:20 N/A
-4495576 wtgjkl_report RUNNING 1-06:41:37 5:18:23 N/A
-4484752 cpu-workspace RUNNING 5-00:46:54 5-09:13:06 N/A
+4505076 wtgn_report RUNNING 1-11:41:57 18:03 N/A
+4495576 wtgjkl_report RUNNING 1-11:00:54 59:06 N/A
+4504495 wtgm_report RUNNING 2:10:31 1-09:49:29 N/A
+4510550 wtgp_report RUNNING 3:06:35 1-08:53:25 N/A
+4510427 wtgo_report RUNNING 3:41:38 1-08:18:22 N/A
+4505065 wtgi_disp RUNNING 3:51:39 1-08:08:21 N/A
+4484752 cpu-workspace RUNNING 5-05:06:11 5-04:53:49 N/A
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1
 ```
