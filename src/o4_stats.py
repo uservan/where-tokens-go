@@ -172,7 +172,7 @@ def main():
     from jkl_common import wcsv
     os.makedirs(RES, exist_ok=True)
     t_run = time.strftime("%Y-%m-%dT%H:%M")
-    contrasts, coverage, primary, verdict, lodo, repeat, direct = [], [], [], [], [], [], []
+    contrasts, coverage, primary, verdict, lodo, repeat, direct, evidence = [], [], [], [], [], [], [], []
     prim_vals = {}
     for m in MODELS:
         S, D = SD[m]
@@ -248,13 +248,19 @@ def main():
                                 if (which, cut, sub, sname, B, charge, name) == ("blind", MAIN_CUT, "all", "all", PRIMARY_BUDGET,
                                                                                  False, "delta_Gneutral_minus_Gcorrect"):
                                     status = "interim" if running else "available"
-                                    primary.append(dict(test=f"O4-{m}", model=m, contrast="G(neutral)-G(correct)",
-                                                        measure="p_success@1024 D-writer minus S-writer, readers equal",
+                                    primary.append(dict(test=f"O4-{m}", model=m, contrast="G_neutral_minus_G_correct",
+                                                        measure="p_success@1024",
                                                         n=n, estimate=r["estimate"], lo=r["lo"], hi=r["hi"], p=r["p"],
                                                         status=status, runtime=RUNTIME[m]))
                                     prim_vals[m] = (vv, Q)
                                     verdict.append(f"- {m}: G(neutral)-G(correct) @1024 = {r['estimate']} [{r['lo']}, {r['hi']}], "
                                                    f"p={r['p']}, n={n} blind IDs ({status}); {r.get('n_by_dataset')}")
+                                    for ds in sorted(set(Q[u]["dataset"] for u in us)):
+                                        du = [u for u in us if Q[u]["dataset"] == ds]
+                                        pt3, bs3, n3, _ = DomJoint(du, Q).stat({u: vv[u] for u in du})
+                                        e = row({}, pt3, bs3, n3)
+                                        evidence.append(dict(test=f"O4-{m}", model=m, dataset=ds, n=n3, estimate=e["estimate"],
+                                                             lo=e["lo"], hi=e["hi"], p=e["p"], status=status))
                                     for kind, key_of in (("dataset", lambda u: Q[u]["dataset"]), ("domain", lambda u: Q[u]["domain"])):
                                         for g in sorted(set(key_of(u) for u in us)):
                                             rest = [u for u in us if key_of(u) != g]
@@ -290,10 +296,17 @@ def main():
     wcsv(f"{RES}/lodo.csv", lodo)
     wcsv(f"{RES}/note_repetition.csv", repeat)
     wcsv(f"{RES}/direct_model_diff.csv", direct)
+    budget = [dict(test=f"O4-{r['model']}", model=r["model"], condition=r["contrast"], budget=r["budget"], estimate=r["estimate"],
+                   lo=r["lo"], hi=r["hi"]) for r in contrasts
+              if (r["split"], r["cut"], r["design"], r["subset"], r["note_charged"]) == ("blind", MAIN_CUT, "all", "all", False)
+              and r["contrast"] in ("G_neutral", "G_correct", "delta_Gneutral_minus_Gcorrect", "G_native_writer")]
+    if PRIMARY_PARTS.startswith("results/phase_o/"):
+        wcsv("results/phase_o/evidence_parts/d.csv", evidence)
+        wcsv("results/phase_o/budget_parts/d.csv", budget)
     for m in MODELS:
         if not any(p["model"] == m for p in primary):
-            primary.append(dict(test=f"O4-{m}", model=m, contrast="G(neutral)-G(correct)",
-                                measure="p_success@1024 D-writer minus S-writer, readers equal", n=0, estimate=None, lo=None,
+            primary.append(dict(test=f"O4-{m}", model=m, contrast="G_neutral_minus_G_correct",
+                                measure="p_success@1024", n=0, estimate=None, lo=None,
                                 hi=None, p=None, status="unavailable (no complete blind items)", runtime=RUNTIME[m]))
     write_primary(primary)
     figures(contrasts)
