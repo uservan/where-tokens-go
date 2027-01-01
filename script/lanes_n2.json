@@ -267,8 +267,7 @@
     "n2c_ouro4"
    ],
    "scope": "Phase N2 lane C: ouro p1 block 2 writers + reader",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro1 'n2_ouro.py --task w --depth 1 --set nat --per 25' 'n2_ouro.py --task c --depth 1 --per 25'",
-   "hold": "budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro1 'n2_ouro.py --task w --depth 1 --set nat --per 25' 'n2_ouro.py --task c --depth 1 --per 25'"
   },
   {
    "tag": "n2w2_ouro4",
@@ -284,8 +283,7 @@
     "n2c_ouro4"
    ],
    "scope": "Phase N2 lane C: ouro p4 block 2 writers + reader",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro4 'n2_ouro.py --task w --depth 4 --set nat --per 25' 'n2_ouro.py --task c --depth 4 --per 25'",
-   "hold": "budget: Ouro block 2 (25 per set) released only after the pilot/block-1 throughput check"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} n2w2_ouro4 'n2_ouro.py --task w --depth 4 --set nat --per 25' 'n2_ouro.py --task c --depth 4 --per 25'"
   }
  ]
 }
