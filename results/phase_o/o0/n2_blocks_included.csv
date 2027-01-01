@@ -1,0 +1,2 @@
+done_blocks,note
+b0,"interim selection guard: only blocks whose O0 lanes all logged 'all done' enter any estimate (IDs whose writers closed before the cut complete first, which is the N2 block-2 bias)"

@@ -1,0 +1,32 @@
+model,check,value,expected,passes,note
+ouro,expected_keys_frozen_order,400,"400 (first 400 of 773 eligible, cell-interleaved)",True,
+ouro,present_expected_keys,400,400,True,
+ouro,missing_expected_keys,0,0,True,
+ouro,extra_keys_outside_frozen_order,0,0,True,
+ouro,duplicate_keys,0,0,True,
+ouro,cells_balanced,"16 cells, 25-25 per cell",16 cells x 25,True,
+ouro,items_with_full_arm_seed_grid,400,400,True,4 arms x 2 seeds
+ouro,rows_missing_outcome_fields,0,0,True,
+ouro,rows_inconsistent_outcomes,0,0,True,correct=>finished; capped<=>unfinished; n_suffix<=2048
+ouro,edit_rows_not_at_intended_sites,0,0,True,edit arms actual==intended==32; native 0
+ouro,identity_suffix_differs_from_native,0,0,True,same seed; identity edit is exactly 0
+ouro,record_cfg,{'phase-n5-v1': 400},phase-n5-v1 only,True,
+ouro,record_dtype,{'torch.float32': 400},torch.float32 only,True,
+ouro,record_packed_static_cache,{True: 400},True only,True,
+ouro,record_mid_layer,{23: 400},23 only,True,
+ouro,det_gate_pass,True,True,True,
+ouro,det_identity_max_abs_logit,0.0,0.0,True,
+ouro,det_fp32,torch.float32,torch.float32,True,
+ouro,det_static_fp32_vs_official_cache_max_abs_logit,0.0008702278137207031,<= 1e-3 and argmax >= .99,True,packed = static fp32 cache; unpacked = official concatenating cache (n5_run det)
+ouro,det_repeat_native_equal_rate,1.0,1.0,True,
+ouro,det_oneshot_vs_chunked_max_abs_logit,1.4066696166992188e-05,info,True,
+ouro,bgate_laneB_rule_packed_vs_B1,0/350 fail; worst 0.000589,"0 rows fail (top-1 1.0, max|dlogp|<=1e-2)",True,
+ouro,bgate_decision_rule,"top1 1.0, sampled 1.0, JS 2.00e-11","edit rows: mean top-1 agreement >= .999, mean sampled-token agreement (same generator state) >= .999, max full-vocabulary JS <= 1e-5 (prespecified 2026-12-31 07:00 before this gate ran)",True,
+ouro,manifest_committed,2026-12-31T06:49:19-05:00,a commit exists,True,
+ouro,blind_core_lanes_started_after_freeze,2026-12-31T07:16:26; 2026-12-31T12:59:13,> 2026-12-31T06:49:18,True,
+ouro,lane_logged_all_done:n5_prefix_ouro,True,True,True,information; status is not inferred from exit codes alone
+ouro,lane_logged_all_done:n5_det_ouro,True,True,True,information; status is not inferred from exit codes alone
+ouro,lane_logged_all_done:n5_bgate_ouro,True,True,True,information; status is not inferred from exit codes alone
+ouro,lane_logged_all_done:n5_core_ouro_s0,True,True,True,information; status is not inferred from exit codes alone
+ouro,lane_logged_all_done:n5_core_ouro_s1,True,True,True,information; status is not inferred from exit codes alone
+ouro,n5_bench_ouro_feeds_no_estimator,True,True,True,"n5_bench_ouro = throughput benchmark, held as superseded"

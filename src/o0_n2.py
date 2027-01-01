@@ -243,6 +243,18 @@ def three_writers_132(man, res):
                                                          contrast=f"level_writer_{w}"), pt, bs, n, nds))
 
 
+def done_blocks():
+    """blocks whose O0 lanes (script/lanes_oa.json) all logged 'all done'; b0 also needs its writers (from N2)."""
+    from o_status import o0_block_of
+    log = open("outputs/phase_i/logs/i.log", errors="replace").read()
+    by = collections.defaultdict(list)
+    for L in json.load(open("script/lanes_oa.json"))["lanes"]:
+        b = o0_block_of(L["tag"])
+        if b:
+            by[b].append(f"[i] {L['tag']} all done" in log)
+    return {b for b, v in by.items() if v and all(v)}
+
+
 def task_stats():
     from i_boot import add_bh
     import n2_stats as S2
@@ -250,17 +262,22 @@ def task_stats():
     Q, W, C = load_all()
     res = collections.defaultdict(list)
     init = man["initial_complete"]
-    incr = sorted(set(man["blocks"]["b0"]) | {x for k in ("b1", "b2", "b3", "b4") for x in man["blocks"][k]})
+    done_b = done_blocks()
+    blk = lambda names: sorted({x for k in names if k in done_b for x in man["blocks"][k]})
+    incr = blk(("b0", "b1", "b2", "b3", "b4"))
     tt = lambda wr, cut: S2._prefix_text("ouro", wr, cut)
+    res["blocks_included"].append(dict(done_blocks=";".join(sorted(done_b)), note="interim selection guard: only blocks whose "
+                                       "O0 lanes all logged 'all done' enter any estimate (IDs whose writers closed before "
+                                       "the cut complete first, which is the N2 block-2 bias)"))
     for name, units in (("initial_132", init), ("incremental", incr), ("cumulative", sorted(set(init) | set(incr))),
-                        ("incremental_b0_repair", man["blocks"]["b0"])):
+                        ("incremental_b0_repair", blk(("b0",))),
+                        ("n2_blocks12_repaired_162", sorted(set(init) | set(blk(("b0",)))))):
         analyse_set(name, units, Q, W, C, (C0.S, C0.D), (C0.S, C0.D), res, tt)
-    s20 = man["blocks"]["s20"]
-    for w in ((C0.MIDW, C0.D), (C0.S, C0.MIDW), (C0.S, C0.D)):
-        analyse_set("s20_frozen20", s20, Q, W, C, w, (C0.S, C0.D), res)
-    # the three contrasts on the SAME s20 IDs (those with all three writers complete)
-    cl3, _ = cells(Q, W, C, s20, (C0.S, C0.MIDW, C0.D), (C0.S, C0.D))
-    if cl3:
+    if "s20" in done_b:  # 3 vs 4 only on s20 IDs whose 1/4 crossing is also complete by block (initial or done blocks)
+        s20 = sorted(set(man["blocks"]["s20"]) & (set(init) | set(incr)))
+        res["blocks_included"].append(dict(done_blocks="s20", note=f"s20 IDs with a block-complete 1/4 crossing: {len(s20)} "
+                                           f"of {len(man['blocks']['s20'])}"))
+        cl3, _ = cells(Q, W, C, s20, (C0.S, C0.MIDW, C0.D), (C0.S, C0.D))
         for w in ((C0.MIDW, C0.D), (C0.S, C0.MIDW), (C0.S, C0.D)):
             analyse_set("s20_common_all_three_writers", sorted(cl3), Q, W, C, w, (C0.S, C0.D), res)
     three_writers_132(man, res)

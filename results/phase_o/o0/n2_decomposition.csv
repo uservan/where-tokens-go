@@ -1,0 +1,16 @@
+set,writers,readers,n_target,component,n_in_component,n,estimate,lo,hi,p,n_by_dataset,q_bh
+initial_132,1v4,1/4,132,both_finished,38,132,0.01316,0.0,0.03289,0.27237,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19,0.37141
+initial_132,1v4,1/4,132,one_finished,52,132,0.14704,0.09299,0.20338,0.0001,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19,0.0003
+initial_132,1v4,1/4,132,both_live,42,132,0.09715,0.04595,0.15488,0.0011,arc:22;asdiv:19;logiqa1:9;logiqa2:13;mmlupro:12;obqa:17;sciq:21;svamp:19,0.00275
+incremental,1v4,1/4,30,both_finished,0,30,0.0,0.0,0.0,1.0,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,1.0
+incremental,1v4,1/4,30,one_finished,0,30,0.0,0.0,0.0,1.0,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,1.0
+incremental,1v4,1/4,30,both_live,30,30,-0.19685,-0.23985,-0.15865,0.0001,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,0.0003
+cumulative,1v4,1/4,162,both_finished,38,162,0.01283,0.0,0.03224,0.23938,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.35907
+cumulative,1v4,1/4,162,one_finished,52,162,0.11517,0.07371,0.15904,0.0001,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.0003
+cumulative,1v4,1/4,162,both_live,72,162,0.06499,0.02445,0.10843,0.0026,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.00487
+incremental_b0_repair,1v4,1/4,30,both_finished,0,30,0.0,0.0,0.0,1.0,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,1.0
+incremental_b0_repair,1v4,1/4,30,one_finished,0,30,0.0,0.0,0.0,1.0,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,1.0
+incremental_b0_repair,1v4,1/4,30,both_live,30,30,-0.19685,-0.23985,-0.15865,0.0001,arc:1;asdiv:1;logiqa1:13;logiqa2:6;mmlupro:9,0.0003
+n2_blocks12_repaired_162,1v4,1/4,162,both_finished,38,162,0.01283,0.0,0.03224,0.23938,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.35907
+n2_blocks12_repaired_162,1v4,1/4,162,one_finished,52,162,0.11517,0.07371,0.15904,0.0001,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.0003
+n2_blocks12_repaired_162,1v4,1/4,162,both_live,72,162,0.06499,0.02445,0.10843,0.0026,arc:23;asdiv:20;logiqa1:22;logiqa2:19;mmlupro:21;obqa:17;sciq:21;svamp:19,0.00487

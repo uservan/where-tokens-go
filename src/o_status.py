@@ -15,7 +15,8 @@ Costs (costs.csv; first wave from outputs/phase_o/manifest/phase_o_start.txt):
   reservation worst case still to be allocated: running holders' remaining walltime x GPUs, pending holders' full time
               limit x GPUs (if they start), and, on the active basis, Phase O running/held lanes' worst-case remaining
               (O0: results/phase_o/o0/forecast.csv x 1.5; other lanes: optional "est_gpu_h" in their lane entry).
-  python src/o_status.py [--release]    (--release: O0 block gate, see release_o0)
+  python src/o_status.py [--release]    (--release: O0 block gate, see release_o0; inert since the user removed every
+                                        hold on 2027-01-01 12:10 - ceilings are reported, not enforced)
 """
 import argparse
 import collections
@@ -339,8 +340,9 @@ def main():
           f"{'exhausted' if head_alloc <= 0 else f'exhausted after {hrs_left:.1f} more wall hours (about {exhaust})'}; "
           f"it allows {max(0.0, head_alloc):.1f} more GPU-hours in total, whether used or idle. Holders are kept and "
           f"replenished continuously by user decision (2027-01-01 ~12:00; deviations_parts/a.md), so idle holder time "
-          f"counts against the ceiling. Lane A does not cancel holders; it gates only Phase O block releases (O0 on its own "
-          f"20 GPU-h active cap). Details: [costs.csv](costs.csv).")
+          f"counts against the ceiling. By user instruction (2027-01-01 12:10) the 96 GPU-h ceiling and the 20 GPU-h O0 cap are "
+          f"REPORTED ONLY, not gates: every runnable lane runs whenever GPUs are free. Over-ceiling use is shown here, never "
+          f"hidden. Details: [costs.csv](costs.csv).")
         w()
         if rel:
             w("Releases this run: " + "; ".join(rel))

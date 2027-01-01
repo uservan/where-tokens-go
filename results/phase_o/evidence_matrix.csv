@@ -1,0 +1,9 @@
+test,model,dataset,n,estimate,status,source
+O0-N2-ouro(cumulative),ouro,arc,23,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,asdiv,20,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,logiqa1,22,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,logiqa2,19,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,mmlupro,21,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,obqa,17,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,sciq,21,,secondary (historical),o0/n2_coverage.csv
+O0-N2-ouro(cumulative),ouro,svamp,19,,secondary (historical),o0/n2_coverage.csv

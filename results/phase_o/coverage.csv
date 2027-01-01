@@ -1,11 +1,12 @@
 kind,item,realized,target,pending,note
 keys,o0/gen/c_ouro_r1.jsonl,60,,,
-keys,o0/gen/w_nat_ouro_p1.jsonl,55,,,
-keys,o0/gen/w_nat_ouro_p4.jsonl,38,,,
-keys,o0/gen/w_pilot_ouro_p3.jsonl,43,,,
+keys,o0/gen/w_nat_ouro_p1.jsonl,316,,,
+keys,o0/gen/w_nat_ouro_p3.jsonl,97,,,
+keys,o0/gen/w_nat_ouro_p4.jsonl,222,,,
+keys,o0/gen/w_pilot_ouro_p3.jsonl,64,,,
 o0_block_ids,b0,30,30,0,known pending keys 0; writers missing 0
-o0_block_ids,b1,24,80,56,known pending keys 187; writers missing 67
-o0_block_ids,b2,0,120,120,known pending keys 240; writers missing 240
-o0_block_ids,b3,0,200,200,known pending keys 400; writers missing 400
+o0_block_ids,b1,28,80,52,known pending keys 322; writers missing 2
+o0_block_ids,b2,24,120,96,known pending keys 367; writers missing 83
+o0_block_ids,b3,29,200,171,known pending keys 629; writers missing 177
 o0_block_ids,b4,0,88,88,known pending keys 176; writers missing 176
-o0_block_ids,s20,0,128,128,known pending keys 128; writers missing 128
+o0_block_ids,s20,72,128,56,known pending keys 131; writers missing 31

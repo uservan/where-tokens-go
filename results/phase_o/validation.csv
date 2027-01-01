@@ -1,0 +1,34 @@
+model,variant,depth,metric,value,threshold,passes,source,part
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_expected_keys_frozen_order,400,"400 (first 400 of 773 eligible, cell-interleaved)",True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_present_expected_keys,400,400,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_missing_expected_keys,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_extra_keys_outside_frozen_order,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_duplicate_keys,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_cells_balanced,"16 cells, 25-25 per cell",16 cells x 25,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_items_with_full_arm_seed_grid,400,400,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_rows_missing_outcome_fields,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_rows_inconsistent_outcomes,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_edit_rows_not_at_intended_sites,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_identity_suffix_differs_from_native,0,0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_record_cfg,{'phase-n5-v1': 400},phase-n5-v1 only,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_record_dtype,{'torch.float32': 400},torch.float32 only,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_record_packed_static_cache,{True: 400},True only,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_record_mid_layer,{23: 400},23 only,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_gate_pass,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_identity_max_abs_logit,0.0,0.0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_fp32,torch.float32,torch.float32,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_static_fp32_vs_official_cache_max_abs_logit,0.0008702278137207031,<= 1e-3 and argmax >= .99,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_repeat_native_equal_rate,1.0,1.0,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_det_oneshot_vs_chunked_max_abs_logit,1.4066696166992188e-05,info,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_bgate_laneB_rule_packed_vs_B1,0/350 fail; worst 0.000589,"0 rows fail (top-1 1.0, max|dlogp|<=1e-2)",True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_bgate_decision_rule,"top1 1.0, sampled 1.0, JS 2.00e-11","edit rows: mean top-1 agreement >= .999, mean sampled-token agreement (same generator state) >= .999, max full-vocabulary JS <= 1e-5 (prespecified 2026-12-31 07:00 before this gate ran)",True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_manifest_committed,2026-12-31T06:49:19-05:00,a commit exists,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_blind_core_lanes_started_after_freeze,2026-12-31T07:16:26; 2026-12-31T12:59:13,> 2026-12-31T06:49:18,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_prefix_ouro,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_det_ouro,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_bgate_ouro,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_core_ouro_s0,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_lane_logged_all_done:n5_core_ouro_s1,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_fp32_hf_packed_static,4,o0_n5_n5_bench_ouro_feeds_no_estimator,True,True,True,results/phase_o/o0/n5_checks.csv,validation_parts/a.csv
+ouro,ouro_hf_bf16_static_cache,1/4,o0_n2_planner_seed_prefix_key_identity_with_N2,"sampler seeds, prompt ids and keys of replanned N2 rows identical",all identical,True,tests/test_o_o0.py (test_planner_against_n2),validation_parts/a.csv
+ouro,ouro_hf_bf16_static_cache,1/3/4,o0_runtime_gate,Phase I gate_pass at depths 1-4,gate_pass,True,results/phase_i/i1/validation.json (checked by o0_ouro.py before every task),validation_parts/a.csv

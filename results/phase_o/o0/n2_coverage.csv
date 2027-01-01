@@ -1,0 +1,6 @@
+set,writers,readers,n_target,n_complete,by_dataset
+initial_132,1v4,1/4,132,132,"{""arc"": 22, ""asdiv"": 19, ""logiqa1"": 9, ""logiqa2"": 13, ""mmlupro"": 12, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
+incremental,1v4,1/4,30,30,"{""arc"": 1, ""asdiv"": 1, ""logiqa1"": 13, ""logiqa2"": 6, ""mmlupro"": 9}"
+cumulative,1v4,1/4,162,162,"{""arc"": 23, ""asdiv"": 20, ""logiqa1"": 22, ""logiqa2"": 19, ""mmlupro"": 21, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
+incremental_b0_repair,1v4,1/4,30,30,"{""arc"": 1, ""asdiv"": 1, ""logiqa1"": 13, ""logiqa2"": 6, ""mmlupro"": 9}"
+n2_blocks12_repaired_162,1v4,1/4,162,162,"{""arc"": 23, ""asdiv"": 20, ""logiqa1"": 22, ""logiqa2"": 19, ""mmlupro"": 21, ""obqa"": 17, ""sciq"": 21, ""svamp"": 19}"
