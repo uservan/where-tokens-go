@@ -1,0 +1,11 @@
+{
+ "_comment": "Phase Q shared group caps (lane QA), merged by script/dispatch_i.py (globs script/lanes_o*.json; this file and lanes_oq<lane>.json match). No cap/holders/max_launch overrides: global cap stays 8 (lanes_jkl.json). Caps are soft (strict pass first, idle GPUs reassigned). Fairness with O and P by prio: Q1 validation prio 2, Q1 native scoring prio 3, Q2 state captures prio 4, QB Q3/Q4 blocks take the prio of the O/P block stage they pair with; at equal prio the dispatcher's stable file order puts lanes_o[a-d] and lanes_op* before lanes_oq*. NOTE: script/phase_o.sh validate_lanes flags every non-lanes_o.json file that sets group_caps (already true for lanes_op.json).",
+ "group_caps": {
+  "q0": 1,
+  "q1": 4,
+  "q2": 2,
+  "q3": 4,
+  "q4": 4
+ },
+ "lanes": []
+}

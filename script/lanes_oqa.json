@@ -1,0 +1,403 @@
+{
+ "_comment": "Phase Q lane QA (Q0-Q2). Tags phaseq_*. No cap/holders/group_caps here (see lanes_oq.json).",
+ "lanes": [
+  {
+   "tag": "phaseq_q1v_tml1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d1: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 phaseq_q1v_tml1 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_tml1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_tml1"
+   ],
+   "scope": "Q1 tml d1: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 phaseq_q1_tml1 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_tml2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d2: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 2 phaseq_q1v_tml2 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_tml2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_tml2"
+   ],
+   "scope": "Q1 tml d2: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 2 phaseq_q1_tml2 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_tml3",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d3: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 phaseq_q1v_tml3 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_tml3",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_tml3"
+   ],
+   "scope": "Q1 tml d3: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 3 phaseq_q1_tml3 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_tml4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d4: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 4 phaseq_q1v_tml4 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_tml4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_tml4"
+   ],
+   "scope": "Q1 tml d4: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 4 phaseq_q1_tml4 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_tml5",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 tml d5: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1v_tml5 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_tml5",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_tml5"
+   ],
+   "scope": "Q1 tml d5: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 phaseq_q1_tml5 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_dory1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 dory d1: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 phaseq_q1v_dory1 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_dory1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_dory1"
+   ],
+   "scope": "Q1 dory d1: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 phaseq_q1_dory1 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_dory2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 dory d2: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 phaseq_q1v_dory2 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_dory2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_dory2"
+   ],
+   "scope": "Q1 dory d2: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 2 phaseq_q1_dory2 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_dory4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 dory d4: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 phaseq_q1v_dory4 'q1_run.py --task val' 'q1_run.py --task gate' 'q1_run.py --task score --set pilot --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1_dory4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_dory4"
+   ],
+   "scope": "Q1 dory d4: dev + blind native scoring (all eligible units, worlds A/B)",
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 phaseq_q1_dory4 'q1_run.py --task score --set dev --require-gate' 'q1_run.py --task score --set blind --require-gate'"
+  },
+  {
+   "tag": "phaseq_q1v_ouro1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 ouro d1: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1v_ouro1 'q1_run.py --task val --model ouro --depth 1 --dtype fp32' 'q1_run.py --task gate --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set pilot --require-gate --model ouro --depth 1 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro1_s0",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro1"
+   ],
+   "scope": "Q1 ouro d1: dev + blind native scoring (all eligible units, worlds A/B) shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro1_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 1 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro1_s1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro1"
+   ],
+   "scope": "Q1 ouro d1: dev + blind native scoring (all eligible units, worlds A/B) shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro1_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 1 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 1 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1v_ouro2",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 ouro d2: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1v_ouro2 'q1_run.py --task val --model ouro --depth 2 --dtype fp32' 'q1_run.py --task gate --model ouro --depth 2 --dtype fp32' 'q1_run.py --task score --set pilot --require-gate --model ouro --depth 2 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro2_s0",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro2"
+   ],
+   "scope": "Q1 ouro d2: dev + blind native scoring (all eligible units, worlds A/B) shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro2_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 2 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 2 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro2_s1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro2"
+   ],
+   "scope": "Q1 ouro d2: dev + blind native scoring (all eligible units, worlds A/B) shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro2_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 2 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 2 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1v_ouro3",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 ouro d3: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1v_ouro3 'q1_run.py --task val --model ouro --depth 3 --dtype fp32' 'q1_run.py --task gate --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set pilot --require-gate --model ouro --depth 3 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro3_s0",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro3"
+   ],
+   "scope": "Q1 ouro d3: dev + blind native scoring (all eligible units, worlds A/B) shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro3_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 3 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro3_s1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro3"
+   ],
+   "scope": "Q1 ouro d3: dev + blind native scoring (all eligible units, worlds A/B) shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro3_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 3 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1v_ouro4",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 2,
+   "after": [],
+   "scope": "Q1 ouro d4: 100-site scoring validation (O2 val_site), gate, pilot scoring",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1v_ouro4 'q1_run.py --task val --model ouro --depth 4 --dtype fp32' 'q1_run.py --task gate --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set pilot --require-gate --model ouro --depth 4 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro4_s0",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro4"
+   ],
+   "scope": "Q1 ouro d4: dev + blind native scoring (all eligible units, worlds A/B) shard 0/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s0 'q1_run.py --task score --set dev --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 0/2 --model ouro --depth 4 --dtype fp32'",
+   "mem": "64G"
+  },
+  {
+   "tag": "phaseq_q1_ouro4_s1",
+   "ngpu": 1,
+   "group": "q1",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 3,
+   "after": [
+    "phaseq_q1v_ouro4"
+   ],
+   "scope": "Q1 ouro d4: dev + blind native scoring (all eligible units, worlds A/B) shard 1/2",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phaseq_q1_ouro4_s1 'q1_run.py --task score --set dev --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32' 'q1_run.py --task score --set blind --require-gate --shard 1/2 --model ouro --depth 4 --dtype fp32'",
+   "mem": "64G"
+  }
+ ]
+}
