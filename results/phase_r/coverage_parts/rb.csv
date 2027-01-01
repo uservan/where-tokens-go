@@ -1,0 +1,34 @@
+analysis,model,split,kind,sites,with_state,interval_units,tau,tau_source,tau_n,tau_state,p4_items,cells,rows,note,q3_units
+R3,tml,blind,synthetic,0,0,,,,,,,,,,
+R3,tml,blind,natural,0,0,,,,,,,,,,
+R3,tml,dev,synthetic,0,0,,,,,,,,,,
+R3,tml,dev,natural,0,0,,,,,,,,,,
+R3,dory,blind,synthetic,0,0,,,,,,,,,,
+R3,dory,blind,natural,0,0,,,,,,,,,,
+R3,dory,dev,synthetic,0,0,,,,,,,,,,
+R3,dory,dev,natural,0,0,,,,,,,,,,
+R3,ouro,blind,synthetic,0,0,,,,,,,,,,
+R3,ouro,blind,natural,0,0,,,,,,,,,,
+R3,ouro,dev,synthetic,0,0,,,,,,,,,,
+R3,ouro,dev,natural,0,0,,,,,,,,,,
+R4,dory,,,,,0,0.02,fallback_q1_repeat_gate_0.02,0,fallback (not frozen),,,,,
+R4,ouro,,,,,0,0.02,fallback_q1_repeat_gate_0.02,0,fallback (not frozen),,,,,
+R4,tml,,,,,0,,"unavailable: no validated TML HF / hook path (Phase N, P0); native-score-only, no state measures",,,,,,,
+R5-movement,dory,blind,synthetic,,,,,,,,0,,,,
+R5-movement,dory,blind,natural,,,,,,,,0,,,,
+R5-movement,dory,dev,synthetic,,,,,,,,0,,,,
+R5-movement,dory,dev,natural,,,,,,,,0,,,,
+R5-dependence,dory,blind,synthetic,,,,,,,,,0,0,,
+R5-dependence,dory,dev,synthetic,,,,,,,,,0,0,,
+R5-movement,ouro,blind,synthetic,,,,,,,,0,,,,
+R5-movement,ouro,blind,natural,,,,,,,,0,,,,
+R5-movement,ouro,dev,synthetic,,,,,,,,0,,,,
+R5-movement,ouro,dev,natural,,,,,,,,0,,,,
+R5-dependence,ouro,blind,synthetic,,,,,,,,,0,0,,
+R5-dependence,ouro,dev,synthetic,,,,,,,,,0,0,,
+R5,tml,,,,,,,,,,,,,unavailable: no validated TML intervention / hook path,
+R6,dory,blind,,,,,,,,,,,,,0
+R6,dory,dev,,,,,,,,,,,,,0
+R6,ouro,blind,,,,,,,,,,,,,0
+R6,ouro,dev,,,,,,,,,,,,,0
+R6,tml,,,,,,,,,,,,,unavailable: no validated TML intervention path,0
