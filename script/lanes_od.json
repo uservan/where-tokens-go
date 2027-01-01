@@ -11,8 +11,7 @@
    "prio": 1,
    "after": [],
    "scope": "O4 tml p1: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 od_o4w_tml1_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev'"
   },
   {
    "tag": "od_o4w_tml5_pd",
@@ -25,8 +24,7 @@
    "prio": 1,
    "after": [],
    "scope": "O4 tml p5: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 od_o4w_tml5_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev'"
   },
   {
    "tag": "od_o4c_tml1_pd",
@@ -42,8 +40,7 @@
     "od_o4w_tml5_pd"
    ],
    "scope": "O4/O5 tml reader p1: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev --per 10' 'o5_gen.py --set syn --which dev --per 10' 'o5_gen.py --set trace --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 1 od_o4c_tml1_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev' 'o5_gen.py --set syn --which dev' 'o5_gen.py --set trace --which dev'"
   },
   {
    "tag": "od_o4c_tml5_pd",
@@ -59,8 +56,7 @@
     "od_o4w_tml5_pd"
    ],
    "scope": "O4/O5 tml reader p5: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev --per 10' 'o5_gen.py --set syn --which dev --per 10' 'o5_gen.py --set trace --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} tml 5 od_o4c_tml5_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev' 'o5_gen.py --set syn --which dev' 'o5_gen.py --set trace --which dev'"
   },
   {
    "tag": "od_o4w_tml1_b10",
@@ -493,8 +489,7 @@
    "prio": 1,
    "after": [],
    "scope": "O4 dory p1: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 od_o4w_dory1_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev'"
   },
   {
    "tag": "od_o4w_dory4_pd",
@@ -507,8 +502,7 @@
    "prio": 1,
    "after": [],
    "scope": "O4 dory p4: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 od_o4w_dory4_pd 'o4_gen.py --task w --which pilot' 'o4_gen.py --task w --which dev'"
   },
   {
    "tag": "od_o4c_dory1_pd",
@@ -524,8 +518,7 @@
     "od_o4w_dory4_pd"
    ],
    "scope": "O4/O5 dory reader p1: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev --per 10' 'o5_gen.py --set syn --which dev --per 10' 'o5_gen.py --set trace --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 1 od_o4c_dory1_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev' 'o5_gen.py --set syn --which dev' 'o5_gen.py --set trace --which dev'"
   },
   {
    "tag": "od_o4c_dory4_pd",
@@ -541,8 +534,7 @@
     "od_o4w_dory4_pd"
    ],
    "scope": "O4/O5 dory reader p4: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev --per 10' 'o5_gen.py --set syn --which dev --per 10' 'o5_gen.py --set trace --which dev --per 10'",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_i.sh {gpu} {port} dory 4 od_o4c_dory4_pd 'o4_gen.py --task c --which pilot --cuts 128' 'o4_gen.py --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_gen.py --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --set nat --which dev' 'o5_gen.py --set syn --which dev' 'o5_gen.py --set trace --which dev'"
   },
   {
    "tag": "od_o4w_dory1_b10",
@@ -975,9 +967,8 @@
    "prio": 1,
    "after": [],
    "scope": "O4 ouro p1: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_pd 'o4_ouro.py --depth 1 --task w --which pilot' 'o4_ouro.py --depth 1 --task w --which dev --per 10'",
-   "mem": "64G",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4w_ouro1_pd 'o4_ouro.py --depth 1 --task w --which pilot' 'o4_ouro.py --depth 1 --task w --which dev'",
+   "mem": "64G"
   },
   {
    "tag": "od_o4w_ouro4_pd",
@@ -990,9 +981,8 @@
    "prio": 1,
    "after": [],
    "scope": "O4 ouro p4: pilot + dev writers (10 per stratum), seed 15100, cap 2048",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_pd 'o4_ouro.py --depth 4 --task w --which pilot' 'o4_ouro.py --depth 4 --task w --which dev --per 10'",
-   "mem": "64G",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4w_ouro4_pd 'o4_ouro.py --depth 4 --task w --which pilot' 'o4_ouro.py --depth 4 --task w --which dev'",
+   "mem": "64G"
   },
   {
    "tag": "od_o4c_ouro1_pd",
@@ -1008,9 +998,8 @@
     "od_o4w_ouro4_pd"
    ],
    "scope": "O4/O5 ouro reader p1: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_pd 'o4_ouro.py --depth 1 --task c --which pilot --cuts 128' 'o4_ouro.py --depth 1 --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_ouro.py --depth 1 --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --model ouro --depth 1 --set nat --which dev --per 10' 'o5_gen.py --model ouro --depth 1 --set syn --which dev --per 10' 'o5_gen.py --model ouro --depth 1 --set trace --which dev --per 10'",
-   "mem": "64G",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4c_ouro1_pd 'o4_ouro.py --depth 1 --task c --which pilot --cuts 128' 'o4_ouro.py --depth 1 --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_ouro.py --depth 1 --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --model ouro --depth 1 --set nat --which dev' 'o5_gen.py --model ouro --depth 1 --set syn --which dev' 'o5_gen.py --model ouro --depth 1 --set trace --which dev'",
+   "mem": "64G"
   },
   {
    "tag": "od_o4c_ouro4_pd",
@@ -1026,9 +1015,8 @@
     "od_o4w_ouro4_pd"
    ],
    "scope": "O4/O5 ouro reader p4: pilot + dev continuations, repeat check, O5 dev",
-   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_pd 'o4_ouro.py --depth 4 --task c --which pilot --cuts 128' 'o4_ouro.py --depth 4 --task c --which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham' 'o4_ouro.py --depth 4 --task c --which dev --per 10 --cuts 128 --repeat 48' 'o5_gen.py --model ouro --depth 4 --set nat --which dev --per 10' 'o5_gen.py --model ouro --depth 4 --set syn --which dev --per 10' 'o5_gen.py --model ouro --depth 4 --set trace --which dev --per 10'",
-   "mem": "64G",
-   "hold": "lane D stage pd: waiting for frozen O1 ledger / dev validation"
+   "cmd": "bash script/run_hf_ouro.sh {gpu} od_o4c_ouro4_pd 'o4_ouro.py --depth 4 --task c --which pilot --cuts 128' 'o4_ouro.py --depth 4 --task c --which dev --cuts 128,256,512 --arms correct,neutral,sham' 'o4_ouro.py --depth 4 --task c --which dev --cuts 128 --repeat 48' 'o5_gen.py --model ouro --depth 4 --set nat --which dev' 'o5_gen.py --model ouro --depth 4 --set syn --which dev' 'o5_gen.py --model ouro --depth 4 --set trace --which dev'",
+   "mem": "64G"
   },
   {
    "tag": "od_o4w_ouro1_b10",

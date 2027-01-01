@@ -43,15 +43,15 @@ def add(tag, group, prio, after, m, P, tasks, stage, scope):
 for m, (S, D) in SD.items():
     wt = {P: f"od_o4w_{m}{P}_pd" for P in (S, D)}
     for P in (S, D):
-        add(wt[P], "o4", 1, [], m, P, [o4(m, P, "w", "--which pilot"), o4(m, P, "w", "--which dev --per 10")], "pd",
+        add(wt[P], "o4", 1, [], m, P, [o4(m, P, "w", "--which pilot"), o4(m, P, "w", "--which dev")], "pd",
             f"O4 {m} p{P}: pilot + dev writers (10 per stratum), seed 15100, cap 2048")
     for P in (S, D):
         add(f"od_o4c_{m}{P}_pd", "o4", 1, list(wt.values()), m, P,
             [o4(m, P, "c", "--which pilot --cuts 128"),
-             o4(m, P, "c", "--which dev --per 10 --cuts 128,256,512 --arms correct,neutral,sham"),
-             o4(m, P, "c", "--which dev --per 10 --cuts 128 --repeat 48"),
-             o5(m, P, "--set nat --which dev --per 10"), o5(m, P, "--set syn --which dev --per 10"),
-             o5(m, P, "--set trace --which dev --per 10")], "pd",
+             o4(m, P, "c", "--which dev --cuts 128,256,512 --arms correct,neutral,sham"),
+             o4(m, P, "c", "--which dev --cuts 128 --repeat 48"),
+             o5(m, P, "--set nat --which dev"), o5(m, P, "--set syn --which dev"),
+             o5(m, P, "--set trace --which dev")], "pd",
             f"O4/O5 {m} reader p{P}: pilot + dev continuations, repeat check, O5 dev")
     prev_c = []
     for N in BLOCKS:
