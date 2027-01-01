@@ -1,0 +1,9 @@
+model,split,set,items,records
+tml,dev,nat,9,144
+tml,dev,syn,35,804
+dory,dev,nat,9,144
+dory,dev,syn,35,804
+dory,dev,trace,2,48
+ouro,dev,nat,9,144
+ouro,dev,syn,35,804
+ouro,dev,trace,6,132

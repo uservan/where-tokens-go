@@ -1,0 +1,7 @@
+model,left_out,group,n,estimate,lo,hi,p,n_by_dataset
+tml,dataset,asdiv,14,0.0,0.0,0.0,1.0,bbh_ld:3;mawps:6;svamp:5
+tml,dataset,bbh_ld,137,0.00132,-0.00463,0.00794,0.75692,asdiv:126;mawps:6;svamp:5
+tml,dataset,mawps,134,0.00099,-0.00347,0.00595,0.75692,asdiv:126;bbh_ld:3;svamp:5
+tml,dataset,svamp,135,0.00099,-0.00347,0.00595,0.75692,asdiv:126;bbh_ld:3;mawps:6
+tml,domain,arithmetic,3,0.0,0.0,0.0,1.0,bbh_ld:3
+tml,domain,logic,137,0.00132,-0.00463,0.00794,0.75692,asdiv:126;mawps:6;svamp:5

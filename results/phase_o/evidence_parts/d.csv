@@ -1,0 +1,5 @@
+test,model,dataset,n,estimate,lo,hi,p,status
+O4-tml,tml,asdiv,126,0.00397,-0.01389,0.02381,0.75692,interim
+O4-tml,tml,bbh_ld,3,0.0,0.0,0.0,1.0,interim
+O4-tml,tml,mawps,6,0.0,0.0,0.0,1.0,interim
+O4-tml,tml,svamp,5,0.0,0.0,0.0,1.0,interim
