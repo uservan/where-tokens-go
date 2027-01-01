@@ -1,0 +1,2 @@
+- 2027-01-01 12:07 EST: released O0 stage b2+s20 (7 lanes): active 0.32 + reserved 3.30 + worst-case 6.58 <= 20.0
+- 2027-01-01 12:07 EST: released O0 stage b3 (4 lanes): active 0.32 + reserved 9.88 + worst-case 6.72 <= 20.0

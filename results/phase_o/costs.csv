@@ -1,0 +1,53 @@
+kind,lane,allocated_gpu_hours,active_gpu_hours,group,reserve_gpu_hours,remaining,file,ngpu,status,source,job
+summary,"ALLOCATED wtg_i_* holders since phase_o_start (GPUs x wall time, incl. idle)",2.064,,,,,,,,,
+summary,ACTIVE Phase O runner GPU-hours (all lanes_o*),,0.316,,,,,,,,
+summary,ACTIVE non-Phase-O lanes on the same holders,,0.0,,,,,,,,
+summary,IDLE holder GPU-hours (allocated - all active),1.748,,,,,,,,,
+group,ACTIVE group o0,,0.316,o0,,,,,,,
+reservation,running holders: remaining walltime x GPUs (worst case),,,,77.95,,,,,,
+reservation,pending holders: full time limit x GPUs if they start,,,,515.68,,,,,,
+reservation,Phase O lanes not completed: worst-case remaining (active basis),,,,19.82,,,,,,
+budget,first-wave ceiling (allocated basis),96.0,,,,93.94,,,,,
+budget,headroom after running holders' worst-case remaining,,,,,15.99,,,,,
+budget,O2-O4 reserve (>= 50% of ceiling),48.0,0,,,,,,,,
+budget,O0 cap (active basis),20.0,0.316,,,19.684,,,,,
+active,o0_pilot_ouro3,,0.083,o0,0.497,,lanes_oa.json,1,running,gpu_samples,
+active,o0c_b0_o1,,0.067,o0,0.0,,lanes_oa.json,1,completed,gpu_samples,
+active,o0w_b1_o1,,0.083,o0,0.66,,lanes_oa.json,1,running,gpu_samples,
+active,o0w_b1_o4,,0.083,o0,0.66,,lanes_oa.json,1,running,gpu_samples,
+active,o0c_b1_o1,,0.0,o0,0.743,,lanes_oa.json,1,queued,gpu_samples,
+active,o0c_b1_o4,,0.0,o0,0.743,,lanes_oa.json,1,queued,gpu_samples,
+active,o0w_b2_o1,,0.0,o0,1.058,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_b2_o4,,0.0,o0,1.058,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b2_o1,,0.0,o0,1.058,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b2_o4,,0.0,o0,1.058,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_b3_o1,,0.0,o0,1.68,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_b3_o4,,0.0,o0,1.68,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b3_o1,,0.0,o0,1.68,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b3_o4,,0.0,o0,1.68,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_b4_o1,,0.0,o0,0.805,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_b4_o4,,0.0,o0,0.805,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b4_o1,,0.0,o0,0.805,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_b4_o4,,0.0,o0,0.805,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0w_s20_o3,,0.0,o0,0.783,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_s20_o1,,0.0,o0,0.783,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+active,o0c_s20_o4,,0.0,o0,0.783,,lanes_oa.json,1,held (budget: released by lane A (o_status.py --release) after the previous block completes and the O0 20 GPU-h cap allows),gpu_samples,
+allocation,wtg_i_h200x1,0.295,,,0.85,,,1,RUNNING,sacct 2026-12-31T12:58:52..Unknown limit 24.00 h,4491374
+allocation,wtg_i_h200x4,1.179,,,58.74,,,4,RUNNING,sacct 2027-01-01T02:48:49..Unknown limit 24.00 h,4495595
+allocation,wtg_i_h200x1,0.295,,,2.79,,,1,RUNNING,sacct 2026-12-31T14:55:01..Unknown limit 24.00 h,4496750
+allocation,wtg_i_h200x1,0.295,,,15.57,,,1,RUNNING,sacct 2027-01-01T03:41:54..Unknown limit 24.00 h,4498484
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4498655
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4498711
+allocation,wtg_i_h100x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4499350
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4501256
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4501259
+allocation,wtg_i_h100x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4504868
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4505062
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4506811
+allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4507046
+allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509327
+allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509328
+allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509329
+allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509330
+allocation,wtg_i_h200x4,0.0,,,96.0,,,4,PENDING,sacct .. limit 24.00 h,4509814
+allocation,wtg_i_h200x8,0.0,,,192.0,,,8,PENDING,sacct .. limit 24.00 h,4510275
