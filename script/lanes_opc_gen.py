@@ -41,6 +41,12 @@ def lanes():
                       note="P4 follow one state: pilot smoke (2 excluded items) then the frozen p4 blind subset",
                       cmd=HF[m] % (t, q(f"p4_run.py --model {m} --set pilot --limit 2",
                                         f"p4_run.py --model {m} --set blind"))))
+        for sh in range(4):
+            t = f"phasep_p5_{m}_s{sh}"
+            pil = [f"p5_run.py --model {m} --set pilot --limit 1 --cap 48"] if sh == 0 else []
+            L.append(dict(tag=t, ngpu=1, group="p5", types=["h200", "h100"], prio=4, after=[f"phasep_p3_val_{m}"],
+                          mem="96G", note=f"P5 canonical-prefix CoT continuation, sub25 blind shard {sh}/4 (B = 1)",
+                          cmd=HF[m] % (t, q(*(pil + [f"p5_run.py --model {m} --set blind --shard {sh}/4"])))))
     return L
 
 

@@ -112,6 +112,70 @@
    "cmd": "bash script/run_hf.sh {gpu} phasep_p4_dory 'p4_run.py --model dory --set pilot --limit 2' 'p4_run.py --model dory --set blind'"
   },
   {
+   "tag": "phasep_p5_dory_s0",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 0/4 (B = 1)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p5_dory_s0 'p5_run.py --model dory --set pilot --limit 1 --cap 48' 'p5_run.py --model dory --set blind --shard 0/4'"
+  },
+  {
+   "tag": "phasep_p5_dory_s1",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 1/4 (B = 1)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p5_dory_s1 'p5_run.py --model dory --set blind --shard 1/4'"
+  },
+  {
+   "tag": "phasep_p5_dory_s2",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 2/4 (B = 1)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p5_dory_s2 'p5_run.py --model dory --set blind --shard 2/4'"
+  },
+  {
+   "tag": "phasep_p5_dory_s3",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_dory"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 3/4 (B = 1)",
+   "cmd": "bash script/run_hf.sh {gpu} phasep_p5_dory_s3 'p5_run.py --model dory --set blind --shard 3/4'"
+  },
+  {
    "tag": "phasep_p3_val_ouro",
    "ngpu": 1,
    "group": "p3",
@@ -220,6 +284,70 @@
    "mem": "96G",
    "note": "P4 follow one state: pilot smoke (2 excluded items) then the frozen p4 blind subset",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p4_ouro 'p4_run.py --model ouro --set pilot --limit 2' 'p4_run.py --model ouro --set blind'"
+  },
+  {
+   "tag": "phasep_p5_ouro_s0",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 0/4 (B = 1)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s0 'p5_run.py --model ouro --set pilot --limit 1 --cap 48' 'p5_run.py --model ouro --set blind --shard 0/4'"
+  },
+  {
+   "tag": "phasep_p5_ouro_s1",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 1/4 (B = 1)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s1 'p5_run.py --model ouro --set blind --shard 1/4'"
+  },
+  {
+   "tag": "phasep_p5_ouro_s2",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 2/4 (B = 1)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s2 'p5_run.py --model ouro --set blind --shard 2/4'"
+  },
+  {
+   "tag": "phasep_p5_ouro_s3",
+   "ngpu": 1,
+   "group": "p5",
+   "types": [
+    "h200",
+    "h100"
+   ],
+   "prio": 4,
+   "after": [
+    "phasep_p3_val_ouro"
+   ],
+   "mem": "96G",
+   "note": "P5 canonical-prefix CoT continuation, sub25 blind shard 3/4 (B = 1)",
+   "cmd": "bash script/run_hf_ouro.sh {gpu} phasep_p5_ouro_s3 'p5_run.py --model ouro --set blind --shard 3/4'"
   }
  ]
 }
