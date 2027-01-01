@@ -267,7 +267,7 @@ def analyse(m, Q, R, split, rows, prim, cov, released_block, target=4):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="blind")
-    ap.add_argument("--released", type=int, default=int(os.environ.get("O3_RELEASED", "1")),
+    ap.add_argument("--released", type=int, default=int(os.environ.get("O3_RELEASED", "4")),
                     help="highest released blind block (status is interim until every frozen block is complete)")
     ap.add_argument("--target", type=int, default=int(os.environ.get("O3_TARGET", "4")),
                     help="frozen target block: primary is 'available' only when blocks <= target are complete")
