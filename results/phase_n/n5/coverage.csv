@@ -1,8 +1,8 @@
 model,block,split,n_items,n_rows,cells,gpu_sec_packs
 dory,core,blind,767,6136,16,43162.1
 dory,core,dev,32,448,16,2324.4
-dory,dose,blind,11,286,11,2946.7
+dory,dose,blind,29,754,16,7740.5
 dory,dose,dev,16,416,16,4277.9
-dory,nat,blind,244,1952,8,12592.3
+dory,nat,blind,320,2560,8,16495.3
 ouro,core,blind,400,3200,16,59153.3
 ouro,core,dev,16,224,16,3645.8
