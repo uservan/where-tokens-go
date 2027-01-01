@@ -27,7 +27,9 @@ while [ ! -f outputs/phase_o/reporter_stop ]; do
     (
       flock -w 600 9 || exit 0
       git add results/phase_o/STATUS.md results/phase_o/costs.csv results/phase_o/coverage.csv results/phase_o/COMMANDS.md \
-              results/phase_o/o0 $(ls results/phase_o/{REPORT.md,primary.csv,validation.csv,deviations.md,evidence_matrix.csv,holm.csv,*.png} 2>/dev/null)
+              results/phase_o/o0 results/phase_o/o2 results/phase_o/o3 results/phase_o/o4 results/phase_o/o5 \
+              results/phase_o/primary_parts results/phase_o/verdict_parts results/phase_o/evidence_parts \
+              results/phase_o/budget_parts results/phase_o/validation_parts results/phase_o/deviations_parts $(ls results/phase_o/{REPORT.md,primary.csv,validation.csv,deviations.md,evidence_matrix.csv,holm.csv,*.png} 2>/dev/null)
       if ! git diff --cached --quiet; then
         git commit -q -m "Phase O: periodic status and aggregates ($(date +%F' '%H:%M))
 
