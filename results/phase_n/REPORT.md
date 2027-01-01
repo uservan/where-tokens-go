@@ -1,8 +1,8 @@
 # Phase N | Can a recurrent update change the cost of correct reasoning?
 
-Generated 2027-01-01 03:05 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
+Generated 2027-01-01 07:40 EST by src/n_report.py from whatever has finished ([STATUS](STATUS.md), [deviations](deviations.md), [validation](validation.csv), [coverage](coverage.csv), [costs](costs.csv), [primary](primary.csv), [claims](claims.csv)). Plan: docs/phase-n-cross-model-evidence.md. Prior phases (I, J-L, M) are read-only and exploratory here.
 
-Lanes: 73 completed, 1 held, 1 running. Budget: 90.5 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 82.0; N5 reserve 38.4 h.
+Lanes: 74 completed, 1 held. Budget: 121.6 of 96 allocated GPU-hours used since the Phase N start (all wtg_i_* holders, idle included, kept on purpose); active Phase N runner hours 84.5; N5 reserve 38.4 h.
 
 ## Primary contrasts (six; two-sided Holm)
 
@@ -12,7 +12,7 @@ Lanes: 73 completed, 1 held, 1 running. Budget: 90.5 of 96 allocated GPU-hours u
 | N2-dory | D_writer_minus_S_writer | p_correct@1024 | 650 | 0.037 | [0.016, 0.057] | 0.0009 | 0.0045 | available | dory_vllm_bf16_native |
 | N2-ouro | D_writer_minus_S_writer | p_correct@1024 | 132 | 0.257 | [0.184, 0.334] | 0.0001 | 0.0006 | available | ouro_hf_bf16_static_cache |
 | N5-tml | rollback32_minus_random32 | fp_suffix_tokens@2048 | 0 |  |  |  | 1.0 | unavailable (not yet run) | TML HF (not validated) |
-| N5-dory | rollback32_minus_random32 | fp_suffix_tokens@2048 | 767 | 17.019 | [2.598, 31.163] | 0.0181 | 1.0 | interim (n5_dose_dory not completed; not a final result) | dory_fp32_hf_packed |
+| N5-dory | rollback32_minus_random32 | fp_suffix_tokens@2048 | 767 | 17.019 | [2.598, 31.163] | 0.0181 | 0.0543 | available | dory_fp32_hf_packed |
 | N5-ouro | rollback32_minus_random32 | fp_suffix_tokens@2048 | 400 | 12.374 | [-17.065, 41.903] | 0.4133 | 1.0 | interim (n5_bench_ouro not completed; not a final result) | ouro_fp32_hf_packed_static |
 
 Rows are matched by exact test and measure (N2: P(correct by 1,024 total tokens), D writer minus S writer; N5: suffix tokens to a correct finish with wrong or unfinished charged 2,048, 32-site rollback minus matched random). Unavailable, interim, diagnostic, pending-gate and ambiguous tests enter Holm as p = 1. Non-significance is not equivalence. A negative N5 contrast is not a benefit without the native comparison.
@@ -25,7 +25,7 @@ Rows are matched by exact test and measure (N2: P(correct by 1,024 total tokens)
 | N2-dory: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | dory | natural panel (equal dataset then domain weight) | 650 | 0.037 [0.016, 0.057] | supported (Holm p < .05) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
 | N2-ouro: natural D-writer minus S-writer P(correct by 1024 total tokens), equal reader weight | ouro | natural panel (equal dataset then domain weight) | 132 | 0.257 [0.184, 0.334] | supported (Holm p < .05) | serving runtime; behavior only | primary.csv (primary_parts/n2.csv) |
 | N5-tml: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | tml | synthetic blind (equal family x length) | 0 |  | untested: unavailable (not yet run) | single layer; 32 consecutive sites; TML HF (not validated) | primary.csv (primary_parts/n5.csv) |
-| N5-dory: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | dory | synthetic blind (equal family x length) | 767 | 17.019 [2.598, 31.163] | untested: interim (n5_dose_dory not completed; not a final result) | single layer; 32 consecutive sites; dory_fp32_hf_packed | primary.csv (primary_parts/n5.csv) |
+| N5-dory: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | dory | synthetic blind (equal family x length) | 767 | 17.019 [2.598, 31.163] | not supported (Holm p >= .05; not equivalence) | single layer; 32 consecutive sites; dory_fp32_hf_packed | primary.csv (primary_parts/n5.csv) |
 | N5-ouro: synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048) | ouro | synthetic blind (equal family x length) | 400 | 12.374 [-17.065, 41.903] | untested: interim (n5_bench_ouro not completed; not a final result) | single layer; 32 consecutive sites; ouro_fp32_hf_packed_static | primary.csv (primary_parts/n5.csv) |
 | N6 cross-model behavior: n2_acc dory minus ouro | dory-ouro | natural | 96 | -0.108 [-0.236, 0.026] | interim (n2w2_ouro4 not completed) | same IDs; model difference | results/phase_n/n6/cross_model.csv |
 | N6 cross-model behavior: n2_acc dory minus tml | dory-tml | natural | 650 | -0.001 [-0.032, 0.029] | available | same IDs; model difference | results/phase_n/n6/cross_model.csv |
@@ -128,7 +128,7 @@ Tables and figures: [tails.csv](n1/tails.csv).
 
 *(from verdict_parts/n2.md)*
 
-Run 2027-01-01T02:33. Primary (blind natural IDs, cut 512, readers S/D x 2 seeds):
+Run 2027-01-01T07:08. Primary (blind natural IDs, cut 512, readers S/D x 2 seeds):
 
 - tml: D-S writer p_correct@1024 = 0.03807 [0.01605, 0.06049], p=0.0018, n=650 blind IDs (available); by dataset arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79
 - dory: D-S writer p_correct@1024 = 0.03668 [0.01613, 0.05724], p=0.0009, n=650 blind IDs (available); by dataset arc:88;asdiv:76;logiqa1:76;logiqa2:82;mmlupro:78;obqa:87;sciq:84;svamp:79
@@ -616,14 +616,13 @@ Nothing reported below depends on an unvalidated runtime, so no row is marked di
 ## Unsupported and untested hypotheses
 
 - N5-tml: untested as a confirmatory test — unavailable (not yet run).
-- N5-dory: untested as a confirmatory test — interim (n5_dose_dory not completed; not a final result).
+- N5-dory (synthetic blind 32-site rollback minus matched random, suffix tokens to correct (wrong/unfinished = 2048)): not supported at Holm .05 (not evidence of absence).
 - N5-ouro: untested as a confirmatory test — interim (n5_bench_ouro not completed; not a final result).
 - A null N5 cannot establish absence of a distributed mechanism; N6 associations are not mediation.
 
 ## Outstanding keys and resume commands
 
 - `n5_bench_ouro` — held (superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now)); resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'`)
-- `n5_dose_dory` — running; resume: `bash script/phase_n.sh resume` (lane cmd `bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'`)
 - CPU analyses: `bash script/phase_n.sh analyze`; report: `bash script/phase_n.sh report` (the wtgn_report job does both every 4 h and pushes results/phase_n).
 
 Deviation sections merged: 6.

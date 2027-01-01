@@ -1,8 +1,8 @@
-# Phase N status — 2027-01-01 02:30 EST
+# Phase N status — 2027-01-01 07:06 EST
 
-Plan: docs/phase-n-cross-model-evidence.md. Lane files: script/lanes_n.json, script/lanes_n1.json, script/lanes_n2.json, script/lanes_n3.json, script/lanes_n4.json, script/lanes_n5.json. Lanes (75): 73 completed, 1 held, 1 running.
+Plan: docs/phase-n-cross-model-evidence.md. Lane files: script/lanes_n.json, script/lanes_n1.json, script/lanes_n2.json, script/lanes_n3.json, script/lanes_n4.json, script/lanes_n5.json. Lanes (75): 74 completed, 1 held.
 
-**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **90.5 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 82.0 (N5 44.0; reserve 38.4). Details: [costs.csv](costs.csv).
+**Budget (first wave from 2026-12-31T03:53:45).** Allocated GPU-hours of every wtg_i_* holder since then (sacct, clipped to the window): **121.6 / 96**. These hours include idle holders, which are kept queued and running on purpose (user instruction), and the Phase I / J-L / M lanes that share them. Active Phase N runner GPU-hours: 84.5 (N5 46.5; reserve 38.4). Details: [costs.csv](costs.csv).
 
 Status meanings: completed = every task exited 0 ('[i] TAG all done'); running = live Slurm step; incomplete = failed tasks, relaunched and resumed by key; quarantined = launched 6 times; held = not released; queued = waiting for dependencies or a GPU. Queued work is never reported as complete.
 
@@ -80,7 +80,7 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n5_core_dory_s1 | lanes_n5.json | n5 | completed | 4496750 | 2 | 12-31 14:55 | n5_prefix_dory |  | [n5 dory core] done 75 wall_hours=1.17 |
 | n5_core_ouro_s1 | lanes_n5.json | n5 | completed | 4491374 | 1 | 12-31 12:59 | n5_prefix_ouro |  | [n5 ouro core] done 200 wall_hours=8.87 |
 | n5_nat_dory | lanes_n5.json | n5 | completed | 4496750 | 1 | 12-31 19:17 | n5_prefix_dory |  | [n5 dory nat] done 320 wall_hours=4.59 |
-| n5_dose_dory | lanes_n5.json | n5 | running | 4491374 | 1 | 12-31 21:57 | n5_prefix_dory |  | [n5 dory dose] 61/96 items 4.48 h (283 s last pack of 1) |
+| n5_dose_dory | lanes_n5.json | n5 | completed | 4491374 | 1 | 12-31 21:57 | n5_prefix_dory |  | [n5 dory dose] done 96 wall_hours=7.01 |
 | n5_bgate_dory | lanes_n5.json | n5 | completed | 4493787 | 1 | 12-31 07:06 | n5_prefix_dory |  | [n5 bgate dory] 100/100 max_dlogp so far 4.76e-03 |
 | n5_bgate_ouro | lanes_n5.json | n5 | completed | 4496750 | 1 | 12-31 17:08 | n5_prefix_ouro |  | [n5 bgate ouro] 50/50 max_dlogp so far 5.89e-04 |
 
@@ -3037,7 +3037,7 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 | n5/core_dory_m7dev.jsonl | 16 |  |  |
 | n5/core_ouro.jsonl | 416 |  |  |
 | n5/core_ouro_m7dev.jsonl | 8 |  |  |
-| n5/dose_dory.jsonl | 77 |  |  |
+| n5/dose_dory.jsonl | 112 |  |  |
 | n5/nat_dory.jsonl | 320 |  |  |
 | n6/per_id.jsonl | 0 |  |  |
 
@@ -3047,28 +3047,27 @@ Status meanings: completed = every task exited 0 ('[i] TAG all done'); running =
 |---|---|---|---|---|---|---|---|
 | 4488430 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
 | 4488676 | wtg_i_h200x1 | TIMEOUT | aisciit03 | 1 | 10.11 | 10.11 | 121.32 |
-| 4491372 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 22.606 | 22.606 | 271.277 |
-| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 13.521 | 13.521 | 162.254 |
-| 4493787 | wtg_i_h100x1 | RUNNING | gput073 | 1 | 22.606 | 22.606 | 180.852 |
-| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 11.585 | 11.585 | 139.024 |
-| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 22.182 | 0.0 | 88.728 |
+| 4491372 | wtg_i_h200x1 | TIMEOUT | aisciit04 | 1 | 23.796 | 23.796 | 285.553 |
+| 4491374 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 18.113 | 18.113 | 217.361 |
+| 4493787 | wtg_i_h100x1 | TIMEOUT | gput073 | 1 | 22.795 | 22.795 | 182.362 |
+| 4495595 | wtg_i_h200x4 | RUNNING | aisciit01 | 4 | 4.281 | 17.124 | 205.482 |
+| 4496750 | wtg_i_h200x1 | RUNNING | aisciit05 | 1 | 16.178 | 16.178 | 194.131 |
+| 4498484 | wtg_i_h200x1 | RUNNING | aisciit04 | 1 | 3.396 | 3.396 | 40.754 |
+| 4505076 | wtgn_report | RUNNING | compt312 | 0 | 26.774 | 0.0 | 107.097 |
 
 ## Outstanding lanes and exact resume commands
 
 Every runner skips keys already written. `bash script/phase_n.sh resume` checks that the shared dispatcher and the reporter are queued; the dispatcher relaunches the lanes below (holders stay queued):
 
 - `n5_bench_ouro` (held (superseded by n5_det_ouro (bench OOMed at B=32 with the official concatenating cache; static fp32 cache now))): `bash script/run_hf_ouro.sh {gpu} n5_bench_ouro 'n5_bench.py --model ouro'`
-- `n5_dose_dory` (running): `bash script/run_hf.sh {gpu} n5_dose_dory 'n5_run.py --model dory --task run --block dose --split blind --limit 96'`
 
 ## Live queue
 
 ```
-4495595 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
-4498484 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498655 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4498711 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -3076,18 +3075,19 @@ Every runner skips keys already written. `bash script/phase_n.sh resume` checks 
 4509329 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509328 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
 4509327 wtg_i_h200x1 PENDING 0:00 2:55:00 gres/gpu:1 
-4491374 wtg_i_h200x1 RUNNING 13:31:46 10:28:14 gres/gpu:1 aisciit04
-4491372 wtg_i_h200x1 RUNNING 22:49:28 1:10:32 gres/gpu:1 aisciit04
-4496750 wtg_i_h200x1 RUNNING 11:35:37 12:24:23 gres/gpu:1 aisciit05
+4509814 wtg_i_h200x4 PENDING 0:00 1-00:00:00 gres/gpu:4 
+4491374 wtg_i_h200x1 RUNNING 18:07:21 5:52:39 gres/gpu:1 aisciit04
+4495595 wtg_i_h200x4 RUNNING 4:17:24 19:42:36 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 3:24:19 20:35:41 gres/gpu:1 aisciit04
+4496750 wtg_i_h200x1 RUNNING 16:11:12 7:48:48 gres/gpu:1 aisciit05
 4505097 wtgn_report PENDING 0:00 1-12:00:00 N/A 
 4505065 wtgi_disp PENDING 0:00 1-12:00:00 N/A 
 4504495 wtgm_report PENDING 0:00 1-12:00:00 N/A 
-4495575 wtgi_disp RUNNING 1-02:21:46 9:38:14 N/A compt266
-4496363 wtgm_report RUNNING 1-00:40:37 11:19:23 N/A compt361
-4505076 wtgn_report RUNNING 22:11:25 13:48:35 N/A compt312
-4495576 wtgjkl_report RUNNING 21:30:22 14:29:38 N/A compt273
-4484752 cpu-workspace RUNNING 4-15:35:39 5-18:24:21 N/A compt369
+4495575 wtgi_disp RUNNING 1-06:57:21 5:02:39 N/A compt266
+4496363 wtgm_report RUNNING 1-05:16:12 6:43:48 N/A compt361
+4505076 wtgn_report RUNNING 1-02:47:00 9:13:00 N/A compt312
+4495576 wtgjkl_report RUNNING 1-02:05:57 9:54:03 N/A compt273
+4484752 cpu-workspace RUNNING 4-20:11:14 5-13:48:46 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4493787 wtg_i_h100x1 RUNNING 23:49:13 10:47 gres/gpu:1 gput073
 ```
