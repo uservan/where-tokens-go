@@ -39,7 +39,7 @@ while True:
         json.dump(state, open(STATE, "w"), indent=1)
         os.execv(sys.executable, [sys.executable] + sys.argv)
     cfg = json.load(open(LANES))  # re-read: lanes can be appended while running
-    for extra in LANE_FILES[1:] + sorted(glob.glob("script/lanes_m*.json")) + sorted(glob.glob("script/lanes_n*.json")):
+    for extra in LANE_FILES[1:] + sorted(glob.glob("script/lanes_m*.json")) + sorted(glob.glob("script/lanes_n*.json")) + sorted(glob.glob("script/lanes_o*.json")):
         if os.path.exists(extra):  # Phase M and N lane files join the same cap
             try:
                 x = json.load(open(extra))

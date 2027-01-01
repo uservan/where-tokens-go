@@ -1,0 +1,5 @@
+{
+ "_comment": "Phase O shared group caps (merged into the dispatcher config); lanes live in script/lanes_o<lane>.json. Global cap stays 8 (lanes_jkl.json).",
+ "group_caps": {"o0": 2, "o2": 2, "o3": 4, "o4": 3, "o5": 1},
+ "lanes": []
+}
