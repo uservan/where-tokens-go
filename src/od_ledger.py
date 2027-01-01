@@ -9,7 +9,6 @@ Normalized item:
   statement, masked, derivation, expr, kind, ...), anchor_value, anchor_foil, synthetic, family, length, worlds,
   locked, cf_anchor, raw (the ledger row).
 """
-import glob
 import os
 import sys
 
@@ -39,7 +38,9 @@ def norm(r):
 
 
 def load(paths=None):
-    paths = paths or ([LEDGER] if os.path.exists(LEDGER) else sorted(glob.glob(f"{MAN}/o1_ledger*.jsonl")))
+    paths = paths or ([LEDGER] if os.path.exists(LEDGER) else [])
+    if not paths:
+        raise FileNotFoundError(f"O1 ledger not frozen yet: {LEDGER}")
     out = []
     for p in paths:
         if "exploratory" in p:

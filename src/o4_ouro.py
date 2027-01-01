@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--bmax", type=int, default=96)
     ap.add_argument("--kv_gb", type=float, default=0)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--repeat", type=int, default=0)
     a = ap.parse_args()
     import torch
     import ouro_hf as O
@@ -50,7 +51,8 @@ def main():
             j["prompt"] = O.prompt_ids(tok, j["q"]["prompt_text"]) + think
             j["seed"], j["cap"] = writer_seed(j["q"]["qid"]), WRITER_CAP
     elif a.task == "c":
-        path, jobs, skip = cont_jobs(m, P, a.which, a.per, [int(x) for x in a.cuts.split(",")], a.arms.split(","))
+        path, jobs, skip = cont_jobs(m, P, a.which, a.per, [int(x) for x in a.cuts.split(",")], a.arms.split(","),
+                                     repeat=a.repeat)
         print(f"[{tag}] skipped {skip}", flush=True)
         for j in jobs:
             j["prompt"], j["info"] = build_prefix(j["q"], j["arm"], j["w"], j["cut"], enc)

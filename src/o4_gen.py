@@ -30,11 +30,14 @@ def writer_jobs(m, P, which, per):
     return path, jobs
 
 
-def cont_jobs(m, R, which, per, cuts, arms, W=None):
-    """Job list for reader R (shared by the Ouro runner). W: {writer depth: {qid: rec}}."""
+def cont_jobs(m, R, which, per, cuts, arms, W=None, repeat=0):
+    """Job list for reader R (shared by the Ouro runner). W: {writer depth: {qid: rec}}. repeat > 0: the first
+    `repeat` jobs again (same keys / seeds) into a separate *_repeat.jsonl file (repeat-noise check on dev)."""
     S, D = SD[m]
     W = W or {P: writers(m, P, which) for P in (S, D)}
     path = cont_path(m, R, which)
+    if repeat:
+        path = path.replace(".jsonl", "_repeat.jsonl")
     done = done_keys(path)
     jobs, skip = [], dict(missing_writer=0, closed_before_cut=0)
     for q in block(items(which), per):
@@ -52,6 +55,8 @@ def cont_jobs(m, R, which, per, cuts, arms, W=None):
                     if k not in done:
                         jobs.append(dict(k=k, q=q, w=w, cut=cut, arm=arm, s=s, seed=suffix_seed(q["qid"], Pw, cut, s),
                                          cap=suffix_cap(w, cut)))
+    if repeat:
+        jobs = jobs[:max(0, repeat - len(done))]
     return path, jobs, skip
 
 
@@ -87,6 +92,7 @@ def main():
     ap.add_argument("--cuts", default=str(MAIN_CUT))
     ap.add_argument("--arms", default="correct,neutral")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--repeat", type=int, default=0)
     a = ap.parse_args()
     from g_gen_util import Client, run_pool
     os.makedirs(GEN, exist_ok=True)
@@ -105,7 +111,8 @@ def main():
             nh = len(hdr) if hdr and oids[:len(hdr)] == hdr else 0
             return wrec(m, P, a.which, q, ids, sd, fr, out, oids, nh, c.end_id, t0)
     elif a.task == "c":
-        path, jobs, skip = cont_jobs(m, P, a.which, a.per, [int(x) for x in a.cuts.split(",")], a.arms.split(","))
+        path, jobs, skip = cont_jobs(m, P, a.which, a.per, [int(x) for x in a.cuts.split(",")], a.arms.split(","),
+                                     repeat=a.repeat)
         print(f"[{tag}] skipped {skip}", flush=True)
 
         def one(j):
