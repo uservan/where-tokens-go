@@ -7,11 +7,11 @@ R6-H-tml,tml,late - early (no validated TML HF / hook path),per-pass H,0,,,,,una
 R6-R-tml,tml,late - early (no validated TML HF / hook path),per-pass R,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
 R6-g-tml,tml,late - early (no validated TML HF / hook path),per-pass g,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
 R5-dep-tml,tml,all cells (no validated TML intervention path),control - relevant capped margin,0,,,,,unavailable,tml_sglang_bf16_native (scores only),
-R3-trans-dory,dory,final interval WC - WW [dev only],query next-token JS (nats),5,-0.0031,-0.017072,0.016388,0.602531,interim,dory Q1 vLLM native + HF fp32 P0 backend,0.60253
+R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),15,0.008215,-0.016212,0.034503,0.646235,available,dory Q1 vLLM native + HF fp32 P0 backend,0.64624
 R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
-R5-dep-dory,dory,all cells,control - relevant capped margin,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
+"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1) [dev only]",control-capped minus parent-capped margin (P3 sign),95,0.658379,0.38254,0.958066,0.0001,interim,dory Q1 vLLM native + HF fp32 P0 backend,0.0002
 R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,

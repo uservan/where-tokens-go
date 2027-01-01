@@ -5,11 +5,16 @@
    "tag": "phaser_b_r5_ouro_dev",
    "ngpu": 1,
    "group": "r",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 3,
-   "after": ["phasep_p3_dev_ouro", "phaseq_q3_spans_ouro_dev"],
+   "after": [
+    "phasep_p3_dev_ouro",
+    "phaseq_q3_spans_ouro_dev"
+   ],
    "mem": "64G",
-   "hold": "validity: P0 intervention gate for ouro depth 3 (p0_backend.intervention_ok('ouro', 3)) not yet passed",
    "scope": "R5 extension Ouro reader depth 3: P3 parents vs matched controls capped at (3,2) K/V/KV and (3,1) KV; 8-unit pilot gate (identity, repeat, donor immutable, Q3 final-interval reproduction) then dev",
    "cmd": "bash script/run_hf_ouro.sh {gpu} phaser_b_r5_ouro_dev 'r5_run.py --model ouro --task pilot' 'r5_run.py --model ouro --task run --set dev'"
   },
@@ -17,9 +22,18 @@
    "tag": "phaser_b_r5_ouro_blind",
    "ngpu": 1,
    "group": "r",
-   "types": ["h200", "h100"],
+   "types": [
+    "h200",
+    "h100"
+   ],
    "prio": 4,
-   "after": ["phaser_b_r5_ouro_dev", "phasep_p3_ouro_b10", "phasep_p3_ouro_b25", "phasep_p3_ouro_b50", "phasep_p3_ouro_rest"],
+   "after": [
+    "phaser_b_r5_ouro_dev",
+    "phasep_p3_ouro_b10",
+    "phasep_p3_ouro_b25",
+    "phasep_p3_ouro_b50",
+    "phasep_p3_ouro_rest"
+   ],
    "mem": "64G",
    "hold": "validity: R5 pilot gate (outputs/phase_r/rb/r5_gate_ouro.json) not yet passed",
    "scope": "R5 extension Ouro reader depth 3 on blind P3 units (sub25, identical spans / controls)",
