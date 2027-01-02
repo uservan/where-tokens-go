@@ -10,8 +10,8 @@ dory,blind,trace,13,236
 dory,dev,nat,9,144
 dory,dev,syn,35,804
 dory,dev,trace,2,48
-ouro,blind,nat,48,1176
-ouro,blind,syn,152,3758
+ouro,blind,nat,48,1206
+ouro,blind,trace,6,54
 ouro,dev,nat,9,144
 ouro,dev,syn,35,804
 ouro,dev,trace,6,132
