@@ -1,4 +1,4 @@
-# Phase O report — 2027-01-01 22:44 EST
+# Phase O report — 2027-01-02 00:48 EST
 
 Plan: docs/phase-o-intermediate-results.md. Assembled by src/o_report.py from results/phase_o/*_parts (lanes A-D). Status and costs: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv).
 
@@ -11,7 +11,7 @@ Plan: docs/phase-o-intermediate-results.md. Assembled by src/o_report.py from re
 | O3-ouro | S_gain_minus_D_gain(correct-neutral) / p_correct@1024 | 173 | -1.5 [-26.3, +22.9] | 0.91361 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
 | O4-tml | G_neutral_minus_G_correct / p_success@1024 | 173 | +0.0 [-0.3, +0.4] | 0.93181 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
 | O4-dory | G_neutral_minus_G_correct / p_success@1024 | 173 | -2.8 [-12.5, +5.7] | 0.56114 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
-| O4-ouro | G_neutral_minus_G_correct / p_success@1024 | 173 | -19.0 [-42.9, -2.3] | 0.0448 | 1.0 | interim | untested: interim |
+| O4-ouro | G_neutral_minus_G_correct / p_success@1024 | 173 | -19.0 [-42.9, -2.3] | 0.0448 | 0.224 | available | not supported (Holm p >= .05; not equivalence) |
 
 Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter Holm as p = 1 (adjustment only). Non-significance is not equivalence. Untested is not negative.
 
@@ -36,7 +36,7 @@ Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter H
 <!-- verdict_parts/o0.md -->
 ### O0
 
-Lane A, 2027-01-01 22:40 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
+Lane A, 2027-01-02 00:45 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
 
 **(a) N5 Ouro status.** Phase N marked N5-ouro interim only because the held benchmark lane n5_bench_ouro (superseded by n5_det_ouro; it ran out of memory at B = 32 with the official concatenating cache and feeds no estimator) never logged 'all done'. O0 re-verified every predeclared check directly (n5_checks.csv): 31/31 pass — the 400 expected keys of the frozen cell-interleaved order are all present with no extra or duplicate keys (16 cells x 25), every item has the full 4-arm x 2-seed grid with consistent outcomes, edits hit 32/32 intended sites, identity reproduces the native suffix exactly, every record is fp32 with the packed static cache at layer 23, the det gate (static fp32 vs official cache max |dlogit| 8.7e-4 <= 1e-3) and the packed-vs-B1 gate (0/350 rows fail) pass, and the blind lanes started after the committed freeze. Recomputing with n5_stats reproduces N exactly.
 
@@ -230,11 +230,11 @@ Natural blind coverage:
 <!-- verdict_parts/o4.md -->
 ### O4
 
-Updated 2027-01-01T22:41 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
+Updated 2027-01-02T00:47 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
 
 - tml: G(neutral)-G(correct) @1024 = 0.00026 [-0.00288, 0.00367], p=0.93181, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
 - dory: G(neutral)-G(correct) @1024 = -0.02838 [-0.12534, 0.05716], p=0.56114, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
-- ouro: G(neutral)-G(correct) @1024 = -0.18991 [-0.42877, -0.02267], p=0.0448, n=173 blind IDs (interim); asdiv:159;bbh_ld:3;mawps:6;svamp:5
+- ouro: G(neutral)-G(correct) @1024 = -0.18991 [-0.42877, -0.02267], p=0.0448, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
 
 Secondary (blind, cut 128, budget 1024, point [95% CI]):
 
@@ -250,12 +250,12 @@ Interpretation rule (plan O4): an attenuation with a positive baseline writer ga
 
 - O4-tml: no reliable change; raw p=0.93181 (available; Holm over the six O3/O4 primaries is applied by lane A's report).
 - O4-dory: no reliable change; raw p=0.56114 (available; Holm over the six O3/O4 primaries is applied by lane A's report).
-- O4-ouro: negative (gap widens); raw p=0.0448 (interim; Holm over the six O3/O4 primaries is applied by lane A's report).
+- O4-ouro: negative (gap widens); raw p=0.0448 (available; Holm over the six O3/O4 primaries is applied by lane A's report).
 
 <!-- verdict_parts/o5.md -->
 ### O5
 
-Updated 2027-01-01T22:43 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
+Updated 2027-01-02T00:48 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
 
 - coverage tml nat blind: 48 items, 772 continuations
 - coverage tml syn blind: 278 items, 10076 continuations
@@ -269,7 +269,7 @@ Updated 2027-01-01T22:43 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (l
 - coverage dory syn dev: 35 items, 804 continuations
 - coverage dory trace dev: 2 items, 48 continuations
 - coverage ouro nat blind: 48 items, 1206 continuations
-- coverage ouro trace blind: 6 items, 54 continuations
+- coverage ouro trace blind: 36 items, 342 continuations
 - coverage ouro nat dev: 9 items, 144 continuations
 - coverage ouro syn dev: 35 items, 804 continuations
 - coverage ouro trace dev: 6 items, 132 continuations
@@ -284,13 +284,13 @@ Updated 2027-01-01T22:43 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (l
 
 ### Verdicts
 
-- O5 tml nat: deleting the anchor changes p_correct@1024 by +0.016 (BH q=0.0943); no reliable necessity effect (secondary).
-- O5 tml syn: deleting the anchor changes p_correct@1024 by -0.016 (BH q=0.33609); no reliable necessity effect (secondary).
+- O5 tml nat: deleting the anchor changes p_correct@1024 by +0.016 (BH q=0.09187); no reliable necessity effect (secondary).
+- O5 tml syn: deleting the anchor changes p_correct@1024 by -0.016 (BH q=0.33492); no reliable necessity effect (secondary).
 - O5 tml trace: deleting the anchor changes p_correct@1024 by +0.000 (BH q=1.0); no reliable necessity effect (secondary).
-- O5 dory nat: deleting the anchor changes p_correct@1024 by -0.189 (BH q=0.00041); necessity supported (secondary).
-- O5 dory syn: deleting the anchor changes p_correct@1024 by +0.019 (BH q=0.19383); no reliable necessity effect (secondary).
+- O5 dory nat: deleting the anchor changes p_correct@1024 by -0.189 (BH q=0.00039); necessity supported (secondary).
+- O5 dory syn: deleting the anchor changes p_correct@1024 by +0.019 (BH q=0.18948); no reliable necessity effect (secondary).
 - O5 dory trace: deleting the anchor changes p_correct@1024 by +0.019 (BH q=1.0); no reliable necessity effect (secondary).
-- O5 ouro nat: deleting the anchor changes p_correct@1024 by +0.262 (BH q=0.00041); no reliable necessity effect (secondary).
+- O5 ouro nat: deleting the anchor changes p_correct@1024 by +0.262 (BH q=0.00039); no reliable necessity effect (secondary).
 
 ## Validation
 

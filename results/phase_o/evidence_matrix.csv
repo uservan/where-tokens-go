@@ -19,10 +19,10 @@ O4-dory,dory,asdiv,159,0.00472,-0.03145,0.04088,0.82902,available,evidence_parts
 O4-dory,dory,bbh_ld,3,-0.08333,-0.25,0.0,0.56114,available,evidence_parts/d.csv
 O4-dory,dory,mawps,6,0.125,0.0,0.29167,0.18998,available,evidence_parts/d.csv
 O4-dory,dory,svamp,5,-0.05,-0.45,0.3,0.83052,available,evidence_parts/d.csv
-O4-ouro,ouro,asdiv,159,0.01887,-0.02201,0.06132,0.38796,interim,evidence_parts/d.csv
-O4-ouro,ouro,bbh_ld,3,-0.25,-0.75,0.0,0.56114,interim,evidence_parts/d.csv
-O4-ouro,ouro,mawps,6,-0.20833,-0.54167,0.125,0.32457,interim,evidence_parts/d.csv
-O4-ouro,ouro,svamp,5,-0.2,-0.25,-0.1,0.0006,interim,evidence_parts/d.csv
+O4-ouro,ouro,asdiv,159,0.01887,-0.02201,0.06132,0.38796,available,evidence_parts/d.csv
+O4-ouro,ouro,bbh_ld,3,-0.25,-0.75,0.0,0.56114,available,evidence_parts/d.csv
+O4-ouro,ouro,mawps,6,-0.20833,-0.54167,0.125,0.32457,available,evidence_parts/d.csv
+O4-ouro,ouro,svamp,5,-0.2,-0.25,-0.1,0.0006,available,evidence_parts/d.csv
 O0-N2-ouro(cumulative),ouro,arc,33,,,,,secondary (historical),o0/n2_coverage.csv
 O0-N2-ouro(cumulative),ouro,asdiv,30,,,,,secondary (historical),o0/n2_coverage.csv
 O0-N2-ouro(cumulative),ouro,logiqa1,30,,,,,secondary (historical),o0/n2_coverage.csv
