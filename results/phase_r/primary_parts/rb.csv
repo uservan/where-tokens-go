@@ -11,7 +11,7 @@ R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),44,0.140183
 R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
-"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,0.766485,0.196283,1.567074,0.030097,available,dory Q1 vLLM native + HF fp32 P0 backend,0.03511
+"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,0.766485,0.196283,1.567074,0.030097,available,dory Q1 vLLM native + HF fp32 P0 backend,0.0301
 R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
@@ -20,6 +20,6 @@ R3-motion-ouro,ouro,"late - early, all units",per-pass ||z_b - z_a|| at the quer
 R4-dz-ouro,ouro,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
 R4-small-ouro,ouro,"final interval 3->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,ouro official HF fp32 (Q1 uncached / P0 backend),
 "R5-dep-ouro-M(4,1)",ouro,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,1.245094,0.926452,1.576361,0.0001,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.00017
-R6-H-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass H,460,-0.993729,-1.157096,-0.834087,0.0001,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.00017
-R6-R-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass R,460,-0.063418,-0.200847,0.075481,0.363864,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.36386
-R6-g-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass g,460,-1.057147,-1.267836,-0.851635,0.0001,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.00017
+R6-H-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass H,971,-1.014692,-1.120692,-0.908572,0.0001,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.00017
+R6-R-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass R,971,-0.135486,-0.22595,-0.04315,0.0042,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.0049
+R6-g-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass g,971,-1.150178,-1.288284,-1.016625,0.0001,available,ouro official HF fp32 (Q1 uncached / P0 backend),0.00017

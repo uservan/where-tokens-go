@@ -1,12 +1,12 @@
 model,split,kind,cells,status,interval,units,HR_identity_max_abs_resid,dg_eq_dH_plus_dR_max_abs_resid
-dory,blind,synthetic,validated,available,2->4 (2-pass interval),1947,0.0,
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,1947,0.0,
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),1947,0.0,
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 2->4 vs 1->2,1947,,0.0
-ouro,blind,synthetic,validated,available,2->3,691,0.0,
-ouro,blind,synthetic,validated,available,3->4,691,0.0,
-ouro,blind,synthetic,validated,available,late-early 3->4 vs 2->3,691,,0.0
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,691,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,691,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,691,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 3->4 vs 1->2,691,,0.0
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),2096,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2096,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),2096,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 2->4 vs 1->2,2096,,0.0
+ouro,blind,synthetic,validated,available,2->3,1681,0.0,
+ouro,blind,synthetic,validated,available,3->4,1681,0.0,
+ouro,blind,synthetic,validated,available,late-early 3->4 vs 2->3,1681,,0.0
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,1681,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,1681,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,1681,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 3->4 vs 1->2,1681,,0.0
