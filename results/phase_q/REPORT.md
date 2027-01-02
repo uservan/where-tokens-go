@@ -1,4 +1,4 @@
-# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-02 03:21 EST)
+# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-02 05:25 EST)
 
 Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (commit a0cc498), frozen Q0 manifest results/phase_q/manifest/q0_manifest.json. Natural rows (ASDiv 200, SVAMP 5, MAWPS 6, BBH LD 3) are arithmetic-heavy exploratory transfer only. Status: results/phase_q/STATUS.md.
 
@@ -16,7 +16,7 @@ Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (comm
 ### Q0
 
 - Frozen 2027-01-01T12:47:14-0500: 2614 non-pilot units (2400 synthetic = 1200 bases x worlds A/B; 214 natural), heavy sub25 683 units / 370 bases; label confirmatory. Ledger verification: True.
-- Join with O2 / P (results/phase_q/q0/join.csv, unmatched_counts.csv): tml d1: Q1 2614, O2 matched 2614 (median |dm| 0.02298579690977931), P matched 0; tml d2: Q1 2614, O2 matched 0 (median |dm| ), P matched 0; tml d3: Q1 2614, O2 matched 2614 (median |dm| 0.016302920674149846), P matched 0; tml d4: Q1 2614, O2 matched 0 (median |dm| ), P matched 0; tml d5: Q1 2614, O2 matched 2614 (median |dm| 0.01918049392725152), P matched 0; dory d1: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 0; dory d2: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 0; dory d4: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 1513
+- Join with O2 / P (results/phase_q/q0/join.csv, unmatched_counts.csv): tml d1: Q1 2614, O2 matched 2614 (median |dm| 0.02298579690977931), P matched 0; tml d2: Q1 2614, O2 matched 0 (median |dm| ), P matched 0; tml d3: Q1 2614, O2 matched 2614 (median |dm| 0.016302920674149846), P matched 0; tml d4: Q1 2614, O2 matched 0 (median |dm| ), P matched 0; tml d5: Q1 2614, O2 matched 2614 (median |dm| 0.01918049392725152), P matched 0; dory d1: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 0; dory d2: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 0; dory d4: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 1514
 
 ### Verdicts
 
