@@ -22,6 +22,7 @@ sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True).std
 state = json.load(open(STATE)) if os.path.exists(STATE) else {}
 last_submit = 0
 idle_since = {}
+surplus_logged = set()
 SELF_MTIME = os.path.getmtime(__file__)
 
 
@@ -139,6 +140,13 @@ while True:
             idle_since.pop(j, None)
             continue
         idle_since.setdefault(j, time.time())
+        # User rule (2027-01-01): never cancel holders. Surplus idle holders are only logged unless
+        # outputs/phase_i/logs/allow_release exists.
+        if (held > cap or not unfinished) and time.time() - idle_since[j] > 600 and not os.path.exists("outputs/phase_i/logs/allow_release"):
+            if j not in surplus_logged:
+                log(f"surplus idle allocation {j} kept (held {held} > cap {cap}); not cancelled by user rule")
+                surplus_logged.add(j)
+            continue
         if (held > cap or not unfinished) and time.time() - idle_since[j] > 600:
             sh(f"scancel {j}")
             log(f"released idle surplus allocation {j} (held {held} > cap {cap} or all done)")
