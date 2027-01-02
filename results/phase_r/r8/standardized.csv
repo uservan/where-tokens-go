@@ -395,24 +395,24 @@ pre_o2,dory,natural,pilot,r,2->4,late,3,3,excluded_support_share,12,0.0,,,,,diag
 pre_o2,dory,natural,pilot,r,,,3,3,overlap_share_pooled,,1.0,,,,,diagnostic
 pre_o2,dory,natural,pilot,r,2->4 minus 1->2,,,,delta_r_raw,12,0.25,0.25,0.25,0.0001,False,diagnostic
 pre_o2,dory,natural,pilot,r,2->4 minus 1->2,,,,delta_r_standardized,12,0.257353,0.230263,0.273438,0.000102,False,diagnostic
-pre_o2,ouro,synthetic,blind,c,1->2,early,12,7,c_raw,630,0.608442,0.559488,0.654096,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,c,1->2,early,12,7,c_standardized,630,0.590187,0.537823,0.637281,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,c,1->2,early,12,7,excluded_support_share,630,0.052518,,,,,interim
-pre_o2,ouro,synthetic,blind,c,3->4,late,12,7,c_raw,630,0.10903,0.06578,0.155322,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,c,3->4,late,12,7,c_standardized,630,0.126622,0.07344,0.18481,0.000121,False,interim
-pre_o2,ouro,synthetic,blind,c,3->4,late,12,7,excluded_support_share,630,0.0,,,,,interim
-pre_o2,ouro,synthetic,blind,c,,,12,7,overlap_share_pooled,,0.965345,,,,,interim
-pre_o2,ouro,synthetic,blind,c,3->4 minus 1->2,,,,delta_c_raw,630,-0.499413,-0.563463,-0.430945,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,c,3->4 minus 1->2,,,,delta_c_standardized,630,-0.463565,-0.533706,-0.384697,0.000121,False,interim
-pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,r_raw,630,0.057828,0.043293,0.072974,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,r_standardized,630,0.040202,0.029911,0.051208,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,excluded_support_share,630,0.0,,,,,interim
-pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,r_raw,630,0.011094,0.005187,0.017559,0.001,False,interim
-pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,r_standardized,630,0.019635,0.009245,0.030714,0.0006,False,interim
-pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,excluded_support_share,630,0.0,,,,,interim
+pre_o2,ouro,synthetic,blind,c,1->2,early,12,8,c_raw,1048,0.629666,0.594433,0.663936,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,c,1->2,early,12,8,c_standardized,1048,0.619058,0.583019,0.653569,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,c,1->2,early,12,8,excluded_support_share,1048,0.0,,,,,interim
+pre_o2,ouro,synthetic,blind,c,3->4,late,12,8,c_raw,1048,0.116659,0.08056,0.153733,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,c,3->4,late,12,8,c_standardized,1048,0.122029,0.08021,0.167919,0.000169,False,interim
+pre_o2,ouro,synthetic,blind,c,3->4,late,12,8,excluded_support_share,1048,0.0,,,,,interim
+pre_o2,ouro,synthetic,blind,c,,,12,8,overlap_share_pooled,,1.0,,,,,interim
+pre_o2,ouro,synthetic,blind,c,3->4 minus 1->2,,,,delta_c_raw,1048,-0.513007,-0.564401,-0.462899,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,c,3->4 minus 1->2,,,,delta_c_standardized,1048,-0.49703,-0.551177,-0.438637,0.000169,False,interim
+pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,r_raw,1048,0.056651,0.045593,0.068234,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,r_standardized,1048,0.038175,0.030391,0.04623,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,r,1->2,early,12,12,excluded_support_share,1048,0.0,,,,,interim
+pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,r_raw,1048,0.016432,0.010958,0.022469,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,r_standardized,1048,0.032083,0.021304,0.043509,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,r,3->4,late,12,12,excluded_support_share,1048,0.0,,,,,interim
 pre_o2,ouro,synthetic,blind,r,,,12,12,overlap_share_pooled,,1.0,,,,,interim
-pre_o2,ouro,synthetic,blind,r,3->4 minus 1->2,,,,delta_r_raw,630,-0.046735,-0.061934,-0.031849,0.0001,False,interim
-pre_o2,ouro,synthetic,blind,r,3->4 minus 1->2,,,,delta_r_standardized,630,-0.020567,-0.034832,-0.006856,0.003103,False,interim
+pre_o2,ouro,synthetic,blind,r,3->4 minus 1->2,,,,delta_r_raw,1048,-0.040219,-0.052931,-0.027979,0.0001,False,interim
+pre_o2,ouro,synthetic,blind,r,3->4 minus 1->2,,,,delta_r_standardized,1048,-0.006092,-0.019418,0.00752,0.3617,False,interim
 pre_o2,ouro,synthetic,dev,c,1->2,early,12,4,c_raw,152,0.605077,0.497775,0.707441,0.0001,False,interim
 pre_o2,ouro,synthetic,dev,c,1->2,early,12,4,c_standardized,152,0.629077,0.544315,0.706965,0.0001,False,interim
 pre_o2,ouro,synthetic,dev,c,1->2,early,12,4,excluded_support_share,152,0.205606,,,,,interim
@@ -449,24 +449,24 @@ pre_o2,ouro,synthetic,pilot,r,3->4,late,12,10,excluded_support_share,128,0.28444
 pre_o2,ouro,synthetic,pilot,r,,,12,10,overlap_share_pooled,,0.844282,,,,,diagnostic
 pre_o2,ouro,synthetic,pilot,r,3->4 minus 1->2,,,,delta_r_raw,128,-0.015412,-0.041846,0.010625,0.254575,False,diagnostic
 pre_o2,ouro,synthetic,pilot,r,3->4 minus 1->2,,,,delta_r_standardized,128,0.020226,-0.016284,0.061174,0.308618,False,diagnostic
-pre_o2,ouro,natural,blind,c,1->2,early,3,0,c_raw,141,1.0,1.0,1.0,0.000101,False,interim
-pre_o2,ouro,natural,blind,c,1->2,early,3,0,c_standardized,141,,,,,True,interim
-pre_o2,ouro,natural,blind,c,1->2,early,3,0,excluded_support_share,141,1.0,,,,,interim
-pre_o2,ouro,natural,blind,c,3->4,late,3,0,c_raw,141,,,,,True,interim
-pre_o2,ouro,natural,blind,c,3->4,late,3,0,c_standardized,141,,,,,True,interim
-pre_o2,ouro,natural,blind,c,3->4,late,3,0,excluded_support_share,141,,,,,,interim
+pre_o2,ouro,natural,blind,c,1->2,early,3,0,c_raw,173,1.0,1.0,1.0,0.000101,False,interim
+pre_o2,ouro,natural,blind,c,1->2,early,3,0,c_standardized,173,,,,,True,interim
+pre_o2,ouro,natural,blind,c,1->2,early,3,0,excluded_support_share,173,1.0,,,,,interim
+pre_o2,ouro,natural,blind,c,3->4,late,3,0,c_raw,173,,,,,True,interim
+pre_o2,ouro,natural,blind,c,3->4,late,3,0,c_standardized,173,,,,,True,interim
+pre_o2,ouro,natural,blind,c,3->4,late,3,0,excluded_support_share,173,,,,,,interim
 pre_o2,ouro,natural,blind,c,,,3,0,overlap_share_pooled,,0.0,,,,,interim
-pre_o2,ouro,natural,blind,c,3->4 minus 1->2,,,,delta_c_raw,141,,,,,True,interim
-pre_o2,ouro,natural,blind,c,3->4 minus 1->2,,,,delta_c_standardized,141,,,,,True,interim
-pre_o2,ouro,natural,blind,r,1->2,early,3,3,r_raw,141,0.0,0.0,0.0,1.0,False,interim
-pre_o2,ouro,natural,blind,r,1->2,early,3,3,r_standardized,141,0.0,0.0,0.0,1.0,False,interim
-pre_o2,ouro,natural,blind,r,1->2,early,3,3,excluded_support_share,141,0.0,,,,,interim
-pre_o2,ouro,natural,blind,r,3->4,late,3,3,r_raw,141,0.0,0.0,0.0,1.0,False,interim
-pre_o2,ouro,natural,blind,r,3->4,late,3,3,r_standardized,141,0.0,0.0,0.0,1.0,False,interim
-pre_o2,ouro,natural,blind,r,3->4,late,3,3,excluded_support_share,141,0.0,,,,,interim
+pre_o2,ouro,natural,blind,c,3->4 minus 1->2,,,,delta_c_raw,173,,,,,True,interim
+pre_o2,ouro,natural,blind,c,3->4 minus 1->2,,,,delta_c_standardized,173,,,,,True,interim
+pre_o2,ouro,natural,blind,r,1->2,early,3,3,r_raw,173,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,1->2,early,3,3,r_standardized,173,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,1->2,early,3,3,excluded_support_share,173,0.0,,,,,interim
+pre_o2,ouro,natural,blind,r,3->4,late,3,3,r_raw,173,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,3->4,late,3,3,r_standardized,173,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,3->4,late,3,3,excluded_support_share,173,0.0,,,,,interim
 pre_o2,ouro,natural,blind,r,,,3,3,overlap_share_pooled,,1.0,,,,,interim
-pre_o2,ouro,natural,blind,r,3->4 minus 1->2,,,,delta_r_raw,141,0.0,0.0,0.0,1.0,False,interim
-pre_o2,ouro,natural,blind,r,3->4 minus 1->2,,,,delta_r_standardized,141,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,3->4 minus 1->2,,,,delta_r_raw,173,0.0,0.0,0.0,1.0,False,interim
+pre_o2,ouro,natural,blind,r,3->4 minus 1->2,,,,delta_r_standardized,173,0.0,0.0,0.0,1.0,False,interim
 pre_o2,ouro,natural,dev,c,1->2,early,3,0,c_raw,41,,,,,True,interim
 pre_o2,ouro,natural,dev,c,1->2,early,3,0,c_standardized,41,,,,,True,interim
 pre_o2,ouro,natural,dev,c,1->2,early,3,0,excluded_support_share,41,,,,,,interim

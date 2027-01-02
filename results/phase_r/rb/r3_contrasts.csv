@@ -1,12 +1,12 @@
 model,split,kind,interval,a,b,contrast,metric,n,estimate,lo,hi,p
-dory,blind,synthetic,2->4 (2-pass interval),2,4,WC-WW,js,39,0.149261,0.037389,0.19296,0.0003
-dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,js,37,0.015979,0.006269,0.029497,0.017798
-dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,js,207,0.006208,-0.003645,0.013785,0.20008
-dory,blind,synthetic,2->4 (2-pass interval),2,4,WC-WW,m_b,39,4.224851,2.503522,4.925858,0.0001
-dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,m_b,37,-7.277514,-7.469085,-7.085623,0.0001
-dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,m_b,207,-8.489059,-8.788096,-7.911211,0.0001
-dory,blind,natural,2->4 (2-pass interval),2,4,CW-CC,js,1,0.050523,0.04871,0.053516,0.000143
-dory,blind,natural,2->4 (2-pass interval),2,4,CW-CC,m_b,1,-10.931479,-12.60424,-9.747454,0.000143
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WC-WW,js,44,0.140183,0.035038,0.183792,0.0004
+dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,js,45,0.019616,0.008169,0.032642,0.0039
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,js,228,0.005617,-0.004284,0.012406,0.227477
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WC-WW,m_b,44,4.13997,2.554833,4.882084,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,CW-CC,m_b,45,-7.311111,-7.494508,-7.129874,0.0001
+dory,blind,synthetic,2->4 (2-pass interval),2,4,WW-CC,m_b,228,-8.639466,-8.987944,-8.032468,0.0001
+dory,blind,natural,2->4 (2-pass interval),2,4,CW-CC,js,1,0.050489,0.048787,0.053494,0.000144
+dory,blind,natural,2->4 (2-pass interval),2,4,CW-CC,m_b,1,-10.700848,-12.285016,-9.753786,0.000144
 dory,dev,synthetic,2->4 (2-pass interval),2,4,WC-WW,js,5,-0.0031,-0.017072,0.016388,0.602531
 dory,dev,synthetic,2->4 (2-pass interval),2,4,CW-CC,js,5,-0.008607,-0.015212,-0.003306,0.005323
 dory,dev,synthetic,2->4 (2-pass interval),2,4,WW-CC,js,34,0.004936,-0.013265,0.011861,0.458554

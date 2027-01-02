@@ -51,23 +51,23 @@ ra,R2,tml,gen_i7mc/natural/all: late 4->5 vs first 1->2,term_regression,300,-0.0
 ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,late_minus_early_dacc_per_pass,300,-0.024167,-0.059722,0.010796,0.179482,0.30231,available
 ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,delta_c,300,-0.041608,-0.123248,0.039411,0.316468,0.46698,available
 ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,delta_r,300,-0.012372,-0.044342,0.018777,0.432357,0.59449,available
-ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,delta_e,300,-0.035,-0.064507,-0.006667,0.016298,0.03867,available
-ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,term_error_mix,300,-0.008027,-0.016574,-0.00138,0.039396,0.08363,available
+ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,delta_e,300,-0.035,-0.064507,-0.006667,0.016298,0.03721,available
+ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,term_error_mix,300,-0.008027,-0.016574,-0.00138,0.039396,0.0808,available
 ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,term_correction,300,-0.013627,-0.039266,0.013101,0.308569,0.46671,available
 ra,R2,dory,gen_i7mc/natural/all: late 2->4 vs first 1->2,term_regression,300,0.00832,-0.012641,0.029554,0.430157,0.59449,available
 ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,300,-0.373333,-0.436667,-0.31,0.0001,0.00035,available
 ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,delta_c,300,-0.365657,-0.470213,-0.263349,0.0001,0.00035,available
-ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,delta_r,300,0.049957,0.0072,0.090292,0.020098,0.04548,available
+ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,delta_r,300,0.049957,0.0072,0.090292,0.020098,0.04386,available
 ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,delta_e,300,-0.426667,-0.483333,-0.37325,0.0001,0.00035,available
 ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,term_error_mix,300,-0.182364,-0.223967,-0.145055,0.0001,0.00035,available
 ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,term_correction,300,-0.163327,-0.209899,-0.117213,0.0001,0.00035,available
-ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,term_regression,300,-0.027643,-0.050224,-0.003876,0.020298,0.04548,available
+ra,R2,ouro,gen_ouro_nat/natural/all: late 3->4 vs first 1->2,term_regression,300,-0.027643,-0.050224,-0.003876,0.020298,0.04386,available
 ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,400,-0.67,-0.72,-0.62,0.0001,0.00035,available
-ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,delta_c,400,0.11504,-0.061958,0.242598,0.142086,0.26863,available
+ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,delta_c,400,0.11504,-0.061958,0.242598,0.142086,0.26049,available
 ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,delta_r,400,-0.053424,-0.142796,0.020779,0.187381,0.30231,available
 ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,delta_e,400,-0.86,-0.895,-0.825,0.0001,0.00035,available
 ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,term_error_mix,400,-0.752538,-0.834493,-0.663708,0.0001,0.00035,available
-ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,term_correction,400,0.054356,-0.029087,0.114534,0.141386,0.26863,available
+ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,term_correction,400,0.054356,-0.029087,0.114534,0.141386,0.26049,available
 ra,R2,ouro,gen_ouro_syn/synthetic/all: late 3->4 vs first 1->2,term_regression,400,0.028181,-0.010909,0.075185,0.187281,0.30231,available
 ra,R2,tml,pre_o2/synthetic/blind: late 3->5 vs first 1->3,late_minus_early_dacc_per_pass,1048,-0.011467,-0.019473,-0.003639,0.0043,0.01131,interim
 ra,R2,tml,pre_o2/synthetic/blind: late 3->5 vs first 1->3,delta_c,1048,-0.308958,-0.373156,-0.243619,0.0001,0.00035,interim
@@ -90,10 +90,10 @@ ra,R2,tml,pre_o2/synthetic/pilot: late 3->5 vs first 1->3,delta_e,128,0.0,-0.031
 ra,R2,tml,pre_o2/synthetic/pilot: late 3->5 vs first 1->3,term_error_mix,128,0.0,-0.010742,0.009367,1.0,,diagnostic
 ra,R2,tml,pre_o2/synthetic/pilot: late 3->5 vs first 1->3,term_correction,128,-0.023438,-0.048127,0.001488,0.066393,,diagnostic
 ra,R2,tml,pre_o2/synthetic/pilot: late 3->5 vs first 1->3,term_regression,128,0.03125,0.008129,0.054105,0.006499,,diagnostic
-ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,late_minus_early_dacc_per_pass,173,-0.083333,-0.125,0.0,0.034097,0.07367,interim
+ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,late_minus_early_dacc_per_pass,173,-0.083333,-0.125,0.0,0.034097,0.07113,interim
 ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,delta_c,173,,,,,,interim
 ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,delta_r,173,0.0,0.0,0.0,1.0,1.0,interim
-ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,delta_e,173,-0.166667,-0.25,0.0,0.034097,0.07367,interim
+ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,delta_e,173,-0.166667,-0.25,0.0,0.034097,0.07113,interim
 ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,term_error_mix,173,,,,,,interim
 ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,term_correction,173,,,,,,interim
 ra,R2,tml,pre_o2/natural/blind: late 3->5 vs first 1->3,term_regression,173,-0.0,-0.0,0.0,1.0,1.0,interim
@@ -113,11 +113,11 @@ ra,R2,tml,pre_o2/natural/pilot: late 3->5 vs first 1->3,term_correction,12,,,,,,
 ra,R2,tml,pre_o2/natural/pilot: late 3->5 vs first 1->3,term_regression,12,-0.0,-0.0,0.0,1.0,,diagnostic
 ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,late_minus_early_dacc_per_pass,1048,-0.024822,-0.03913,-0.010413,0.0003,0.00089,interim
 ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,delta_c,1048,-0.174215,-0.2352,-0.112053,0.0001,0.00035,interim
-ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,delta_r,1048,-0.011021,-0.021898,-0.000313,0.044196,0.09064,interim
+ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,delta_r,1048,-0.011021,-0.021898,-0.000313,0.044196,0.08767,interim
 ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,delta_e,1048,-0.02502,-0.037137,-0.01302,0.0001,0.00035,interim
 ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,term_error_mix,1048,-0.006684,-0.010391,-0.003307,0.0001,0.00035,interim
 ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,term_correction,1048,-0.027238,-0.036741,-0.017546,0.0001,0.00035,interim
-ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,term_regression,1048,0.009298,0.000264,0.018464,0.043996,0.09064,interim
+ra,R2,dory,pre_o2/synthetic/blind: late 2->4 vs first 1->2,term_regression,1048,0.009298,0.000264,0.018464,0.043996,0.08767,interim
 ra,R2,dory,pre_o2/synthetic/dev: late 2->4 vs first 1->2,late_minus_early_dacc_per_pass,152,-0.037496,-0.083137,0.006143,0.105089,,diagnostic
 ra,R2,dory,pre_o2/synthetic/dev: late 2->4 vs first 1->2,delta_c,152,-0.264706,-0.417752,-0.111484,0.0005,,diagnostic
 ra,R2,dory,pre_o2/synthetic/dev: late 2->4 vs first 1->2,delta_r,152,-0.007451,-0.042678,0.027693,0.691331,,diagnostic
@@ -153,13 +153,13 @@ ra,R2,dory,pre_o2/natural/pilot: late 2->4 vs first 1->2,delta_e,12,0.0,0.0,0.0,
 ra,R2,dory,pre_o2/natural/pilot: late 2->4 vs first 1->2,term_error_mix,12,,,,,,diagnostic
 ra,R2,dory,pre_o2/natural/pilot: late 2->4 vs first 1->2,term_correction,12,,,,,,diagnostic
 ra,R2,dory,pre_o2/natural/pilot: late 2->4 vs first 1->2,term_regression,12,-0.25,-0.25,-0.25,0.0001,,diagnostic
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,496,-0.099127,-0.123861,-0.074204,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_c,496,-0.472819,-0.546493,-0.399518,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_r,496,-0.048519,-0.066691,-0.032116,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_e,496,-0.12096,-0.144697,-0.096673,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_error_mix,496,-0.046069,-0.056562,-0.035795,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_correction,496,-0.092124,-0.107754,-0.076809,0.0001,0.00035,interim
-ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_regression,496,0.039066,0.025859,0.053623,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,1048,-0.124943,-0.144223,-0.106235,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_c,1048,-0.513007,-0.564401,-0.462899,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_r,1048,-0.040219,-0.052931,-0.027979,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,delta_e,1048,-0.140458,-0.158405,-0.123098,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_error_mix,1048,-0.057546,-0.066603,-0.049187,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_correction,1048,-0.099792,-0.111257,-0.088617,0.0001,0.00035,interim
+ra,R2,ouro,pre_o2/synthetic/blind: late 3->4 vs first 1->2,term_regression,1048,0.032395,0.022524,0.042495,0.0001,0.00035,interim
 ra,R2,ouro,pre_o2/synthetic/dev: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,152,-0.117582,-0.16183,-0.076031,0.0001,,diagnostic
 ra,R2,ouro,pre_o2/synthetic/dev: late 3->4 vs first 1->2,delta_c,152,-0.539657,-0.655696,-0.414061,0.0001,,diagnostic
 ra,R2,ouro,pre_o2/synthetic/dev: late 3->4 vs first 1->2,delta_r,152,-0.033546,-0.068279,-0.000792,0.050795,,diagnostic
@@ -174,13 +174,13 @@ ra,R2,ouro,pre_o2/synthetic/pilot: late 3->4 vs first 1->2,delta_e,128,-0.152344
 ra,R2,ouro,pre_o2/synthetic/pilot: late 3->4 vs first 1->2,term_error_mix,128,-0.065532,-0.09472,-0.040739,0.0001,,diagnostic
 ra,R2,ouro,pre_o2/synthetic/pilot: late 3->4 vs first 1->2,term_correction,128,-0.106996,-0.138366,-0.075719,0.0001,,diagnostic
 ra,R2,ouro,pre_o2/synthetic/pilot: late 3->4 vs first 1->2,term_regression,128,0.012372,-0.008623,0.033326,0.251775,,diagnostic
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,126,-0.127137,-0.254274,0.0,0.162584,0.29807,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_c,126,,,,,,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_r,126,0.0,0.0,0.0,1.0,1.0,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_e,126,-0.127137,-0.254274,0.0,0.162584,0.29807,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_error_mix,126,,,,,,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_correction,126,,,,,,interim
-ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_regression,126,-0.0,-0.0,0.0,1.0,1.0,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,173,-0.168239,-0.254717,-0.001572,0.012199,0.02839,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_c,173,,,,,,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_r,173,0.0,0.0,0.0,1.0,1.0,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,delta_e,173,-0.168239,-0.254717,-0.001572,0.012199,0.02839,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_error_mix,173,,,,,,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_correction,173,,,,,,interim
+ra,R2,ouro,pre_o2/natural/blind: late 3->4 vs first 1->2,term_regression,173,-0.0,-0.0,0.0,1.0,1.0,interim
 ra,R2,ouro,pre_o2/natural/dev: late 3->4 vs first 1->2,late_minus_early_dacc_per_pass,41,0.0,0.0,0.0,1.0,,diagnostic
 ra,R2,ouro,pre_o2/natural/dev: late 3->4 vs first 1->2,delta_c,41,,,,,,diagnostic
 ra,R2,ouro,pre_o2/natural/dev: late 3->4 vs first 1->2,delta_r,41,0.0,0.0,0.0,1.0,,diagnostic
@@ -208,7 +208,7 @@ ra,R8,tml,gen_i7syn/synthetic/all: late 4->5 minus first 1->2,delta_c_standardiz
 ra,R8,tml,gen_i7syn/synthetic/all: late 4->5 minus first 1->2,delta_r_raw,300,0.001648,0.0,0.004951,0.554045,0.69287,available
 ra,R8,tml,gen_i7syn/synthetic/all: late 4->5 minus first 1->2,delta_r_standardized,300,0.001733,0.0,0.005599,0.543651,0.69287,available
 ra,R8,dory,gen_i7syn/synthetic/all: late 2->4 minus first 1->2,delta_c_raw,300,-0.342308,-0.929148,0.0,0.180102,0.30231,available
-ra,R8,dory,gen_i7syn/synthetic/all: late 2->4 minus first 1->2,delta_c_standardized,300,-0.420586,-0.753425,0.0,0.083778,0.16618,available
+ra,R8,dory,gen_i7syn/synthetic/all: late 2->4 minus first 1->2,delta_c_standardized,300,-0.420586,-0.753425,0.0,0.083778,0.16091,available
 ra,R8,dory,gen_i7syn/synthetic/all: late 2->4 minus first 1->2,delta_r_raw,300,-0.001797,-0.008638,0.004932,0.493151,0.65573,available
 ra,R8,dory,gen_i7syn/synthetic/all: late 2->4 minus first 1->2,delta_r_standardized,300,0.001235,-0.009247,0.009931,0.831265,0.98611,available
 ra,R8,tml,gen_i7mc/natural/all: late 4->5 minus first 1->2,delta_c_raw,300,-0.241001,-0.355088,-0.126968,0.0003,0.00089,available
@@ -221,9 +221,9 @@ ra,R8,dory,gen_i7mc/natural/all: late 2->4 minus first 1->2,delta_r_raw,300,-0.0
 ra,R8,dory,gen_i7mc/natural/all: late 2->4 minus first 1->2,delta_r_standardized,300,-0.009011,-0.031648,0.013611,0.430942,0.59449,available
 ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_c_raw,300,-0.365657,-0.470213,-0.263349,0.0001,0.00035,available
 ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_c_standardized,300,-0.353625,-0.463952,-0.244279,0.000105,0.00035,available
-ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_r_raw,300,0.049957,0.0072,0.090292,0.020098,0.04548,available
-ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_r_standardized,300,0.041327,-0.004956,0.081395,0.057894,0.11675,available
-ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_c_raw,400,0.11504,-0.061958,0.242598,0.142086,0.26863,available
+ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_r_raw,300,0.049957,0.0072,0.090292,0.020098,0.04386,available
+ra,R8,ouro,gen_ouro_nat/natural/all: late 3->4 minus first 1->2,delta_r_standardized,300,0.041327,-0.004956,0.081395,0.057894,0.11299,available
+ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_c_raw,400,0.11504,-0.061958,0.242598,0.142086,0.26049,available
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_c_standardized,400,0.197837,0.099685,0.272542,0.00188,0.0053,available
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_r_raw,400,-0.053424,-0.142796,0.020779,0.187381,0.30231,available
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_r_standardized,400,-0.016051,-0.044504,0.020468,0.332469,0.48468,available
@@ -235,11 +235,11 @@ rb,R6-H-tml,tml,late - early (no validated TML HF / hook path),per-pass H,0,,,,,
 rb,R6-R-tml,tml,late - early (no validated TML HF / hook path),per-pass R,0,,,,,,unavailable
 rb,R6-g-tml,tml,late - early (no validated TML HF / hook path),per-pass g,0,,,,,,unavailable
 rb,R5-dep-tml,tml,all cells (no validated TML intervention path),control - relevant capped margin,0,,,,,,unavailable
-rb,R3-trans-dory,dory,final interval WC - WW [dev only],query next-token JS (nats),5,-0.0031,-0.017072,0.016388,0.602531,0.60253,interim
+rb,R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),44,0.140183,0.035038,0.183792,0.0004,0.0004,available
 rb,R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,,unavailable
 rb,R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,,unavailable
 rb,R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,,unavailable
-rb,R5-dep-dory,dory,all cells,control - relevant capped margin,0,,,,,,unavailable
+rb,"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1) [dev only]",control-capped minus parent-capped margin (P3 sign),95,0.658379,0.38254,0.958066,0.0001,0.0002,interim
 rb,R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,,unavailable
 rb,R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,,unavailable
 rb,R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,,unavailable

@@ -167,8 +167,42 @@
  },
  "pre_q1|tml|synthetic": {},
  "pre_q1|tml|natural": {},
- "pre_q1|dory|synthetic": {},
- "pre_q1|dory|natural": {},
+ "pre_q1|dory|synthetic": {
+  "abs_m": {
+   "cut": [
+    3.216728231869638,
+    8.65326972848743
+   ],
+   "n_dev": 304,
+   "frozen_at": "2027-01-01T18:52:46"
+  },
+  "H": {
+   "cut": [
+    0.020220875227514645,
+    0.07068963203722534
+   ],
+   "n_dev": 304,
+   "frozen_at": "2027-01-01T18:52:46"
+  }
+ },
+ "pre_q1|dory|natural": {
+  "abs_m": {
+   "cut": [
+    9.154565807348149,
+    11.235410690425851
+   ],
+   "n_dev": 82,
+   "frozen_at": "2027-01-01T18:52:50"
+  },
+  "H": {
+   "cut": [
+    0.02069113325486147,
+    0.05591452308569386
+   ],
+   "n_dev": 82,
+   "frozen_at": "2027-01-01T18:52:50"
+  }
+ },
  "pre_q1|ouro|synthetic": {},
  "pre_q1|ouro|natural": {},
  "pre_o2|tml|synthetic": {
