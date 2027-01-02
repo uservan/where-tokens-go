@@ -17,7 +17,7 @@ q1,tml,5,blind,2269,2269,1.0,pass
 q2_state,tml,-,-,0,0,,unavailable (no validated TML HF path)
 q1,dory,1,pilot,268,268,1.0,pass
 q1,dory,1,dev,345,345,1.0,pass
-q1,dory,1,blind,2269,1254,0.5527,pass
+q1,dory,1,blind,2269,1926,0.8488,pass
 q1,dory,2,pilot,268,268,1.0,pass
 q1,dory,2,dev,345,345,1.0,pass
 q1,dory,2,blind,2269,2269,1.0,pass
