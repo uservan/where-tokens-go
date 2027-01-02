@@ -1,4 +1,4 @@
-# Phase P report — 2027-01-02 03:13 EST
+# Phase P report — 2027-01-02 05:15 EST
 
 Plan: docs/phase-p-kv-information-flow.md. Assembled by src/p_report.py from results/phase_p/*_parts (lanes PA, PB, PC). Status / telemetry: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv). Earlier-phase inventory: [inventory.md](inventory.md). Backend: [p0/BACKEND_API.md](p0/BACKEND_API.md).
 
@@ -10,7 +10,7 @@ Plan: docs/phase-p-kv-information-flow.md. Assembled by src/p_report.py from res
 | P1-dory | native_D_minus_k1 / pre_mention_margin | 560 | +0.958 [+0.806, +1.113] | 0.0001 | 1.0 | dory_hf_fp32_B1 | interim | untested: interim |
 | P1-ouro | native_D_minus_k1 / pre_mention_margin | 560 | +4.371 [+4.063, +4.673] | 0.0001 | 1.0 | ouro_hf_fp32_B1 | interim | untested: interim |
 | P3-tml | control_minus_relevant_KV / margin_nats | 0 |  | 1.0 | 1.0 | none | unavailable | untested: unavailable |
-| P3-dory | control_minus_relevant_KV / margin_nats | 297 | +0.432 [+0.213, +0.730] | 0.0035 | 1.0 | dory_hf_fp32_B1_p0backend | interim | untested: interim |
+| P3-dory | control_minus_relevant_KV / margin_nats | 355 | +0.465 [+0.254, +0.729] | 0.0009 | 1.0 | dory_hf_fp32_B1_p0backend | interim | untested: interim |
 | P3-ouro | control_minus_relevant_KV / margin_nats | 100 | +1.245 [+0.925, +1.579] | 0.0001 | 1.0 | ouro_hf_fp32_B1_p0backend | interim | untested: interim |
 
 Non-available rows enter Holm as p = 1 (adjustment only). Non-significance is not equivalence; untested is not negative. Mixed-history states may be out of distribution: P1 residuals are not 'pure current compute'.
