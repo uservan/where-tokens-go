@@ -1,17 +1,17 @@
-# Phase P status — 2027-01-02 01:41 EST
+# Phase P status — 2027-01-02 02:11 EST
 
-Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, script/lanes_opa.json, script/lanes_opb.json, script/lanes_opc.json. Group caps: {'p0': 4, 'p1': 4, 'p2': 3, 'p3': 4, 'p4': 2, 'p5': 4}. Lanes (62): 21 completed, 39 queued, 2 running.
+Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, script/lanes_opa.json, script/lanes_opb.json, script/lanes_opc.json. Group caps: {'p0': 4, 'p1': 4, 'p2': 3, 'p3': 4, 'p4': 2, 'p5': 4}. Lanes (62): 22 completed, 37 queued, 3 running.
 
 ## GPU-hours (telemetry only; no Phase P limits)
 
 | quantity | GPU-h |
 |---|---|
-| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 99.7 |
-| active Phase P lanes | 8.1 |
-| active O lanes | 73.6 |
-| active Q lanes | 11.2 |
+| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 104.7 |
+| active Phase P lanes | 9.5 |
+| active O lanes | 75.6 |
+| active Q lanes | 11.8 |
 | active prior lanes | 0.0 |
-| idle holder time | 6.7 |
+| idle holder time | 7.8 |
 
 GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.csv).
 
@@ -28,8 +28,8 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 | phasep_p0_readfix_ouro | lanes_opa.json | p0 | completed | 4495595 | 1 | 01-01 16:53 |  | [p0 readfix ouro p3] n=337 id=0.0 rs=0.0 |
 | phasep_p1_gate_dory | lanes_opb.json | p1 | completed | 4510677 | 1 | 01-01 17:06 |  | [p2 dory4 o1] done 268 new rows in 60.4 min |
 | phasep_p1_dory_b10 | lanes_opb.json | p1 | completed | 4509330 | 1 | 01-01 23:22 | phasep_p1_gate_dory | [p1 dory4 o1] done 344 new rows in 19.2 min |
-| phasep_p2_dory_b10 | lanes_opb.json | p2 | running | 4498655 | 1 | 01-02 00:58 | phasep_p1_gate_dory | [p2 dory4 o1] 175 rows 40.0 min |
-| phasep_p1_dory_b25 | lanes_opb.json | p1 | running | 4510677 | 1 | 01-02 01:11 | phasep_p1_gate_dory | [p1 dory4 o1] 525 rows 28.8 min |
+| phasep_p2_dory_b10 | lanes_opb.json | p2 | running | 4498655 | 1 | 01-02 00:58 | phasep_p1_gate_dory | [p2 dory4 o1] 300 rows 68.8 min |
+| phasep_p1_dory_b25 | lanes_opb.json | p1 | completed | 4510677 | 1 | 01-02 01:11 | phasep_p1_gate_dory | [p1 dory4 o1] done 825 new rows in 45.3 min |
 | phasep_p2_dory_b25 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_dory |  |
 | phasep_p1_dory_b50 | lanes_opb.json | p1 | queued |  |  |  | phasep_p1_gate_dory |  |
 | phasep_p2_dory_b50 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_dory |  |
@@ -42,8 +42,8 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 | phasep_p2_dory_n3 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_dory |  |
 | phasep_p1_gate_ouro | lanes_opb.json | p1 | completed | 4495595 | 1 | 01-01 17:06 |  | [p2 ouro4 o1] done 268 new rows in 75.1 min |
 | phasep_p1_ouro_b10 | lanes_opb.json | p1 | completed | 4498655 | 1 | 01-01 23:36 | phasep_p1_gate_ouro | [p1 ouro4 o1] done 344 new rows in 19.7 min |
-| phasep_p2_ouro_b10 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_ouro |  |
-| phasep_p1_ouro_b25 | lanes_opb.json | p1 | queued |  |  |  | phasep_p1_gate_ouro |  |
+| phasep_p2_ouro_b10 | lanes_opb.json | p2 | running | 4495595 | 1 | 01-02 01:48 | phasep_p1_gate_ouro | [p2 ouro4 o1] 75 rows 20.6 min |
+| phasep_p1_ouro_b25 | lanes_opb.json | p1 | running | 4510677 | 1 | 01-02 01:57 | phasep_p1_gate_ouro | [p1 ouro4 o1] 200 rows 11.7 min |
 | phasep_p2_ouro_b25 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_ouro |  |
 | phasep_p1_ouro_b50 | lanes_opb.json | p1 | queued |  |  |  | phasep_p1_gate_ouro |  |
 | phasep_p2_ouro_b50 | lanes_opb.json | p2 | queued |  |  |  | phasep_p1_gate_ouro |  |
@@ -105,12 +105,14 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 | keys | p5/run_dory_pilot.jsonl | 12 |  |  |
 | keys | p5/run_ouro_pilot.jsonl | 16 |  |  |
 | keys | pb/p1/dory_d4_o1_blind_b10.jsonl | 344 |  |  |
-| keys | pb/p1/dory_d4_o1_blind_b25.jsonl | 537 |  |  |
+| keys | pb/p1/dory_d4_o1_blind_b25.jsonl | 825 |  |  |
 | keys | pb/p1/dory_d4_o1_pilot.jsonl | 268 |  |  |
 | keys | pb/p1/ouro_d4_o1_blind_b10.jsonl | 344 |  |  |
+| keys | pb/p1/ouro_d4_o1_blind_b25.jsonl | 225 |  |  |
 | keys | pb/p1/ouro_d4_o1_pilot.jsonl | 268 |  |  |
-| keys | pb/p2/dory_d4_o1_blind_b10.jsonl | 185 |  |  |
+| keys | pb/p2/dory_d4_o1_blind_b10.jsonl | 316 |  |  |
 | keys | pb/p2/dory_d4_o1_pilot.jsonl | 268 |  |  |
+| keys | pb/p2/ouro_d4_o1_blind_b10.jsonl | 81 |  |  |
 | keys | pb/p2/ouro_d4_o1_pilot.jsonl | 268 |  |  |
 
 ## Outstanding lanes and exact resume commands
@@ -118,7 +120,6 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 Runners skip keys already written; the dispatcher relaunches incomplete lanes (max 6 launches). `bash script/phase_p.sh resume` checks the dispatcher and reporter; held lanes are released with `bash script/phase_p.sh submit --lanes TAG[,TAG]` only after their validity gate passes.
 
 - `phasep_p2_dory_b10` (running): `bash script/run_hf.sh {gpu} phasep_p2_dory_b10 'p2_run.py --model dory --set o1 --split blind --blocks b10'`
-- `phasep_p1_dory_b25` (running): `bash script/run_hf.sh {gpu} phasep_p1_dory_b25 'p1_run.py --model dory --set o1 --split blind --blocks b25'`
 - `phasep_p2_dory_b25` (queued): `bash script/run_hf.sh {gpu} phasep_p2_dory_b25 'p2_run.py --model dory --set o1 --split blind --blocks b25'`
 - `phasep_p1_dory_b50` (queued): `bash script/run_hf.sh {gpu} phasep_p1_dory_b50 'p1_run.py --model dory --set o1 --split blind --blocks b50'`
 - `phasep_p2_dory_b50` (queued): `bash script/run_hf.sh {gpu} phasep_p2_dory_b50 'p2_run.py --model dory --set o1 --split blind --blocks b50'`
@@ -129,8 +130,8 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 - `phasep_p1_dory_n3_s0of2` (queued): `bash script/run_hf.sh {gpu} phasep_p1_dory_n3_s0of2 'p1_run.py --model dory --set n3 --shard 0/2'`
 - `phasep_p1_dory_n3_s1of2` (queued): `bash script/run_hf.sh {gpu} phasep_p1_dory_n3_s1of2 'p1_run.py --model dory --set n3 --shard 1/2'`
 - `phasep_p2_dory_n3` (queued): `bash script/run_hf.sh {gpu} phasep_p2_dory_n3 'p2_run.py --model dory --set n3'`
-- `phasep_p2_ouro_b10` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b10 'p2_run.py --model ouro --set o1 --split blind --blocks b10'`
-- `phasep_p1_ouro_b25` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b25 'p1_run.py --model ouro --set o1 --split blind --blocks b25'`
+- `phasep_p2_ouro_b10` (running): `bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b10 'p2_run.py --model ouro --set o1 --split blind --blocks b10'`
+- `phasep_p1_ouro_b25` (running): `bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b25 'p1_run.py --model ouro --set o1 --split blind --blocks b25'`
 - `phasep_p2_ouro_b25` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b25 'p2_run.py --model ouro --set o1 --split blind --blocks b25'`
 - `phasep_p1_ouro_b50` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p1_ouro_b50 'p1_run.py --model ouro --set o1 --split blind --blocks b50'`
 - `phasep_p2_ouro_b50` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p2_ouro_b50 'p2_run.py --model ouro --set o1 --split blind --blocks b50'`
@@ -162,8 +163,8 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 ## Live queue
 
 ```
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -172,21 +173,21 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 4512197 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4512351 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4512393 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4498655 wtg_i_h200x1 RUNNING 4:34:53 19:25:07 gres/gpu:1 aisciit05
-4510677 wtg_i_h200x1 RUNNING 10:45:20 13:14:40 gres/gpu:1 aisciit05
-4495595 wtg_i_h200x4 RUNNING 22:52:14 1:07:46 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 21:59:09 2:00:51 gres/gpu:1 aisciit04
-4509330 wtg_i_h200x1 RUNNING 2:18:42 36:18 gres/gpu:1 aisciit[01,03-04]
+4498655 wtg_i_h200x1 RUNNING 5:05:10 18:54:50 gres/gpu:1 aisciit05
+4510677 wtg_i_h200x1 RUNNING 11:15:37 12:44:23 gres/gpu:1 aisciit05
+4495595 wtg_i_h200x4 RUNNING 23:22:31 37:29 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 22:29:26 1:30:34 gres/gpu:1 aisciit04
+4509330 wtg_i_h200x1 RUNNING 2:48:59 6:01 gres/gpu:1 aisciit[01,03-04]
 4510930 wtgq_report PENDING 0:00 1-12:00:00 N/A 
 4510924 wtgp_report PENDING 0:00 1-12:00:00 N/A 
 4510890 wtgr_report PENDING 0:00 1-12:00:00 N/A 
 4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A 
-4510684 wtgr_report RUNNING 9:21:14 1-02:38:46 N/A compt271
-4510928 wtgq_report RUNNING 8:34:11 1-03:25:49 N/A compt375
-4510552 wtgp_report RUNNING 8:37:11 1-03:22:49 N/A compt304
-4510427 wtgo_report RUNNING 13:21:31 22:38:29 N/A compt387
-4505065 wtgi_disp RUNNING 13:31:32 22:28:28 N/A compt266
-4484752 cpu-workspace RUNNING 5-14:46:04 4-19:13:56 N/A compt369
+4510684 wtgr_report RUNNING 9:51:31 1-02:08:29 N/A compt271
+4510928 wtgq_report RUNNING 9:04:28 1-02:55:32 N/A compt375
+4510552 wtgp_report RUNNING 9:07:28 1-02:52:32 N/A compt304
+4510427 wtgo_report RUNNING 13:51:48 22:08:12 N/A compt387
+4505065 wtgi_disp RUNNING 14:01:49 21:58:11 N/A compt266
+4484752 cpu-workspace RUNNING 5-15:16:21 4-18:43:39 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
