@@ -1,4 +1,4 @@
-# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-02 07:31 EST)
+# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-02 09:35 EST)
 
 Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (commit a0cc498), frozen Q0 manifest results/phase_q/manifest/q0_manifest.json. Natural rows (ASDiv 200, SVAMP 5, MAWPS 6, BBH LD 3) are arithmetic-heavy exploratory transfer only. Status: results/phase_q/STATUS.md.
 
