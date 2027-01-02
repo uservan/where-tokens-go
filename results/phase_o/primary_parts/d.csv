@@ -1,4 +1,4 @@
 test,model,contrast,measure,n,estimate,lo,hi,p,status,runtime
 O4-tml,tml,G_neutral_minus_G_correct,p_success@1024,173,0.00026,-0.00288,0.00367,0.93181,available,tml_sglang_bf16_native
 O4-dory,dory,G_neutral_minus_G_correct,p_success@1024,173,-0.02838,-0.12534,0.05716,0.56114,available,dory_vllm_bf16_native
-O4-ouro,ouro,G_neutral_minus_G_correct,p_success@1024,11,-0.04861,-0.125,0.03472,0.26727,interim,ouro_hf_bf16_static_cache
+O4-ouro,ouro,G_neutral_minus_G_correct,p_success@1024,99,-0.18864,-0.42174,-0.01822,0.0492,interim,ouro_hf_bf16_static_cache

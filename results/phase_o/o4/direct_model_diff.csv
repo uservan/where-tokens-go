@@ -1,4 +1,4 @@
 contrast,n,estimate,lo,hi,p,n_by_dataset
 O4 delta tml minus dory (shared IDs),173,0.02864,-0.05716,0.12519,0.55904,asdiv:159;bbh_ld:3;mawps:6;svamp:5
-O4 delta tml minus ouro (shared IDs),11,0.04861,-0.03472,0.125,0.26727,asdiv:6;mawps:1;svamp:4
-O4 delta dory minus ouro (shared IDs),11,0.09722,-0.09722,0.29167,0.35366,asdiv:6;mawps:1;svamp:4
+O4 delta tml minus ouro (shared IDs),99,0.18962,0.01952,0.4232,0.049,asdiv:85;bbh_ld:3;mawps:6;svamp:5
+O4 delta dory minus ouro (shared IDs),99,0.16536,0.02818,0.32835,0.0278,asdiv:85;bbh_ld:3;mawps:6;svamp:5

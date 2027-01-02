@@ -15,10 +15,10 @@ dory,dev,1,correct,True,132,0.8049,0.6061
 dory,dev,1,correct,False,32,0.1951,0.75
 dory,dev,4,correct,True,139,0.8476,0.5971
 dory,dev,4,correct,False,25,0.1524,0.76
-ouro,blind,1,correct,True,39,0.8864,0.9231
-ouro,blind,1,correct,False,5,0.1136,0.8
-ouro,blind,4,correct,True,41,0.9318,0.9756
-ouro,blind,4,correct,False,3,0.0682,1.0
+ouro,blind,1,correct,True,347,0.8763,0.804
+ouro,blind,1,correct,False,49,0.1237,0.6531
+ouro,blind,4,correct,True,351,0.8864,0.8234
+ouro,blind,4,correct,False,45,0.1136,0.8222
 ouro,dev,1,correct,True,146,0.8902,0.8904
 ouro,dev,1,correct,False,18,0.1098,0.8333
 ouro,dev,4,correct,True,148,0.9024,0.8919

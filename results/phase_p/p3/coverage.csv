@@ -1,0 +1,3 @@
+model,kind,expected_bases,done_bases,eligible_bases
+dory,synthetic,1048,0,0
+dory,natural,173,0,0

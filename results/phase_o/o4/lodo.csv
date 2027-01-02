@@ -11,6 +11,9 @@ dory,dataset,mawps,167,-0.05299,-0.16447,0.05118,0.36016,asdiv:159;bbh_ld:3;svam
 dory,dataset,svamp,168,-0.00924,-0.08904,0.06053,0.83142,asdiv:159;bbh_ld:3;mawps:6
 dory,domain,arithmetic,3,-0.08333,-0.25,0.0,0.56114,bbh_ld:3
 dory,domain,logic,170,0.02657,-0.10525,0.14481,0.68103,asdiv:159;mawps:6;svamp:5
-ouro,dataset,asdiv,5,-0.09375,-0.125,-0.03125,0.005,mawps:1;svamp:4
-ouro,dataset,mawps,10,-0.07292,-0.1875,0.05208,0.26727,asdiv:6;svamp:4
-ouro,dataset,svamp,7,0.02083,-0.08333,0.125,0.85031,asdiv:6;mawps:1
+ouro,dataset,asdiv,14,-0.22708,-0.45625,-0.0375,0.0333,bbh_ld:3;mawps:6;svamp:5
+ouro,dataset,bbh_ld,96,-0.12729,-0.24837,-0.00081,0.0418,asdiv:85;mawps:6;svamp:5
+ouro,dataset,mawps,93,-0.16838,-0.41544,-0.02353,0.0393,asdiv:85;bbh_ld:3;svamp:5
+ouro,dataset,svamp,94,-0.17047,-0.40257,0.01777,0.12889,asdiv:85;bbh_ld:3;mawps:6
+ouro,domain,arithmetic,3,-0.25,-0.75,0.0,0.56114,bbh_ld:3
+ouro,domain,logic,96,-0.12729,-0.24837,-0.00081,0.0418,asdiv:85;mawps:6;svamp:5
