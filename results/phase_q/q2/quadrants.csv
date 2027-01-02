@@ -1,152 +1,152 @@
 model,kind,set,interval,motion,js,gain,units,share,thresholds
-tml,synthetic,dev,1->2,unclassified,high,gain,65,0.21382,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,high,loss,14,0.04605,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,high,within_noise,3,0.00987,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,low,gain,53,0.17434,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,low,loss,7,0.02303,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,low,within_noise,5,0.01645,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,middle,gain,92,0.30263,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,middle,loss,47,0.15461,dev (not yet frozen)
-tml,synthetic,dev,1->2,unclassified,middle,within_noise,18,0.05921,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,high,gain,46,0.15132,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,high,loss,20,0.06579,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,high,within_noise,10,0.03289,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,low,gain,45,0.14803,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,low,loss,20,0.06579,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,low,within_noise,8,0.02632,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,middle,gain,85,0.27961,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,middle,loss,55,0.18092,dev (not yet frozen)
-tml,synthetic,dev,2->3,unclassified,middle,within_noise,15,0.04934,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,high,gain,48,0.15789,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,high,loss,13,0.04276,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,high,within_noise,18,0.05921,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,low,gain,44,0.14474,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,low,loss,19,0.0625,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,low,within_noise,11,0.03618,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,middle,gain,71,0.23355,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,middle,loss,40,0.13158,dev (not yet frozen)
-tml,synthetic,dev,3->4,unclassified,middle,within_noise,40,0.13158,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,high,gain,43,0.14145,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,high,loss,16,0.05263,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,high,within_noise,17,0.05592,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,low,gain,39,0.12829,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,low,loss,23,0.07566,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,low,within_noise,16,0.05263,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,middle,gain,71,0.23355,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,middle,loss,36,0.11842,dev (not yet frozen)
-tml,synthetic,dev,4->5,unclassified,middle,within_noise,43,0.14145,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,high,gain,2,0.04878,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,high,loss,3,0.07317,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,low,gain,9,0.21951,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,low,loss,9,0.21951,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,low,within_noise,4,0.09756,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,middle,gain,6,0.14634,dev (not yet frozen)
-tml,natural,dev,1->2,unclassified,middle,loss,8,0.19512,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,high,gain,6,0.14634,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,high,loss,4,0.09756,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,high,within_noise,1,0.02439,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,low,gain,9,0.21951,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,low,loss,3,0.07317,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,low,within_noise,2,0.04878,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,middle,gain,11,0.26829,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,middle,loss,3,0.07317,dev (not yet frozen)
-tml,natural,dev,2->3,unclassified,middle,within_noise,2,0.04878,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,high,gain,4,0.09756,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,high,loss,3,0.07317,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,high,within_noise,1,0.02439,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,low,gain,6,0.14634,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,low,loss,6,0.14634,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,low,within_noise,1,0.02439,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,middle,gain,6,0.14634,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,middle,loss,9,0.21951,dev (not yet frozen)
-tml,natural,dev,3->4,unclassified,middle,within_noise,5,0.12195,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,high,gain,11,0.26829,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,low,gain,7,0.17073,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,low,loss,2,0.04878,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,middle,gain,12,0.29268,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,middle,loss,6,0.14634,dev (not yet frozen)
-tml,natural,dev,4->5,unclassified,middle,within_noise,3,0.07317,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,high,gain,415,0.198,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,high,loss,144,0.0687,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,high,within_noise,49,0.02338,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,low,gain,454,0.2166,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,low,loss,131,0.0625,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,low,within_noise,19,0.00906,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,middle,gain,586,0.27958,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,middle,loss,197,0.09399,dev (not yet frozen)
-tml,synthetic,blind,1->2,unclassified,middle,within_noise,101,0.04819,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,high,gain,310,0.1479,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,high,loss,132,0.06298,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,high,within_noise,104,0.04962,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,low,gain,404,0.19275,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,low,loss,220,0.10496,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,low,within_noise,50,0.02385,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,middle,gain,431,0.20563,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,middle,loss,281,0.13406,dev (not yet frozen)
-tml,synthetic,blind,2->3,unclassified,middle,within_noise,164,0.07824,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,high,gain,301,0.14361,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,high,loss,95,0.04532,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,high,within_noise,171,0.08158,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,low,gain,380,0.1813,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,low,loss,192,0.0916,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,low,within_noise,71,0.03387,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,middle,gain,431,0.20563,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,middle,loss,208,0.09924,dev (not yet frozen)
-tml,synthetic,blind,3->4,unclassified,middle,within_noise,247,0.11784,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,high,gain,303,0.14456,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,high,loss,106,0.05057,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,high,within_noise,202,0.09637,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,low,gain,305,0.14552,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,low,loss,238,0.11355,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,low,within_noise,114,0.05439,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,middle,gain,390,0.18607,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,middle,loss,253,0.12071,dev (not yet frozen)
-tml,synthetic,blind,4->5,unclassified,middle,within_noise,185,0.08826,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,high,gain,4,0.02312,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,high,loss,16,0.09249,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,high,within_noise,1,0.00578,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,low,gain,67,0.38728,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,low,loss,25,0.14451,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,low,within_noise,4,0.02312,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,middle,gain,26,0.15029,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,middle,loss,29,0.16763,dev (not yet frozen)
-tml,natural,blind,1->2,unclassified,middle,within_noise,1,0.00578,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,high,gain,13,0.07514,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,high,loss,16,0.09249,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,high,within_noise,4,0.02312,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,low,gain,44,0.25434,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,low,loss,23,0.13295,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,low,within_noise,5,0.0289,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,middle,gain,40,0.23121,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,middle,loss,22,0.12717,dev (not yet frozen)
-tml,natural,blind,2->3,unclassified,middle,within_noise,6,0.03468,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,high,gain,15,0.08671,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,high,loss,20,0.11561,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,high,within_noise,5,0.0289,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,low,gain,26,0.15029,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,low,loss,24,0.13873,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,low,within_noise,6,0.03468,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,middle,gain,35,0.20231,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,middle,loss,33,0.19075,dev (not yet frozen)
-tml,natural,blind,3->4,unclassified,middle,within_noise,9,0.05202,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,high,gain,19,0.10983,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,high,loss,16,0.09249,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,high,within_noise,8,0.04624,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,low,gain,32,0.18497,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,low,loss,23,0.13295,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,low,within_noise,7,0.04046,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,middle,gain,37,0.21387,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,middle,loss,28,0.16185,dev (not yet frozen)
-tml,natural,blind,4->5,unclassified,middle,within_noise,3,0.01734,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,high,gain,57,0.1875,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,high,loss,18,0.05921,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,high,within_noise,6,0.01974,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,low,gain,32,0.10526,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,low,loss,32,0.10526,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,low,within_noise,17,0.05592,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,middle,gain,65,0.21382,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,middle,loss,28,0.09211,dev (not yet frozen)
-dory,synthetic,dev,1->2,unclassified,middle,within_noise,49,0.16118,dev (not yet frozen)
+tml,synthetic,dev,1->2,unclassified,high,gain,65,0.21382,dev-frozen
+tml,synthetic,dev,1->2,unclassified,high,loss,14,0.04605,dev-frozen
+tml,synthetic,dev,1->2,unclassified,high,within_noise,3,0.00987,dev-frozen
+tml,synthetic,dev,1->2,unclassified,low,gain,53,0.17434,dev-frozen
+tml,synthetic,dev,1->2,unclassified,low,loss,7,0.02303,dev-frozen
+tml,synthetic,dev,1->2,unclassified,low,within_noise,5,0.01645,dev-frozen
+tml,synthetic,dev,1->2,unclassified,middle,gain,92,0.30263,dev-frozen
+tml,synthetic,dev,1->2,unclassified,middle,loss,47,0.15461,dev-frozen
+tml,synthetic,dev,1->2,unclassified,middle,within_noise,18,0.05921,dev-frozen
+tml,synthetic,dev,2->3,unclassified,high,gain,46,0.15132,dev-frozen
+tml,synthetic,dev,2->3,unclassified,high,loss,20,0.06579,dev-frozen
+tml,synthetic,dev,2->3,unclassified,high,within_noise,10,0.03289,dev-frozen
+tml,synthetic,dev,2->3,unclassified,low,gain,45,0.14803,dev-frozen
+tml,synthetic,dev,2->3,unclassified,low,loss,20,0.06579,dev-frozen
+tml,synthetic,dev,2->3,unclassified,low,within_noise,8,0.02632,dev-frozen
+tml,synthetic,dev,2->3,unclassified,middle,gain,85,0.27961,dev-frozen
+tml,synthetic,dev,2->3,unclassified,middle,loss,55,0.18092,dev-frozen
+tml,synthetic,dev,2->3,unclassified,middle,within_noise,15,0.04934,dev-frozen
+tml,synthetic,dev,3->4,unclassified,high,gain,48,0.15789,dev-frozen
+tml,synthetic,dev,3->4,unclassified,high,loss,13,0.04276,dev-frozen
+tml,synthetic,dev,3->4,unclassified,high,within_noise,18,0.05921,dev-frozen
+tml,synthetic,dev,3->4,unclassified,low,gain,44,0.14474,dev-frozen
+tml,synthetic,dev,3->4,unclassified,low,loss,19,0.0625,dev-frozen
+tml,synthetic,dev,3->4,unclassified,low,within_noise,11,0.03618,dev-frozen
+tml,synthetic,dev,3->4,unclassified,middle,gain,71,0.23355,dev-frozen
+tml,synthetic,dev,3->4,unclassified,middle,loss,40,0.13158,dev-frozen
+tml,synthetic,dev,3->4,unclassified,middle,within_noise,40,0.13158,dev-frozen
+tml,synthetic,dev,4->5,unclassified,high,gain,43,0.14145,dev-frozen
+tml,synthetic,dev,4->5,unclassified,high,loss,16,0.05263,dev-frozen
+tml,synthetic,dev,4->5,unclassified,high,within_noise,17,0.05592,dev-frozen
+tml,synthetic,dev,4->5,unclassified,low,gain,39,0.12829,dev-frozen
+tml,synthetic,dev,4->5,unclassified,low,loss,23,0.07566,dev-frozen
+tml,synthetic,dev,4->5,unclassified,low,within_noise,16,0.05263,dev-frozen
+tml,synthetic,dev,4->5,unclassified,middle,gain,71,0.23355,dev-frozen
+tml,synthetic,dev,4->5,unclassified,middle,loss,36,0.11842,dev-frozen
+tml,synthetic,dev,4->5,unclassified,middle,within_noise,43,0.14145,dev-frozen
+tml,natural,dev,1->2,unclassified,high,gain,2,0.04878,dev-frozen
+tml,natural,dev,1->2,unclassified,high,loss,3,0.07317,dev-frozen
+tml,natural,dev,1->2,unclassified,low,gain,9,0.21951,dev-frozen
+tml,natural,dev,1->2,unclassified,low,loss,9,0.21951,dev-frozen
+tml,natural,dev,1->2,unclassified,low,within_noise,4,0.09756,dev-frozen
+tml,natural,dev,1->2,unclassified,middle,gain,6,0.14634,dev-frozen
+tml,natural,dev,1->2,unclassified,middle,loss,8,0.19512,dev-frozen
+tml,natural,dev,2->3,unclassified,high,gain,6,0.14634,dev-frozen
+tml,natural,dev,2->3,unclassified,high,loss,4,0.09756,dev-frozen
+tml,natural,dev,2->3,unclassified,high,within_noise,1,0.02439,dev-frozen
+tml,natural,dev,2->3,unclassified,low,gain,9,0.21951,dev-frozen
+tml,natural,dev,2->3,unclassified,low,loss,3,0.07317,dev-frozen
+tml,natural,dev,2->3,unclassified,low,within_noise,2,0.04878,dev-frozen
+tml,natural,dev,2->3,unclassified,middle,gain,11,0.26829,dev-frozen
+tml,natural,dev,2->3,unclassified,middle,loss,3,0.07317,dev-frozen
+tml,natural,dev,2->3,unclassified,middle,within_noise,2,0.04878,dev-frozen
+tml,natural,dev,3->4,unclassified,high,gain,4,0.09756,dev-frozen
+tml,natural,dev,3->4,unclassified,high,loss,3,0.07317,dev-frozen
+tml,natural,dev,3->4,unclassified,high,within_noise,1,0.02439,dev-frozen
+tml,natural,dev,3->4,unclassified,low,gain,6,0.14634,dev-frozen
+tml,natural,dev,3->4,unclassified,low,loss,6,0.14634,dev-frozen
+tml,natural,dev,3->4,unclassified,low,within_noise,1,0.02439,dev-frozen
+tml,natural,dev,3->4,unclassified,middle,gain,6,0.14634,dev-frozen
+tml,natural,dev,3->4,unclassified,middle,loss,9,0.21951,dev-frozen
+tml,natural,dev,3->4,unclassified,middle,within_noise,5,0.12195,dev-frozen
+tml,natural,dev,4->5,unclassified,high,gain,11,0.26829,dev-frozen
+tml,natural,dev,4->5,unclassified,low,gain,7,0.17073,dev-frozen
+tml,natural,dev,4->5,unclassified,low,loss,2,0.04878,dev-frozen
+tml,natural,dev,4->5,unclassified,middle,gain,12,0.29268,dev-frozen
+tml,natural,dev,4->5,unclassified,middle,loss,6,0.14634,dev-frozen
+tml,natural,dev,4->5,unclassified,middle,within_noise,3,0.07317,dev-frozen
+tml,synthetic,blind,1->2,unclassified,high,gain,415,0.198,dev-frozen
+tml,synthetic,blind,1->2,unclassified,high,loss,144,0.0687,dev-frozen
+tml,synthetic,blind,1->2,unclassified,high,within_noise,49,0.02338,dev-frozen
+tml,synthetic,blind,1->2,unclassified,low,gain,454,0.2166,dev-frozen
+tml,synthetic,blind,1->2,unclassified,low,loss,131,0.0625,dev-frozen
+tml,synthetic,blind,1->2,unclassified,low,within_noise,19,0.00906,dev-frozen
+tml,synthetic,blind,1->2,unclassified,middle,gain,586,0.27958,dev-frozen
+tml,synthetic,blind,1->2,unclassified,middle,loss,197,0.09399,dev-frozen
+tml,synthetic,blind,1->2,unclassified,middle,within_noise,101,0.04819,dev-frozen
+tml,synthetic,blind,2->3,unclassified,high,gain,310,0.1479,dev-frozen
+tml,synthetic,blind,2->3,unclassified,high,loss,132,0.06298,dev-frozen
+tml,synthetic,blind,2->3,unclassified,high,within_noise,104,0.04962,dev-frozen
+tml,synthetic,blind,2->3,unclassified,low,gain,404,0.19275,dev-frozen
+tml,synthetic,blind,2->3,unclassified,low,loss,220,0.10496,dev-frozen
+tml,synthetic,blind,2->3,unclassified,low,within_noise,50,0.02385,dev-frozen
+tml,synthetic,blind,2->3,unclassified,middle,gain,431,0.20563,dev-frozen
+tml,synthetic,blind,2->3,unclassified,middle,loss,281,0.13406,dev-frozen
+tml,synthetic,blind,2->3,unclassified,middle,within_noise,164,0.07824,dev-frozen
+tml,synthetic,blind,3->4,unclassified,high,gain,301,0.14361,dev-frozen
+tml,synthetic,blind,3->4,unclassified,high,loss,95,0.04532,dev-frozen
+tml,synthetic,blind,3->4,unclassified,high,within_noise,171,0.08158,dev-frozen
+tml,synthetic,blind,3->4,unclassified,low,gain,380,0.1813,dev-frozen
+tml,synthetic,blind,3->4,unclassified,low,loss,192,0.0916,dev-frozen
+tml,synthetic,blind,3->4,unclassified,low,within_noise,71,0.03387,dev-frozen
+tml,synthetic,blind,3->4,unclassified,middle,gain,431,0.20563,dev-frozen
+tml,synthetic,blind,3->4,unclassified,middle,loss,208,0.09924,dev-frozen
+tml,synthetic,blind,3->4,unclassified,middle,within_noise,247,0.11784,dev-frozen
+tml,synthetic,blind,4->5,unclassified,high,gain,303,0.14456,dev-frozen
+tml,synthetic,blind,4->5,unclassified,high,loss,106,0.05057,dev-frozen
+tml,synthetic,blind,4->5,unclassified,high,within_noise,202,0.09637,dev-frozen
+tml,synthetic,blind,4->5,unclassified,low,gain,305,0.14552,dev-frozen
+tml,synthetic,blind,4->5,unclassified,low,loss,238,0.11355,dev-frozen
+tml,synthetic,blind,4->5,unclassified,low,within_noise,114,0.05439,dev-frozen
+tml,synthetic,blind,4->5,unclassified,middle,gain,390,0.18607,dev-frozen
+tml,synthetic,blind,4->5,unclassified,middle,loss,253,0.12071,dev-frozen
+tml,synthetic,blind,4->5,unclassified,middle,within_noise,185,0.08826,dev-frozen
+tml,natural,blind,1->2,unclassified,high,gain,4,0.02312,dev-frozen
+tml,natural,blind,1->2,unclassified,high,loss,16,0.09249,dev-frozen
+tml,natural,blind,1->2,unclassified,high,within_noise,1,0.00578,dev-frozen
+tml,natural,blind,1->2,unclassified,low,gain,67,0.38728,dev-frozen
+tml,natural,blind,1->2,unclassified,low,loss,25,0.14451,dev-frozen
+tml,natural,blind,1->2,unclassified,low,within_noise,4,0.02312,dev-frozen
+tml,natural,blind,1->2,unclassified,middle,gain,26,0.15029,dev-frozen
+tml,natural,blind,1->2,unclassified,middle,loss,29,0.16763,dev-frozen
+tml,natural,blind,1->2,unclassified,middle,within_noise,1,0.00578,dev-frozen
+tml,natural,blind,2->3,unclassified,high,gain,13,0.07514,dev-frozen
+tml,natural,blind,2->3,unclassified,high,loss,16,0.09249,dev-frozen
+tml,natural,blind,2->3,unclassified,high,within_noise,4,0.02312,dev-frozen
+tml,natural,blind,2->3,unclassified,low,gain,44,0.25434,dev-frozen
+tml,natural,blind,2->3,unclassified,low,loss,23,0.13295,dev-frozen
+tml,natural,blind,2->3,unclassified,low,within_noise,5,0.0289,dev-frozen
+tml,natural,blind,2->3,unclassified,middle,gain,40,0.23121,dev-frozen
+tml,natural,blind,2->3,unclassified,middle,loss,22,0.12717,dev-frozen
+tml,natural,blind,2->3,unclassified,middle,within_noise,6,0.03468,dev-frozen
+tml,natural,blind,3->4,unclassified,high,gain,15,0.08671,dev-frozen
+tml,natural,blind,3->4,unclassified,high,loss,20,0.11561,dev-frozen
+tml,natural,blind,3->4,unclassified,high,within_noise,5,0.0289,dev-frozen
+tml,natural,blind,3->4,unclassified,low,gain,26,0.15029,dev-frozen
+tml,natural,blind,3->4,unclassified,low,loss,24,0.13873,dev-frozen
+tml,natural,blind,3->4,unclassified,low,within_noise,6,0.03468,dev-frozen
+tml,natural,blind,3->4,unclassified,middle,gain,35,0.20231,dev-frozen
+tml,natural,blind,3->4,unclassified,middle,loss,33,0.19075,dev-frozen
+tml,natural,blind,3->4,unclassified,middle,within_noise,9,0.05202,dev-frozen
+tml,natural,blind,4->5,unclassified,high,gain,19,0.10983,dev-frozen
+tml,natural,blind,4->5,unclassified,high,loss,16,0.09249,dev-frozen
+tml,natural,blind,4->5,unclassified,high,within_noise,8,0.04624,dev-frozen
+tml,natural,blind,4->5,unclassified,low,gain,32,0.18497,dev-frozen
+tml,natural,blind,4->5,unclassified,low,loss,23,0.13295,dev-frozen
+tml,natural,blind,4->5,unclassified,low,within_noise,7,0.04046,dev-frozen
+tml,natural,blind,4->5,unclassified,middle,gain,37,0.21387,dev-frozen
+tml,natural,blind,4->5,unclassified,middle,loss,28,0.16185,dev-frozen
+tml,natural,blind,4->5,unclassified,middle,within_noise,3,0.01734,dev-frozen
+dory,synthetic,dev,1->2,unclassified,high,gain,57,0.1875,dev-frozen
+dory,synthetic,dev,1->2,unclassified,high,loss,18,0.05921,dev-frozen
+dory,synthetic,dev,1->2,unclassified,high,within_noise,6,0.01974,dev-frozen
+dory,synthetic,dev,1->2,unclassified,low,gain,32,0.10526,dev-frozen
+dory,synthetic,dev,1->2,unclassified,low,loss,32,0.10526,dev-frozen
+dory,synthetic,dev,1->2,unclassified,low,within_noise,17,0.05592,dev-frozen
+dory,synthetic,dev,1->2,unclassified,middle,gain,65,0.21382,dev-frozen
+dory,synthetic,dev,1->2,unclassified,middle,loss,28,0.09211,dev-frozen
+dory,synthetic,dev,1->2,unclassified,middle,within_noise,49,0.16118,dev-frozen
 dory,synthetic,dev,2->4,unclassified,high,gain,56,0.18421,dev-frozen
 dory,synthetic,dev,2->4,unclassified,high,loss,13,0.04276,dev-frozen
 dory,synthetic,dev,2->4,unclassified,high,within_noise,16,0.05263,dev-frozen
@@ -156,13 +156,13 @@ dory,synthetic,dev,2->4,unclassified,low,within_noise,41,0.13487,dev-frozen
 dory,synthetic,dev,2->4,unclassified,middle,gain,65,0.21382,dev-frozen
 dory,synthetic,dev,2->4,unclassified,middle,loss,34,0.11184,dev-frozen
 dory,synthetic,dev,2->4,unclassified,middle,within_noise,47,0.15461,dev-frozen
-dory,natural,dev,1->2,unclassified,high,gain,3,0.07317,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,high,loss,3,0.07317,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,low,gain,4,0.09756,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,low,loss,2,0.04878,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,middle,gain,12,0.29268,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,middle,loss,12,0.29268,dev (not yet frozen)
-dory,natural,dev,1->2,unclassified,middle,within_noise,5,0.12195,dev (not yet frozen)
+dory,natural,dev,1->2,unclassified,high,gain,3,0.07317,dev-frozen
+dory,natural,dev,1->2,unclassified,high,loss,3,0.07317,dev-frozen
+dory,natural,dev,1->2,unclassified,low,gain,4,0.09756,dev-frozen
+dory,natural,dev,1->2,unclassified,low,loss,2,0.04878,dev-frozen
+dory,natural,dev,1->2,unclassified,middle,gain,12,0.29268,dev-frozen
+dory,natural,dev,1->2,unclassified,middle,loss,12,0.29268,dev-frozen
+dory,natural,dev,1->2,unclassified,middle,within_noise,5,0.12195,dev-frozen
 dory,natural,dev,2->4,unclassified,high,within_noise,2,0.04878,dev-frozen
 dory,natural,dev,2->4,unclassified,low,gain,2,0.04878,dev-frozen
 dory,natural,dev,2->4,unclassified,low,loss,4,0.09756,dev-frozen
@@ -170,15 +170,15 @@ dory,natural,dev,2->4,unclassified,low,within_noise,8,0.19512,dev-frozen
 dory,natural,dev,2->4,unclassified,middle,gain,9,0.21951,dev-frozen
 dory,natural,dev,2->4,unclassified,middle,loss,5,0.12195,dev-frozen
 dory,natural,dev,2->4,unclassified,middle,within_noise,11,0.26829,dev-frozen
-dory,synthetic,blind,1->2,unclassified,high,gain,77,0.14207,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,high,loss,26,0.04797,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,high,within_noise,21,0.03875,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,low,gain,39,0.07196,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,low,loss,48,0.08856,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,low,within_noise,28,0.05166,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,middle,gain,148,0.27306,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,middle,loss,78,0.14391,dev (not yet frozen)
-dory,synthetic,blind,1->2,unclassified,middle,within_noise,77,0.14207,dev (not yet frozen)
+dory,synthetic,blind,1->2,unclassified,high,gain,329,0.15697,dev-frozen
+dory,synthetic,blind,1->2,unclassified,high,loss,79,0.03769,dev-frozen
+dory,synthetic,blind,1->2,unclassified,high,within_noise,70,0.0334,dev-frozen
+dory,synthetic,blind,1->2,unclassified,low,gain,167,0.07968,dev-frozen
+dory,synthetic,blind,1->2,unclassified,low,loss,144,0.0687,dev-frozen
+dory,synthetic,blind,1->2,unclassified,low,within_noise,126,0.06011,dev-frozen
+dory,synthetic,blind,1->2,unclassified,middle,gain,572,0.2729,dev-frozen
+dory,synthetic,blind,1->2,unclassified,middle,loss,322,0.15363,dev-frozen
+dory,synthetic,blind,1->2,unclassified,middle,within_noise,287,0.13693,dev-frozen
 dory,synthetic,blind,2->4,unclassified,high,gain,326,0.15553,dev-frozen
 dory,synthetic,blind,2->4,unclassified,high,loss,138,0.06584,dev-frozen
 dory,synthetic,blind,2->4,unclassified,high,within_noise,160,0.07634,dev-frozen
@@ -188,15 +188,15 @@ dory,synthetic,blind,2->4,unclassified,low,within_noise,237,0.11307,dev-frozen
 dory,synthetic,blind,2->4,unclassified,middle,gain,406,0.1937,dev-frozen
 dory,synthetic,blind,2->4,unclassified,middle,loss,244,0.11641,dev-frozen
 dory,synthetic,blind,2->4,unclassified,middle,within_noise,381,0.18177,dev-frozen
-dory,natural,blind,1->2,unclassified,high,gain,5,0.10204,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,high,loss,5,0.10204,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,high,within_noise,3,0.06122,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,low,gain,1,0.02041,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,low,loss,6,0.12245,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,low,within_noise,2,0.04082,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,middle,gain,10,0.20408,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,middle,loss,13,0.26531,dev (not yet frozen)
-dory,natural,blind,1->2,unclassified,middle,within_noise,4,0.08163,dev (not yet frozen)
+dory,natural,blind,1->2,unclassified,high,gain,20,0.11561,dev-frozen
+dory,natural,blind,1->2,unclassified,high,loss,17,0.09827,dev-frozen
+dory,natural,blind,1->2,unclassified,high,within_noise,8,0.04624,dev-frozen
+dory,natural,blind,1->2,unclassified,low,gain,13,0.07514,dev-frozen
+dory,natural,blind,1->2,unclassified,low,loss,16,0.09249,dev-frozen
+dory,natural,blind,1->2,unclassified,low,within_noise,8,0.04624,dev-frozen
+dory,natural,blind,1->2,unclassified,middle,gain,37,0.21387,dev-frozen
+dory,natural,blind,1->2,unclassified,middle,loss,39,0.22543,dev-frozen
+dory,natural,blind,1->2,unclassified,middle,within_noise,15,0.08671,dev-frozen
 dory,natural,blind,2->4,unclassified,high,gain,12,0.06936,dev-frozen
 dory,natural,blind,2->4,unclassified,high,loss,7,0.04046,dev-frozen
 dory,natural,blind,2->4,unclassified,high,within_noise,9,0.05202,dev-frozen

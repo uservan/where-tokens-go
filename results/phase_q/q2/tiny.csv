@@ -39,11 +39,11 @@ dory,natural,dev,1->2,low_js,share_g_pos,6,0.66667,0.2,1.0,0.01393,asdiv:6
 dory,natural,dev,1->2,low_js,mean_g,6,0.92607,-1.23732,3.04496,0.36626,asdiv:6
 dory,natural,dev,2->4,low_js,share_g_pos,14,0.5,0.23077,0.77778,0.0008,asdiv:14
 dory,natural,dev,2->4,low_js,mean_g,14,-0.14967,-0.48386,0.17613,0.35896,asdiv:14
-dory,synthetic,blind,1->2,low_js,share_g_pos,108,0.42401,0.3396,0.56034,0.0001,bool_12:15;bool_16:24;bool_4:1;bool_8:12;modaff_12:7;modaff_16:7;modaff_8:5;pointer_12:3;pointer_16:5;pointer_4:1;pointer_8:6;swap_12:8;swap_16:11;swap_8:3
-dory,synthetic,blind,1->2,low_js,mean_g,108,0.19061,-0.0952,0.61604,0.31567,bool_12:15;bool_16:24;bool_4:1;bool_8:12;modaff_12:7;modaff_16:7;modaff_8:5;pointer_12:3;pointer_16:5;pointer_4:1;pointer_8:6;swap_12:8;swap_16:11;swap_8:3
+dory,synthetic,blind,1->2,low_js,share_g_pos,321,0.48461,0.42549,0.56883,0.0001,bool_12:43;bool_16:54;bool_4:4;bool_8:30;modaff_12:23;modaff_16:19;modaff_4:1;modaff_8:17;pointer_12:24;pointer_16:22;pointer_4:6;pointer_8:19;swap_12:20;swap_16:34;swap_8:5
+dory,synthetic,blind,1->2,low_js,mean_g,321,0.27193,0.09957,0.49029,0.0087,bool_12:43;bool_16:54;bool_4:4;bool_8:30;modaff_12:23;modaff_16:19;modaff_4:1;modaff_8:17;pointer_12:24;pointer_16:22;pointer_4:6;pointer_8:19;swap_12:20;swap_16:34;swap_8:5
 dory,synthetic,blind,2->4,low_js,share_g_pos,338,0.58835,0.52392,0.65187,0.0001,bool_12:27;bool_16:34;bool_8:17;modaff_12:47;modaff_16:46;modaff_8:32;pointer_12:28;pointer_16:16;pointer_4:4;pointer_8:12;swap_12:25;swap_16:33;swap_8:17
 dory,synthetic,blind,2->4,low_js,mean_g,338,0.1115,-0.01573,0.23187,0.07609,bool_12:27;bool_16:34;bool_8:17;modaff_12:47;modaff_16:46;modaff_8:32;pointer_12:28;pointer_16:16;pointer_4:4;pointer_8:12;swap_12:25;swap_16:33;swap_8:17
-dory,natural,blind,1->2,low_js,share_g_pos,9,0.1875,0.0,0.64286,0.23748,asdiv:8;svamp:1
-dory,natural,blind,1->2,low_js,mean_g,9,-2.13932,-2.98137,-0.23179,0.0119,asdiv:8;svamp:1
+dory,natural,blind,1->2,low_js,share_g_pos,37,0.32828,0.12698,0.58341,0.0194,asdiv:33;mawps:2;svamp:2
+dory,natural,blind,1->2,low_js,mean_g,37,-0.2913,-1.43807,0.86555,0.63394,asdiv:33;mawps:2;svamp:2
 dory,natural,blind,2->4,low_js,share_g_pos,65,0.73635,0.50292,0.87879,0.0001,asdiv:59;mawps:3;svamp:3
 dory,natural,blind,2->4,low_js,mean_g,65,0.62627,-0.08407,1.22762,0.07129,asdiv:59;mawps:3;svamp:3

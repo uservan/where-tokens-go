@@ -7,8 +7,9 @@ tml,synthetic,blind,5,27,0.01288
 tml,synthetic,blind,never,262,0.125
 tml,natural,blind,1,171,0.98844
 tml,natural,blind,2,2,0.01156
-dory,synthetic,blind,1,395,0.78063
-dory,synthetic,blind,2,21,0.0415
-dory,synthetic,blind,4,12,0.02372
-dory,synthetic,blind,never,78,0.15415
-dory,natural,blind,1,46,1.0
+dory,synthetic,blind,1,1655,0.7896
+dory,synthetic,blind,2,99,0.04723
+dory,synthetic,blind,4,47,0.02242
+dory,synthetic,blind,never,295,0.14074
+dory,natural,blind,1,172,0.99422
+dory,natural,blind,never,1,0.00578
