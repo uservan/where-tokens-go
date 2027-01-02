@@ -1,4 +1,4 @@
-# Phase P report — 2027-01-01 17:04 EST
+# Phase P report — 2027-01-01 19:05 EST
 
 Plan: docs/phase-p-kv-information-flow.md. Assembled by src/p_report.py from results/phase_p/*_parts (lanes PA, PB, PC). Status / telemetry: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv). Earlier-phase inventory: [inventory.md](inventory.md). Backend: [p0/BACKEND_API.md](p0/BACKEND_API.md).
 
@@ -53,9 +53,75 @@ Numbers: validation_parts/pa.csv. Flags: p0/backend_verdict.json.
 | tml | 1 | reference gate only | none (unavailable) | none |
 | tml | 5 | reference gate only | none (unavailable) | none |
 
+<!-- verdict_parts/p1.md -->
+### P1
+
+Current computation vs historical KV (lane PB). Estimate = mean over bases of [margin(native D) - margin(arm)],
+margin = log p(correct) - log p(foil) at the pre-mention query (nats); positive = the arm's history loses margin.
+Mixed states (current passes reading shallower history) may be out of distribution; the residual is not
+'pure current-token compute'. Path: lane PA p0_backend, HF fp32, B = 1. TML unavailable (no validated path).
+
+| test | status | n | estimate [95% CI] | p |
+|---|---|---|---|---|
+| P1-tml | unavailable | 0 |  |  |
+| P1-dory | interim | 0 |  |  |
+| P1-ouro | interim | 0 |  |  |
+
+### Verdicts
+
+- P1-tml: unavailable (untested, not negative).
+- P1-dory: pending (no blind rows yet).
+- P1-ouro: pending (no blind rows yet).
+
+<!-- verdict_parts/p2.md -->
+### P2
+
+K vs V vs Q crossing (lane PB; secondary, BH within lane). effect = native - arm on margin;
+interaction = KV - K - V + native. Attention mass = query-row mass on verified dependencies (mean over core layers).
+
+### Verdicts
+
+- P2 is secondary; see the table (interim until every lane finishes). TML untested.
+
+<!-- verdict_parts/p3.md -->
+### P3
+
+Status (2027-01-01 17:20): runners validated / lanes released (script/lanes_opc.json, tags phasep_p3_*); blind
+outcomes pending. TML: unavailable (no validated intervention path). Aggregates will appear in results/phase_p/p3/.
+
+### Verdicts
+
+- P3-dory: pending (lanes running).
+- P3-ouro: pending (lanes running).
+- P3-tml: unavailable (untested, not negative).
+
+<!-- verdict_parts/p4.md -->
+### P4
+
+Status (2027-01-01 17:20): runners validated / lanes released (script/lanes_opc.json, tags phasep_p4_*); blind
+outcomes pending. TML: unavailable (no validated intervention path). Aggregates will appear in results/phase_p/p4/.
+
+### Verdicts
+
+- P4-dory: pending (lanes running).
+- P4-ouro: pending (lanes running).
+- P4-tml: unavailable (untested, not negative).
+
+<!-- verdict_parts/p5.md -->
+### P5
+
+Status (2027-01-01 17:20): runners validated / lanes released (script/lanes_opc.json, tags phasep_p5_*); blind
+outcomes pending. TML: unavailable (no validated intervention path). Aggregates will appear in results/phase_p/p5/.
+
+### Verdicts
+
+- P5-dory: pending (lanes running).
+- P5-ouro: pending (lanes running).
+- P5-tml: unavailable (untested, not negative).
+
 ## Validation
 
-180 rows in [validation.csv](validation.csv); failing rows:
+214 rows in [validation.csv](validation.csv); failing rows:
 
 - dory hf_fp32 d1 read_identity_max = 1.0609626770019531e-05 (threshold <= 0.0; validation_parts/pa.csv)
 - dory hf_fp32 d4 read_identity_max = 2.002716064453125e-05 (threshold <= 0.0; validation_parts/pa.csv)

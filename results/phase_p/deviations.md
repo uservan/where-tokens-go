@@ -41,6 +41,19 @@
 - 2027-01-01 17:05 EST: Earlier (about 16:50), PA's read-override identity check failed (2e-5 Dory / 4e-6 Ouro), which
   kept intervention_validated False. Lane PB does not use read overrides. Lane PB still waited for PA's verdict, which
   passed at 16:53 for dory 1/4 and ouro 1/3/4.
+- 2027-01-01 17:20 EST: Ouro thinking header (raised by lane PC). Lane PB never calls `p0_backend.Backend.prompt_ids`.
+  p1_common.Builder builds O1 prompts as chat template + enc("<think>\n") for Ouro ("" for Dory). This is the O2
+  convention (o3_backend.OuroEngine.prompt_ids), asserted token-for-token against o3_common.o2_branches by
+  tests/test_p1.py::test_builder_o1_matches_o2 in envs/ouro. N3 prompts follow n3_run exactly: template string +
+  "<think>\n", tokenized jointly (test_builder_n3_matches_n3_pieces). Prefill, edits and scoring still go through
+  p0_backend (Backend.prefill/branch on these ids).
+- 2027-01-01 17:37 EST: Pilot (excluded rows) found identity arms with js_q about 1e-8 while their margins were
+  bitwise equal. The cause was float32 round-off in the JS formula (log(exp(lp)) != lp). js() now returns exactly 0
+  for identical inputs and otherwise computes in float64 (test_js_identity_exact). The fix landed before any blind
+  lane started. Pilot JS fields predate it. Pilot rows are excluded from all analyses.
+- 2027-01-01 17:37 EST: Throughput telemetry (gate/pilot): about 0.22 s per arm and about 3.2 s per P1 cut (11 arms +
+  native S + actual next-token prefix). Forecast: O1 blind P1 about 2.1 GPU-h per model; N3 P1 about 7.5 GPU-h per
+  model (2 shards); P2 about 3x P1 per cut. Telemetry only, no budget hold.
 
 <!-- deviations_parts/pc.md -->
 # Phase P lane PC deviations (timestamped)
@@ -72,3 +85,14 @@
 - 2027-01-01 17:00 EST: Calipers (dev, frozen rule, committed before any blind arm): 155 / 334 Dory and 159 / 334 Ouro
   dev units have no admissible control set under the joint calipers (each covariate's q90 applied jointly). The
   rule was fixed before calibration and is kept; excluded units are counted and reported.
+- 2027-01-01 17:30 EST: P5 runs on the canonical pre-mention prefix (prompt + derivation, no cue) only in this wave.
+  The natural writer prefix (model's own D trace cut before the first mention) is NOT yet implemented: O4 writers are
+  natural-only and come from a different runtime (vLLM / Ouro bf16), and parent spans inside free text need a separate
+  verified annotation. Untested, not negative. Global k=1 in P5 rolls back the whole prefix history once (generated
+  tokens' own K/V stay native), identical in form to the dependency / control arms; PB's implementation was not yet
+  published as a file, so p0_backend.rollback_ops over all prefix positions is used (same EditOps as P1).
+- 2027-01-01 17:30 EST: P3 discovery on N3's 400 bases is not run in this wave (replication on the O1 ledger first);
+  P4 follows world A only (25 per stratum, lane PA's frozen `p4` flag). All P edits B = 1.
+- 2027-01-01 17:30 EST: P4 / P5 runners passed a 1-item pilot smoke on Dory (p4: eager vs sdpa query JS 0.0; p5:
+  persistence max |diff| 0.0 on every edited row, fixed-first-token arms matched the native first token). P5
+  throughput ~0.09 s / token at B = 1 (Dory): roughly 60+ GPU-h per model for the sub25 blind set (4 shards per model).
