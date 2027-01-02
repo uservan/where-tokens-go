@@ -1,2 +1,111 @@
-note
-unavailable: no Q3 grid rows yet (outputs/phase_q/q3/{m}_{set}.jsonl)
+model,split,kind,cells,status,interval,n,measure,note,a,b,per_pass,estimate,lo,hi,p
+dory,blind,synthetic,validated,available,1->2,0,all,no decomposable units,,,,,,,
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,g,,2,4,False,0.249345,0.064865,0.436628,0.009499
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,H,,2,4,False,0.068025,-0.063485,0.204219,0.316568
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,R,,2,4,False,0.18132,0.043886,0.319155,0.009599
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,g_pp,,2,4,True,0.124672,0.032433,0.218314,0.009499
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,H_pp,,2,4,True,0.034013,-0.031743,0.102109,0.316568
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,R_pp,,2,4,True,0.09066,0.021943,0.159577,0.009599
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,absH,,2,4,False,0.694188,0.589142,0.805241,0.0001
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,absR,,2,4,False,0.537508,0.447407,0.631412,0.0001
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),165,share |H| / (|H|+|R|) ratio of sums,,2,4,,0.563603,0.512977,0.613675,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,g,,1,2,False,0.676957,0.361322,0.994758,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,H,,1,2,False,0.421246,0.146208,0.684406,0.0022
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,R,,1,2,False,0.255712,0.026855,0.490656,0.030197
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,H1,,1,2,False,0.421246,0.146208,0.684406,0.0022
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,R1,,1,2,False,0.255712,0.026855,0.490656,0.030197
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,inter,,1,2,False,0.0,0.0,0.0,1.0
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,g_pp,,1,2,True,0.676957,0.361322,0.994758,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,H_pp,,1,2,True,0.421246,0.146208,0.684406,0.0022
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,R_pp,,1,2,True,0.255712,0.026855,0.490656,0.030197
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,H1_pp,,1,2,True,0.421246,0.146208,0.684406,0.0022
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,R1_pp,,1,2,True,0.255712,0.026855,0.490656,0.030197
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,inter_pp,,1,2,True,0.0,0.0,0.0,1.0
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,absH,,1,2,False,1.384524,1.199327,1.579793,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,absR,,1,2,False,1.165133,0.99829,1.348075,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,165,share |H| / (|H|+|R|) ratio of sums,,1,2,,0.543024,0.497632,0.586279,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,g,,2,4,False,0.249345,0.064865,0.436628,0.009499
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,H,,2,4,False,0.068025,-0.063485,0.204219,0.316568
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,R,,2,4,False,0.18132,0.043886,0.319155,0.009599
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,H1,,2,4,False,0.186506,0.004885,0.364711,0.041896
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,R1,,2,4,False,0.062839,-0.048546,0.192976,0.309869
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,inter,,2,4,False,0.118481,-0.010394,0.2439,0.069593
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,g_pp,,2,4,True,0.124672,0.032433,0.218314,0.009499
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,H_pp,,2,4,True,0.034013,-0.031743,0.102109,0.316568
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,R_pp,,2,4,True,0.09066,0.021943,0.159577,0.009599
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,H1_pp,,2,4,True,0.093253,0.002442,0.182356,0.041896
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,R1_pp,,2,4,True,0.031419,-0.024273,0.096488,0.309869
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,inter_pp,,2,4,True,0.05924,-0.005197,0.12195,0.069593
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,absH,,2,4,False,0.694188,0.589142,0.805241,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,absR,,2,4,False,0.537508,0.447407,0.631412,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),165,share |H| / (|H|+|R|) ratio of sums,,2,4,,0.563603,0.512977,0.613675,
+ouro,blind,synthetic,validated,available,1->2,0,all,no decomposable units,,,,,,,
+ouro,blind,synthetic,validated,available,2->3,23,g,,2,3,False,1.253624,0.82086,1.72506,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,H,,2,3,False,0.68893,0.455039,1.037757,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,R,,2,3,False,0.564695,0.278331,0.758578,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,g_pp,,2,3,True,1.253624,0.82086,1.72506,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,H_pp,,2,3,True,0.68893,0.455039,1.037757,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,R_pp,,2,3,True,0.564695,0.278331,0.758578,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,absH,,2,3,False,0.930819,0.779894,1.133093,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,absR,,2,3,False,0.841885,0.781621,0.904701,0.0001
+ouro,blind,synthetic,validated,available,2->3,23,share |H| / (|H|+|R|) ratio of sums,,2,3,,0.525084,0.47794,0.575354,
+ouro,blind,synthetic,validated,available,3->4,23,g,,3,4,False,0.195343,-0.046528,0.455891,0.140386
+ouro,blind,synthetic,validated,available,3->4,23,H,,3,4,False,-0.248967,-0.394104,-0.1046,0.0002
+ouro,blind,synthetic,validated,available,3->4,23,R,,3,4,False,0.444311,0.229683,0.677961,0.0001
+ouro,blind,synthetic,validated,available,3->4,23,H1,,3,4,False,-0.248099,-0.843644,0.324092,0.417758
+ouro,blind,synthetic,validated,available,3->4,23,R1,,3,4,False,0.443442,-0.077009,0.978519,0.10099
+ouro,blind,synthetic,validated,available,3->4,23,inter,,3,4,False,0.000869,-0.591862,0.587024,0.9974
+ouro,blind,synthetic,validated,available,3->4,23,g_pp,,3,4,True,0.195343,-0.046528,0.455891,0.140386
+ouro,blind,synthetic,validated,available,3->4,23,H_pp,,3,4,True,-0.248967,-0.394104,-0.1046,0.0002
+ouro,blind,synthetic,validated,available,3->4,23,R_pp,,3,4,True,0.444311,0.229683,0.677961,0.0001
+ouro,blind,synthetic,validated,available,3->4,23,H1_pp,,3,4,True,-0.248099,-0.843644,0.324092,0.417758
+ouro,blind,synthetic,validated,available,3->4,23,R1_pp,,3,4,True,0.443442,-0.077009,0.978519,0.10099
+ouro,blind,synthetic,validated,available,3->4,23,inter_pp,,3,4,True,0.000869,-0.591862,0.587024,0.9974
+ouro,blind,synthetic,validated,available,3->4,23,absH,,3,4,False,0.710009,0.638106,0.794651,0.0001
+ouro,blind,synthetic,validated,available,3->4,23,absR,,3,4,False,0.619913,0.47365,0.85719,0.0001
+ouro,blind,synthetic,validated,available,3->4,23,share |H| / (|H|+|R|) ratio of sums,,3,4,,0.533873,0.441045,0.618492,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,g,,1,2,False,3.654526,3.279046,4.005545,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,H,,1,2,False,3.797518,3.384953,4.193754,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,R,,1,2,False,-0.142992,-0.29796,0.006567,0.067693
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,H1,,1,2,False,3.797518,3.384953,4.193754,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,R1,,1,2,False,-0.142992,-0.29796,0.006567,0.067693
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,inter,,1,2,False,0.0,0.0,0.0,1.0
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,g_pp,,1,2,True,3.654526,3.279046,4.005545,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,H_pp,,1,2,True,3.797518,3.384953,4.193754,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,R_pp,,1,2,True,-0.142992,-0.29796,0.006567,0.067693
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,H1_pp,,1,2,True,3.797518,3.384953,4.193754,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,R1_pp,,1,2,True,-0.142992,-0.29796,0.006567,0.067693
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,inter_pp,,1,2,True,0.0,0.0,0.0,1.0
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,absH,,1,2,False,4.233723,3.830423,4.618594,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,absR,,1,2,False,1.151993,1.020164,1.284511,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,share |H| / (|H|+|R|) ratio of sums,,1,2,,0.786102,0.767591,0.804609,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,g,,2,3,False,1.253624,0.82086,1.72506,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,H,,2,3,False,0.68893,0.455039,1.037757,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,R,,2,3,False,0.564695,0.278331,0.758578,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,H1,,2,3,False,2.087632,1.624681,2.695122,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,R1,,2,3,False,-0.834007,-1.143525,-0.468426,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,inter,,2,3,False,1.398702,1.149552,1.687507,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,g_pp,,2,3,True,1.253624,0.82086,1.72506,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,H_pp,,2,3,True,0.68893,0.455039,1.037757,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,R_pp,,2,3,True,0.564695,0.278331,0.758578,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,H1_pp,,2,3,True,2.087632,1.624681,2.695122,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,R1_pp,,2,3,True,-0.834007,-1.143525,-0.468426,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,inter_pp,,2,3,True,1.398702,1.149552,1.687507,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,absH,,2,3,False,0.930819,0.779894,1.133093,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,absR,,2,3,False,0.841885,0.781621,0.904701,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,share |H| / (|H|+|R|) ratio of sums,,2,3,,0.525084,0.47794,0.575354,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,g,,3,4,False,0.195343,-0.046528,0.455891,0.140386
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,H,,3,4,False,-0.248967,-0.394104,-0.1046,0.0002
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,R,,3,4,False,0.444311,0.229683,0.677961,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,H1,,3,4,False,-0.248099,-0.843644,0.324092,0.417758
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,R1,,3,4,False,0.443442,-0.077009,0.978519,0.10099
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,inter,,3,4,False,0.000869,-0.591862,0.587024,0.9974
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,g_pp,,3,4,True,0.195343,-0.046528,0.455891,0.140386
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,H_pp,,3,4,True,-0.248967,-0.394104,-0.1046,0.0002
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,R_pp,,3,4,True,0.444311,0.229683,0.677961,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,H1_pp,,3,4,True,-0.248099,-0.843644,0.324092,0.417758
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,R1_pp,,3,4,True,0.443442,-0.077009,0.978519,0.10099
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,inter_pp,,3,4,True,0.000869,-0.591862,0.587024,0.9974
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,absH,,3,4,False,0.710009,0.638106,0.794651,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,absR,,3,4,False,0.619913,0.47365,0.85719,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,share |H| / (|H|+|R|) ratio of sums,,3,4,,0.533873,0.441045,0.618492,

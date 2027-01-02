@@ -529,8 +529,8 @@ resource:P4_rows,tml,,,-,-,-,0,,,outputs/phase_p/p4
 resource:P3_rows,tml,,,-,-,-,0,,,outputs/phase_p/p3
 resource:Q1_raw_keyed_rows,dory,,,-,-,-,5764,,,q1_{m}_d{P}[.s].jsonl rows
 resource:P4_rows,dory,,,-,-,-,3,,,outputs/phase_p/p4
-resource:P3_rows,dory,,,-,-,-,690,,,outputs/phase_p/p3
+resource:P3_rows,dory,,,-,-,-,898,,,outputs/phase_p/p3
 resource:Q1_raw_keyed_rows,ouro,,,-,-,-,1072,,,q1_{m}_d{P}[.s].jsonl rows
 resource:P4_rows,ouro,,,-,-,-,3,,,outputs/phase_p/p4
-resource:P3_rows,ouro,,,-,-,-,345,,,outputs/phase_p/p3
+resource:P3_rows,ouro,,,-,-,-,510,,,outputs/phase_p/p3
 resource:R_ouro_seed9102,ouro,,,-,-,-,0,,,Phase R lane RA second-seed rows

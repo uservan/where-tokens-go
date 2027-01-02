@@ -179,6 +179,10 @@ gen_ouro_syn,ouro,synthetic,all,r,3->4,late,12,11,excluded_support_share,400,0.0
 gen_ouro_syn,ouro,synthetic,all,r,,,12,11,overlap_share_pooled,,0.940758,,,,,available
 gen_ouro_syn,ouro,synthetic,all,r,3->4 minus 1->2,,,,delta_r_raw,400,-0.053424,-0.142796,0.020779,0.187381,False,available
 gen_ouro_syn,ouro,synthetic,all,r,3->4 minus 1->2,,,,delta_r_standardized,400,-0.016051,-0.044504,0.020468,0.332469,False,available
+pre_q1,tml,synthetic,blind,,,,,,status,,,,,,True,unavailable (dev-frozen bins not yet available for this cohort x model)
+pre_q1,tml,synthetic,dev,,,,,,status,,,,,,True,unavailable (dev-frozen bins not yet available for this cohort x model)
+pre_q1,tml,natural,blind,,,,,,status,,,,,,True,unavailable (dev-frozen bins not yet available for this cohort x model)
+pre_q1,tml,natural,dev,,,,,,status,,,,,,True,unavailable (dev-frozen bins not yet available for this cohort x model)
 pre_o2,tml,synthetic,blind,c,1->3,early,12,8,c_raw,1048,0.438871,0.381707,0.493282,0.0001,False,interim
 pre_o2,tml,synthetic,blind,c,1->3,early,12,8,c_standardized,1048,0.436187,0.378479,0.488597,0.00024,False,interim
 pre_o2,tml,synthetic,blind,c,1->3,early,12,8,excluded_support_share,1048,0.0,,,,,interim

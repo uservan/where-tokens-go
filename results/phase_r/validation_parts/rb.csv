@@ -1,2 +1,12 @@
 model,variant,depth,metric,value,threshold,passes,source
-all,-,-,no validation inputs yet,,,,Q1 / Q2 / Q3 / P4 outputs pending
+dory,R6 blind validated 2->4 (2-pass interval),2->4 (2-pass interval),HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+dory,R6 blind all 1->2,1->2,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+dory,R6 blind all 2->4 (2-pass interval),2->4 (2-pass interval),HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+dory,R6 blind all late-early 2->4 vs 1->2,late-early 2->4 vs 1->2,dg_eq_dH_plus_dR_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind validated 2->3,2->3,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind validated 3->4,3->4,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind validated late-early 3->4 vs 2->3,late-early 3->4 vs 2->3,dg_eq_dH_plus_dR_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind all 1->2,1->2,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind all 2->3,2->3,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind all 3->4,3->4,HR_identity_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)
+ouro,R6 blind all late-early 3->4 vs 1->2,late-early 3->4 vs 1->2,dg_eq_dH_plus_dR_max_abs_resid,0.0,<= 1e-9,True,outputs/phase_q/q3 (Q3 grid)

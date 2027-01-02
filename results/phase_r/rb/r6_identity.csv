@@ -1,2 +1,12 @@
-note
-unavailable: no Q3 grid rows yet (outputs/phase_q/q3/{m}_{set}.jsonl)
+model,split,kind,cells,status,interval,units,HR_identity_max_abs_resid,dg_eq_dH_plus_dR_max_abs_resid
+dory,blind,synthetic,validated,available,2->4 (2-pass interval),170,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,170,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),170,0.0,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 2->4 vs 1->2,170,,0.0
+ouro,blind,synthetic,validated,available,2->3,23,0.0,
+ouro,blind,synthetic,validated,available,3->4,23,0.0,
+ouro,blind,synthetic,validated,available,late-early 3->4 vs 2->3,23,,0.0
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,23,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,23,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,23,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 3->4 vs 1->2,23,,0.0

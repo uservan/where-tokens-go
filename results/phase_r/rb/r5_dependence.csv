@@ -1,4 +1,13 @@
 model,split,kind,reader_depth,cap_k,cell,source,status,measure,n,estimate,lo,hi,p
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,100,0.766485,0.196283,1.567074,0.030097
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,100,-0.803986,-1.62344,-0.219193,0.026897
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,100,-0.037501,-0.101042,0.027795,0.251975
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,95,0.658379,0.38254,0.958066,0.0001
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,95,-0.702468,-0.999475,-0.42623,0.0001
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,95,-0.044089,-0.125646,0.031962,0.279172
+ouro,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,100,1.245094,0.926452,1.576361,0.0001
+ouro,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,100,-1.688726,-2.090938,-1.300916,0.0001
+ouro,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,100,-0.443631,-0.635164,-0.251533,0.0001
+ouro,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,92,1.467658,1.170582,1.768831,0.0001
+ouro,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,92,-2.028681,-2.392569,-1.662928,0.0001
+ouro,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,92,-0.561023,-0.691847,-0.435281,0.0001

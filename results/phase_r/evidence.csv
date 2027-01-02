@@ -227,7 +227,7 @@ ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_c_raw,40
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_c_standardized,400,0.197837,0.099685,0.272542,0.00188,0.0053,available
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_r_raw,400,-0.053424,-0.142796,0.020779,0.187381,0.30231,available
 ra,R8,ouro,gen_ouro_syn/synthetic/all: late 3->4 minus first 1->2,delta_r_standardized,400,-0.016051,-0.044504,0.020468,0.332469,0.48468,available
-rb,R3-trans-tml,tml,final interval WC - WW,query next-token JS (nats),0,,,,,,unavailable
+rb,R3-trans-tml,tml,final interval WC - WW,query next-token JS (nats),26,-0.000368,-0.000526,-0.00023,0.0001,0.00017,available
 rb,R3-motion-tml,tml,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,,unavailable
 rb,R4-dz-tml,tml,late - early (no validated TML HF / hook path),per-pass |dz| at first diverging token,0,,,,,,unavailable
 rb,R4-small-tml,tml,"final interval, small |dz| (no validated TML HF / hook path)",mean pre-softcap gap change,0,,,,,,unavailable
@@ -235,11 +235,11 @@ rb,R6-H-tml,tml,late - early (no validated TML HF / hook path),per-pass H,0,,,,,
 rb,R6-R-tml,tml,late - early (no validated TML HF / hook path),per-pass R,0,,,,,,unavailable
 rb,R6-g-tml,tml,late - early (no validated TML HF / hook path),per-pass g,0,,,,,,unavailable
 rb,R5-dep-tml,tml,all cells (no validated TML intervention path),control - relevant capped margin,0,,,,,,unavailable
-rb,R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),44,0.140183,0.035038,0.183792,0.0004,0.0004,available
+rb,R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),44,0.140183,0.035038,0.183792,0.0004,0.00056,available
 rb,R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,,unavailable
 rb,R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,,unavailable
 rb,R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,,unavailable
-rb,"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1) [dev only]",control-capped minus parent-capped margin (P3 sign),95,0.658379,0.38254,0.958066,0.0001,0.0002,interim
+rb,"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,0.766485,0.196283,1.567074,0.030097,0.03511,available
 rb,R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,,unavailable
 rb,R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,,unavailable
 rb,R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,,unavailable
@@ -247,7 +247,7 @@ rb,R3-trans-ouro,ouro,final interval WC - WW,query next-token JS (nats),0,,,,,,u
 rb,R3-motion-ouro,ouro,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,,unavailable
 rb,R4-dz-ouro,ouro,late - early,per-pass |dz| at first diverging token,0,,,,,,unavailable
 rb,R4-small-ouro,ouro,"final interval 3->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,,unavailable
-rb,R5-dep-ouro,ouro,all cells,control - relevant capped margin,0,,,,,,unavailable
-rb,R6-H-ouro,ouro,late - early (per-pass),per-pass H,0,,,,,,unavailable
-rb,R6-R-ouro,ouro,late - early (per-pass),per-pass R,0,,,,,,unavailable
-rb,R6-g-ouro,ouro,late - early (per-pass),per-pass g,0,,,,,,unavailable
+rb,"R5-dep-ouro-M(4,1)",ouro,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,1.245094,0.926452,1.576361,0.0001,0.00017,available
+rb,R6-H-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass H,23,-0.937897,-1.377548,-0.655025,0.0001,0.00017,available
+rb,R6-R-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass R,23,-0.120384,-0.372224,0.102909,0.338366,0.33837,available
+rb,R6-g-ouro,ouro,late 3->4 - early 2->3 (per-pass),per-pass g,23,-1.058281,-1.730873,-0.622917,0.0001,0.00017,available
