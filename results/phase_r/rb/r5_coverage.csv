@@ -1,6 +1,6 @@
 analysis,model,split,kind,p4_items,cells,rows,note
-R5-movement,dory,blind,synthetic,290,,,
-R5-movement,dory,blind,natural,24,,,
+R5-movement,dory,blind,synthetic,400,,,
+R5-movement,dory,blind,natural,28,,,
 R5-movement,dory,dev,synthetic,0,,,
 R5-movement,dory,dev,natural,0,,,
 R5-dependence,dory,blind,synthetic,,1,618,
