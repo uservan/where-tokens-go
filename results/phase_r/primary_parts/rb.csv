@@ -11,7 +11,7 @@ R3-trans-dory,dory,final interval WC - WW,query next-token JS (nats),44,0.140183
 R3-motion-dory,dory,"late - early, all units",per-pass ||z_b - z_a|| at the query,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-dz-dory,dory,late - early,per-pass |dz| at first diverging token,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R4-small-dory,dory,"final interval 2->4, |dz|/|z_a| <= dev q25",mean pre-softcap gap change (nats),0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
-"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),100,0.766485,0.196283,1.567074,0.030097,available,dory Q1 vLLM native + HF fp32 P0 backend,0.0301
+"R5-dep-dory-M(4,1)",dory,"P3 rel_KV / ctl_KV: cap M(4,1)",control-capped minus parent-capped margin (P3 sign),252,0.511102,0.251497,0.85557,0.0022,available,dory Q1 vLLM native + HF fp32 P0 backend,0.0022
 R6-H-dory,dory,late - early (per-pass),per-pass H,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-R-dory,dory,late - early (per-pass),per-pass R,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,
 R6-g-dory,dory,late - early (per-pass),per-pass g,0,,,,,unavailable,dory Q1 vLLM native + HF fp32 P0 backend,

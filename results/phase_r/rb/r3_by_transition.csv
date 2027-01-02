@@ -245,30 +245,30 @@ tml,dev,natural,4->5,4,5,CC,m_b,41,16.896851,15.345035,18.556287,0.0001
 tml,dev,natural,4->5,4,5,CC,g,41,0.46439,0.215617,0.714057,0.0003
 tml,dev,natural,4->5,4,5,CC,H_a,41,0.052745,0.028053,0.082746,0.0011
 tml,dev,natural,4->5,4,5,CC,tail,41,5.9e-05,2.5e-05,0.000101,0.0049
-dory,blind,synthetic,1->2,1,2,CC,js,818,0.028917,0.025086,0.033199,0.0001
-dory,blind,synthetic,1->2,1,2,CC,m_a,818,6.168555,5.944501,6.393116,0.0001
-dory,blind,synthetic,1->2,1,2,CC,m_b,818,6.876929,6.677282,7.078848,0.0001
-dory,blind,synthetic,1->2,1,2,CC,g,818,0.708374,0.583816,0.835013,0.0001
-dory,blind,synthetic,1->2,1,2,CC,H_a,818,0.360018,0.339263,0.381309,0.0001
-dory,blind,synthetic,1->2,1,2,CC,tail,818,0.000728,0.000669,0.000792,0.0001
-dory,blind,synthetic,1->2,1,2,CW,js,34,0.050144,0.011784,0.052689,0.0001
-dory,blind,synthetic,1->2,1,2,CW,m_a,34,0.701483,0.280266,0.875679,0.0001
-dory,blind,synthetic,1->2,1,2,CW,m_b,34,-0.345352,-0.401755,-0.233729,0.0001
-dory,blind,synthetic,1->2,1,2,CW,g,34,-1.046835,-1.176672,-0.594582,0.0001
-dory,blind,synthetic,1->2,1,2,CW,H_a,34,0.60179,0.227802,0.698587,0.0001
-dory,blind,synthetic,1->2,1,2,CW,tail,34,0.000822,0.000215,0.001068,0.0001
-dory,blind,synthetic,1->2,1,2,WC,js,70,0.157066,0.113163,0.193922,0.0001
-dory,blind,synthetic,1->2,1,2,WC,m_a,70,-0.798713,-0.996338,-0.652366,0.0001
-dory,blind,synthetic,1->2,1,2,WC,m_b,70,2.378604,1.60667,2.601428,0.0001
-dory,blind,synthetic,1->2,1,2,WC,g,70,3.177317,2.409424,3.473018,0.0001
-dory,blind,synthetic,1->2,1,2,WC,H_a,70,0.709361,0.584801,0.806825,0.0001
-dory,blind,synthetic,1->2,1,2,WC,tail,70,0.001184,0.000755,0.001518,0.0001
-dory,blind,synthetic,1->2,1,2,WW,js,158,0.032852,0.013866,0.057274,0.0018
-dory,blind,synthetic,1->2,1,2,WW,m_a,158,-0.993075,-1.411251,-0.796733,0.0001
-dory,blind,synthetic,1->2,1,2,WW,m_b,158,-0.897323,-1.176866,-0.705888,0.0001
-dory,blind,synthetic,1->2,1,2,WW,g,158,0.095752,-0.093466,0.375642,0.452555
-dory,blind,synthetic,1->2,1,2,WW,H_a,158,0.469877,0.356985,0.633863,0.0001
-dory,blind,synthetic,1->2,1,2,WW,tail,158,0.000479,0.000405,0.00065,0.0001
+dory,blind,synthetic,1->2,1,2,CC,js,966,0.028631,0.0258,0.031664,0.0001
+dory,blind,synthetic,1->2,1,2,CC,m_a,966,6.154987,5.95297,6.35056,0.0001
+dory,blind,synthetic,1->2,1,2,CC,m_b,966,6.86639,6.692125,7.039321,0.0001
+dory,blind,synthetic,1->2,1,2,CC,g,966,0.711403,0.603268,0.820368,0.0001
+dory,blind,synthetic,1->2,1,2,CC,H_a,966,0.358581,0.341256,0.37631,0.0001
+dory,blind,synthetic,1->2,1,2,CC,tail,966,0.000708,0.000658,0.000761,0.0001
+dory,blind,synthetic,1->2,1,2,CW,js,56,0.09546,0.028564,0.115656,0.0001
+dory,blind,synthetic,1->2,1,2,CW,m_a,56,1.056221,0.359878,1.611361,0.0001
+dory,blind,synthetic,1->2,1,2,CW,m_b,56,-0.592834,-0.689982,-0.284191,0.0001
+dory,blind,synthetic,1->2,1,2,CW,g,56,-1.649055,-2.108333,-0.884636,0.0001
+dory,blind,synthetic,1->2,1,2,CW,H_a,56,0.630257,0.247818,0.815,0.0001
+dory,blind,synthetic,1->2,1,2,CW,tail,56,0.001482,0.000235,0.00274,0.005599
+dory,blind,synthetic,1->2,1,2,WC,js,106,0.148301,0.11114,0.188347,0.0001
+dory,blind,synthetic,1->2,1,2,WC,m_a,106,-1.163908,-1.414355,-0.899055,0.0001
+dory,blind,synthetic,1->2,1,2,WC,m_b,106,2.272452,1.702787,2.577542,0.0001
+dory,blind,synthetic,1->2,1,2,WC,g,106,3.436361,2.764402,3.877659,0.0001
+dory,blind,synthetic,1->2,1,2,WC,H_a,106,0.652255,0.574069,0.787696,0.0001
+dory,blind,synthetic,1->2,1,2,WC,tail,106,0.001099,0.000845,0.001491,0.0001
+dory,blind,synthetic,1->2,1,2,WW,js,220,0.036547,0.018964,0.052959,0.0001
+dory,blind,synthetic,1->2,1,2,WW,m_a,220,-0.945717,-1.207241,-0.814683,0.0001
+dory,blind,synthetic,1->2,1,2,WW,m_b,220,-1.744261,-2.164606,-0.940452,0.0001
+dory,blind,synthetic,1->2,1,2,WW,g,220,-0.798543,-1.159753,0.032603,0.032097
+dory,blind,synthetic,1->2,1,2,WW,H_a,220,0.629441,0.404907,0.725327,0.0001
+dory,blind,synthetic,1->2,1,2,WW,tail,220,0.000699,0.00039,0.000897,0.0001
 dory,blind,synthetic,2->4 (2-pass interval),2,4,CC,js,988,0.006216,0.004766,0.00785,0.0001
 dory,blind,synthetic,2->4 (2-pass interval),2,4,CC,m_a,988,6.767029,6.593668,6.941857,0.0001
 dory,blind,synthetic,2->4 (2-pass interval),2,4,CC,m_b,988,7.02138,6.84948,7.195754,0.0001
@@ -293,12 +293,12 @@ dory,blind,synthetic,2->4 (2-pass interval),2,4,WW,m_b,228,-1.618086,-1.928892,-
 dory,blind,synthetic,2->4 (2-pass interval),2,4,WW,g,228,0.157492,-0.275932,0.473775,0.386261
 dory,blind,synthetic,2->4 (2-pass interval),2,4,WW,H_a,228,0.468303,0.210636,0.555766,0.0001
 dory,blind,synthetic,2->4 (2-pass interval),2,4,WW,tail,228,0.000556,0.000324,0.000675,0.0001
-dory,blind,natural,1->2,1,2,CC,js,120,0.037389,0.019242,0.060985,0.0024
-dory,blind,natural,1->2,1,2,CC,m_a,120,9.961345,8.97964,11.0057,0.0001
-dory,blind,natural,1->2,1,2,CC,m_b,120,9.195256,7.938475,10.598086,0.0001
-dory,blind,natural,1->2,1,2,CC,g,120,-0.766089,-1.398863,-0.026436,0.028197
-dory,blind,natural,1->2,1,2,CC,H_a,120,0.692367,0.511796,0.95417,0.0001
-dory,blind,natural,1->2,1,2,CC,tail,120,0.010237,0.00372,0.019238,0.0003
+dory,blind,natural,1->2,1,2,CC,js,173,0.035681,0.020988,0.051984,0.0001
+dory,blind,natural,1->2,1,2,CC,m_a,173,9.878398,9.091868,10.7475,0.0001
+dory,blind,natural,1->2,1,2,CC,m_b,173,8.905676,7.918187,10.004242,0.0001
+dory,blind,natural,1->2,1,2,CC,g,173,-0.972722,-1.571109,-0.342719,0.002
+dory,blind,natural,1->2,1,2,CC,H_a,173,0.741705,0.542664,0.956823,0.0001
+dory,blind,natural,1->2,1,2,CC,tail,173,0.0103,0.003787,0.019308,0.0001
 dory,blind,natural,2->4 (2-pass interval),2,4,CC,js,172,0.004145,0.001475,0.00578,0.0001
 dory,blind,natural,2->4 (2-pass interval),2,4,CC,m_a,172,9.193255,8.261896,10.73528,0.0001
 dory,blind,natural,2->4 (2-pass interval),2,4,CC,m_b,172,9.897069,8.971447,11.263052,0.0001

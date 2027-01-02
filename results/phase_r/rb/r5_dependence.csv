@@ -1,7 +1,7 @@
 model,split,kind,reader_depth,cap_k,cell,source,status,measure,n,estimate,lo,hi,p
-dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,100,0.766485,0.196283,1.567074,0.030097
-dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,100,-0.803986,-1.62344,-0.219193,0.026897
-dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,100,-0.037501,-0.101042,0.027795,0.251975
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,252,0.511102,0.251497,0.85557,0.0022
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,252,-0.54721,-0.89577,-0.288436,0.0018
+dory,blind,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,252,-0.036108,-0.080997,0.005788,0.10339
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,dep,95,0.658379,0.38254,0.958066,0.0001
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,rel_minus_native,95,-0.702468,-0.999475,-0.42623,0.0001
 dory,dev,synthetic,4,1,"M(4,1)",P3 rel_KV / ctl_KV,available,ctl_minus_native,95,-0.044089,-0.125646,0.031962,0.279172
