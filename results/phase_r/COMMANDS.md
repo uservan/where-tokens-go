@@ -19,3 +19,5 @@ Appended by script/phase_r.sh.
 - 2027-01-02 03:06:27 EST `bash script/phase_r.sh report` on compt271 (Slurm job 4510684)
 - 2027-01-02 05:20:55 EST `bash script/phase_r.sh analyze` on compt271 (Slurm job 4510684)
 - 2027-01-02 05:51:21 EST `bash script/phase_r.sh report` on compt271 (Slurm job 4510684)
+- 2027-01-02 08:05:38 EST `bash script/phase_r.sh analyze` on compt271 (Slurm job 4510684)
+- 2027-01-02 08:38:17 EST `bash script/phase_r.sh report` on compt271 (Slurm job 4510684)
