@@ -1,17 +1,17 @@
-# Phase P status — 2027-01-02 00:09 EST
+# Phase P status — 2027-01-02 00:40 EST
 
-Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, script/lanes_opa.json, script/lanes_opb.json, script/lanes_opc.json. Group caps: {'p0': 4, 'p1': 4, 'p2': 3, 'p3': 4, 'p4': 2, 'p5': 4}. Lanes (62): 20 completed, 41 queued, 1 running.
+Plan: docs/phase-p-kv-information-flow.md. Lane files: script/lanes_op.json, script/lanes_opa.json, script/lanes_opb.json, script/lanes_opc.json. Group caps: {'p0': 4, 'p1': 4, 'p2': 3, 'p3': 4, 'p4': 2, 'p5': 4}. Lanes (62): 21 completed, 41 queued.
 
 ## GPU-hours (telemetry only; no Phase P limits)
 
 | quantity | GPU-h |
 |---|---|
-| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 84.4 |
-| active Phase P lanes | 6.7 |
-| active O lanes | 67.5 |
-| active Q lanes | 6.5 |
+| allocated to every wtg_i_* holder since 2027-01-01T12:35:00 (idle included) | 89.5 |
+| active Phase P lanes | 6.9 |
+| active O lanes | 69.6 |
+| active Q lanes | 8.3 |
 | active prior lanes | 0.0 |
-| idle holder time | 3.6 |
+| idle holder time | 4.7 |
 
 GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.csv).
 
@@ -69,7 +69,7 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 | phasep_p5_dory_s3 | lanes_opc.json | p5 | queued |  |  |  | phasep_p3_val_dory |  |
 | phasep_p3_val_ouro | lanes_opc.json | p3 | completed | 4495595 | 1 | 01-01 13:23 |  |  |
 | phasep_p3_dev_ouro | lanes_opc.json | p3 | completed | 4510677 | 1 | 01-01 23:43 | phasep_p3_val_ouro | [p3 run ouro dev] done 334 units in 0.31 h |
-| phasep_p3_ouro_b10 | lanes_opc.json | p3 | running | 4498655 | 1 | 01-01 23:57 | phasep_p3_val_ouro | [p3 run ouro] 140 units 3.48s/unit |
+| phasep_p3_ouro_b10 | lanes_opc.json | p3 | completed | 4498655 | 1 | 01-01 23:57 | phasep_p3_val_ouro | [p3 run ouro blind] done 337 units in 0.33 h |
 | phasep_p3_ouro_b25 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
 | phasep_p3_ouro_b50 | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
 | phasep_p3_ouro_rest | lanes_opc.json | p3 | queued |  |  |  | phasep_p3_val_ouro |  |
@@ -97,7 +97,7 @@ GPUs allocated right now: 10. Shared global cap 8. Details: [costs.csv](costs.cs
 | keys | p0/val/tml_p1/index.jsonl | 100 |  |  |
 | keys | p0/val/tml_p5/index.jsonl | 100 |  |  |
 | keys | p3/run_dory.jsonl | 689 |  |  |
-| keys | p3/run_ouro.jsonl | 547 |  |  |
+| keys | p3/run_ouro.jsonl | 689 |  |  |
 | keys | p3/sal_dory.jsonl | 345 |  |  |
 | keys | p3/sal_ouro.jsonl | 345 |  |  |
 | keys | p4/run_dory.jsonl | 3 |  |  |
@@ -148,7 +148,6 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 - `phasep_p5_dory_s1` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s1 'p5_run.py --model dory --set blind --shard 1/4'`
 - `phasep_p5_dory_s2` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s2 'p5_run.py --model dory --set blind --shard 2/4'`
 - `phasep_p5_dory_s3` (queued): `bash script/run_hf.sh {gpu} phasep_p5_dory_s3 'p5_run.py --model dory --set blind --shard 3/4'`
-- `phasep_p3_ouro_b10` (running): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b10 'p3_run.py --model ouro --task run --set blind --blocks b10'`
 - `phasep_p3_ouro_b25` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b25 'p3_run.py --model ouro --task run --set blind --blocks b25'`
 - `phasep_p3_ouro_b50` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_b50 'p3_run.py --model ouro --task run --set blind --blocks b50'`
 - `phasep_p3_ouro_rest` (queued): `bash script/run_hf_ouro.sh {gpu} phasep_p3_ouro_rest 'p3_run.py --model ouro --task run --set blind --blocks b50_2,b50_3,b50_4,b50_5,b50_6,b50_7,b50_8,b50_9,b50_10,b50_11'`
@@ -161,8 +160,8 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 ## Live queue
 
 ```
-4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4501259 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
+4501256 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4505062 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4506811 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4507046 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
@@ -171,21 +170,21 @@ Runners skip keys already written; the dispatcher relaunches incomplete lanes (m
 4512197 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4512351 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4512393 wtg_i_h200x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
-4498655 wtg_i_h200x1 RUNNING 3:03:11 20:56:49 gres/gpu:1 aisciit05
-4510677 wtg_i_h200x1 RUNNING 9:13:38 14:46:22 gres/gpu:1 aisciit05
-4495595 wtg_i_h200x4 RUNNING 21:20:32 2:39:28 gres/gpu:4 aisciit01
-4498484 wtg_i_h200x1 RUNNING 20:27:27 3:32:33 gres/gpu:1 aisciit04
-4509330 wtg_i_h200x1 RUNNING 47:00 2:08:00 gres/gpu:1 aisciit[01,03-04]
+4498655 wtg_i_h200x1 RUNNING 3:33:51 20:26:09 gres/gpu:1 aisciit05
+4510677 wtg_i_h200x1 RUNNING 9:44:18 14:15:42 gres/gpu:1 aisciit05
+4495595 wtg_i_h200x4 RUNNING 21:51:12 2:08:48 gres/gpu:4 aisciit01
+4498484 wtg_i_h200x1 RUNNING 20:58:07 3:01:53 gres/gpu:1 aisciit04
+4509330 wtg_i_h200x1 RUNNING 1:17:40 1:37:20 gres/gpu:1 aisciit[01,03-04]
 4510930 wtgq_report PENDING 0:00 1-12:00:00 N/A 
 4510924 wtgp_report PENDING 0:00 1-12:00:00 N/A 
 4510890 wtgr_report PENDING 0:00 1-12:00:00 N/A 
 4510431 wtgo_report PENDING 0:00 1-12:00:00 N/A 
-4510684 wtgr_report RUNNING 7:49:32 1-04:10:28 N/A compt271
-4510928 wtgq_report RUNNING 7:02:29 1-04:57:31 N/A compt375
-4510552 wtgp_report RUNNING 7:05:29 1-04:54:31 N/A compt304
-4510427 wtgo_report RUNNING 11:49:49 1-00:10:11 N/A compt387
-4505065 wtgi_disp RUNNING 11:59:50 1-00:00:10 N/A compt266
-4484752 cpu-workspace RUNNING 5-13:14:22 4-20:45:38 N/A compt369
+4510684 wtgr_report RUNNING 8:20:12 1-03:39:48 N/A compt271
+4510928 wtgq_report RUNNING 7:33:09 1-04:26:51 N/A compt375
+4510552 wtgp_report RUNNING 7:36:09 1-04:23:51 N/A compt304
+4510427 wtgo_report RUNNING 12:20:29 23:39:31 N/A compt387
+4505065 wtgi_disp RUNNING 12:30:30 23:29:30 N/A compt266
+4484752 cpu-workspace RUNNING 5-13:45:02 4-20:14:58 N/A compt369
 4499350 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 4504868 wtg_i_h100x1 PENDING 0:00 1-00:00:00 gres/gpu:1 
 ```
