@@ -1,20 +1,20 @@
 model,split,kind,cells,status,early,late,measure,n,note,estimate,lo,hi,p
 dory,blind,synthetic,validated,available,,2->4,all,0,no earlier interval with decomposable (validated) cells,,,,
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_g_pp,165,per-added-pass slopes: late_pp - early_pp,-0.552285,-0.853604,-0.246815,0.0004
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_H_pp,165,per-added-pass slopes: late_pp - early_pp,-0.387233,-0.651449,-0.112761,0.0043
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_R_pp,165,per-added-pass slopes: late_pp - early_pp,-0.165052,-0.376431,0.0421,0.127687
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_H1_pp,165,per-added-pass slopes: late_pp - early_pp,-0.327992,-0.61553,-0.030688,0.026097
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_R1_pp,165,per-added-pass slopes: late_pp - early_pp,-0.224292,-0.448821,-0.007651,0.045695
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_inter_pp,165,per-added-pass slopes: late_pp - early_pp,0.05924,-0.005197,0.12195,0.069593
-dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,bootstrap-mean identity D_g - (D_H + D_R),165,per-added-pass slopes: late_pp - early_pp,-0.0,,,
-ouro,blind,synthetic,validated,available,2->3,3->4,D_g_pp,23,per-added-pass slopes: late_pp - early_pp,-1.058281,-1.730873,-0.622917,0.0001
-ouro,blind,synthetic,validated,available,2->3,3->4,D_H_pp,23,per-added-pass slopes: late_pp - early_pp,-0.937897,-1.377548,-0.655025,0.0001
-ouro,blind,synthetic,validated,available,2->3,3->4,D_R_pp,23,per-added-pass slopes: late_pp - early_pp,-0.120384,-0.372224,0.102909,0.338366
-ouro,blind,synthetic,validated,available,2->3,3->4,bootstrap-mean identity D_g - (D_H + D_R),23,per-added-pass slopes: late_pp - early_pp,-0.0,,,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_g_pp,23,per-added-pass slopes: late_pp - early_pp,-3.459183,-3.991784,-2.862118,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H_pp,23,per-added-pass slopes: late_pp - early_pp,-4.046485,-4.546003,-3.554336,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R_pp,23,per-added-pass slopes: late_pp - early_pp,0.587303,0.345963,0.830292,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H1_pp,23,per-added-pass slopes: late_pp - early_pp,-4.045617,-4.791789,-3.302215,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R1_pp,23,per-added-pass slopes: late_pp - early_pp,0.586434,0.005625,1.1801,0.049995
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_inter_pp,23,per-added-pass slopes: late_pp - early_pp,0.000869,-0.591862,0.587024,0.9974
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,bootstrap-mean identity D_g - (D_H + D_R),23,per-added-pass slopes: late_pp - early_pp,-1e-06,,,
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_g_pp,1041,per-added-pass slopes: late_pp - early_pp,-0.647341,-0.766167,-0.530963,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_H_pp,1041,per-added-pass slopes: late_pp - early_pp,-0.581708,-0.68247,-0.484176,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_R_pp,1041,per-added-pass slopes: late_pp - early_pp,-0.065633,-0.141599,0.010058,0.088691
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_H1_pp,1041,per-added-pass slopes: late_pp - early_pp,-0.538192,-0.642604,-0.437082,0.0001
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_R1_pp,1041,per-added-pass slopes: late_pp - early_pp,-0.109149,-0.18245,-0.035526,0.0033
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_inter_pp,1041,per-added-pass slopes: late_pp - early_pp,0.043516,0.015477,0.071731,0.0028
+dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,bootstrap-mean identity D_g - (D_H + D_R),1041,per-added-pass slopes: late_pp - early_pp,-0.0,,,
+ouro,blind,synthetic,validated,available,2->3,3->4,D_g_pp,460,per-added-pass slopes: late_pp - early_pp,-1.057147,-1.267836,-0.851635,0.0001
+ouro,blind,synthetic,validated,available,2->3,3->4,D_H_pp,460,per-added-pass slopes: late_pp - early_pp,-0.993729,-1.157096,-0.834087,0.0001
+ouro,blind,synthetic,validated,available,2->3,3->4,D_R_pp,460,per-added-pass slopes: late_pp - early_pp,-0.063418,-0.200847,0.075481,0.363864
+ouro,blind,synthetic,validated,available,2->3,3->4,bootstrap-mean identity D_g - (D_H + D_R),460,per-added-pass slopes: late_pp - early_pp,-0.0,,,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_g_pp,460,per-added-pass slopes: late_pp - early_pp,-3.235754,-3.493811,-2.981934,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H_pp,460,per-added-pass slopes: late_pp - early_pp,-3.484017,-3.729425,-3.23858,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R_pp,460,per-added-pass slopes: late_pp - early_pp,0.248263,0.108156,0.391099,0.0007
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H1_pp,460,per-added-pass slopes: late_pp - early_pp,-3.309801,-3.676085,-2.944564,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R1_pp,460,per-added-pass slopes: late_pp - early_pp,0.074047,-0.19823,0.34867,0.594441
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_inter_pp,460,per-added-pass slopes: late_pp - early_pp,0.174216,-0.064701,0.418783,0.149785
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,bootstrap-mean identity D_g - (D_H + D_R),460,per-added-pass slopes: late_pp - early_pp,0.0,,,
