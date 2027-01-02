@@ -142,6 +142,13 @@ def test_stats():
                              "4,3": {"m": mA + R + H - .1}}
                     rows.append(dict(model="dory", qid=f"{fam}{L}-{i}", base=f"{fam}{L}-{i}", world=w, family=fam,
                                      length=L, stratum=f"{fam}_{L}", split="blind", cells=cells, ctrl={}))
+    for r in rows[:6]:   # real runner shape: control arms are dicts, "_ok" is a bool validity flag
+        r["ctrl"] = {"k_only_4,2": {"m": 0.1}, "v_only_4,2": {"m": 0.2}, "identity": {"m": r["cells"]["4,4"]["m"]},
+                     "_ok": True}
+    sec = S.secondary(rows, "dory", nboot=200)
+    check("secondary tolerates the bool _ok flag in ctrl", any(x["measure"] == "ctl_identity" for x in sec)
+          and not any("_ok" in x["measure"] for x in sec)
+          and all(x["interval"] == "2->4" for x in sec if x["measure"].startswith("ctl_")))
     U = S.units(rows, "dory", 2, 4)
     check("world-averaged within problem", len(U) == 48 and all(len(u["worlds"]) == 2 for u in U.values()))
     pr = S.primary(rows, "dory", 2, 4, nboot=2000)

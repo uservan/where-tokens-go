@@ -107,9 +107,13 @@ def secondary(rows, m, nboot=10000):
         def ctl(r, d, b=b, a=a):
             c, o = r.get("ctrl") or {}, {}
             mb = d["m_b"]
+            if c.get("_ok") is False or (a, b) != tuple(C.FINAL[m]):   # controls exist at the final interval only
+                c = {}
             for nm, v in c.items():
+                if not isinstance(v, dict):       # flags such as "_ok" (runtime validity), not control arms
+                    continue
                 o[f"ctl_{nm}"] = mb - v["m"]       # effect of the control edit on M(b,b)
-            if f"k_only_{b},{a}" in c and f"v_only_{b},{a}" in c:
+            if isinstance(c.get(f"k_only_{b},{a}"), dict) and isinstance(c.get(f"v_only_{b},{a}"), dict):
                 hk, hv = mb - c[f"k_only_{b},{a}"]["m"], mb - c[f"v_only_{b},{a}"]["m"]
                 o.update(H_K=hk, H_V=hv, H_KV_inter=d["H"] - hk - hv)
             o.update(absH=abs(d["H"]), absR=abs(d["R"]), absg=abs(d["g"]), H_pos=float(d["H"] > 0),
