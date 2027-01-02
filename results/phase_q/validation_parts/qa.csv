@@ -11,6 +11,11 @@ tml,tml_sglang_bf16_native,1,q1_greedy_top1_agreement,0.9825,,,outputs/phase_q/q
 tml,tml_sglang_bf16_native,1,q1_greedy_top1_agreement_margin_ge_0p1,0.993639,0.99,True,outputs/phase_q/q1/val_tml_d1 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,1,q1_greedy_share_margin_ge_0p1,0.9825,,,outputs/phase_q/q1/val_tml_d1 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,1,q1_gate_all,,,True,src/q1_run.py --task gate
+tml,tml_sglang_bf16_native,1,q1_vs_o2_pre_margin_absdiff_median,0.022986,0.02,False,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
+tml,tml_sglang_bf16_native,1,q1_query_top256_tail_median,9e-05,,,src/q1_run.py (top-256 next-token list)
+tml,tml_sglang_bf16_native,1,q1_query_top256_tail_p95,0.000932,,,src/q1_run.py
+tml,tml_sglang_bf16_native,1,q1_shared_candidate_prefix_lp_maxdiff_p95,0.001481,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+tml,tml_sglang_bf16_native,1,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 tml,tml_sglang_bf16_native,2,q1_sites,100.0,,,outputs/phase_q/q1/val_tml_d2 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,2,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_tml_d2 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,2,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_tml_d2 (private); src/q1_run.py --task val
@@ -23,6 +28,10 @@ tml,tml_sglang_bf16_native,2,q1_greedy_top1_agreement,0.98375,,,outputs/phase_q/
 tml,tml_sglang_bf16_native,2,q1_greedy_top1_agreement_margin_ge_0p1,0.992318,0.99,True,outputs/phase_q/q1/val_tml_d2 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,2,q1_greedy_share_margin_ge_0p1,0.97625,,,outputs/phase_q/q1/val_tml_d2 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,2,q1_gate_all,,,True,src/q1_run.py --task gate
+tml,tml_sglang_bf16_native,2,q1_query_top256_tail_median,2.8e-05,,,src/q1_run.py (top-256 next-token list)
+tml,tml_sglang_bf16_native,2,q1_query_top256_tail_p95,0.000603,,,src/q1_run.py
+tml,tml_sglang_bf16_native,2,q1_shared_candidate_prefix_lp_maxdiff_p95,0.000284,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+tml,tml_sglang_bf16_native,2,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 tml,tml_sglang_bf16_native,3,q1_sites,100.0,,,outputs/phase_q/q1/val_tml_d3 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,3,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_tml_d3 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,3,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_tml_d3 (private); src/q1_run.py --task val
@@ -35,6 +44,11 @@ tml,tml_sglang_bf16_native,3,q1_greedy_top1_agreement,0.985,,,outputs/phase_q/q1
 tml,tml_sglang_bf16_native,3,q1_greedy_top1_agreement_margin_ge_0p1,0.992327,0.99,True,outputs/phase_q/q1/val_tml_d3 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,3,q1_greedy_share_margin_ge_0p1,0.9775,,,outputs/phase_q/q1/val_tml_d3 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,3,q1_gate_all,,,True,src/q1_run.py --task gate
+tml,tml_sglang_bf16_native,3,q1_vs_o2_pre_margin_absdiff_median,0.016303,0.02,True,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
+tml,tml_sglang_bf16_native,3,q1_query_top256_tail_median,1.6e-05,,,src/q1_run.py (top-256 next-token list)
+tml,tml_sglang_bf16_native,3,q1_query_top256_tail_p95,0.000236,,,src/q1_run.py
+tml,tml_sglang_bf16_native,3,q1_shared_candidate_prefix_lp_maxdiff_p95,0.000497,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+tml,tml_sglang_bf16_native,3,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 tml,tml_sglang_bf16_native,4,q1_sites,100.0,,,outputs/phase_q/q1/val_tml_d4 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,4,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_tml_d4 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,4,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_tml_d4 (private); src/q1_run.py --task val
@@ -47,6 +61,10 @@ tml,tml_sglang_bf16_native,4,q1_greedy_top1_agreement,0.9875,,,outputs/phase_q/q
 tml,tml_sglang_bf16_native,4,q1_greedy_top1_agreement_margin_ge_0p1,0.996129,0.99,True,outputs/phase_q/q1/val_tml_d4 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,4,q1_greedy_share_margin_ge_0p1,0.96875,,,outputs/phase_q/q1/val_tml_d4 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,4,q1_gate_all,,,True,src/q1_run.py --task gate
+tml,tml_sglang_bf16_native,4,q1_query_top256_tail_median,1.3e-05,,,src/q1_run.py (top-256 next-token list)
+tml,tml_sglang_bf16_native,4,q1_query_top256_tail_p95,0.000164,,,src/q1_run.py
+tml,tml_sglang_bf16_native,4,q1_shared_candidate_prefix_lp_maxdiff_p95,0.00026,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+tml,tml_sglang_bf16_native,4,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 tml,tml_sglang_bf16_native,5,q1_sites,100.0,,,outputs/phase_q/q1/val_tml_d5 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,5,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_tml_d5 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,5,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_tml_d5 (private); src/q1_run.py --task val
@@ -59,6 +77,11 @@ tml,tml_sglang_bf16_native,5,q1_greedy_top1_agreement,0.98625,,,outputs/phase_q/
 tml,tml_sglang_bf16_native,5,q1_greedy_top1_agreement_margin_ge_0p1,0.993631,0.99,True,outputs/phase_q/q1/val_tml_d5 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,5,q1_greedy_share_margin_ge_0p1,0.98125,,,outputs/phase_q/q1/val_tml_d5 (private); src/q1_run.py --task val
 tml,tml_sglang_bf16_native,5,q1_gate_all,,,True,src/q1_run.py --task gate
+tml,tml_sglang_bf16_native,5,q1_vs_o2_pre_margin_absdiff_median,0.01918,0.02,True,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
+tml,tml_sglang_bf16_native,5,q1_query_top256_tail_median,1.1e-05,,,src/q1_run.py (top-256 next-token list)
+tml,tml_sglang_bf16_native,5,q1_query_top256_tail_p95,0.000129,,,src/q1_run.py
+tml,tml_sglang_bf16_native,5,q1_shared_candidate_prefix_lp_maxdiff_p95,0.000142,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+tml,tml_sglang_bf16_native,5,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 dory,dory_vllm_bf16_native,1,q1_sites,100.0,,,outputs/phase_q/q1/val_dory_d1 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,1,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_dory_d1 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,1,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_dory_d1 (private); src/q1_run.py --task val
@@ -71,6 +94,11 @@ dory,dory_vllm_bf16_native,1,q1_greedy_top1_agreement,0.98625,,,outputs/phase_q/
 dory,dory_vllm_bf16_native,1,q1_greedy_top1_agreement_margin_ge_0p1,0.996149,0.99,True,outputs/phase_q/q1/val_dory_d1 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,1,q1_greedy_share_margin_ge_0p1,0.97375,,,outputs/phase_q/q1/val_dory_d1 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,1,q1_gate_all,,,True,src/q1_run.py --task gate
+dory,dory_vllm_bf16_native,1,q1_vs_o2_pre_margin_absdiff_median,0.0,0.02,True,"src/q0_join.py (O2 cached scores vs Q1 recomputation, same runtime)"
+dory,dory_vllm_bf16_native,1,q1_query_top256_tail_median,0.000119,,,src/q1_run.py (top-256 next-token list)
+dory,dory_vllm_bf16_native,1,q1_query_top256_tail_p95,0.002615,,,src/q1_run.py
+dory,dory_vllm_bf16_native,1,q1_shared_candidate_prefix_lp_maxdiff_p95,0.0,,,value vs foil forced log-probs before the first diverging token (same context; batch noise only)
+dory,dory_vllm_bf16_native,1,q1_div_rank_censored_share,0.0,,,value token beyond top-1024 at first divergence
 dory,dory_vllm_bf16_native,2,q1_sites,100.0,,,outputs/phase_q/q1/val_dory_d2 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,2,q1_prompt_ids_equal,1.0,,,outputs/phase_q/q1/val_dory_d2 (private); src/q1_run.py --task val
 dory,dory_vllm_bf16_native,2,q1_roundtrip_ok,1.0,1.0,True,outputs/phase_q/q1/val_dory_d2 (private); src/q1_run.py --task val
@@ -153,5 +181,7 @@ ouro,ouro_hf_fp32_official_uncached,4,q1_greedy_top1_agreement,1.0,,,outputs/pha
 ouro,ouro_hf_fp32_official_uncached,4,q1_greedy_top1_agreement_margin_ge_0p1,1.0,0.99,True,outputs/phase_q/q1/val_ouro_d4 (private); src/q1_run.py --task val
 ouro,ouro_hf_fp32_official_uncached,4,q1_greedy_share_margin_ge_0p1,0.96625,,,outputs/phase_q/q1/val_ouro_d4 (private); src/q1_run.py --task val
 ouro,ouro_hf_fp32_official_uncached,4,q1_gate_all,,,True,src/q1_run.py --task gate
-dory,q1,2/4,q1_telescoping_max_err_synthetic_blind,0.0,1e-09,True,src/q1_stats.py
-dory,q1,2/4,q1_telescoping_max_err_natural_blind,0.0,1e-09,True,src/q1_stats.py
+tml,q1,1/2/3/4/5,q1_telescoping_max_err_synthetic_blind,0.0,1e-09,True,src/q1_stats.py
+tml,q1,1/2/3/4/5,q1_telescoping_max_err_natural_blind,0.0,1e-09,True,src/q1_stats.py
+dory,q1,1/2/4,q1_telescoping_max_err_synthetic_blind,0.0,1e-09,True,src/q1_stats.py
+dory,q1,1/2/4,q1_telescoping_max_err_natural_blind,0.0,1e-09,True,src/q1_stats.py
