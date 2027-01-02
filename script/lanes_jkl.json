@@ -1,5 +1,5 @@
 {
- "cap": 8,
+ "cap": 12,
  "holders": [
   {
    "script": "script/h200_1gpu_i.sh",
