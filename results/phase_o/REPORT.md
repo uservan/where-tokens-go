@@ -1,4 +1,4 @@
-# Phase O report — 2027-01-02 11:12 EST
+# Phase O report — 2027-01-02 13:17 EST
 
 Plan: docs/phase-o-intermediate-results.md. Assembled by src/o_report.py from results/phase_o/*_parts (lanes A-D). Status and costs: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv).
 
@@ -36,7 +36,7 @@ Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter H
 <!-- verdict_parts/o0.md -->
 ### O0
 
-Lane A, 2027-01-02 11:10 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
+Lane A, 2027-01-02 13:14 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
 
 **(a) N5 Ouro status.** Phase N marked N5-ouro interim only because the held benchmark lane n5_bench_ouro (superseded by n5_det_ouro; it ran out of memory at B = 32 with the official concatenating cache and feeds no estimator) never logged 'all done'. O0 re-verified every predeclared check directly (n5_checks.csv): 31/31 pass — the 400 expected keys of the frozen cell-interleaved order are all present with no extra or duplicate keys (16 cells x 25), every item has the full 4-arm x 2-seed grid with consistent outcomes, edits hit 32/32 intended sites, identity reproduces the native suffix exactly, every record is fp32 with the packed static cache at layer 23, the det gate (static fp32 vs official cache max |dlogit| 8.7e-4 <= 1e-3) and the packed-vs-B1 gate (0/350 rows fail) pass, and the blind lanes started after the committed freeze. Recomputing with n5_stats reproduces N exactly.
 
@@ -230,7 +230,7 @@ Natural blind coverage:
 <!-- verdict_parts/o4.md -->
 ### O4
 
-Updated 2027-01-02T11:11 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
+Updated 2027-01-02T13:15 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
 
 - tml: G(neutral)-G(correct) @1024 = 0.00026 [-0.00288, 0.00367], p=0.93181, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
 - dory: G(neutral)-G(correct) @1024 = -0.02838 [-0.12534, 0.05716], p=0.56114, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
@@ -255,7 +255,7 @@ Interpretation rule (plan O4): an attenuation with a positive baseline writer ga
 <!-- verdict_parts/o5.md -->
 ### O5
 
-Updated 2027-01-02T11:11 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
+Updated 2027-01-02T13:16 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
 
 - coverage tml nat blind: 48 items, 772 continuations
 - coverage tml syn blind: 278 items, 10076 continuations
