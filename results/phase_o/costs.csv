@@ -1,19 +1,19 @@
 kind,lane,allocated_gpu_hours,active_gpu_hours,group,reserve_gpu_hours,remaining,file,ngpu,status,source,job
-summary,"ALLOCATED wtg_i_* holders since phase_o_start (GPUs x wall time, incl. idle)",54.438,,,,,,,,,
-summary,ACTIVE Phase O runner GPU-hours (all lanes_o*),,41.144,,,,,,,,
+summary,"ALLOCATED wtg_i_* holders since phase_o_start (GPUs x wall time, incl. idle)",57.966,,,,,,,,,
+summary,ACTIVE Phase O runner GPU-hours (all lanes_o*),,44.678,,,,,,,,
 summary,ACTIVE non-Phase-O lanes on the same holders,,0.0,,,,,,,,
-summary,IDLE holder GPU-hours (allocated - all active),13.294,,,,,,,,,
+summary,IDLE holder GPU-hours (allocated - all active),13.288,,,,,,,,,
 group,ACTIVE group o0,,5.733,o0,,,,,,,
 group,ACTIVE group o2,,12.401,o2,,,,,,,
 group,ACTIVE group o3,,6.215,o3,,,,,,,
-group,ACTIVE group o4,,7.579,o4,,,,,,,
-group,ACTIVE group o5,,9.216,o5,,,,,,,
-reservation,running holders: remaining walltime x GPUs (worst case),,,,73.57,,,,,,
+group,ACTIVE group o4,,8.079,o4,,,,,,,
+group,ACTIVE group o5,,12.25,o5,,,,,,,
+reservation,running holders: remaining walltime x GPUs (worst case),,,,70.06,,,,,,
 reservation,pending holders: full time limit x GPUs if they start,,,,515.68,,,,,,
 reservation,Phase O lanes not completed: worst-case remaining (active basis),,,,4.44,,,,,,
-budget,first-wave ceiling (allocated basis),96.0,,,,41.56,,,,,
-budget,headroom after running holders' worst-case remaining,,,,,-32.01,,,,,
-budget,O2-O4 reserve (>= 50% of ceiling),48.0,26.195,,,,,,,,
+budget,first-wave ceiling (allocated basis),96.0,,,,38.03,,,,,
+budget,headroom after running holders' worst-case remaining,,,,,-32.03,,,,,
+budget,O2-O4 reserve (>= 50% of ceiling),48.0,26.695,,,,,,,,
 budget,O0 cap (active basis),20.0,5.733,,,14.267,,,,,
 active,o0_pilot_ouro3,,0.267,o0,0.0,,lanes_oa.json,1,completed,gpu_samples,
 active,o0c_b0_o1,,0.067,o0,0.0,,lanes_oa.json,1,completed,gpu_samples,
@@ -192,20 +192,20 @@ active,od_o4w_ouro1_b10,,0.033,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4w_ouro4_b10,,0.05,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro1_b10,,0.117,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro4_b10,,0.367,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
-active,od_o5_ouro1_b10,,1.167,o5,0.0,,lanes_od.json,1,running,gpu_samples,
-active,od_o5_ouro4_b10,,1.167,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro1_b10,,1.667,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro4_b10,,1.667,o5,0.0,,lanes_od.json,1,running,gpu_samples,
 active,od_o4w_ouro1_b35,,0.033,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4w_ouro4_b35,,0.083,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro1_b35,,0.167,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro4_b35,,1.483,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
-active,od_o5_ouro1_b35,,1.067,o5,0.0,,lanes_od.json,1,running,gpu_samples,
-active,od_o5_ouro4_b35,,1.067,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro1_b35,,1.567,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro4_b35,,1.567,o5,0.0,,lanes_od.json,1,running,gpu_samples,
 active,od_o4w_ouro1_b85,,0.033,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4w_ouro4_b85,,0.117,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro1_b85,,0.183,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
-active,od_o4c_ouro4_b85,,0.183,o4,0.0,,lanes_od.json,1,running,gpu_samples,
-active,od_o5_ouro1_b85,,1.033,o5,0.0,,lanes_od.json,1,running,gpu_samples,
-active,od_o5_ouro4_b85,,1.033,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o4c_ouro4_b85,,0.683,o4,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro1_b85,,1.55,o5,0.0,,lanes_od.json,1,running,gpu_samples,
+active,od_o5_ouro4_b85,,1.55,o5,0.0,,lanes_od.json,1,running,gpu_samples,
 active,od_o4w_ouro1_ball,,0.033,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4w_ouro4_ball,,0.2,o4,0.0,,lanes_od.json,1,completed,gpu_samples,
 active,od_o4c_ouro1_ball,,0.0,o4,0.0,,lanes_od.json,1,queued,gpu_samples,
@@ -213,9 +213,9 @@ active,od_o4c_ouro4_ball,,0.0,o4,0.0,,lanes_od.json,1,queued,gpu_samples,
 active,od_o5_ouro1_ball,,0.0,o5,0.0,,lanes_od.json,1,queued,gpu_samples,
 active,od_o5_ouro4_ball,,0.0,o5,0.0,,lanes_od.json,1,queued,gpu_samples,
 allocation,wtg_i_h200x1,1.151,,,0.0,,,1,TIMEOUT,sacct 2026-12-31T12:58:52..2027-01-01T12:59:01 limit 24.00 h,4491374
-allocation,wtg_i_h200x4,32.969,,,26.95,,,4,RUNNING,sacct 2027-01-01T02:48:49..Unknown limit 24.00 h,4495595
+allocation,wtg_i_h200x4,34.985,,,24.94,,,4,RUNNING,sacct 2027-01-01T02:48:49..Unknown limit 24.00 h,4495595
 allocation,wtg_i_h200x1,3.084,,,0.0,,,1,TIMEOUT,sacct 2026-12-31T14:55:01..2027-01-01T14:55:01 limit 24.00 h,4496750
-allocation,wtg_i_h200x1,8.242,,,7.62,,,1,RUNNING,sacct 2027-01-01T03:41:54..Unknown limit 24.00 h,4498484
+allocation,wtg_i_h200x1,8.746,,,7.12,,,1,RUNNING,sacct 2027-01-01T03:41:54..Unknown limit 24.00 h,4498484
 allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4498655
 allocation,wtg_i_h200x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4498711
 allocation,wtg_i_h100x1,0.0,,,24.0,,,1,PENDING,sacct .. limit 24.00 h,4499350
@@ -231,5 +231,5 @@ allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509329
 allocation,wtg_i_h200x1,0.0,,,2.92,,,1,PENDING,sacct .. limit 2.92 h,4509330
 allocation,wtg_i_h200x4,0.0,,,96.0,,,4,PENDING,sacct .. limit 24.00 h,4509814
 allocation,wtg_i_h200x8,0.0,,,192.0,,,8,PENDING,sacct .. limit 24.00 h,4510275
-allocation,wtg_i_h200x1,5.147,,,18.85,,,1,RUNNING,sacct 2027-01-01T14:55:43..Unknown limit 24.00 h,4510677
-allocation,wtg_i_h200x1,3.845,,,20.15,,,1,RUNNING,sacct 2027-01-01T16:13:48..Unknown limit 24.00 h,4510678
+allocation,wtg_i_h200x1,5.651,,,18.35,,,1,RUNNING,sacct 2027-01-01T14:55:43..Unknown limit 24.00 h,4510677
+allocation,wtg_i_h200x1,4.349,,,19.65,,,1,RUNNING,sacct 2027-01-01T16:13:48..Unknown limit 24.00 h,4510678

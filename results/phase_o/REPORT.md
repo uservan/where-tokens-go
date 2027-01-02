@@ -1,4 +1,4 @@
-# Phase O report — 2027-01-01 18:33 EST
+# Phase O report — 2027-01-01 20:38 EST
 
 Plan: docs/phase-o-intermediate-results.md. Assembled by src/o_report.py from results/phase_o/*_parts (lanes A-D). Status and costs: [STATUS.md](STATUS.md), [costs.csv](costs.csv), [coverage.csv](coverage.csv).
 
@@ -11,7 +11,7 @@ Plan: docs/phase-o-intermediate-results.md. Assembled by src/o_report.py from re
 | O3-ouro | S_gain_minus_D_gain(correct-neutral) / p_correct@1024 | 173 | -1.5 [-26.3, +22.9] | 0.91361 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
 | O4-tml | G_neutral_minus_G_correct / p_success@1024 | 173 | +0.0 [-0.3, +0.4] | 0.93181 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
 | O4-dory | G_neutral_minus_G_correct / p_success@1024 | 173 | -2.8 [-12.5, +5.7] | 0.56114 | 1.0 | available | not supported (Holm p >= .05; not equivalence) |
-| O4-ouro | G_neutral_minus_G_correct / p_success@1024 | 49 | -18.4 [-41.8, -1.6] | 0.05279 | 1.0 | interim | untested: interim |
+| O4-ouro | G_neutral_minus_G_correct / p_success@1024 | 99 | -18.9 [-42.2, -1.8] | 0.0492 | 1.0 | interim | untested: interim |
 
 Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter Holm as p = 1 (adjustment only). Non-significance is not equivalence. Untested is not negative.
 
@@ -28,7 +28,7 @@ Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter H
 | O3-ouro | ouro |  | 159 (-7.2) | 3 (+0.0) |  |  | 6 (+8.3) |  |  |  | 5 (-10.0) |
 | O3-tml | tml |  | 159 (+0.6) | 3 (+0.0) |  |  | 6 (-16.7) |  |  |  | 5 (+0.0) |
 | O4-dory | dory |  | 159 (+0.5) | 3 (-8.3) |  |  | 6 (+12.5) |  |  |  | 5 (-5.0) |
-| O4-ouro | ouro |  | 35 (+5.7) | 3 (-25.0) |  |  | 6 (-20.8) |  |  |  | 5 (-20.0) |
+| O4-ouro | ouro |  | 85 (+2.6) | 3 (-25.0) |  |  | 6 (-20.8) |  |  |  | 5 (-20.0) |
 | O4-tml | tml |  | 159 (+0.2) | 3 (+0.0) |  |  | 6 (+0.0) |  |  |  | 5 (+0.0) |
 
 ## Lane verdicts
@@ -36,7 +36,7 @@ Unavailable, interim, diagnostic, ambiguous and contract-mismatched rows enter H
 <!-- verdict_parts/o0.md -->
 ### O0
 
-Lane A, 2027-01-01 18:31 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
+Lane A, 2027-01-01 20:35 EST, INTERIM (15/21 O0 lanes complete; numbers below move as blocks finish). Historical and secondary: BH within lane; never one of the six Phase O primaries. Tables: results/phase_o/o0/.
 
 **(a) N5 Ouro status.** Phase N marked N5-ouro interim only because the held benchmark lane n5_bench_ouro (superseded by n5_det_ouro; it ran out of memory at B = 32 with the official concatenating cache and feeds no estimator) never logged 'all done'. O0 re-verified every predeclared check directly (n5_checks.csv): 31/31 pass — the 400 expected keys of the frozen cell-interleaved order are all present with no extra or duplicate keys (16 cells x 25), every item has the full 4-arm x 2-seed grid with consistent outcomes, edits hit 32/32 intended sites, identity reproduces the native suffix exactly, every record is fp32 with the packed static cache at layer 23, the det gate (static fp32 vs official cache max |dlogit| 8.7e-4 <= 1e-3) and the packed-vs-B1 gate (0/350 rows fail) pass, and the blind lanes started after the committed freeze. Recomputing with n5_stats reproduces N exactly.
 
@@ -230,17 +230,17 @@ Natural blind coverage:
 <!-- verdict_parts/o4.md -->
 ### O4
 
-Updated 2027-01-01T18:32 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
+Updated 2027-01-01T20:36 by src/o4_stats.py (results/phase_o/o4/). Primary per model (blind, cut 128, budget 1024, note excluded from the budget): G(neutral) - G(correct), G = P(success | D writer) - P(success | S writer) with readers weighted equally. Positive = the correct note narrows the writer gap.
 
 - tml: G(neutral)-G(correct) @1024 = 0.00026 [-0.00288, 0.00367], p=0.93181, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
 - dory: G(neutral)-G(correct) @1024 = -0.02838 [-0.12534, 0.05716], p=0.56114, n=173 blind IDs (available); asdiv:159;bbh_ld:3;mawps:6;svamp:5
-- ouro: G(neutral)-G(correct) @1024 = -0.18353 [-0.41826, -0.01626], p=0.05279, n=49 blind IDs (interim); asdiv:35;bbh_ld:3;mawps:6;svamp:5
+- ouro: G(neutral)-G(correct) @1024 = -0.18864 [-0.42174, -0.01822], p=0.0492, n=99 blind IDs (interim); asdiv:85;bbh_ld:3;mawps:6;svamp:5
 
 Secondary (blind, cut 128, budget 1024, point [95% CI]):
 
 - tml: G_neutral +0.008 [-0.002, +0.023]; G_correct +0.008 [-0.002, +0.022]; G_native_writer +0.000 [-0.005, +0.005]; p_w1_neutral +0.958 [+0.903, +0.994]; p_w1_correct +0.959 [+0.903, +0.995]; p_w5_neutral +0.966 [+0.909, +0.997]; p_w5_correct +0.966 [+0.910, +0.997]; S_writer_gain_correct_minus_neutral +0.001 [-0.002, +0.003]; D_writer_gain_correct_minus_neutral +0.001 [-0.001, +0.002]; delta[both_live, n=38] +0.000 [-0.013, +0.016]; delta[no_candidate_answer, n=30] +0.003 [-0.013, +0.022]; delta[no_prior_anchor, n=12] +0.062 [-0.125, +0.271]; delta[note charged] +0.001 [-0.003, +0.004]; S_writer_gain_correct_minus_neutral@2048 -0.006 [-0.021, +0.002]; D_writer_gain_correct_minus_neutral@2048 +0.001 [-0.001, +0.002]; delta_Gneutral_minus_Gcorrect@2048 -0.007 [-0.021, +0.002]; G_sham[sub20, n=40] +0.003 [+0.000, +0.010]
 - dory: G_neutral +0.010 [-0.313, +0.291]; G_correct +0.039 [-0.206, +0.275]; G_native_writer +0.148 [+0.055, +0.245]; p_w1_neutral +0.690 [+0.522, +0.830]; p_w1_correct +0.530 [+0.296, +0.712]; p_w4_neutral +0.700 [+0.461, +0.884]; p_w4_correct +0.569 [+0.425, +0.708]; S_writer_gain_correct_minus_neutral -0.160 [-0.248, -0.078]; D_writer_gain_correct_minus_neutral -0.131 [-0.250, -0.012]; delta[both_live, n=173] -0.028 [-0.125, +0.057]; delta[no_candidate_answer, n=98] -0.049 [-0.166, +0.065]; delta[no_prior_anchor, n=82] +0.073 [-0.024, +0.183]; delta[note charged] -0.029 [-0.126, +0.056]; S_writer_gain_correct_minus_neutral@2048 +0.015 [-0.026, +0.064]; D_writer_gain_correct_minus_neutral@2048 -0.042 [-0.124, +0.002]; delta_Gneutral_minus_Gcorrect@2048 +0.056 [-0.017, +0.143]; G_sham[sub20, n=40] +0.029 [+0.003, +0.058]
-- ouro: G_neutral +0.006 [-0.033, +0.047]; G_correct +0.189 [+0.028, +0.427]; G_native_writer +0.552 [+0.455, +0.644]; p_w1_neutral +0.638 [+0.582, +0.690]; p_w1_correct +0.567 [+0.475, +0.650]; p_w4_neutral +0.644 [+0.587, +0.697]; p_w4_correct +0.756 [+0.637, +0.915]; S_writer_gain_correct_minus_neutral -0.071 [-0.167, +0.015]; D_writer_gain_correct_minus_neutral +0.113 [-0.001, +0.269]; delta[both_live, n=49] -0.184 [-0.418, -0.016]; delta[no_candidate_answer, n=48] -0.165 [-0.400, +0.002]; delta[no_prior_anchor, n=26] -0.083 [-0.289, +0.135]; delta[note charged] -0.179 [-0.410, -0.005]; S_writer_gain_correct_minus_neutral@2048 -0.070 [-0.150, -0.003]; D_writer_gain_correct_minus_neutral@2048 +0.075 [-0.087, +0.275]; delta_Gneutral_minus_Gcorrect@2048 -0.144 [-0.298, -0.028]; G_sham[sub20, n=4] -0.125 [-0.125, -0.125]
+- ouro: G_neutral -0.002 [-0.042, +0.038]; G_correct +0.187 [+0.026, +0.425]; G_native_writer +0.553 [+0.460, +0.642]; p_w1_neutral +0.634 [+0.579, +0.685]; p_w1_correct +0.563 [+0.471, +0.646]; p_w4_neutral +0.632 [+0.577, +0.684]; p_w4_correct +0.749 [+0.630, +0.907]; S_writer_gain_correct_minus_neutral -0.071 [-0.167, +0.015]; D_writer_gain_correct_minus_neutral +0.117 [+0.003, +0.275]; delta[both_live, n=99] -0.189 [-0.422, -0.018]; delta[no_candidate_answer, n=97] -0.171 [-0.406, -0.001]; delta[no_prior_anchor, n=49] -0.102 [-0.302, +0.114]; delta[note charged] -0.185 [-0.417, -0.011]; S_writer_gain_correct_minus_neutral@2048 -0.066 [-0.150, -0.000]; D_writer_gain_correct_minus_neutral@2048 +0.075 [-0.089, +0.276]; delta_Gneutral_minus_Gcorrect@2048 -0.141 [-0.297, -0.025]; G_sham[sub20, n=28] -0.106 [-0.144, -0.065]
 
 Coverage and prior-anchor rates: results/phase_o/o4/coverage.csv. Leave-one-out: lodo.csv. Note repetition: note_repetition.csv. Direct model differences on shared IDs: direct_model_diff.csv.
 
@@ -250,32 +250,49 @@ Interpretation rule (plan O4): an attenuation with a positive baseline writer ga
 
 - O4-tml: no reliable change; raw p=0.93181 (available; Holm over the six O3/O4 primaries is applied by lane A's report).
 - O4-dory: no reliable change; raw p=0.56114 (available; Holm over the six O3/O4 primaries is applied by lane A's report).
-- O4-ouro: no reliable change; raw p=0.05279 (interim; Holm over the six O3/O4 primaries is applied by lane A's report).
+- O4-ouro: negative (gap widens); raw p=0.0492 (interim; Holm over the six O3/O4 primaries is applied by lane A's report).
 
 <!-- verdict_parts/o5.md -->
 ### O5
 
-Updated 2027-01-01T18:33 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
+Updated 2027-01-01T20:37 by src/o5_stats.py (results/phase_o/o5/). Frozen 25% (lane B sub25), readers S/D, seeds 15101/15102, 2048 new tokens; p_correct at 1024 new tokens, readers weighted equally. Canonical prefixes are ledger text (prompted content); the trace set edits naturally generated O4 writer traces and is reported separately. Eligibility funnel: funnel.csv.
 
-- coverage tml nat blind: 48 items, 674 continuations
-- coverage tml syn blind: 278 items, 4458 continuations
-- coverage tml trace blind: 3 items, 18 continuations
+- coverage tml nat blind: 48 items, 772 continuations
+- coverage tml syn blind: 278 items, 10076 continuations
+- coverage tml trace blind: 3 items, 36 continuations
 - coverage tml nat dev: 9 items, 144 continuations
 - coverage tml syn dev: 35 items, 804 continuations
+- coverage dory nat blind: 48 items, 772 continuations
+- coverage dory syn blind: 278 items, 13875 continuations
+- coverage dory trace blind: 13 items, 236 continuations
 - coverage dory nat dev: 9 items, 144 continuations
 - coverage dory syn dev: 35 items, 804 continuations
 - coverage dory trace dev: 2 items, 48 continuations
+- coverage ouro nat blind: 48 items, 1176 continuations
+- coverage ouro syn blind: 152 items, 3758 continuations
 - coverage ouro nat dev: 9 items, 144 continuations
 - coverage ouro syn dev: 35 items, 804 continuations
 - coverage ouro trace dev: 6 items, 132 continuations
 
-- tml nat (blind): deleted +0.011 [+0.000, +0.024] n=36; placeholder -0.114 [-0.125, -0.101] n=36; incorrect -0.325 [-0.371, -0.278] n=36
-- tml syn (blind): deleted -0.027 [-0.072, +0.017] n=108; placeholder -0.033 [-0.074, +0.007] n=106; incorrect -0.223 [-0.272, -0.174] n=66; swap -0.409 [-0.467, -0.350] n=102; superseded -0.012 [-0.057, +0.030] n=106; deleted_minus_superseded_readers -0.017 [-0.066, +0.032]; swap_follow_r1 +0.280 [+0.240, +0.320]; swap_follow_r5 +0.344 [+0.278, +0.409]
+- tml nat (blind): deleted +0.016 [+0.003, +0.032] n=48; placeholder -0.109 [-0.122, -0.093] n=48; incorrect -0.311 [-0.356, -0.263] n=48; superseded +0.000 [+0.000, +0.000] n=1 (small); deleted_minus_superseded_readers +0.000 [+0.000, +0.000]
+- tml syn (blind): deleted -0.016 [-0.039, +0.007] n=278; placeholder -0.036 [-0.058, -0.013] n=278; incorrect -0.229 [-0.258, -0.201] n=213; swap -0.420 [-0.451, -0.391] n=278; superseded -0.029 [-0.053, -0.006] n=278; deleted_minus_superseded_readers +0.013 [-0.013, +0.039]; swap_follow_r1 +0.280 [+0.240, +0.320]; swap_follow_r5 +0.290 [+0.260, +0.320]
+- tml trace (blind): deleted +0.000 [+0.000, +0.000] n=3 (small); incorrect -0.083 [-0.250, +0.000] n=3 (small)
+- dory nat (blind): deleted -0.189 [-0.237, -0.144] n=48; placeholder -0.032 [-0.080, +0.013] n=48; incorrect -0.194 [-0.234, -0.154] n=48; superseded -0.250 [-0.250, -0.250] n=1 (small); deleted_minus_superseded_readers +0.250 [+0.250, +0.250]
+- dory syn (blind): deleted +0.019 [-0.003, +0.041] n=278; placeholder -0.039 [-0.058, -0.018] n=278; incorrect -0.095 [-0.117, -0.073] n=213; swap -0.099 [-0.116, -0.082] n=278; superseded +0.011 [-0.009, +0.031] n=278; deleted_minus_superseded_readers +0.008 [-0.013, +0.029]; swap_follow_r1 +0.026 [+0.016, +0.037]; swap_follow_r4 +0.019 [+0.011, +0.028]
+- dory trace (blind): deleted +0.019 [-0.077, +0.115] n=13; incorrect -0.040 [-0.208, +0.121] n=13
+- ouro nat (blind): deleted +0.259 [+0.226, +0.292] n=41; placeholder -0.025 [-0.058, +0.007] n=45; incorrect -0.103 [-0.143, -0.061] n=45; superseded +0.250 [+0.250, +0.250] n=1 (small); deleted_minus_superseded_readers +0.000 [+0.000, +0.000]
+- ouro syn (blind): deleted -0.023 [-0.081, +0.029] n=64; placeholder -0.089 [-0.145, -0.037] n=63; incorrect -0.167 [-0.218, -0.113] n=47; swap -0.223 [-0.273, -0.172] n=63; superseded -0.026 [-0.086, +0.034] n=63; deleted_minus_superseded_readers -0.001 [-0.053, +0.048]; swap_follow_r1 +0.162 [+0.121, +0.205]; swap_follow_r4 +0.397 [+0.306, +0.485]
 
 ### Verdicts
 
-- O5 tml nat: deleting the anchor changes p_correct@1024 by +0.011 (BH q=0.17013); no reliable necessity effect (secondary).
-- O5 tml syn: deleting the anchor changes p_correct@1024 by -0.027 (BH q=0.35031); no reliable necessity effect (secondary).
+- O5 tml nat: deleting the anchor changes p_correct@1024 by +0.016 (BH q=0.09264); no reliable necessity effect (secondary).
+- O5 tml syn: deleting the anchor changes p_correct@1024 by -0.016 (BH q=0.33808); no reliable necessity effect (secondary).
+- O5 tml trace: deleting the anchor changes p_correct@1024 by +0.000 (BH q=1.0); no reliable necessity effect (secondary).
+- O5 dory nat: deleting the anchor changes p_correct@1024 by -0.189 (BH q=0.00039); necessity supported (secondary).
+- O5 dory syn: deleting the anchor changes p_correct@1024 by +0.019 (BH q=0.19195); no reliable necessity effect (secondary).
+- O5 dory trace: deleting the anchor changes p_correct@1024 by +0.019 (BH q=1.0); no reliable necessity effect (secondary).
+- O5 ouro nat: deleting the anchor changes p_correct@1024 by +0.259 (BH q=0.00039); no reliable necessity effect (secondary).
+- O5 ouro syn: deleting the anchor changes p_correct@1024 by -0.023 (BH q=0.66222); no reliable necessity effect (secondary).
 
 ## Validation
 
