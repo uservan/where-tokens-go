@@ -3,10 +3,10 @@ dory,blind,synthetic,validated,available,2->4 (2-pass interval),2096,0.0,
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2096,0.0,
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),2->4 (2-pass interval),2096,0.0,
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 2->4 vs 1->2,2096,,0.0
-ouro,blind,synthetic,validated,available,2->3,1681,0.0,
-ouro,blind,synthetic,validated,available,3->4,1681,0.0,
-ouro,blind,synthetic,validated,available,late-early 3->4 vs 2->3,1681,,0.0
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,1681,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,1681,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,1681,0.0,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 3->4 vs 1->2,1681,,0.0
+ouro,blind,synthetic,validated,available,2->3,2096,0.0,
+ouro,blind,synthetic,validated,available,3->4,2096,0.0,
+ouro,blind,synthetic,validated,available,late-early 3->4 vs 2->3,2096,,0.0
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2096,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),2->3,2096,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),3->4,2096,0.0,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),late-early 3->4 vs 1->2,2096,,0.0

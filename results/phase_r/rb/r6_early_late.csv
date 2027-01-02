@@ -7,14 +7,14 @@ dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_H1_
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_R1_pp,1048,per-added-pass slopes: late_pp - early_pp,-0.095849,-0.163769,-0.027801,0.0042
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,D_inter_pp,1048,per-added-pass slopes: late_pp - early_pp,0.031696,0.005069,0.058559,0.022898
 dory,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,2->4,bootstrap-mean identity D_g - (D_H + D_R),1048,per-added-pass slopes: late_pp - early_pp,1e-06,,,
-ouro,blind,synthetic,validated,available,2->3,3->4,D_g_pp,971,per-added-pass slopes: late_pp - early_pp,-1.150178,-1.288284,-1.016625,0.0001
-ouro,blind,synthetic,validated,available,2->3,3->4,D_H_pp,971,per-added-pass slopes: late_pp - early_pp,-1.014692,-1.120692,-0.908572,0.0001
-ouro,blind,synthetic,validated,available,2->3,3->4,D_R_pp,971,per-added-pass slopes: late_pp - early_pp,-0.135486,-0.22595,-0.04315,0.0042
-ouro,blind,synthetic,validated,available,2->3,3->4,bootstrap-mean identity D_g - (D_H + D_R),971,per-added-pass slopes: late_pp - early_pp,0.0,,,
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_g_pp,971,per-added-pass slopes: late_pp - early_pp,-3.005219,-3.189416,-2.82365,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H_pp,971,per-added-pass slopes: late_pp - early_pp,-3.344471,-3.52143,-3.172302,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R_pp,971,per-added-pass slopes: late_pp - early_pp,0.339252,0.249052,0.433486,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H1_pp,971,per-added-pass slopes: late_pp - early_pp,-3.211104,-3.451257,-2.9688,0.0001
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R1_pp,971,per-added-pass slopes: late_pp - early_pp,0.205885,0.036803,0.371315,0.015498
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_inter_pp,971,per-added-pass slopes: late_pp - early_pp,0.133368,-0.010942,0.280155,0.071893
-ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,bootstrap-mean identity D_g - (D_H + D_R),971,per-added-pass slopes: late_pp - early_pp,0.0,,,
+ouro,blind,synthetic,validated,available,2->3,3->4,D_g_pp,1048,per-added-pass slopes: late_pp - early_pp,-1.166885,-1.29094,-1.044836,0.0001
+ouro,blind,synthetic,validated,available,2->3,3->4,D_H_pp,1048,per-added-pass slopes: late_pp - early_pp,-1.017166,-1.113597,-0.922693,0.0001
+ouro,blind,synthetic,validated,available,2->3,3->4,D_R_pp,1048,per-added-pass slopes: late_pp - early_pp,-0.149719,-0.230487,-0.066713,0.0006
+ouro,blind,synthetic,validated,available,2->3,3->4,bootstrap-mean identity D_g - (D_H + D_R),1048,per-added-pass slopes: late_pp - early_pp,0.0,,,
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_g_pp,1048,per-added-pass slopes: late_pp - early_pp,-3.027759,-3.198965,-2.856644,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H_pp,1048,per-added-pass slopes: late_pp - early_pp,-3.384767,-3.546949,-3.221426,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R_pp,1048,per-added-pass slopes: late_pp - early_pp,0.357008,0.276398,0.44017,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_H1_pp,1048,per-added-pass slopes: late_pp - early_pp,-3.216908,-3.438783,-2.988361,0.0001
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_R1_pp,1048,per-added-pass slopes: late_pp - early_pp,0.189149,0.038261,0.339465,0.012699
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,D_inter_pp,1048,per-added-pass slopes: late_pp - early_pp,0.167858,0.039279,0.302517,0.012299
+ouro,blind,synthetic,all,diagnostic (unvalidated cells included),1->2,3->4,bootstrap-mean identity D_g - (D_H + D_R),1048,per-added-pass slopes: late_pp - early_pp,0.0,,,
