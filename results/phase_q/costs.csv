@@ -34,7 +34,7 @@ phaseq_q1r_tml2,q1,0.117,0.067,0.05,1
 phaseq_q1r_tml3,q1,0.133,0.067,0.067,1
 phaseq_q1r_tml4,q1,0.133,0.083,0.05,1
 phaseq_q1r_tml5,q1,0.15,0.117,0.033,1
-phaseq_q1r_dory1,q1,2.0,0.1,1.9,1
+phaseq_q1r_dory1,q1,2.317,0.117,2.2,2
 phaseq_q3_gate_dory,q3,0.033,0.017,0.017,1
 phaseq_q3_dev_dory,q3,0.0,0.0,0.0,0
 phaseq_q3_gate_ouro,q3,0.05,0.033,0.017,1
@@ -49,4 +49,4 @@ phaseq_q3_spans_ouro_dev,q3,0.0,0.0,0.0,0
 phaseq_q3_spans_ouro_blind,q3,0.0,0.0,0.0,0
 phaseq_q4_dory,q4,0.0,0.0,0.0,0
 phaseq_q4_ouro,q4,0.0,0.0,0.0,0
-TOTAL,,11.95,4.603,7.351,32
+TOTAL,,12.267,4.62,7.651,33
