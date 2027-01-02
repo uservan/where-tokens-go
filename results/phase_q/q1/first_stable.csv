@@ -1,5 +1,6 @@
 model,kind,set,first_stable_correct_depth,units,share
-dory,synthetic,blind,2,346,0.81797
-dory,synthetic,blind,4,8,0.01891
-dory,synthetic,blind,never,69,0.16312
-dory,natural,blind,2,41,1.0
+dory,synthetic,blind,2,1754,0.83683
+dory,synthetic,blind,4,47,0.02242
+dory,synthetic,blind,never,295,0.14074
+dory,natural,blind,2,172,0.99422
+dory,natural,blind,never,1,0.00578

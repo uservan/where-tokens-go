@@ -1,9 +1,9 @@
 model,kind,set,interval,category,units,share
-dory,synthetic,blind,2->4,correct_fell&foil_fell,120,0.28369
-dory,synthetic,blind,2->4,correct_fell&foil_rose,66,0.15603
-dory,synthetic,blind,2->4,correct_rose&foil_fell,97,0.22931
-dory,synthetic,blind,2->4,correct_rose&foil_rose,140,0.33097
-dory,natural,blind,2->4,correct_fell&foil_fell,12,0.29268
-dory,natural,blind,2->4,correct_fell&foil_rose,7,0.17073
-dory,natural,blind,2->4,correct_rose&foil_fell,10,0.2439
-dory,natural,blind,2->4,correct_rose&foil_rose,12,0.29268
+dory,synthetic,blind,2->4,correct_fell&foil_fell,530,0.25286
+dory,synthetic,blind,2->4,correct_fell&foil_rose,272,0.12977
+dory,synthetic,blind,2->4,correct_rose&foil_fell,539,0.25716
+dory,synthetic,blind,2->4,correct_rose&foil_rose,755,0.36021
+dory,natural,blind,2->4,correct_fell&foil_fell,59,0.34104
+dory,natural,blind,2->4,correct_fell&foil_rose,32,0.18497
+dory,natural,blind,2->4,correct_rose&foil_fell,37,0.21387
+dory,natural,blind,2->4,correct_rose&foil_rose,45,0.26012

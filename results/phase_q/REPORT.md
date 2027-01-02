@@ -1,4 +1,4 @@
-# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-01 17:07 EST)
+# Phase Q report: where does the gain in correct-step preference accumulate? (2027-01-01 19:08 EST)
 
 Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (commit a0cc498), frozen Q0 manifest results/phase_q/manifest/q0_manifest.json. Natural rows (ASDiv 200, SVAMP 5, MAWPS 6, BBH LD 3) are arithmetic-heavy exploratory transfer only. Status: results/phase_q/STATUS.md.
 
@@ -16,7 +16,7 @@ Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (comm
 ### Q0
 
 - Frozen 2027-01-01T12:47:14-0500: 2614 non-pilot units (2400 synthetic = 1200 bases x worlds A/B; 214 natural), heavy sub25 683 units / 370 bases; label confirmatory. Ledger verification: True.
-- Join with O2 / P (results/phase_q/q0/join.csv, unmatched_counts.csv): dory d2: Q1 829, O2 matched 829 (median |dm| 0.0), P matched 0; dory d4: Q1 815, O2 matched 815 (median |dm| 0.0), P matched 149
+- Join with O2 / P (results/phase_q/q0/join.csv, unmatched_counts.csv): dory d2: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 0; dory d4: Q1 2614, O2 matched 2614 (median |dm| 0.0), P matched 345
 
 ### Verdicts
 
@@ -24,11 +24,11 @@ Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (comm
 
 ### Q1
 
-- Blind coverage: 0 of 12 model x depth cells complete (results/phase_q/coverage.csv). Status: interim
+- Blind coverage: 2 of 12 model x depth cells complete (results/phase_q/coverage.csv). Status: interim
 
 | model | interval | mean g | mean abs g | d log p(correct) | d log p(foil) | cross up | cross down |
 |---|---|---|---|---|---|---|---|
-| dory | 2->4 | 0.25239 [0.11532, 0.38655] (n=386, p=0.0007) | 0.93995 [0.84573, 1.03777] (n=386, p=0.0001) | 0.16015 [0.11724, 0.20342] (n=386, p=0.0001) | -0.09225 [-0.22497, 0.04852] (n=386, p=0.19138) | 0.01753 [0.00682, 0.03017] (n=386, p=0.0054) | 0.0281 [0.01418, 0.04415] (n=386, p=0.0007) |
+| dory | 2->4 | 0.27428 [0.21205, 0.33803] (n=1048, p=0.0001) | 0.90383 [0.85902, 0.95145] (n=1048, p=0.0001) | 0.18612 [0.16063, 0.21189] (n=1048, p=0.0001) | -0.08816 [-0.14818, -0.02891] (n=1048, p=0.0028) | 0.02259 [0.01631, 0.02944] (n=1048, p=0.0001) | 0.02167 [0.0158, 0.02768] (n=1048, p=0.0001) |
 
 - Telescoping sum g = m_D - m_S: dory synthetic blind max err 0.0; dory natural blind max err 0.0
 - Depth curves (all units in grey): results/phase_q/q1/depth_curves_{synthetic,natural}.png; first stable correct depth: results/phase_q/q1/first_stable.csv; correct-rose / foil-fell categories: categories.csv.
@@ -41,8 +41,8 @@ Plan: docs/phase-q-loop-accumulation.md. Units: O1 ledger f9093b4250e423cf (comm
 
 | model | interval | x | y | Spearman [95% CI] | matched | q_bh |
 |---|---|---|---|---|---|---|
-| dory | 2->4 | js | g | 0.11281180971877908 [0.01713270715964532, 0.2081587854447024] | 0.05302255369934864 | 0.0426 |
-| dory | 2->4 | js | abs_g | 0.2732884196694197 [0.18710136785842052, 0.35426259009793426] | 0.2564800317200872 | 0.0008 |
+| dory | 2->4 | js | g | 0.161936497357093 [0.11523901867526315, 0.2084902981399577] | 0.0742219268524237 | 0.0004 |
+| dory | 2->4 | js | abs_g | 0.2728367089976439 [0.23337497461590961, 0.31220093454539743] | 0.24161393345310778 | 0.0004 |
 
 - Final-head algebra (dvec . dz vs readout logit gap; algebraic, not causal): no state captures yet
 - Quadrants (dev-frozen motion/JS quartiles x gain/loss/within-noise): results/phase_q/q2/quadrants.csv; tiny updates: tiny.csv.
